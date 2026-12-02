@@ -24,10 +24,19 @@ and the rules for showing it. Read this before wiring anything in.
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 17 | 66 | 6 |
 | kei-data.js | HONDA_KEI_PARTS | 168 | 14 | 148 | 6 |
 | toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 85 vehicles | — |
+| toyota-cars-data.js | TOYOTA_CARS_PARTS | 492 | 66 | 404 | 22 |
+| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,216 | 14 | 3,177 | 25 |
+| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 467 | 59 | 392 | 16 |
+| lexus-data.js | LEXUS_PARTS | 478 | 35 | 425 | 18 |
 
 Honda total: 9 parts files, 3,531 entries (1,009 verified bolt-on, 2,366 uncertain,
 158 swaps) + 180 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
 Hybrids with a petrol engine are in.
+
+Toyota total: 4 parts files, 4,653 entries (174 verified bolt-on, 4,398 uncertain,
+81 swaps) + 316 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
+Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 316
+vehicle entries is covered by exactly one parts file.
 
 ## Pages — which file loads which
 
@@ -43,6 +52,10 @@ Hybrids with a petrol engine are in.
 | fit-jazz.html | fit-data.js | fit.js |
 | s2000-nsx.html | s2000-data.js | s2000.js |
 | kei.html | kei-data.js | kei.js |
+| toyota-cars.html | toyota-cars-data.js | toyota-cars.js |
+| toyota-suvs.html | toyota-suvs-data.js | toyota-suvs.js |
+| toyota-trucks-vans.html | toyota-trucks-vans-data.js | toyota-trucks-vans.js |
+| lexus.html | lexus-data.js | lexus.js |
 
 ## Rules — do not break these
 
@@ -110,3 +123,29 @@ Hybrids with a petrol engine are in.
   Toyota**, never as a separate make. **No pure EVs.** Uncertain entries
   (`uncertain: true`, 85 of them) must be verified by VIN before publishing
   any fitment — same rule as Honda rule 2 above.
+
+## Toyota Step 2 — parts for all Toyota + Lexus models (2026-12-02)
+
+- `toyota-cars-data.js` — array `TOYOTA_CARS_PARTS`, 492 entries (66 verified,
+  404 uncertain, 22 swaps). Cars, hatchbacks, coupes, sports cars, kei cars.
+  Page: `toyota-cars.html` + `toyota-cars.js`.
+- `toyota-suvs-data.js` — array `TOYOTA_SUVS_PARTS`, 3,216 entries (14 verified,
+  3,177 uncertain, 25 swaps). SUVs & crossovers. Page: `toyota-suvs.html` +
+  `toyota-suvs.js`.
+- `toyota-trucks-vans-data.js` — array `TOYOTA_TRUCKS_VANS_PARTS`, 467 entries
+  (59 verified, 392 uncertain, 16 swaps). Trucks, vans & MPVs. Page:
+  `toyota-trucks-vans.html` + `toyota-trucks-vans.js`.
+- `lexus-data.js` — array `LEXUS_PARTS`, 478 entries (35 verified, 425 uncertain,
+  18 swaps). Lexus only, labelled Lexus throughout. Page: `lexus.html` +
+  `lexus.js`.
+- **Still to do on the Freebuff side:** add jump links to the 4 new pages in
+  `index.html` and in each family page's jumps section, then re-deploy from
+  this repo. `app.js` needs no change.
+- **Safety-critical traps in these files (do not "fix" them away):** GR Supra is
+  5x112 / 66.6mm (BMW pattern); LC100/LC200 + Sequoia XK60 are 5x150, not
+  6x139.7; Tundra pattern changed twice (6x139.7 → 5x150 → 6x139.7, bores
+  differ); Hiace H300 is 6x130; LS went 5x114.3 → 5x120 at the 2007 LS 460;
+  LX pattern is not constant (6x139.7 → 5x150 → 6x139.7); 86/GR86 bore is
+  56.1mm. Avanza 3rd-gen pattern is disputed (5x100 vs 5x114.3) — leave
+  uncertain. Most brake rotor diameters are deliberately unstated ("measure
+  the rotor") — a verification pass is still needed; do not guess them.
