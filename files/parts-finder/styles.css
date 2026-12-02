@@ -151,7 +151,8 @@ h1 em {
   border-color: rgba(255,122,24,0.55);
   box-shadow: 0 0 0 4px rgba(255,122,24,0.09), 0 22px 44px -24px rgba(0,0,0,0.95);
 }
-.s-icon { width: 19px; height: 19px; color: var(--text-faint); flex: none; }
+.s-icon { width: 19px; height: 19px; color: var(--text-faint); flex: none; pointer-events: none; }
+.searchbar kbd { pointer-events: none; }
 #q {
   flex: 1;
   min-width: 0;
@@ -765,6 +766,7 @@ code {
 
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
+  select { font-size: 16px; min-height: 46px; }
   .pspec > div { grid-template-columns: 1fr; gap: 2px; }
   .pspec dt { padding-top: 4px; }
   .prow { padding: 14px 15px; }
