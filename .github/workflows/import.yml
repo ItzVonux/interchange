@@ -1,0 +1,34 @@
+name: Import published site files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch published files
+        run: |
+          set -euo pipefail
+          base="https://interchange-7rdudh.freebuff.site"
+          mkdir -p files/parts-finder
+          files="index.html civic-integra-parts.html civic-integra-brakes.html civic-integra-body.html accord-tsx-tl.html pilot-mdx-odyssey.html crv-hrv-element.html fit-jazz.html s2000-nsx.html kei.html styles.css app.js data.js parts.js parts-data.js brakes.js brakes-data.js remaining.js remaining-data.js accord.js accord-data.js pilot.js pilot-data.js crv.js crv-data.js fit.js fit-data.js s2000.js s2000-data.js kei.js kei-data.js"
+          for f in $files; do
+            curl -fsSL "$base/$f" -o "files/parts-finder/$f"
+          done
+          wc -c files/parts-finder/*
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Sync published site files"
+            git push
+          fi
