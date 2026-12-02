@@ -23,6 +23,7 @@ and the rules for showing it. Read this before wiring anything in.
 | fit-data.js | HONDA_FIT_JAZZ_PARTS | 223 | 19 | 194 | 10 |
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 17 | 66 | 6 |
 | kei-data.js | HONDA_KEI_PARTS | 168 | 14 | 148 | 6 |
+| toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 85 vehicles | — |
 
 Honda total: 9 parts files, 3,531 entries (1,009 verified bolt-on, 2,366 uncertain,
 158 swaps) + 180 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -92,3 +93,20 @@ Hybrids with a petrol engine are in.
   removed from the e-CVT entry, WHL-5X120-UB5 flipped to uncertain).
 - New families added: Pilot/MDX/Odyssey, CR-V/HR-V/Element, Fit/Jazz, S2000/NSX, Kei.
 - `brakes-data.js` and `remaining-data.js` unchanged in this push.
+
+## Toyota Step 1 — vehicle list only (2026-12-02)
+
+- `toyota-vehicles-data.js` — array `TOYOTA_VEHICLES`, 316 entries (269 Toyota +
+  47 Lexus), 129 nameplates (111 Toyota, 18 Lexus), 85 uncertain. Scope:
+  1990–2026, worldwide, Toyota + Lexus, no pure EVs. Hybrids / plug-in hybrids
+  with a petrol engine are included.
+- **Vehicle list only — no parts fitment yet.** This file lists vehicles, not
+  parts. Do not show parts interchange from it. Load it alongside
+  `data.js` / `HONDA_VEHICLES` (the Honda vehicle list) when the site needs a
+  Toyota/Lexus vehicle picker; Toyota parts files come later.
+- Master research list: `toyota-master-list.md` in this same folder.
+- Rules that carry over: **Toyota and Lexus stay strictly separate** (same as
+  Honda/Acura — cross-references only, never merged). **Scion is listed under
+  Toyota**, never as a separate make. **No pure EVs.** Uncertain entries
+  (`uncertain: true`, 85 of them) must be verified by VIN before publishing
+  any fitment — same rule as Honda rule 2 above.
