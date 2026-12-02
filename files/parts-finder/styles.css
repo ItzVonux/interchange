@@ -559,6 +559,10 @@ select:disabled { opacity: .45; cursor: not-allowed; }
 .disclaimer strong { color: var(--text-dim); font-weight: 650; }
 .meta { font-size: 12px; color: #4d5661; margin: 0; }
 
+.families { font-size: 13px; line-height: 1.9; color: #6b7683; margin: 0 0 14px; }
+.families a { color: var(--amber-soft); text-decoration: none; }
+.families a:hover { text-decoration: underline; }
+
 /* ---------- focus / motion ---------- */
 :focus-visible { outline: 2px solid rgba(255,122,24,0.65); outline-offset: 2px; }
 
