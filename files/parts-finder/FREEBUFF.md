@@ -104,10 +104,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 112 | 253 | 15 |
 | lexus-data.js | LEXUS_PARTS | 548 | 209 | 321 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
-| vw-parts-data.js | VW_PARTS | 403 | 61 | 330 | 12 |
-| audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
-| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
-| porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
+| vw-parts-data.js | VW_PARTS | 417 | 169 | 248 | 12 |
+| audi-parts-data.js | AUDI_PARTS | 401 | 178 | 223 | 20 |
+| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 666 | 205 | 451 | 10 |
+| porsche-parts-data.js | PORSCHE_PARTS | 330 | 98 | 222 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
 | hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
 | genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
@@ -146,8 +146,8 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
-Volkswagen Group total: 4 parts files, 1,783 entries (363 verified bolt-on,
-1,368 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
+Volkswagen Group total: 4 parts files, 1,814 entries (650 verified bolt-on,
+1,144 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
 SEAT 21, Cupra 4, Porsche 18; 61 nameplates; 24 vehicles uncertain). Every one
 of the 159 vehicle entries is covered by exactly one parts file. Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
 VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
@@ -885,6 +885,47 @@ confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
 - **Freebuff: add the 5 new `-vehicles-data.js` script tags to `index.html`
   and re-deploy.** No parts pages exist yet for these 5 groups, so there are
   no jump links to add until Step 2.
+
+## Changes in this push — VW Group full verification (2026-12-03)
+
+- **Full parts verification (engines and transmissions first, then the
+  safety-critical remainder) across all 4 VW Group files.** 211 entries
+  newly verified on 2+ independent public sources (175 direct flips + 32
+  verified split halves + 4 verified new Porsche brake entries), ~30
+  corrected. Totals now: VW 417, Audi 401, Skoda/SEAT/Cupra 666, Porsche
+  330 — **1,814 entries (650 verified bolt-on, 1,144 uncertain, 52
+  swaps)**. NOTE: this table and total were still on safety-critical
+  pass-1 counts (1,783 / 363) — they now jump straight to the
+  full-verification counts, via pass 2 (1,787 / 439) and the vehicle-spec
+  reconciliation (1,791 / 439).
+- **Headline corrections:** VW 0C8-8AT is an **Aisin** AL1000, NOT ZF —
+  corrected, Q7/Cayenne 9YA donors removed (ZF 8HP cars), then flipped,
+  with the Aisin/ZF Cayenne 8-speed split into separate entries; **MQB A0
+  base front disc is 276mm, not 288mm** (Febi + Brembo + Zimmermann; entry
+  renamed BRK-FRT-MQBA0-276 and flipped — 288mm was PQ25); **S8 D5
+  ceramic resolved 420/370mm** (400mm is aftermarket); **991.2 Carrera S
+  rear 330mm** (new verified entry, OE 9P1 615 602); **981 Spyder rear
+  330mm** (new verified entry); **955 Turbo S 380/358mm** (two new verified
+  entries); **Q7 4M rear 350mm** (330mm base-trim claim still open);
+  **TPMS is a market split** (EU 433 MHz / US 315 MHz). **Deletes:** VW
+  01J-CVT (Multitronic is Audi-only; Passat never had it) and Skoda
+  16TDI-MQBEVO (Octavia NX never had a 1.6 TDI). 19 splits (VE vs PD 1.9
+  TDI, twin-charged vs turbo-only 1.4 EA111, Gen4 vs Gen5 Haldex, Aisin vs
+  ZF Cayenne 8-speed, S vs RS 4.0 TFSI, etc.), 6 new entries including the
+  **A8 D5 60 TFSI e** (uncertain), and the global **PO536 → 9YA** typo fix
+  (9 occurrences). 10 VW bumpers had wrong cross-model donors removed
+  (A3/Leon bumpers don't fit a Golf, etc.); all stay uncertain.
+- **Still uncertain, left as-is:** mostly suspension needing PR-code
+  splits, Skoda's generic per-platform template entries (no specific OE
+  numbers), all Body/Interior (model-specific panels), generic
+  Electrical/Cooling/Exhaust, single-model parts (499 entries have zero
+  donors), and PHEV/CNG systems. Open disputes: Touareg R50/W12 365mm
+  (may actually be 368mm), MQB Evo 306mm, Q7 4M rear 330mm base-trim claim,
+  Taos brake conflict, CT1 sizes, Polo AW base 256mm, STRUT-PQ34-FRONT
+  (1 source only), BRK-DISC-385-D3/380-D4 (1 source each).
+- **Full report:** `verification-vw-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — VW Group safety-critical verification pass 1 (2026-12-03)
 
