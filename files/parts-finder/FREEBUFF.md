@@ -99,10 +99,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 23 | 60 | 6 |
 | kei-data.js | HONDA_KEI_PARTS | 90 | 7 | 78 | 5 |
 | toyota-vehicles-data.js | TOYOTA_VEHICLES | 212 vehicles | — | 56 vehicles | — |
-| toyota-cars-data.js | TOYOTA_CARS_PARTS | 430 | 106 | 308 | 17 |
-| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 2,832 | 99 | 2,733 | 25 |
-| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 73 | 292 | 15 |
-| lexus-data.js | LEXUS_PARTS | 549 | 157 | 374 | 18 |
+| toyota-cars-data.js | TOYOTA_CARS_PARTS | 436 | 182 | 238 | 17 |
+| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 2,835 | 179 | 2,656 | 25 |
+| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 112 | 253 | 15 |
+| lexus-data.js | LEXUS_PARTS | 548 | 209 | 321 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
 | vw-parts-data.js | VW_PARTS | 403 | 61 | 330 | 12 |
 | audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
@@ -139,9 +139,9 @@ Honda total: 9 parts files, 3,344 entries (1,031 verified bolt-on, 2,158 uncerta
 Hybrids with a petrol engine are in. (Scope trim 2026-12-03: was 3,544 entries /
 1,053 verified / 183 vehicles.)
 
-Toyota total: 4 parts files, 4,191 entries (435 verified bolt-on, 3,707 uncertain,
-75 swaps) + 212 vehicles. (Safety-critical verification pass 2, 2026-12-03: was
-4,163 entries / 381 verified / 3,733 uncertain.) Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
+Toyota total: 4 parts files, 4,199 entries (682 verified bolt-on, 3,468 uncertain,
+75 swaps) + 212 vehicles. (Full verification, 2026-12-03: was 4,191 entries /
+435 verified / 3,707 uncertain. Safety-critical verification pass 2, 2026-12-03: was
 Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 212
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
@@ -352,6 +352,40 @@ by 18 because every swap is also marked uncertain — same convention as the
    ProMaster/Ducato wheels are 5x130, bore 78.1mm, M16x1.5 bolts;
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
+
+## Changes in this push — Toyota + Lexus full verification (2026-12-03)
+
+- **Full parts verification (engines and transmissions first, then the
+  safety-critical remainder) across all 4 Toyota/Lexus files.** 247 entries
+  newly verified on 2+ independent public sources (176 engines, 66
+  transmissions, 4 brakes/wheels), ~40 corrected. Totals now: Cars 436,
+  SUVs 2,835, Trucks/Vans 380, Lexus 548 — **4,199 entries (682 verified
+  bolt-on, 3,468 uncertain, 75 swaps)**. Every non-swap engine entry is now
+  verified except 3 (3S-GE BEAMS split, G16E-GTS candidate-only, 5L Prado 90).
+- **Headline corrections:** 1KZ-TE Prado 120 removed — the 120's diesel was
+  the 1KD-FTV from launch, 1KZ-TE ended with the Prado 90; 2GD-FTV Prado 150
+  removed — never the 2GD, 2GD is Hilux/Innova/Fortuner only; Avanza removed
+  from 2NR-FKE — the Avanza 1.5 is the Daihatsu 2NR-VE, not the Toyota
+  2NR-FKE; Lexus 2GR-FKS corrected — LS 500h removed (it is the 2GR-FXS
+  hybrid) and IS/GS/RC 350 removed (they are the 2GR-FSE); Lexus TRN-A760E
+  deleted — its fits are A960E cars and its real cars are not in the vehicle
+  list; C-HR front rotor split Japan-built 305mm / Turkey-built 299mm, both
+  verified; Tacoma 4th-gen TRD Off-Road 340mm front disc verified; 7A-FE
+  Corolla E90 fit removed (7A-FE Corollas were AE94/AE96 in 1992, after E90
+  production ended June 1991); Glanza K12B replaced with K12M (Baleno/Glanza
+  engines are K12M + K12N Dualjet, no K12B).
+- **Still uncertain, left as-is:** ~210 safety-critical remainder (mostly
+  single-fit generic struts/shocks/springs/arms/calipers/master cylinders/
+  boosters/ABS — needs a shared-OEM-part-number pass, KYB catalogue first);
+  18 lumped generic transmission family entries (need splitting into specific
+  gearbox codes); ~376 cooling/exhaust/body/interior/electrical multi-fit
+  entries (each needs a per-entry shared OEM part-number check); Crown S210
+  320mm front disc, Supra A80 NA rear disc 290 vs 315mm, Hilux 2WD bore 59
+  vs 60.1mm, RAV4 XA50 strut/shock/caliper, Passo/Glanza/LC300 wheels,
+  Lexus hubs, Avanza W100 wheel-pattern trim split.
+- **Full report:** `verification-toyota-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 ## Changes in this push — Toyota safety-critical verification pass 2 (2026-12-03)
 
 - **Safety-critical verification pass 2 (brakes / suspension / wheels) across
