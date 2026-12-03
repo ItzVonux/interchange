@@ -15,17 +15,26 @@ per-family loader files and no `app.js`.
   expandable parts list. Every family page uses the stylesheet `simple.css`.
 - **Home page** (`index.html`): the vehicle search only. It loads `data.js`
   (Honda/Acura vehicles), `toyota-vehicles-data.js` (Toyota/Lexus
-  vehicles) and `vw-vehicles-data.js` (VW Group vehicles), then `home.js`,
-  which renders make → model → generation and links each model to its
-  family parts page. It also uses `simple.css`. (Freebuff: add the
-  `vw-vehicles-data.js` script tag the same way the Toyota one was added.)
+  vehicles), `vw-vehicles-data.js` (VW Group vehicles),
+  `hyundai-vehicles-data.js` (Hyundai/Kia/Genesis),
+  `gm-vehicles-data.js` (Chevrolet/Buick/GMC/Cadillac),
+  `stellantis-vehicles-data.js` (Jeep/Ram/Dodge/Chrysler/Fiat/Alfa Romeo/
+  Peugeot/Citroën/Opel/DS/Lancia/Maserati), `ford-vehicles-data.js`
+  (Ford/Lincoln) and `byd-saic-geely-vehicles-data.js` (BYD/MG/Roewe/
+  Geely/Lynk & Co), then `home.js`, which renders make → model →
+  generation and links each model to its family parts page. It also uses
+  `simple.css`. (Freebuff: add the 5 new `-vehicles-data.js` script tags
+  the same way the Toyota and VW ones were added.)
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 46 files: 20 data files,
+  remove it. The full file list in this folder is 59 files: 25 data files,
   18 pages (`index.html` + 17 family pages), `list.js`, `home.js`,
-  `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`,
-  `honda-master-list.md`, `vw-master-list.md`, and `audit-full-2026-12-03.md`. (The two Toyota
+  `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
+  `redesign-prototype.html`, 8 master lists (`honda-master-list.md`,
+  `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
+  `gm-master-list.md`, `stellantis-master-list.md`, `ford-master-list.md`,
+  `byd-saic-geely-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
   workspace, not the repo — so references to them below as in-folder files
   are stale.)
@@ -37,10 +46,15 @@ per-family loader files and no `app.js`.
 
 1. The family's `-data.js` file FIRST (it declares its array on `window`).
 2. The shared `list.js` SECOND (it reads the array named by `data-list`).
-3. `index.html` loads `data.js`, then `toyota-vehicles-data.js`, then
-   `vw-vehicles-data.js`, then `home.js` — that page is the vehicle search
-   only. (Freebuff: add the `vw-vehicles-data.js` script tag; it declares
-   `window.VW_VEHICLES`, same pattern as the other two.)
+3. `index.html` loads `data.js`, then `toyota-vehicles-data.js`,
+   `vw-vehicles-data.js`, `hyundai-vehicles-data.js`,
+   `gm-vehicles-data.js`, `stellantis-vehicles-data.js`,
+   `ford-vehicles-data.js` and `byd-saic-geely-vehicles-data.js`, then
+   `home.js` — that page is the vehicle search only. (Freebuff: add the 5
+   new `-vehicles-data.js` script tags; each declares its array on
+   `window` — `HYUNDAI_VEHICLES`, `GM_VEHICLES`, `STELLANTIS_VEHICLES`,
+   `FORD_VEHICLES`, `BYD_SAIC_GEELY_VEHICLES` — same pattern as the
+   Toyota and VW files.)
 
 ## Data files — what they are
 
@@ -150,6 +164,50 @@ entries vs ~215–230 worldwide-complete.)
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
+
+## Changes in this push — All-makes vehicle lists, Step 1 complete (2026-12-03)
+
+- **Vehicle lists are now DONE for every make in scope — 1,202 vehicles
+  total.** This push adds the last 5 vehicle files (716 entries, 362
+  nameplates, 103 uncertain, 0 duplicates, 0 pure EVs): `hyundai-vehicles-data.js`
+  (131 entries, 50 nameplates: Hyundai 64, Kia 56, Genesis 11; 9 uncertain),
+  `gm-vehicles-data.js` (181 entries, 91 nameplates: Chevrolet 85, Buick 32,
+  GMC 29, Cadillac 35; 1 uncertain), `stellantis-vehicles-data.js` (219 entries,
+  119 nameplates, 12 brands: Jeep 20, Ram 13, Dodge 24, Chrysler 21, Peugeot 28,
+  Citroën 22, Opel 38, Fiat 26, Alfa Romeo 12, DS 6, Lancia 6, Maserati 3;
+  22 uncertain), `ford-vehicles-data.js` (125 entries, 50 nameplates: Ford 101,
+  Lincoln 24; 28 uncertain), `byd-saic-geely-vehicles-data.js` (60 entries,
+  52 nameplates: BYD 19, MG 15, Roewe 5, Geely 14, Lynk & Co 7; 43 uncertain).
+  Plus the 5 matching master lists. All-makes totals now: Honda 115 + Toyota
+  212 + VW Group 159 + these 716 = **1,202 vehicles**. No parts yet for these
+  5 groups — Step 2 (parts) comes later, make by make.
+- **Brands kept strictly separate, same as Honda/Toyota/VW.** Genesis is its
+  own brand (Hyundai Genesis sedans filed as G80/G90 predecessors, not under
+  Hyundai); Silverado/Sierra, Tahoe/Yukon, Equinox/Terrain kept separate by
+  brand; Vauxhall filed once under Opel with its twin named in the notes
+  (duplicating would add ~38 identical entries — if Vauxhall is wanted as its
+  own picker brand, the Opel entries clone mechanically); DS and Lancia
+  included trimmed (DS 3/4/5/7, Ypsilon/Delta only); Maserati trimmed to
+  Ghibli/Levante/Grecale only.
+- **Open extras Ray has NOT decided yet — do NOT add them yourself:**
+  Pontiac + Saturn (~30 entries, GM platforms) and Mercury (~15 entries,
+  Ford platforms) were left out of this push on purpose. Oldsmobile was also
+  flagged as a possible GM extra. If Ray approves, they slot in as small
+  Step 1 additions.
+- **Uncertain flags — do not "fix" them away:** 43 of the 60 BYD/SAIC/Geely
+  entries are uncertain ONLY because BYD and Geely do not publish VW-style
+  chassis codes — years and engines on those entries are sourced; Step 2
+  verification by VIN/EPC can clear most of them. Ford has 28 uncertain
+  (20 entries have no verified chassis code, left blank, never invented).
+  One GM uncertain: Buick LaCrosse 3rd gen end year (US ended MY2019, China
+  ran to 2023 — verify by VIN for Chinese cars).
+- **Merge fix in this push:** the Hyundai file originally had no browser
+  export and the GM/Ford files used `module.exports` (throws in a script
+  tag). All 5 files now declare their array on `window` exactly like the
+  VW/Toyota/Honda files — verified by loading each file in Node.
+- **Freebuff: add the 5 new `-vehicles-data.js` script tags to `index.html`
+  and re-deploy.** No parts pages exist yet for these 5 groups, so there are
+  no jump links to add until Step 2.
 
 ## Changes in this push — VW Group safety-critical verification pass 1 (2026-12-03)
 
