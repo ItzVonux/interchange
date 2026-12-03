@@ -1,0 +1,30 @@
+name: sync finder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-all-makes.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull deployed pages
+        run: |
+          set -e
+          base=https://interchange-7rdudh.freebuff.site
+          files="index.html home.js accord-tsx-tl.html audi-parts.html buick-gmc-cadillac-parts.html byd-saic-geely-parts.html chevrolet-parts.html civic-integra-body.html civic-integra-brakes.html civic-integra-parts.html crv-hrv-element.html dodge-chrysler-parts.html fiat-alfa-maserati-parts.html fit-jazz.html ford-parts.html genesis-parts.html hyundai-parts.html infiniti-parts.html jeep-ram-parts.html kei.html lexus.html lincoln-parts.html mazda-parts.html mercury-parts.html mitsubishi-parts.html nissan-parts.html opel-vauxhall-parts.html peugeot-citroen-ds-lancia-parts.html pilot-mdx-odyssey.html pontiac-saturn-oldsmobile-parts.html porsche-parts.html s2000-nsx.html skoda-seat-cupra-parts.html subaru-parts.html toyota-cars.html toyota-suvs.html toyota-trucks-vans.html vw-parts.html"
+          for f in $files; do curl -fsSL "$base/$f" -o "files/parts-finder/$f"; done
+          rm .github/workflows/sync-all-makes.yml
+      - name: Commit and push
+        run: |
+          git config user.name "freebuff-sync"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Wire every make and parts family into the finder"
+          git push
