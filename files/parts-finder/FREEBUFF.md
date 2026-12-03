@@ -8,7 +8,7 @@ and the rules for showing it. Read this before wiring anything in.
 There is ONE shared list renderer and ONE home-page script. There are no
 per-family loader files and no `app.js`.
 
-- **Family pages** (15 of them): each page sets `data-list="<GLOBAL_NAME>"` on
+- **Family pages** (21 of them): each page sets `data-list="<GLOBAL_NAME>"` on
   `<body>`, loads its own `-data.js` file FIRST (it declares its array on
   `window`), then loads the shared `list.js` SECOND. `list.js` reads the
   `window` array named by `data-list` and renders the searchable,
@@ -32,8 +32,8 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 71 files: 31 data files,
-  20 pages (`index.html` + 19 family pages), `list.js`, `home.js`,
+  remove it. The full file list in this folder is 75 files: 33 data files,
+  22 pages (`index.html` + 21 family pages), `list.js`, `home.js`,
   `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
   `redesign-prototype.html`, 12 master lists (`honda-master-list.md`,
   `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
@@ -98,9 +98,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
 | skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
 | porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
-| hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
-| hyundai-parts-data.js | HYUNDAI_PARTS | 400 | 12 | 376 | 12 |
-| genesis-parts-data.js | GENESIS_PARTS | 88 | 0 | 83 | 5 |
+| byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 951 | 13 | 932 | 6 |
+| chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
+| buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
+| pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 618 | 18 | 596 | 4 |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
 157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -123,16 +124,23 @@ list (excluded at Step 1 — donor notes only). Cupra is its own make (standalon
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
 entries vs ~215–230 worldwide-complete.)
 
-Hyundai Motor Group total: 2 parts files, 488 entries (12 verified bolt-on,
-476 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
-50 nameplates; 9 vehicles uncertain). Every one of the 131 vehicle entries is
-covered by exactly one parts file. Scope: 1990–2026, TRIMMED, Hyundai + Kia +
-Genesis, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
-included. Genesis is its own make (BH/DH + Equus filed as G80/G90
-predecessors); the Hyundai Genesis Coupe (BK) stays under Hyundai — it was
-never sold as a Genesis-brand car. Hyundai/Kia twins (Elantra/Forte,
-Sonata/K5, Tucson/Sportage, Santa Fe/Sorento, Palisade/Telluride) are filed
-once with a cross-reference, never merged.
+BYD / SAIC / Geely total: 1 parts file, 951 entries (13 verified bolt-on,
+932 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
+Lynk & Co 7; 52 nameplates; 43 vehicles uncertain). Every one of the 60
+vehicle entries is covered by exactly one parts file. Scope: 1990–2026,
+TRIMMED (Option A, Ray's decision), BYD + SAIC (MG/Roewe) + Geely
+(Geely/Lynk & Co), ICE/hybrid only, no pure EVs. No Zeekr, no Volvo —
+Volvo is NOT under Geely here. 43 of the 60 vehicle entries are uncertain
+only because BYD/Geely publish no VW-style chassis codes — years and
+engines are sourced, no codes were invented.
+
+General Motors total: 3 parts files, 2,821 entries (92 verified bolt-on,
+2,717 uncertain, 12 swaps) + 232 vehicles (Chevrolet 85, Buick 32, GMC 29,
+Cadillac 35, Pontiac 23, Saturn 12, Oldsmobile 16; 4 vehicles uncertain).
+Every one of the 232 vehicle entries is covered by exactly one parts file.
+Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
+Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
+included. Brands strictly separate, cross-references only.
 
 ## Pages — which file loads which
 
@@ -156,8 +164,10 @@ once with a cross-reference, never merged.
 | audi-parts.html | audi-parts-data.js | list.js (`data-list="AUDI_PARTS"`) |
 | skoda-seat-cupra-parts.html | skoda-seat-cupra-parts-data.js | list.js (`data-list="SKODA_SEAT_CUPRA_PARTS"`) |
 | porsche-parts.html | porsche-parts-data.js | list.js (`data-list="PORSCHE_PARTS"`) |
-| hyundai-parts.html | hyundai-parts-data.js | list.js (`data-list="HYUNDAI_PARTS"`) |
-| genesis-parts.html | genesis-parts-data.js | list.js (`data-list="GENESIS_PARTS"`) |
+| byd-saic-geely-parts.html | byd-saic-geely-parts-data.js | list.js (`data-list="BYD_SAIC_GEELY_PARTS"`) |
+| chevrolet-parts.html | chevrolet-parts-data.js | list.js (`data-list="CHEVROLET_PARTS"`) |
+| buick-gmc-cadillac-parts.html | buick-gmc-cadillac-parts-data.js | list.js (`data-list="BUICK_GMC_CADILLAC_PARTS"`) |
+| pontiac-saturn-oldsmobile-parts.html | pontiac-saturn-oldsmobile-parts-data.js | list.js (`data-list="PONTIAC_SATURN_OLDSMOBILE_PARTS"`) |
 
 ## Rules — do not break these
 
@@ -184,7 +194,12 @@ once with a cross-reference, never merged.
    DE5 bore (above); TLX 2nd-gen / RLX 5x120 hub bore 64.1 vs 70.1mm;
    11th-gen Accord front rotor 293mm vs 312mm; Avanza / Sienta wheel patterns;
    Hilux 2WD hub bore 59 vs 60.1mm; Coaster hub bore 106.1 vs 110.1mm;
-   Sportage JA hub bore 95.1 vs 95.3mm; Terracan hub bore 106.1 vs 106.2/106.5mm.
+   BYD F3 wheel bore 54.1 vs 56.1mm; MG ZS 1st-gen petrol wheel pattern
+   5x105 vs 5x112; Roewe RX5 wheel bore 66.6mm (1st gen) vs 57.1mm (3rd gen).
+   GM: Impala 9th gen / CTS 3rd gen / XTS / LaCrosse 2nd gen wheel pattern
+   5x120 vs 5x115; Regal 5th gen 5x120 vs 5x115; Lambda bore 74.5 vs
+   78.1mm (Enclave/Outlook); Colorado 1st-gen bore 100.3 vs 100.5mm;
+   Colorado 3rd-gen bore 78.1 vs 66.9mm.
    RESOLVED 2026-12-03 (audit Pass 2, 5 sources): TLX 2nd-gen base 2.0T studs
    are M14x1.5, not M12x1.5 — all TLX 2nd-gen trims are 5x120 / 64.1mm / M14.
 7. **No glass/windshield entries exist on purpose** — they could not be verified
@@ -192,14 +207,21 @@ once with a cross-reference, never merged.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
 
-## Changes in this push — Hyundai Motor Group Step 2: parts for ALL Hyundai, Kia and Genesis models (2026-12-03)
+## Changes in this push — General Motors Step 2: parts for all 232 vehicles (2026-12-03)
 
-- **Two new parts files + two new pages.** `hyundai-parts-data.js` (`HYUNDAI_PARTS`, 400 entries: Engine 58, Transmission 20, Brake 37, Suspension 33, Body 46, Interior 26, Electrical 22, Cooling 19, Exhaust 19, Wheels 120; 12 verified bolt-on, 376 bolt-on-but-uncertain, 12 swaps) and `genesis-parts-data.js` (`GENESIS_PARTS`, 88 entries: Engine 14, Transmission 5, Brake 9, Suspension 9, Body 12, Interior 9, Electrical 7, Cooling 7, Exhaust 5, Wheels 11; 0 verified, 83 bolt-on-but-uncertain, 5 swaps). Pages `hyundai-parts.html` / `genesis-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 131 vehicle entries (Hyundai 64, Kia 56, Genesis 11) is in exactly one parts file. No loader files — Freebuff's rebuild removed per-family loaders.
-- **Only 12 verified, all wheels** (2+ independent public sources agreeing on pattern+bore+stud): Sorento BL 5x139.7/95.3mm/M12x1.5, and the early 4x114.3/67.1mm cars (Accent X2/X3, Elantra J1/J2/XD, Sonata Y2/Y3/EF, Tiburon RD/GK, Matrix). Everything else is a like-for-like starting entry marked uncertain — a safety-critical verification pass (brakes/suspension/wheels) is the natural next step.
-- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan and Mohave are 6x139.7. Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1 vs 95.3mm, Terracan bore 106.1 vs 106.2/106.5mm. Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Accent BN7, Kia Pride, Clarus, K3 BL7, Mohave bore, early Forte LD.
-- **Brands strictly separate, cross-references only.** Hyundai ≠ Kia ≠ Genesis, never merged. Genesis is RWD — Hyundai/Kia engines (Lambda/Theta/Smartstream) are donors only, never direct fits (different sump/mounts). N models are variant-specific (360mm brakes, N suspension/exhaust do not fit base cars). Genesis Coupe BK stays under Hyundai.
-- **No brake rotor diameters stated** except N 360mm, Genesis Coupe Brembo 340mm and Stinger GT Brembo 350mm front / 340mm rear — trim varies too much; check by VIN. No glass entries (none verifiable by part number).
-- **Freebuff to do:** add jump links to `hyundai-parts.html` and `genesis-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own); the vehicles file `hyundai-vehicles-data.js` is already wired in.
+- **Three new parts files + three new pages.** `chevrolet-parts-data.js` (`CHEVROLET_PARTS`, 1,037 entries: Engine 89, Transmission 85, Brake 170, Suspension 170, Body 85, Interior 85, Electrical 85, Cooling 85, Exhaust 85, Wheels 98; 39 verified bolt-on, 994 bolt-on-but-uncertain, 4 swaps), `buick-gmc-cadillac-parts-data.js` (`BUICK_GMC_CADILLAC_PARTS`, 1,166 entries: Engine 100, Transmission 96, Brake 192, Suspension 192, Body 96, Interior 96, Electrical 96, Cooling 96, Exhaust 96, Wheels 106; 35 verified, 1,127 uncertain, 4 swaps) and `pontiac-saturn-oldsmobile-parts-data.js` (`PONTIAC_SATURN_OLDSMOBILE_PARTS`, 618 entries: Engine 55, Transmission 51, Brake 102, Suspension 102, Body 51, Interior 51, Electrical 51, Cooling 51, Exhaust 51, Wheels 53; 18 verified, 596 uncertain, 4 swaps). Total 2,821 entries (92 verified, 2,717 uncertain, 12 swaps). Pages `chevrolet-parts.html`, `buick-gmc-cadillac-parts.html`, `pontiac-saturn-oldsmobile-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 232 vehicle entries (Chevrolet 85, Buick 32, GMC 29, Cadillac 35, Pontiac 23, Saturn 12, Oldsmobile 16) is in exactly one parts file. No loader file — Freebuff's rebuild removed per-family loaders.
+- **Verified count is wheels only (92).** Only wheel entries were verified against 2+ independent fitment sources: half-ton trucks/SUVs 6x139.7/78.1mm/M14x1.5, W-body 5x115/70.3mm/M12x1.5, Corvette C5–C7 5x120.65/70.3mm/M12x1.5 and C8 5x120/66.9mm/M14x1.5, Camaro 5th/6th gen 5x120/66.9mm/M14x1.5, Equinox/Terrain 2nd gen 5x120/66.9mm/M14x1.5, Lambda 6x132/74.5mm/M14x1.5, C1XX 6x120/66.9mm/M14x1.5, Delta/Epsilon 5-lug 5x110/65.1mm/M12x1.5, GMT360 6x127/78.1mm/M12x1.5, Colorado/Canyon 2nd gen 6x120/66.9mm/M14x1.5, Cruze 1st gen/Sonic/Trax 1st gen/Encore 5x105/56.6mm/M12x1.5. Everything else is a like-for-like starting entry marked uncertain. Rotor diameters are not stated anywhere — verify by VIN / OEM part number.
+- **Wheel-pattern traps — do not mix:** Delta base cars are 4x100 but SS/Red Line 5-lug cars are 5x110 (two wheel entries per Cobalt/G5/Ion); Equinox 2nd gen is 5x120 while 1st/3rd/4th gen are 5x115; Silverado/Sierra 1500 is 6x139.7 but HD is 8x165.1 (to 2010) / 8x180 (from 2011); GMT400 pickups are 5x127 but GMT400 SUVs are 6x139.7; Colorado changed pattern three times (6x139.7 → 6x120 → 6x139.7); C8 Corvette is 5x120 but C5–C7 are 5x120.65; Vibe is 5x100 (Toyota Matrix pattern). Live disputes, all left uncertain: Impala 9th gen / CTS 3rd gen / XTS / LaCrosse 2nd gen 5x120 vs 5x115; Regal 5th gen 5x120 vs 5x115; Lambda bore 74.5 vs 78.1mm; Colorado bores (see rule 6).
+- **Brands strictly separate, cross-references only.** Chevrolet ≠ Buick ≠ GMC ≠ Cadillac ≠ Pontiac ≠ Saturn ≠ Oldsmobile, never merged. Silverado/Sierra are twins but brand-separate. Vibe = Toyota Matrix and City Express = Nissan NV200 are named in notes only (neither twin is in the site's vehicle lists). Vue 1st-gen 3.5 V6 is a Honda J35 — genuine cross-make case, stated in the engine entry.
+- **Freebuff to do:** add jump links to the 3 new pages (`chevrolet-parts.html`, `buick-gmc-cadillac-parts.html`, `pontiac-saturn-oldsmobile-parts.html`) in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own data file); the vehicles file `gm-vehicles-data.js` is already wired in.
+
+## Changes in this push — BYD / SAIC / Geely Step 2: parts for all 60 vehicles (2026-12-03)
+
+- **One new parts file + one new page.** `byd-saic-geely-parts-data.js` (`BYD_SAIC_GEELY_PARTS`, 951 entries: Engine 101, Transmission 130, Brake 120, Suspension 120, Body 120, Interior 60, Electrical 60, Cooling 60, Exhaust 60, Wheels 120; 13 verified bolt-on, 932 bolt-on-but-uncertain, 6 swaps) and `byd-saic-geely-parts.html` (shared `list.js`, `data-list="BYD_SAIC_GEELY_PARTS"`). Coverage verified: every one of the 60 vehicle entries (BYD 19, MG 15, Roewe 5, Geely 14, Lynk & Co 7) is in exactly one parts file. No loader file — Freebuff's rebuild removed per-family loaders.
+- **Thin verified count is honest, not a bug.** Public English-language parts data for these makes is thin, so almost everything is a like-for-like starting entry marked uncertain. Only 13 wheel entries are verified (2+ independent fitment sources agreeing on pattern+bore+stud): BYD Qin Pro 5x114.3/64.1/M12x1.5, BYD Tang 2nd gen + Song Pro + Song Plus 5x120/64.1/M14x1.5, MG3 1st gen 4x100/56.1/M12x1.5, MG6 1st gen 5x100/56.1/M14x1.5, MG ZS 2nd gen 5x112/57.1/M14x1.5, Geely Emgrand EC7 + Boyue 1st gen + Coolray 5x114.3 (EC7/Coolray 54.1mm bore, Boyue 60.1mm, M12x1.5), Lynk & Co 01/03/05 5x108/63.4/M14x1.5.
+- **Wheel-pattern traps — do not mix:** BYD F3 family is 4x100 but Tang/Song/Han are 5x120 and Qin Pro is 5x114.3; Geely CMA cars (Boyue L, Xingyue, Xingyue L, Preface, Lynk & Co 01/02/03/05/08/09) are 5x108/63.4/M14x1.5 while BMA Geelys (Coolray, Icon, Boyue Cool) are 5x114.3/54.1/M12x1.5; MG/Roewe SAIC cars are mostly 5x112 except MG3 1st gen (4x100) and MG6/MG7 1st gen + MG GT (5x100, Rover 75 family). Live disputes, all left uncertain: BYD F3 bore 54.1 vs 56.1mm, MG ZS 1st-gen petrol 5x105 vs 5x112, Roewe RX5 bore 66.6mm (1st gen) vs 57.1mm (3rd gen).
+- **Brands strictly separate, cross-references only.** BYD ≠ MG ≠ Roewe ≠ Geely ≠ Lynk & Co, never merged. Same-engine-code entries spanning MG and Roewe (e.g. 15E4E, 20L4E) are one SAIC engine family with a cross-reference, not a merged entry. MG RX5 is the Roewe RX5 rebadge — filed under both makes as separate entries, never merged. Volvo (XC40/XC90) appears only as a platform note on CMA/SPA entries, never as a fitment.
+- **Freebuff to do:** add a jump link to `byd-saic-geely-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts file itself (the page loads it); the vehicles file `byd-saic-geely-vehicles-data.js` is already wired in.
 
 ## Changes in this push — Extra makes Step 1: Pontiac, Saturn, Mercury, Oldsmobile (2026-12-03)
 
