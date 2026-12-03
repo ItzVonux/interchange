@@ -14,16 +14,18 @@ per-family loader files and no `app.js`.
   `window` array named by `data-list` and renders the searchable,
   expandable parts list. Every family page uses the stylesheet `simple.css`.
 - **Home page** (`index.html`): the vehicle search only. It loads `data.js`
-  (Honda/Acura vehicles) and `toyota-vehicles-data.js` (Toyota/Lexus
-  vehicles), then `home.js`, which renders make → model → generation and
-  links each model to its family parts page. It also uses `simple.css`.
+  (Honda/Acura vehicles), `toyota-vehicles-data.js` (Toyota/Lexus
+  vehicles) and `vw-vehicles-data.js` (VW Group vehicles), then `home.js`,
+  which renders make → model → generation and links each model to its
+  family parts page. It also uses `simple.css`. (Freebuff: add the
+  `vw-vehicles-data.js` script tag the same way the Toyota one was added.)
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 36 files: 15 data files,
+  remove it. The full file list in this folder is 38 files: 16 data files,
   14 pages (`index.html` + 13 family pages), `list.js`, `home.js`,
   `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`,
-  `honda-master-list.md`, and `audit-full-2026-12-03.md`. (The two Toyota
+  `honda-master-list.md`, `vw-master-list.md`, and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
   workspace, not the repo — so references to them below as in-folder files
   are stale.)
@@ -36,7 +38,9 @@ per-family loader files and no `app.js`.
 1. The family's `-data.js` file FIRST (it declares its array on `window`).
 2. The shared `list.js` SECOND (it reads the array named by `data-list`).
 3. `index.html` loads `data.js`, then `toyota-vehicles-data.js`, then
-   `home.js` — that page is the vehicle search only.
+   `vw-vehicles-data.js`, then `home.js` — that page is the vehicle search
+   only. (Freebuff: add the `vw-vehicles-data.js` script tag; it declares
+   `window.VW_VEHICLES`, same pattern as the other two.)
 
 ## Data files — what they are
 
@@ -65,6 +69,7 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 2,831 | 87 | 2,744 | 25 |
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 372 | 63 | 294 | 15 |
 | lexus-data.js | LEXUS_PARTS | 537 | 141 | 378 | 18 |
+| vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
 157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -77,11 +82,20 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
+Volkswagen Group total: 0 parts files yet (Step 2 not started) + 159 vehicles
+(Volkswagen 57, Audi 39, Skoda 20, SEAT 21, Cupra 4, Porsche 18; 61 nameplates;
+24 vehicles uncertain). Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
+VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
+with a petrol engine are included. Bentley / Lamborghini / Bugatti are NOT in the
+list (excluded at Step 1 — donor notes only). Cupra is its own make (standalone
+since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
+entries vs ~215–230 worldwide-complete.)
+
 ## Pages — which file loads which
 
 | Page | Data file | Renderer |
 |---|---|---|
-| index.html | data.js + toyota-vehicles-data.js | home.js (vehicle search) |
+| index.html | data.js + toyota-vehicles-data.js + vw-vehicles-data.js | home.js (vehicle search) |
 | civic-integra-parts.html | parts-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_PARTS"`) |
 | civic-integra-brakes.html | brakes-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"`) |
 | civic-integra-body.html | remaining-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_REMAINING_PARTS"`) |
@@ -127,6 +141,18 @@ vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: wa
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
+
+## Changes in this push — Volkswagen Group Step 1 (2026-12-03)
+
+- **VW Group vehicle list added (Step 1, vehicles only — no parts yet).**
+  `vw-vehicles-data.js` (159 entries, 61 nameplates, 24 uncertain) + `vw-master-list.md`.
+  Makes kept strictly separate: Volkswagen 57, Audi 39, Skoda 20, SEAT 21, Cupra 4,
+  Porsche 18. Trimmed scope per the approved cut list (~159 vs ~215–230 worldwide).
+  Cupra Terramar (2024–) added at merge — mainstream MQB Evo SUV, fits the trimmed
+  rule, chassis code KP verify-by-VIN. Bentley / Lamborghini / Bugatti excluded
+  (donor notes only). Freebuff: add the `vw-vehicles-data.js` script tag to
+  `index.html` (declares `window.VW_VEHICLES`, same pattern as the Toyota file);
+  no VW parts pages exist yet — those come with Step 2.
 
 ## Changes in this push — scope trim (2026-12-03)
 
