@@ -104,10 +104,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 73 | 292 | 15 |
 | lexus-data.js | LEXUS_PARTS | 549 | 157 | 374 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
-| vw-parts-data.js | VW_PARTS | 403 | 61 | 330 | 12 |
-| audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
-| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
-| porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
+| vw-parts-data.js | VW_PARTS | 407 | 103 | 292 | 12 |
+| audi-parts-data.js | AUDI_PARTS | 390 | 140 | 230 | 20 |
+| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 113 | 544 | 10 |
+| porsche-parts-data.js | PORSCHE_PARTS | 323 | 83 | 230 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
 | hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
 | genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
@@ -146,15 +146,16 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
-Volkswagen Group total: 4 parts files, 1,783 entries (363 verified bolt-on,
-1,368 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
+Volkswagen Group total: 4 parts files, 1,787 entries (439 verified bolt-on,
+1,296 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
 SEAT 21, Cupra 4, Porsche 18; 61 nameplates; 24 vehicles uncertain). Every one
 of the 159 vehicle entries is covered by exactly one parts file. Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
 VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
 with a petrol engine are included. Bentley / Lamborghini / Bugatti are NOT in the
 list (excluded at Step 1 — donor notes only). Cupra is its own make (standalone
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
-entries vs ~215–230 worldwide-complete.)
+entries vs ~215–230 worldwide-complete.) (Safety-critical verification
+pass 2, 2026-12-03: was 1,783 entries / 363 verified / 1,368 uncertain.)
 
 Hyundai Motor Group total: 2 parts files, 533 entries (174 verified bolt-on,
 342 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
@@ -348,6 +349,44 @@ by 18 because every swap is also marked uncertain — same convention as the
    5x114.3 while standard Giulia/Stelvio are 5x110 — verify by VIN.
    ProMaster/Ducato wheels are 5x130, bore 78.1mm, M16x1.5 bolts;
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
+
+## Changes in this push — VW Group safety-critical verification pass 2 (2026-12-03)
+
+- **Safety-critical verification pass 2 (brakes / suspension / wheels) across
+  all 4 VW Group parts files — the remainder after pass 1.** 76 newly verified
+  (72 flips in place + 4 new verified split entries), 19 entries corrected,
+  180 notes appended with single-source leads for a pass 3. Totals now: 1,787
+  entries (was 1,783), 439 verified (was 363), 1,328 uncertain (was 1,400),
+  52 swaps unchanged. In-scope uncertain (brakes/suspension/wheels): 286 →
+  214 (bolt-on 282 → 210). Per file: VW 407 entries / 103 verified (38 flips
+  + 4 new), Audi 390 / 140 (7 flips), Skoda/SEAT/Cupra 667 / 113 (17 flips),
+  Porsche 323 / 83 (10 flips).
+- **New verified splits:** Polo 9N GTI front disc 288mm, Polo AW GTI front disc
+  312mm, Atlas front disc 335mm (not 312/340 — dealer spec 13.2"), PQ35 345mm
+  front pads (TRW GDB1616, OE 1K0698151B/P).
+- **Disputes resolved:** Touareg 7L R5 front brake is 308mm (Bosch 0 986 479 R84,
+  PR 1LB/FN3); Macan base + Q5 8R 3.0T share the 345mm front disc (Brembo
+  09.B970.1X); 992 GT3 double-wishbone vs 991 GT3 struts do NOT interchange
+  (confirmed, kept separate); RS 1Z 2.0 TDI 170 front was already verified in
+  pass 1 (PR 1ZN).
+- **Headline corrections:** Passat B8 rear disc narrowed to Passat only (300mm,
+  Superb donor removed); PQ35 pads narrowed to 312mm; MQB carrier narrowed to
+  340mm; PQ35 front arm fits narrowed (Passat B6/B7, Tiguan 5N, CC, Beetle A5,
+  Jetta 6 use 3C0407151, not 1K0407151); TT 8N removed from PQ34 arm/rack donors;
+  Q7 4L removed from Touareg 7P compressor donors (its compressor is
+  4L0698007A); A8 D5 removed from C8 arm fits, Q5 FY added; Q5 FY removed from
+  B9 rack and Macan/Q5 brake donors (FY uses 330mm); Touareg 7P removed from Q7
+  air-spring/strut donors; RS3 8Y removed as VZ5 brake donor; 991 removed from
+  997 Turbo/GT3 calipers and 996/997 sway links; Macan/Q5 disc narrowed to
+  Macan base + Q5 8R 3.0T (345mm).
+- **Still open (left uncertain):** Touareg 7L 365mm R50/W12 disc (single-source);
+  Q7 4M rear 330 vs 350mm by trim (350mm verified, 330mm unconfirmed); S8 D5
+  ceramic front 420 vs 400mm (steel 400mm verified); MQB Evo base cars may use
+  a 306mm front disc, not 288mm (not confirmed, not refuted); MQB A0 1.5 TSI
+  front disc — base is 276mm, not 288mm; most wheel entries (offsets/brake
+  clearance); TPMS market frequency; 997.2 front caliper spacing; 991.2 S rear
+  rotor 330 vs 350mm; 981 Spyder rear 330mm single-source; 955 Turbo S front
+  350 vs 380mm. Freebuff: just re-deploy from the repo — no index/loader changes.
 
 ## Changes in this push — Toyota safety-critical verification pass 2 (2026-12-03)
 
