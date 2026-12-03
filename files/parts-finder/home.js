@@ -16,7 +16,13 @@
     window.PONTIAC_VEHICLES || [],
     window.SATURN_VEHICLES || [],
     window.MERCURY_VEHICLES || [],
-    window.OLDSMOBILE_VEHICLES || []
+    window.OLDSMOBILE_VEHICLES || [],
+    window.VAUXHALL_VEHICLES || [],
+    window.NISSAN_VEHICLES || [],
+    window.INFINITI_VEHICLES || [],
+    window.MAZDA_VEHICLES || [],
+    window.SUBARU_VEHICLES || [],
+    window.MITSUBISHI_VEHICLES || []
   );
   VEHICLES.forEach(function (v, i) { v._i = i; });
 
@@ -306,6 +312,54 @@
     "Panamera": "porsche-parts.html"
   };
 
+  /* One parts page per make, where a make's whole range lives on a single page.
+     Honda, Acura and Toyota span several pages, so they stay on the model map above. */
+  var MAKE_PAGES = {
+    "Volkswagen": "vw-parts.html",
+    "Audi": "audi-parts.html",
+    "Skoda": "skoda-seat-cupra-parts.html",
+    "SEAT": "skoda-seat-cupra-parts.html",
+    "Cupra": "skoda-seat-cupra-parts.html",
+    "Porsche": "porsche-parts.html",
+    "Hyundai": "hyundai-parts.html",
+    "Kia": "hyundai-parts.html",
+    "Genesis": "genesis-parts.html",
+    "Chevrolet": "chevrolet-parts.html",
+    "Buick": "buick-gmc-cadillac-parts.html",
+    "GMC": "buick-gmc-cadillac-parts.html",
+    "Cadillac": "buick-gmc-cadillac-parts.html",
+    "Pontiac": "pontiac-saturn-oldsmobile-parts.html",
+    "Saturn": "pontiac-saturn-oldsmobile-parts.html",
+    "Oldsmobile": "pontiac-saturn-oldsmobile-parts.html",
+    "Jeep": "jeep-ram-parts.html",
+    "Ram": "jeep-ram-parts.html",
+    "Dodge": "dodge-chrysler-parts.html",
+    "Chrysler": "dodge-chrysler-parts.html",
+    "Peugeot": "peugeot-citroen-ds-lancia-parts.html",
+    "Citroen": "peugeot-citroen-ds-lancia-parts.html",
+    "DS": "peugeot-citroen-ds-lancia-parts.html",
+    "Lancia": "peugeot-citroen-ds-lancia-parts.html",
+    "Fiat": "fiat-alfa-maserati-parts.html",
+    "Alfa Romeo": "fiat-alfa-maserati-parts.html",
+    "Maserati": "fiat-alfa-maserati-parts.html",
+    "Opel": "opel-vauxhall-parts.html",
+    "Vauxhall": "opel-vauxhall-parts.html",
+    "Ford": "ford-parts.html",
+    "Lincoln": "lincoln-parts.html",
+    "Mercury": "mercury-parts.html",
+    "BYD": "byd-saic-geely-parts.html",
+    "MG": "byd-saic-geely-parts.html",
+    "Roewe": "byd-saic-geely-parts.html",
+    "Geely": "byd-saic-geely-parts.html",
+    "Lynk & Co": "byd-saic-geely-parts.html",
+    "Nissan": "nissan-parts.html",
+    "Infiniti": "infiniti-parts.html",
+    "Mazda": "mazda-parts.html",
+    "Subaru": "subaru-parts.html",
+    "Mitsubishi": "mitsubishi-parts.html",
+    "Lexus": "lexus.html"
+  };
+
   var PAGE_GROUP = {
     "civic-integra-parts.html": "civic",
     "civic-integra-brakes.html": "civic",
@@ -323,7 +377,26 @@
     "vw-parts.html": "vw",
     "audi-parts.html": "audi",
     "skoda-seat-cupra-parts.html": "skoda",
-    "porsche-parts.html": "porsche"
+    "porsche-parts.html": "porsche",
+    "hyundai-parts.html": "hyundai",
+    "genesis-parts.html": "genesis",
+    "byd-saic-geely-parts.html": "bydsaic",
+    "chevrolet-parts.html": "chevrolet",
+    "buick-gmc-cadillac-parts.html": "buickgmc",
+    "pontiac-saturn-oldsmobile-parts.html": "pontiac",
+    "nissan-parts.html": "nissan",
+    "infiniti-parts.html": "infiniti",
+    "mazda-parts.html": "mazda",
+    "subaru-parts.html": "subaru",
+    "mitsubishi-parts.html": "mitsubishi",
+    "jeep-ram-parts.html": "jeepram",
+    "dodge-chrysler-parts.html": "dodgechrysler",
+    "peugeot-citroen-ds-lancia-parts.html": "psa",
+    "fiat-alfa-maserati-parts.html": "fiatalfa",
+    "opel-vauxhall-parts.html": "opelvauxhall",
+    "ford-parts.html": "ford",
+    "lincoln-parts.html": "lincoln",
+    "mercury-parts.html": "mercury"
   };
 
   /* Each group lists the data files the finder needs and the array each one declares.
@@ -347,7 +420,26 @@
     vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js", "VW_PARTS"]] },
     audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js", "AUDI_PARTS"]] },
     skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js", "SKODA_SEAT_CUPRA_PARTS"]] },
-    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js", "PORSCHE_PARTS"]] }
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js", "PORSCHE_PARTS"]] },
+    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js", "HYUNDAI_PARTS"]] },
+    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js", "GENESIS_PARTS"]] },
+    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js", "BYD_SAIC_GEELY_PARTS"]] },
+    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js", "CHEVROLET_PARTS"]] },
+    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js", "BUICK_GMC_CADILLAC_PARTS"]] },
+    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js", "PONTIAC_SATURN_OLDSMOBILE_PARTS"]] },
+    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js", "NISSAN_PARTS"]] },
+    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js", "INFINITI_PARTS"]] },
+    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js", "MAZDA_PARTS"]] },
+    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js", "SUBARU_PARTS"]] },
+    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js", "MITSUBISHI_PARTS"]] },
+    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js", "JEEP_RAM_PARTS"]] },
+    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js", "DODGE_CHRYSLER_PARTS"]] },
+    psa: { label: "Peugeot / Citroën / DS / Lancia", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
+    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js", "FIAT_ALFA_MASERATI_PARTS"]] },
+    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js", "OPEL_VAUXHALL_PARTS"]] },
+    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js", "FORD_PARTS"]] },
+    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js", "LINCOLN_PARTS"]] },
+    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js", "MERCURY_PARTS"]] }
   };
 
   var MAIN_CATS = [
@@ -425,7 +517,43 @@
     Skoda: "Fabia, Octavia, Superb, Kodiaq — VW Group hardware, Czech badge.",
     SEAT: "Ibiza, Leon, Ateca, Alhambra — the Spanish side of the VW Group.",
     Cupra: "Leon, Formentor, Ateca, Terramar — SEAT's performance brand since 2018.",
-    Porsche: "911, Boxster / Cayman, Cayenne, Macan, Panamera."
+    Porsche: "911, Boxster / Cayman, Cayenne, Macan, Panamera.",
+    Hyundai: "Elantra, Sonata, Tucson, Santa Fe — most of the hard parts are shared with Kia.",
+    Kia: "Rio, Forte, Optima / K5, Sportage, Sorento, Telluride — Hyundai-group hardware, Kia badge.",
+    Genesis: "G70, G80, GV70, GV80 — rear-drive, so Hyundai and Kia parts are leads, not fits.",
+    Chevrolet: "Silverado, Camaro, Corvette, Malibu, Cruze, Tahoe — every GM generation from the GMT400 on.",
+    GMC: "Sierra, Yukon, Terrain, Acadia — Chevrolet twins, filed as their own make.",
+    Cadillac: "CTS, ATS, Escalade, XT4 / XT5 / XT6 — the rear-drive and crossover side of GM.",
+    Buick: "Regal, LaCrosse, Enclave, Encore — GM platforms with Buick part numbers.",
+    Pontiac: "Firebird, Grand Prix, GTO, G8, Vibe — including the Holden and Toyota twins.",
+    Saturn: "S-Series, Ion, Vue, Outlook, Sky — the Delta and Lambda cars, EV1 left out on purpose.",
+    Oldsmobile: "Cutlass, Alero, Aurora, Bravada, Silhouette — the last decades of Oldsmobile.",
+    Jeep: "Wrangler, Cherokee, Grand Cherokee, Compass — 5x127 and 5x114.3 never mix.",
+    Ram: "1500, 2500 / 3500, Dakota, ProMaster — 8x165.1 to 2018, 8x200 from 2019 on the heavy trucks.",
+    Dodge: "Charger, Challenger, Dart, Durango, Caravan — the LX / LD cars are 5x115.",
+    Chrysler: "300, Sebring, Town & Country, Pacifica — LX / LD cars and the minivans.",
+    Fiat: "500, Panda, 124 Spider — small cars are 4x98; the 124 is a Mazda MX-5 underneath.",
+    "Alfa Romeo": "Giulia, Stelvio, Giulietta, 4C — Quadrifoglio wheels are 5x114.3, standard cars 5x110.",
+    Peugeot: "205, 206, 307, 308, 208 — PSA small cars are 4x108, not 4x100.",
+    Citroen: "C1, C3, C4, Berlingo — shared PSA hardware, Citroën part numbers.",
+    DS: "DS3, DS4, DS5, DS7 — the premium side of PSA.",
+    Lancia: "Ypsilon, Delta, Musa — Italian hardware shared with Fiat and PSA.",
+    Maserati: "Ghibli, Quattroporte, Levante — Ferrari-built engines, 5x114.3 hubs.",
+    Opel: "Corsa, Astra, Insignia, Vectra — the German side of Stellantis.",
+    Vauxhall: "Corsa, Astra, Cavalier, Insignia — Opel twins, filed under their own badge.",
+    Ford: "F-150, Mustang, Explorer, Focus, Fiesta, Ranger — bolt patterns change by generation.",
+    Lincoln: "Town Car, MKZ, Navigator, Aviator — Ford platforms with Lincoln part numbers.",
+    Mercury: "Grand Marquis, Sable, Mountaineer, Cougar — Ford twins, kept as their own make.",
+    BYD: "F3, Qin, Song, Tang, Seal — mostly 5x114.3 or 5x120, never mixed.",
+    MG: "MG3, MG6, ZS, HS — SAIC platforms; the ZS changed pattern by generation.",
+    Roewe: "RX5, i6, 950 — SAIC's home-market brand, MG twins named in the notes.",
+    Geely: "Emgrand, Boyue, Coolray — CMA cars are 5x108, BMA cars 5x114.3.",
+    "Lynk & Co": "01, 03, 05, 08, 09 — CMA platform, 5x108 with M14 studs.",
+    Nissan: "Sentra, Altima, Maxima, 350Z / 370Z, Frontier, Titan — Renault alliance hardware.",
+    Infiniti: "G35 / G37, Q50, QX60 — Nissan platforms, filed separately.",
+    Mazda: "MX-5, 3, 6, RX-7 / RX-8, CX-5 — Ford-era sharing is named in the notes.",
+    Subaru: "Impreza, WRX, Legacy, Forester, Outback — the 86 / BRZ twin is Toyota's.",
+    Mitsubishi: "Lancer Evo, Eclipse, Outlander, Pajero — alliance hardware, own part numbers."
   };
 
   /* ---------- helpers ---------- */
@@ -486,8 +614,14 @@
 
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
+  function pageFor(v) {
+    if (!v) return null;
+    if (MAKE_PAGES[v.make]) return MAKE_PAGES[v.make];
+    return PAGES[v.model] || null;
+  }
+
   function groupOf(v) {
-    var page = v && PAGES[v.model];
+    var page = pageFor(v);
     return page ? PAGE_GROUP[page] || null : null;
   }
 
@@ -1080,8 +1214,11 @@
 
   /* ---------- static sections ---------- */
   function renderMakeCards() {
-    $("makeCards").innerHTML = ["Honda", "Acura", "Toyota", "Lexus", "Volkswagen", "Audi", "Skoda", "SEAT", "Cupra", "Porsche"].map(function (mk) {
-      var label = mk === "Skoda" ? "Škoda" : mk;
+    var cards = ALL_MAKES.filter(function (m) { return makeCount(m.name) > 0; });
+    cards.sort(function (a, b) { return makeCount(b.name) - makeCount(a.name); });
+    $("makeCards").innerHTML = cards.map(function (card) {
+      var mk = card.name;
+      var label = card.label || mk;
       var models = byMake[mk] ? byMake[mk].order.length : 0;
       var cars = VEHICLES.filter(function (v) { return v.make === mk; }).length;
       return '<div class="makecard"><h3>' + esc(label) + "</h3>" +
@@ -1098,6 +1235,11 @@
       return '<div class="roadtile"><span><span class="rn">' + esc(m.label || m.name) + '</span><span class="rg">' + esc(m.group || "") + "</span></span><span class=\"pill\">Soon</span></div>";
     }).join("");
     var rb = $("roadMore");
+    if (!soon.length || soon.length <= TOP_N) {
+      rb.style.display = "none";
+      return;
+    }
+    rb.style.display = "";
     rb.setAttribute("aria-expanded", roadOpen ? "true" : "false");
     rb.textContent = roadOpen ? "Show less ▴" : "See all " + soon.length + " upcoming makes ▾";
   }
