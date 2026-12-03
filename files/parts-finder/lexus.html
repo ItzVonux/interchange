@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Interchange — Lexus parts</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0d0f'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a18' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a18' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
-<meta name="description" content="Lexus parts — ES, IS, GS, LS, SC, RC, LC, LFA, CT, HS, UX, NX, RX, GX, LX, TX, LM and LBX, 1990–2026: engines, gearboxes, brakes, suspension, body, interior, electrical, cooling, exhaust and wheels, with verified bolt-on donors and the conversions that are not bolt-ons." />
-<link rel="stylesheet" href="styles.css" />
+<meta name="description" content="Lexus parts — ES, IS, GS, LS, SC, RC, LC, LFA, CT, HS, UX, NX, RX, GX, LX, TX, LM and LBX, 1990–2026: engines, gearboxes, brakes, suspension, body, interior, electrical, cooling, exhaust and wheels." />
+<link rel="stylesheet" href="simple.css" />
 </head>
-<body>
+<body data-list="LEXUS_PARTS">
 
-<div class="glow glow-a"></div>
-<div class="glow glow-b"></div>
-<div class="grid-overlay" aria-hidden="true"></div>
+<div class="page-glow" aria-hidden="true"></div>
 
 <header class="hero">
   <div class="wrap">
@@ -24,124 +22,34 @@
         </svg>
       </span>
       <span class="brand-name">Interchange</span>
-      <span class="badge">part file</span>
+      <span class="badge">field reference</span>
     </div>
 
-    <h1>Lexus, every model,<br /><em>part by part.</em></h1>
-    <p class="lede">
-      Every Lexus from 1990 to 2026 — ES, IS, GS and LS sedans, SC, RC, LC and the LFA, the CT and HS hybrids, and the UX, NX, RX, GX, LX, TX, LM and LBX SUVs and vans — engines and gearboxes, brakes and suspension, body, cabin, wiring, cooling, exhaust and wheels. Lexus and Toyota are kept strictly separate: the Toyota twins (Altezza, Aristo, Celsior, Soarer, Harrier) are cross-references only, never donors. Most entries are still marked unverified, so check the VIN before buying — and a 5x120 wheel never bolts onto a 5x114.3 car.
-    </p>
+    <p class="crumbs"><a href="index.html">All models</a> / Lexus</p>
+    <h1 class="title">Lexus. <span id="countline"></span></h1>
 
-    <div class="searchbar">
-      <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>
-      </svg>
-      <input id="q" type="search" autocomplete="off" spellcheck="false"
-             placeholder='Search a code, a part or a car — try "2JZ-GE", RX, 5x120' />
-      <kbd>/</kbd>
-    </div>
-
-    <div class="stats" id="stats"></div>
-
-        <div class="jumps">
-      <a class="jump" href="index.html">
-        Vehicle list: every Toyota and Lexus generation
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="civic-integra-parts.html">
-        Engines &amp; gearboxes: Civic / Integra
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="civic-integra-brakes.html">
-        Brakes &amp; suspension: Civic / Integra
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="civic-integra-body.html">
-        Body, trim &amp; ancillaries: Civic / Integra
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="accord-tsx-tl.html">
-        Accord, TSX &amp; TL: every part
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="pilot-mdx-odyssey.html">
-        Pilot, MDX, Odyssey, Passport &amp; Ridgeline: every part
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="fit-jazz.html">
-        Fit / Jazz, City, Freed &amp; Shuttle: every part
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="s2000-nsx.html">
-        S2000 &amp; NSX: every part
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="jump" href="kei.html">
-        Kei cars: N-series and classics
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+    <label class="searchbox" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a part, a code or a car" />
+    </label>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="filters" aria-label="Filters">
-    <div class="chips" id="cats"></div>
-    <div class="controls">
-      <label class="field">
-        <span>Model</span>
-        <select id="make"><option value="">Any model</option></select>
-      </label>
-      <label class="field">
-        <span>Status</span>
-        <select id="model"><option value="">Any status</option></select>
-      </label>
-      <label class="field">
-        <span>Lug pattern</span>
-        <select id="lug"><option value="">Any pattern</option></select>
-      </label>
-      <label class="switch">
-        <input type="checkbox" id="crossbrand" />
-        <span class="track"><span class="thumb"></span></span>
-        <span class="switch-label">Donor cases only</span>
-      </label>
-      <button id="reset" class="reset" type="button">Reset</button>
-    </div>
-  </section>
-
-  <div class="resultbar">
-    <span id="count" class="count"></span>
-    <span class="hint">Click any card for fitment and notes</span>
+<main class="wrap browse">
+  <div class="col-list">
+    <p class="lede">Every Lexus from 1990 to 2026. Lexus and Toyota are kept strictly separate: the Toyota twins are cross-references only, never donors.</p>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that. Try a part name, a code like K24A2, or a model.</p>
   </div>
-
-  <div id="results" class="results" aria-live="polite"></div>
-
-  <div id="empty" class="empty" hidden>
-    <div class="empty-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-        <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>
-      </svg>
-    </div>
-    <h3 id="emptyTitle">Nothing matches that</h3>
-    <p id="emptyNote">Try a code (2JZ-GE), a category (Wheels), or a model (RX).</p>
-    <button class="reset" id="emptyReset" type="button">Clear filters</button>
-  </div>
+  <aside class="col-side" id="panel" aria-live="polite"></aside>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <p class="disclaimer">
-      <strong>Read this before you buy.</strong> Factory fitment and bolt-on donor lists are a starting point,
-      not a guarantee. Generation, market, trim and mid-year changes break "fits" claims — a Lexus is not its
-      Toyota twin, an RX gen 3+ has no Harrier twin, and a 5x120 wheel never bolts onto a 5x114.3 car. Most entries
-      here are marked unverified: confirm by VIN or OEM part number before buying, and fit airbag, seat-belt,
-      ABS and brake parts only as the exact part listed for your VIN. Conversions are never direct fits.
-    </p>
-    <p class="meta">Built as a working reference for mechanics and weekend swappers. Numbers are brand cross-references, not endorsements.</p>
-  </div>
+<footer class="foot wrap">
+  <p class="disclaimer"><strong>Read this before you buy.</strong> Factory fitment and donor lists are a starting point, not a guarantee. Generation, market, trim and mid-year changes break &ldquo;fits&rdquo; claims &mdash; a US Accord is not a Euro/JDM Accord, a Land Cruiser 70 is not a Prado 70, and a 5x120 wheel never bolts onto a 5x114.3 car. Most entries are marked unverified: confirm by VIN or OEM part number, and fit airbag, seat-belt, ABS and brake parts only as listed for your VIN. Conversions are never direct fits.</p>
+  <p class="families">Browse all lists: <a href="index.html">All models</a> · <a href="civic-integra-parts.html">Civic / Integra engines</a> · <a href="civic-integra-brakes.html">Civic / Integra brakes</a> · <a href="civic-integra-body.html">Civic / Integra body</a> · <a href="accord-tsx-tl.html">Accord / TSX / TL</a> · <a href="pilot-mdx-odyssey.html">Pilot / MDX / Odyssey</a> · <a href="crv-hrv-element.html">CR-V / HR-V / Element</a> · <a href="fit-jazz.html">Fit / Jazz</a> · <a href="s2000-nsx.html">S2000 / NSX</a> · <a href="kei.html">Kei cars</a> · <a href="toyota-cars.html">Toyota cars</a> · <a href="toyota-suvs.html">Toyota SUVs</a> · <a href="toyota-trucks-vans.html">Toyota trucks &amp; vans</a></p>
 </footer>
 
 <script src="lexus-data.js"></script>
-<script src="lexus.js"></script>
+<script src="list.js"></script>
 </body>
 </html>
