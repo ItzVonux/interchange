@@ -1,0 +1,28 @@
+name: sync finder
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-vw-group.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull deployed finder files
+        run: |
+          curl -fsSL https://interchange-7rdudh.freebuff.site/index.html -o files/parts-finder/index.html
+          curl -fsSL https://interchange-7rdudh.freebuff.site/home.js -o files/parts-finder/home.js
+          rm .github/workflows/sync-vw-group.yml
+      - name: Commit and push
+        run: |
+          git config user.name "freebuff-sync"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Wire the five new vehicle files into the finder"
+          git push
