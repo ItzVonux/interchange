@@ -111,7 +111,7 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
 | hyundai-parts-data.js | HYUNDAI_PARTS | 440 | 187 | 253 | 12 |
 | genesis-parts-data.js | GENESIS_PARTS | 108 | 41 | 67 | 5 |
-| byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 953 | 58 | 889 | 6 |
+| byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 955 | 74 | 881 | 6 |
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,099 | 420 | 679 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,221 | 386 | 835 | 4 |
 | pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 639 | 203 | 436 | 4 |
@@ -167,8 +167,8 @@ never sold as a Genesis-brand car. Hyundai/Kia twins (Elantra/Forte,
 Sonata/K5, Tucson/Sportage, Santa Fe/Sorento, Palisade/Telluride) are filed
 once with a cross-reference, never merged.
 
-BYD / SAIC / Geely total: 1 parts file, 953 entries (58 verified bolt-on,
-889 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
+BYD / SAIC / Geely total: 1 parts file, 955 entries (74 verified bolt-on,
+875 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
 Lynk & Co 7; 52 nameplates; 43 vehicles uncertain). Every one of the 60
 vehicle entries is covered by exactly one parts file. Scope: 1990–2026,
 TRIMMED (Option A, Ray's decision), BYD + SAIC (MG/Roewe) + Geely
@@ -671,6 +671,31 @@ by 18 because every swap is also marked uncertain — same convention as the
   no parts entries at all (only a swap) — its Panther brakes cannot be
   attached without a new vehicle slice. Freebuff: just re-deploy from the
   repo — no index/loader changes.
+
+## Changes in this push — BYD / SAIC / Geely full verification (2026-12-03)
+
+- **Full parts verification across the BYD/SAIC/Geely file.** 16 entries
+  newly verified on 2+ independent public sources. Totals now: **955
+  entries (74 verified bolt-on, 875 uncertain, 6 swaps)**.
+- **Headline corrections: 4G18 split** — the F3's 1.6 Mitsubishi 4G18 vs
+  the EC7's 1.8, which is Geely's JL4G18, a different block; **476ZQB vs
+  476ZQD split** (Song Pro base 1.5T 160hp = 476ZQB; Song Plus/Pro II 185hp
+  = 476ZQD); 473QE (Qin 1st gen DM removed, Qin Pro added); 488QA G6
+  removed (Valeo: G6 = 476ZQA + 483QB only); 4G15 4th-gen Emgrand removed
+  (JLC-4G15B/BHE15-AFD); all four year-as-code names fixed ("2021 engine"
+  → BYD472QA, etc.); engine codes found for all 7 DM-i/DM-p singles (Qin
+  L 472QC, Han DM-i/p 476ZQC, Seal DM-i 1.5T 476ZQC — all stay uncertain,
+  single-model, no donor claimed). Flips include the ZS front strut (KYB
+  3340406/3340407) and the Seal DM-i wheel 5x120/64.1 (an Alibaba 5x114.3
+  claim was rejected as a single low-quality source).
+- **Still uncertain, left as-is:** all 8 pass-1 bore disputes (GS now 4v3
+  with a new hub-vs-wheel-bore hypothesis; HS facelift changeover fuzzy;
+  Lynk 06 single-source). Transmission/Cooling/Exhaust/Body/Interior/
+  Electrical had no flips — generic single-vehicle placeholders with no
+  part number/size/donor to verify.
+- **Full report:** `verification-byd-saic-geely-full-2026-12-03.md` in
+  this same folder. After this push, just re-deploy from this repo — no
+  index.html / home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — BYD / SAIC / Geely safety-critical verification pass 1 (2026-12-03)
 
