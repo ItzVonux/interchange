@@ -22,8 +22,8 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 38 files: 16 data files,
-  14 pages (`index.html` + 13 family pages), `list.js`, `home.js`,
+  remove it. The full file list in this folder is 46 files: 20 data files,
+  18 pages (`index.html` + 17 family pages), `list.js`, `home.js`,
   `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`,
   `honda-master-list.md`, `vw-master-list.md`, and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
@@ -70,6 +70,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 372 | 63 | 294 | 15 |
 | lexus-data.js | LEXUS_PARTS | 537 | 141 | 378 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
+| vw-parts-data.js | VW_PARTS | 359 | 13 | 334 | 12 |
+| audi-parts-data.js | AUDI_PARTS | 378 | 50 | 308 | 20 |
+| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 648 | 46 | 592 | 10 |
+| porsche-parts-data.js | PORSCHE_PARTS | 302 | 14 | 278 | 10 |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
 157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -82,9 +86,10 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
-Volkswagen Group total: 0 parts files yet (Step 2 not started) + 159 vehicles
-(Volkswagen 57, Audi 39, Skoda 20, SEAT 21, Cupra 4, Porsche 18; 61 nameplates;
-24 vehicles uncertain). Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
+Volkswagen Group total: 4 parts files, 1,687 entries (123 verified bolt-on,
+1,512 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
+SEAT 21, Cupra 4, Porsche 18; 61 nameplates; 24 vehicles uncertain). Every one
+of the 159 vehicle entries is covered by exactly one parts file. Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
 VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
 with a petrol engine are included. Bentley / Lamborghini / Bugatti are NOT in the
 list (excluded at Step 1 — donor notes only). Cupra is its own make (standalone
@@ -109,6 +114,10 @@ entries vs ~215–230 worldwide-complete.)
 | toyota-suvs.html | toyota-suvs-data.js | list.js (`data-list="TOYOTA_SUVS_PARTS"`) |
 | toyota-trucks-vans.html | toyota-trucks-vans-data.js | list.js (`data-list="TOYOTA_TRUCKS_VANS_PARTS"`) |
 | lexus.html | lexus-data.js | list.js (`data-list="LEXUS_PARTS"`) |
+| vw-parts.html | vw-parts-data.js | list.js (`data-list="VW_PARTS"`) |
+| audi-parts.html | audi-parts-data.js | list.js (`data-list="AUDI_PARTS"`) |
+| skoda-seat-cupra-parts.html | skoda-seat-cupra-parts-data.js | list.js (`data-list="SKODA_SEAT_CUPRA_PARTS"`) |
+| porsche-parts.html | porsche-parts-data.js | list.js (`data-list="PORSCHE_PARTS"`) |
 
 ## Rules — do not break these
 
@@ -141,6 +150,43 @@ entries vs ~215–230 worldwide-complete.)
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
+
+## Changes in this push — Volkswagen Group Step 2 (2026-12-03)
+
+- **VW Group parts added (Step 2, all 159 vehicles).** 4 new data files, 1,687
+  entries total: `vw-parts-data.js` (359: 13 verified, 334 uncertain, 12 swaps),
+  `audi-parts-data.js` (378: 50 verified, 308 uncertain, 20 swaps),
+  `skoda-seat-cupra-parts-data.js` (648: 46 verified, 592 uncertain, 10 swaps),
+  `porsche-parts-data.js` (302: 14 verified, 278 uncertain, 10 swaps).
+  Coverage verified at merge: every one of the 159 vehicle entries appears in
+  exactly one parts file's `fitsVehicles`, and every `fitsVehicles` string
+  matches a real vehicle entry. 0 duplicate partCodes per file, 0 swaps with
+  `boltOn: true`. 6 engine/gearbox partCodes (e.g. `2.0-TDI-EA189`, `DQ250-6DSG`)
+  appear in both `vw-parts-data.js` and `audi-parts-data.js` — same shared part
+  listed in two family files, as with the Honda files; each page loads only its
+  own array, so this does not break rendering.
+- **Pages use the shared renderer.** The 4 new pages (`vw-parts.html`,
+  `audi-parts.html`, `skoda-seat-cupra-parts.html`, `porsche-parts.html`) follow
+  the current pattern: `data-list` on `<body>`, own `-data.js` first, shared
+  `list.js` second. There are NO per-family loader files — do not add any.
+  Freebuff: add jump links to the 4 new pages in `index.html` and in each family
+  page's jumps section (the new pages already link to all 17 family pages),
+  then re-deploy.
+- **Safety-critical traps in these files (do not "fix" them away):** Macan is
+  5x112 / 66.6mm / M14x1.5 — the one Porsche that is NOT 5x130 / 71.6mm; Touareg
+  7L wheel pattern is DISPUTED (5x120 vs 5x130) — measure before buying; Amarok
+  NF wheel pattern is UNVERIFIED (Ranger-based, likely 6x139.7); Fabia PJ (4th
+  gen) wheel pattern is disputed (5x100 vs 5x112); Octavia RS NX front brake is
+  unresolved (340mm vs 357mm) — no size is stated, measure / PR-code; Q7 4M and
+  Q8 are 5x112 but 66.6mm bore, NOT 57.1mm; Q7 4L is 5x130 / 71.6mm; A3 8L / TT
+  8N / A1 8X are 5x100, 5x112 from A3 8P onward; 911 generations do NOT share
+  most parts — 996/997.1 brakes verified shared, 991 vs 992 very little.
+  R8 is NOT in the vehicle list (Step 1 has no R8 entry) — it appears only as a
+  swap note; if it is wanted, Step 1 needs an R8 entry first.
+- **Verified is deliberately low (123 of 1,687)** — same conservative policy as
+  Honda/Toyota: verified only where 2+ independent sources agree. A dedicated
+  safety-critical verification pass (brakes / suspension / wheels) is the
+  natural next step for these files.
 
 ## Changes in this push — Volkswagen Group Step 1 (2026-12-03)
 
