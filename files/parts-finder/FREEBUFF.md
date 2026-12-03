@@ -109,8 +109,8 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 666 | 205 | 451 | 10 |
 | porsche-parts-data.js | PORSCHE_PARTS | 330 | 98 | 222 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
-| hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
-| genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
+| hyundai-parts-data.js | HYUNDAI_PARTS | 440 | 187 | 253 | 12 |
+| genesis-parts-data.js | GENESIS_PARTS | 108 | 41 | 67 | 5 |
 | byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 953 | 58 | 889 | 6 |
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,069 | 230 | 835 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,186 | 192 | 990 | 4 |
@@ -156,8 +156,8 @@ list (excluded at Step 1 — donor notes only). Cupra is its own make (standalon
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
 entries vs ~215–230 worldwide-complete.)
 
-Hyundai Motor Group total: 2 parts files, 533 entries (174 verified bolt-on,
-342 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
+Hyundai Motor Group total: 2 parts files, 548 entries (228 verified bolt-on,
+303 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
 50 nameplates; 9 vehicles uncertain). Every one of the 131 vehicle entries is
 covered by exactly one parts file. Scope: 1990–2026, TRIMMED, Hyundai + Kia +
 Genesis, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
@@ -654,6 +654,35 @@ by 18 because every swap is also marked uncertain — same convention as the
   Delta 305mm / Ypsilon 257mm; 500/Panda 257 vs 240mm base; Pacifica RU
   wheels 5x114.3; JC Journey wheels 5x114.3. Freebuff: just re-deploy from
   the repo — no new pages, no new script tags, no index/loader changes.
+
+## Changes in this push — Hyundai Motor Group full verification (2026-12-03)
+
+- **Full parts verification across both Hyundai/Kia/Genesis files.** 54
+  entries newly verified net on 2+ independent public sources (55 flipped,
+  minus 1 deleted duplicate), 39 flips + 16 new verified splits. Totals
+  now: Hyundai 440, Genesis 108 — **548 entries (228 verified bolt-on,
+  303 uncertain, 17 swaps)**.
+- **Headline corrections:** Clarus + Forte LD wheels are 4x114.3 not
+  5x114.3; Grandeur LX is 5x114.3 not 4x114.3; **no 2.0 GDi Veloster
+  exists** — NU-2.0-GDI-G4ND was fiction, corrected to Nu 2.0 MPI (G4NA);
+  Genesis 2.5T is G4KR not G4KP; G80 2.2 diesel is D4HC not D4HB;
+  Tucson/Sportage 2.0 diesel is D4HD not D4HA; phantom fits removed
+  (Sportage NQ5 2.5T, Kona SX2 engines, Kona OS G4FD, Accent LC D4FA,
+  Sorento MQ4/Carnival KA4 D4HB → D4HE); **G80 stud thread resolved:
+  M12x1.5 lug nuts on all generations** (Dorman 153799 + 3 sources agree);
+  G80 DH brake splits were filed as RG3 — four codes renamed; new verified
+  splits (G80 RG3 2.5T 345/325, 3.5T 360/345; GV70 standard vs Sport; G90
+  HI rear 341mm; NX4/NQ5 325/300; Tucson TL/Sportage QL front strut OE
+  54661-D3000). Duplicate WHL-5X114.3-G80-NOCC deleted; "Hyundai Mohave"
+  corrected to "Kia Mohave" (Mohave is a Kia).
+- **Reconciliation (vehicle-spec pass) done:** 113 G80 generation strings
+  remapped; Mohave ends 2024, Palisade ends 2025.
+- **Still uncertain, left as-is:** suspension bulk (only TL/QL strut
+  verified), G90 HI front 360 vs 375mm, GV80 2.5T rear, D4FE/D4FB +
+  G4NC/G4ND splits.
+- **Full report:** `verification-hyundai-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — Hyundai Motor Group safety-critical verification pass 1 (2026-12-03)
 
