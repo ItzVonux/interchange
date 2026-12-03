@@ -1,0 +1,44 @@
+name: sync site
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: mirror live site
+        run: |
+          set -euo pipefail
+          base=https://interchange-7rdudh.freebuff.site
+          mkdir -p /tmp/keep
+          cp files/parts-finder/FREEBUFF.md files/parts-finder/toyota-master-list.md /tmp/keep/ 2>/dev/null || true
+          rm -rf files/parts-finder
+          mkdir -p files/parts-finder
+          for f in \
+            index.html civic-integra-parts.html civic-integra-brakes.html civic-integra-body.html \
+            accord-tsx-tl.html pilot-mdx-odyssey.html crv-hrv-element.html fit-jazz.html \
+            s2000-nsx.html kei.html toyota-cars.html toyota-suvs.html toyota-trucks-vans.html lexus.html \
+            simple.css list.js home.js data.js accord-data.js brakes-data.js parts-data.js \
+            remaining-data.js pilot-data.js crv-data.js fit-data.js s2000-data.js kei-data.js \
+            lexus-data.js toyota-cars-data.js toyota-suvs-data.js toyota-trucks-vans-data.js toyota-vehicles-data.js; do
+            curl -fsSL -o "files/parts-finder/$f" "$base/$f"
+          done
+          cp /tmp/keep/* files/parts-finder/
+
+      - name: commit
+        run: |
+          git config user.name "interchange sync"
+          git config user.email "sync@users.noreply.github.com"
+          git rm -q .github/workflows/sync-site.yml
+          git add -A
+          git commit -m "Sync the published site after the mobile generation fix"
+          git push
