@@ -1,12 +1,13 @@
-/* Interchange — home page: every make, then model, then generation. */
+/* Interchange — home page: the 3-step finder (redesign 2026-12-03).
+   Layout only. Reads the existing *-data.js files; changes none of them.
+   Step 1 your car -> Step 2 the part -> Step 3 every donor car. */
 (function () {
   "use strict";
 
-  var VEHICLES = []
-    .concat(window.HONDA_VEHICLES || [])
-    .concat(window.TOYOTA_VEHICLES || []);
+  var VEHICLES = [].concat(window.HONDA_VEHICLES || [], window.TOYOTA_VEHICLES || []);
+  VEHICLES.forEach(function (v, i) { v._i = i; });
 
-  /* Which parts list a model belongs to. Names are the model strings used in the data. */
+  /* ---------- model -> family parts page (map carried over from the old home page) ---------- */
   var PAGES = {
     /* Honda / Acura */
     "Accord": "accord-tsx-tl.html",
@@ -228,35 +229,105 @@
     "UX": "lexus.html"
   };
 
-  var list = document.getElementById("list");
-  var empty = document.getElementById("empty");
-  var q = document.getElementById("q");
-  var panel = document.getElementById("panel");
+  var PAGE_GROUP = {
+    "civic-integra-parts.html": "civic",
+    "civic-integra-brakes.html": "civic",
+    "civic-integra-body.html": "civic",
+    "accord-tsx-tl.html": "accord",
+    "pilot-mdx-odyssey.html": "pilot",
+    "crv-hrv-element.html": "crv",
+    "fit-jazz.html": "fit",
+    "s2000-nsx.html": "s2000",
+    "kei.html": "kei",
+    "toyota-cars.html": "toyota-cars",
+    "toyota-suvs.html": "toyota-suvs",
+    "toyota-trucks-vans.html": "toyota-trucks",
+    "lexus.html": "lexus"
+  };
 
-  var byKey = {};
-  var makes = [];
+  /* Each group lists the data files the finder needs and the array each one declares.
+     A Civic-family car needs its parts, brakes and body files, so all three are listed. */
+  var GROUPS = {
+    civic: { label: "Civic / Integra", page: "civic-integra-parts.html", files: [
+      ["parts-data.js", "HONDA_CIVIC_INTEGRA_PARTS"],
+      ["brakes-data.js", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+    ] },
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js", "HONDA_ACCORD_TSX_TL_PARTS"]] },
+    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
+    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js", "HONDA_KEI_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js", "TOYOTA_CARS_PARTS"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js", "LEXUS_PARTS"]] }
+  };
 
-  VEHICLES.forEach(function (v) {
-    var key = v.make + "|" + v.model;
-    if (!byKey[key]) {
-      byKey[key] = { make: v.make, model: v.model, gens: [] };
-      makes.push(byKey[key]);
-    }
-    byKey[key].gens.push(v);
-  });
+  var MAIN_CATS = [
+    { id: "Brake", label: "Brakes", icon: '<circle cx="17" cy="17" r="9"/><circle cx="17" cy="17" r="3.5"/><path d="M17 8v3M17 23v3M8 17h3M23 17h3"/>' },
+    { id: "Wheels", label: "Wheels & Hubs", icon: '<circle cx="17" cy="17" r="10"/><circle cx="17" cy="17" r="2.6"/><path d="M17 9.5v5M10.5 21l4-2.5M23.5 21l-4-2.5"/>' },
+    { id: "Suspension", label: "Suspension", icon: '<path d="M10 4v4M24 4v4M10 26v4M24 26v4M10 8c6 3 8-3 14 0M10 14c6 3 8-3 14 0M10 20c6 3 8-3 14 0M10 26c6-3 8 3 14 0"/>' },
+    { id: "Engine", label: "Engine", icon: '<path d="M12 12V7h6v5M7 12h20v12H7zM12 18h10M7 18H4M27 15h3"/>' }
+  ];
 
-  var makeOrder = [];
-  var makeMap = {};
+  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust" };
 
-  makes.forEach(function (m) {
-    if (!makeMap[m.make]) {
-      makeMap[m.make] = { name: m.make, models: [] };
-      makeOrder.push(makeMap[m.make]);
-    }
-    makeMap[m.make].models.push(m);
-  });
+  /* All 41 makes: 4 live, 37 laid out for later. BYD / SAIC / Geely stay trimmed (ICE + hybrid only). */
+  var ALL_MAKES = [
+    { name: "Honda", status: "live" }, { name: "Acura", status: "live" },
+    { name: "Toyota", status: "live" }, { name: "Lexus", status: "live" },
+    { name: "Volkswagen", group: "VW Group", status: "soon" },
+    { name: "Audi", group: "VW Group", status: "soon" },
+    { name: "Škoda", group: "VW Group", status: "soon" },
+    { name: "SEAT", group: "VW Group", status: "soon" },
+    { name: "Cupra", group: "VW Group", status: "soon" },
+    { name: "Porsche", group: "VW Group", status: "soon" },
+    { name: "Hyundai", group: "Hyundai–Kia", status: "soon" },
+    { name: "Kia", group: "Hyundai–Kia", status: "soon" },
+    { name: "Genesis", group: "Hyundai–Kia", status: "soon" },
+    { name: "Chevrolet", group: "GM", status: "soon" },
+    { name: "GMC", group: "GM", status: "soon" },
+    { name: "Cadillac", group: "GM", status: "soon" },
+    { name: "Buick", group: "GM", status: "soon" },
+    { name: "Jeep", group: "Stellantis", status: "soon" },
+    { name: "Ram", group: "Stellantis", status: "soon" },
+    { name: "Dodge", group: "Stellantis", status: "soon" },
+    { name: "Chrysler", group: "Stellantis", status: "soon" },
+    { name: "Fiat", group: "Stellantis", status: "soon" },
+    { name: "Alfa Romeo", group: "Stellantis", status: "soon" },
+    { name: "Peugeot", group: "Stellantis", status: "soon" },
+    { name: "Citroën", group: "Stellantis", status: "soon" },
+    { name: "Opel", group: "Stellantis", status: "soon" },
+    { name: "Vauxhall", group: "Stellantis", status: "soon" },
+    { name: "Ford", group: "Ford Motor Co.", status: "soon" },
+    { name: "Lincoln", group: "Ford Motor Co.", status: "soon" },
+    { name: "Nissan", group: "Nissan", status: "soon" },
+    { name: "Infiniti", group: "Nissan", status: "soon" },
+    { name: "Mitsubishi", group: "Mitsubishi", status: "soon" },
+    { name: "Mazda", group: "Mazda", status: "soon" },
+    { name: "Subaru", group: "Subaru", status: "soon" },
+    { name: "Suzuki", group: "Suzuki", status: "soon" },
+    { name: "Renault", group: "Renault Group", status: "soon" },
+    { name: "Dacia", group: "Renault Group", status: "soon" },
+    { name: "Volvo", group: "Volvo", status: "soon" },
+    { name: "Geely", group: "Geely Group", status: "soon" },
+    { name: "MG", group: "SAIC", status: "soon" },
+    { name: "BYD", group: "BYD", status: "soon" }
+  ];
+  var TOP_N = 8;
+  var TOP_MAKES = ["Honda", "Acura", "Toyota", "Lexus", "Volkswagen", "Audi", "Hyundai", "Ford"];
 
-  var shownGens = {};
+  var MAKE_BLURB = {
+    Honda: "Civic, Accord, CR-V, Fit and the rest of the main list.",
+    Acura: "Integra, TLX, MDX — labelled Acura, cross-referenced with Honda.",
+    Toyota: "Corolla, Camry, Tacoma, Land Cruiser, GR cars.",
+    Lexus: "IS, GS, LS, RX — with Toyota donors wired in where they fit."
+  };
+
+  /* ---------- helpers ---------- */
+  var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -264,188 +335,988 @@
     });
   }
 
-  function wide() {
-    return window.matchMedia("(min-width: 900px)").matches;
+  function genBase(g) { return String(g || "").replace(/\s*\(.*$/, "").trim(); }
+
+  function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function hasWord(haystack, word) {
+    if (!word) return false;
+    return new RegExp("\\b" + escapeRe(String(word).toLowerCase()) + "\\b").test(haystack);
   }
 
-  function years(g) {
-    return g.yearStart === g.yearEnd ? String(g.yearStart) : g.yearStart + "\u2013" + g.yearEnd;
+  function modelAliases(model) {
+    return String(model || "").toLowerCase().split(/\s*\/\s*/).filter(function (a) { return a.length > 0; });
   }
 
-  function genText(m, g) {
-    return [m.make, m.model, g.generation, years(g), (g.chassisCodes || []).join(" "),
-      (g.engines || []).join(" "), g.notes || ""].join(" ").toLowerCase();
+  /* Does one fitsVehicles / donorVehicles string describe this vehicle? */
+  function fitsCar(str, v) {
+    var s = " " + String(str).toLowerCase().replace(/\s+/g, " ") + " ";
+    var mk = v.make.toLowerCase();
+    var at = s.indexOf(" " + mk + " ");
+    if (at < 0) return false;
+
+    var after = s.slice(at + mk.length + 2).split(" ").slice(0, 5).join(" ");
+    var hit = modelAliases(v.model).some(function (a) {
+      return a.length >= 2 ? after.indexOf(a) >= 0 : after.indexOf(" " + a + " ") >= 0;
+    });
+    if (!hit) return false;
+
+    var gen = genBase(v.generation).toLowerCase();
+    if (gen && s.indexOf(gen) >= 0) return true;
+
+    var codes = v.chassisCodes || [];
+    for (var i = 0; i < codes.length; i++) {
+      if (hasWord(s, codes[i])) return true;
+    }
+
+    var ranges = String(str).match(/(?:19|20)\d{2}\s*-\s*(?:19|20)\d{2}/g) || [];
+    for (i = 0; i < ranges.length; i++) {
+      var bits = ranges[i].split("-");
+      var a = parseInt(bits[0], 10), b = parseInt(bits[1], 10);
+      if (a <= v.yearEnd && b >= v.yearStart) return true;
+    }
+    return false;
   }
 
-  function hintHTML() {
-    return '<p class="panel-kicker">How to read this</p>' +
-      '<p class="panel-hint">Every make and model, 1990 onwards. Pick a make, then a model, then a generation to see its details here.</p>' +
-      '<div class="panel-legend">' +
-        '<p>Fitment lists are a starting point, not a guarantee. Confirm by VIN or OEM part number.</p>' +
-        '<p>Shared platforms are candidate donors only. Conversions are never direct fits.</p>' +
-      "</div>";
+  function years(v) {
+    return v.yearStart === v.yearEnd ? String(v.yearStart) : v.yearStart + "–" + v.yearEnd;
   }
 
-  function genPanelHTML(m, g) {
-    var page = PAGES[m.model];
-    var rows = [
-      ["Years", years(g)],
-      ["Chassis", (g.chassisCodes || []).join(" / ")],
-      ["Engines", (g.engines || []).join(" / ")],
-      ["Body styles", (g.bodyStyles || []).join(" / ")],
-      ["Regions", (g.regions || []).join(" / ")],
-      ["Trims", (g.trims || []).join(" / ")],
-      ["Platform shared with", (g.platformSharedWith || []).join(" / ")]
-    ].filter(function (r) { return r[1]; });
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
 
-    var out = '<p class="panel-kicker">' + esc(m.make) + " \u00b7 " + esc(m.model) + "</p>" +
-      '<h2 class="panel-title">' + esc(g.generation) + "</h2>";
-
-    if (g.uncertain) out += '<p class="panel-hint"><span class="tag grey">unverified</span>Details for this generation are marked uncertain.</p>';
-
-    out += rows.map(function (r) {
-      return '<p class="panel-row"><b>' + r[0] + ":</b> " + esc(r[1]) + "</p>";
-    }).join("");
-
-    if (g.notes) out += '<p class="panel-row">' + esc(g.notes) + "</p>";
-    if (page) out += '<p class="panel-row"><a class="more" href="' + page + '">Open the parts list \u203a</a></p>';
-
-    return out + '<div class="panel-legend"><p>Confirm by VIN before buying anything that stops or steers a car.</p></div>';
+  function groupOf(v) {
+    var page = v && PAGES[v.model];
+    return page ? PAGE_GROUP[page] || null : null;
   }
 
-  function genRow(m, g, index) {
-    var all = g.chassisCodes || [];
-    var codes = all.slice(0, 3).join(" / ") + (all.length > 3 ? " +" + (all.length - 3) : "");
-    var engines = (g.engines || []).length;
-    var page = PAGES[m.model];
-    return (
-      '<div class="row deeper gen" data-key="' + esc(m.make + "|" + m.model) + '" data-gen="' + index + '">' +
-        '<span class="sign">+</span>' +
-        '<span class="label"><b>' + esc(g.generation) + "</b>" +
-          '<span class="sub">' + years(g) + (codes ? " \u00b7 " + esc(codes) : "") +
-            (engines ? " \u00b7 " + engines + " engines" : "") + "</span>" +
-        "</span>" +
-        (page ? '<a class="more" href="' + page + '">Parts \u203a</a>' : "") +
-      "</div>" +
-      '<div class="detailwrap" hidden></div>'
-    );
+  /* ---------- build the make / model / generation tree ---------- */
+  var byMake = {};
+  var makeOrder = [];
+
+  VEHICLES.forEach(function (v) {
+    if (!byMake[v.make]) { byMake[v.make] = { models: {}, order: [] }; makeOrder.push(v.make); }
+    var m = byMake[v.make];
+    if (!m.models[v.model]) { m.models[v.model] = []; m.order.push(v.model); }
+    m.models[v.model].push(v);
+  });
+
+  makeOrder.sort(function (a, b) { return VEHICLES.filter(function (v) { return v.make === b; }).length - VEHICLES.filter(function (v) { return v.make === a; }).length; });
+
+  Object.keys(byMake).forEach(function (mk) {
+    byMake[mk].order.sort(function (a, b) { return byMake[mk].models[a][0].yearStart - byMake[mk].models[b][0].yearStart || a.localeCompare(b); });
+  });
+
+  var state = { make: null, model: null, genIdx: 0, cat: null, partName: null, verifiedOnly: false };
+  var makesOpen = false, roadOpen = false;
+
+  var PART_CACHE = {};      /* group -> array of entries, once its files are loaded */
+  var GROUP_STATE = {};     /* group -> "loading" | "ready" | "error" */
+  var groupWaiters = {};
+  var renderToken = 0;
+  var pendingWords = null;
+
+  function currentGens() {
+    var mk = byMake[state.make];
+    return mk && state.model ? (mk.models[state.model] || []) : [];
   }
 
-  function modelBlock(m, open, gens) {
-    var key = m.make + "|" + m.model;
-    var shown = gens || m.gens;
-    var first = Math.min.apply(null, shown.map(function (g) { return g.yearStart; }));
-    var last = Math.max.apply(null, shown.map(function (g) { return g.yearEnd; }));
-    shownGens[key] = shown;
-    return (
-      '<button class="row deep expand' + (open ? " open" : "") + '" type="button" data-model="' + esc(key) + '">' +
-        '<span class="sign">' + (open ? "\u2013" : "+") + "</span>" +
-        '<span class="label"><b>' + esc(m.model) + "</b>" +
-          '<span class="sub">' + shown.length + (shown.length === 1 ? " generation" : " generations") +
-            " \u00b7 " + first + "\u2013" + last + "</span>" +
-        "</span>" +
-      "</button>" +
-      '<div class="kids"' + (open ? "" : " hidden") + ">" +
-        shown.map(function (g, i) { return genRow(m, g, i); }).join("") +
-      "</div>"
-    );
+  function currentVehicle() {
+    var gens = currentGens();
+    return gens.length ? gens[Math.min(state.genIdx, gens.length - 1)] : null;
   }
 
-  function render(filter) {
-    var f = (filter || "").trim().toLowerCase();
-    var html = "";
-    var shown = 0;
-    var openAll = f !== "";
+  /* ---------- lazy loading of the family parts files ---------- */
+  function loadGroup(group, cb) {
+    if (!group || !GROUPS[group]) { cb("none"); return; }
+    if (GROUP_STATE[group] === "ready") { cb(null); return; }
+    if (GROUP_STATE[group] === "error") { cb("error"); return; }
+    if (GROUP_STATE[group] === "loading") { (groupWaiters[group] = groupWaiters[group] || []).push(cb); return; }
 
-    makeOrder.forEach(function (group) {
-      var models = group.models.filter(function (m) {
-        return !f || m.gens.some(function (g) { return genText(m, g).indexOf(f) !== -1; });
+    GROUP_STATE[group] = "loading";
+    groupWaiters[group] = [cb];
+
+    var files = GROUPS[group].files.slice();
+    var entries = [];
+
+    function done(err) {
+      GROUP_STATE[group] = err ? "error" : "ready";
+      if (!err) PART_CACHE[group] = entries;
+      var waiters = groupWaiters[group] || [];
+      groupWaiters[group] = [];
+      waiters.forEach(function (fn) { fn(err); });
+    }
+
+    (function next() {
+      if (!files.length) { done(null); return; }
+      var pair = files.shift();
+      var s = document.createElement("script");
+      s.src = pair[0];
+      s.async = false;
+      s.onload = function () {
+        var arr = window[pair[1]];
+        if (Object.prototype.toString.call(arr) !== "[object Array]") { done("error"); return; }
+        entries = entries.concat(arr);
+        next();
+      };
+      s.onerror = function () { done("error"); };
+      document.head.appendChild(s);
+    })();
+  }
+
+  /* ---------- spec extraction (only from values written in the data) ---------- */
+  function uniqMatch(text, re) {
+    var seen = {}, list = [], m;
+    var g = new RegExp(re.source, "gi");
+    while ((m = g.exec(text)) !== null) {
+      var val = m[0];
+      if (!seen[val.toLowerCase()]) { seen[val.toLowerCase()] = 1; list.push(val); }
+      if (g.lastIndex === m.index) g.lastIndex++;
+    }
+    return list;
+  }
+
+  function specsOf(entry) {
+    var name = entry.partName || "";
+    var notes = entry.notes || "";
+    var out = [];
+
+    var pats = uniqMatch(name, /\b[4-8]\s*[x×]\s*\d{3}(?:\.\d)?\b/);
+    if (!pats.length) pats = uniqMatch(notes, /\b[4-8]\s*[x×]\s*\d{3}(?:\.\d)?\b/);
+    var uniqPats = {};
+    pats.forEach(function (p) { uniqPats[p.replace(/\s+/g, "").replace(/[x×]/i, "×")] = 1; });
+    var patKeys = Object.keys(uniqPats);
+    if (patKeys.length === 1) out.push(["Pattern", patKeys[0]]);
+
+    var bores = uniqMatch(notes, /(?:centre|center)\s*bore[^0-9]{0,14}\d{2,3}(?:\.\d)?\s*mm/);
+    if (!bores.length) bores = uniqMatch(name, /(?:centre|center)\s*bore[^0-9]{0,14}\d{2,3}(?:\.\d)?\s*mm/);
+    var boreVals = {};
+    bores.forEach(function (b) {
+      var m = b.match(/(\d{2,3}(?:\.\d)?)\s*mm/);
+      if (m) boreVals[m[1]] = 1;
+    });
+    var boreKeys = Object.keys(boreVals);
+    if (boreKeys.length === 1) out.push(["Bore", boreKeys[0] + " mm"]);
+
+    var studs = uniqMatch(name + " " + notes, /M1[24]\s*[x×]\s*1\.(?:25|5)/);
+    var studKeys = {};
+    studs.forEach(function (s) { studKeys[s.replace(/\s+/g, "").replace(/[x×]/i, "×").toUpperCase()] = 1; });
+    var studList = Object.keys(studKeys);
+    if (studList.length === 1) out.push(["Studs", studList[0]]);
+
+    if (/rotor/i.test(name)) {
+      var rm = name.match(/(\d{3}(?:\.\d)?)\s*mm/);
+      if (rm) out.push(["Rotor", rm[1] + " mm"]);
+    }
+    return out;
+  }
+
+  /* Trim-qualified entries (Type R, Si, hybrid …) must not set the plate numbers
+     for a base car, and a field with conflicting values is never shown as fact. */
+  var VARIANT_RE = /\b(type r|type s|type-r|type-s|si\b|vtec|mugen|gr\b|gt-s|gts|hybrid|rs\b)\b/i;
+
+  function plateEntries(entries, v) {
+    var own = (v.generation + " " + v.model).toLowerCase();
+    return entries.filter(function (e) {
+      var fits = (e.fitsVehicles || []).filter(function (f) { return fitsCar(f, v); });
+      if (!fits.length) return false;
+      return fits.some(function (f) {
+        var mm = f.match(VARIANT_RE);
+        if (!mm) return true;
+        return own.indexOf(mm[1].toLowerCase()) >= 0;
       });
-      if (!models.length) return;
-      shown++;
+    });
+  }
 
-      var vehicles = models.reduce(function (n, m) { return n + m.gens.length; }, 0);
+  function plateSpecs(entries, v) {
+    var pat = {}, bore = {}, stud = {}, rotor = {};
 
-      html +=
-        '<button class="row expand' + (openAll ? " open" : "") + '" type="button" data-make="' + esc(group.name) + '">' +
-          '<span class="sign">' + (openAll ? "\u2013" : "+") + "</span>" +
-          '<span class="label"><b>' + esc(group.name) + "</b>" +
-            '<span class="sub">' + models.length + (models.length === 1 ? " model" : " models") +
-              " \u00b7 " + vehicles + (vehicles === 1 ? " vehicle" : " vehicles") + "</span>" +
-          "</span>" +
-        "</button>" +
-        '<div class="kids"' + (openAll ? "" : " hidden") + ">" +
-          models.map(function (m) {
-            var hitGens = f ? m.gens.filter(function (g) { return genText(m, g).indexOf(f) !== -1; }) : m.gens;
-            return modelBlock(m, openAll && hitGens.length > 0, hitGens);
-          }).join("") +
-        "</div>";
+    function add(map, val) { if (val) map[val] = (map[val] || 0) + 1; }
+    function pick(map) {
+      var keys = Object.keys(map);
+      if (keys.length === 1) return { v: keys[0] };
+      if (keys.length > 1) return { varies: true };
+      return null;
+    }
+
+    plateEntries(entries, v).forEach(function (e) {
+      var name = e.partName || "", notes = e.notes || "";
+      /* Bolt patterns only from the part's own name — notes discuss other cars' patterns. */
+      var pn = uniqMatch(name, /\b[4-8]\s*[x×]\s*\d{3}(?:\.\d)?\b/)[0];
+      if (pn) add(pat, pn.replace(/\s+/g, "").replace(/[x×]/i, "×"));
+
+      var bm = notes.match(/(?:centre|center)\s*bore[^0-9]{0,14}(\d{2,3}(?:\.\d)?)\s*mm/i) ||
+               name.match(/(?:centre|center)\s*bore[^0-9]{0,14}(\d{2,3}(?:\.\d)?)\s*mm/i);
+      if (bm) add(bore, bm[1] + " mm");
+
+      var sm = (name + " " + notes).match(/M1[24]\s*[x×]\s*1\.(?:25|5)/i);
+      if (sm) add(stud, sm[0].replace(/\s+/g, "").replace(/[x×]/i, "×").toUpperCase());
+
+      if (e.category === "Brake" && /front/i.test(name) && /rotor/i.test(name)) {
+        var rm = name.match(/(\d{3}(?:\.\d)?)\s*mm/);
+        if (rm) add(rotor, rm[1] + " mm");
+      }
     });
 
-    list.innerHTML = html;
-    empty.hidden = shown > 0;
+    return { pattern: pick(pat), bore: pick(bore), studs: pick(stud), rotor: pick(rotor) };
   }
 
-  function genFor(row) {
-    var key = row.getAttribute("data-key");
-    var index = Number(row.getAttribute("data-gen"));
-    var model = byKey[key];
-    var gens = shownGens[key] || model.gens;
-    return { model: model, g: gens[index] };
+  /* ---------- rendering: step 1 ---------- */
+  function makeCount(name) {
+    return byMake[name] ? Object.keys(byMake[name].models).length : 0;
   }
 
-  function selectGen(row) {
-    var found = genFor(row);
-    var model = found.model;
-    var g = found.g;
-    if (!g || !panel) return;
-    panel.innerHTML = genPanelHTML(model, g);
-    panel.scrollTop = 0;
-    Array.prototype.forEach.call(list.querySelectorAll(".row.gen.selected"), function (r) {
-      r.classList.remove("selected");
-    });
-    row.classList.add("selected");
-  }
+  function renderMakes() {
+    var q = ($("makeFilter").value || "").toLowerCase();
+    var shown = ALL_MAKES.filter(function (m) { return !q || m.name.toLowerCase().indexOf(q) >= 0; });
+    var grid = $("makeGrid"), mb = $("makeMore");
 
-  list.addEventListener("click", function (e) {
-    if (e.target.closest("a")) return;
-
-    var gen = e.target.closest ? e.target.closest(".row.gen") : null;
-    if (gen) {
-      if (wide()) {
-        selectGen(gen);
-        return;
-      }
-      var found = genFor(gen);
-      if (!found.g) return;
-      var page = found.model && PAGES[found.model.model];
-      if (page) {
-        window.location.href = page;
-        return;
-      }
-      var wrap = gen.nextElementSibling;
-      if (!wrap || !wrap.classList.contains("detailwrap")) return;
-      if (!wrap.innerHTML) wrap.innerHTML = genPanelHTML(found.model, found.g);
-      var opening = wrap.hidden;
-      wrap.hidden = !opening;
-      gen.classList.toggle("open", opening);
-      gen.querySelector(".sign").textContent = opening ? "\u2013" : "+";
+    if (!shown.length) {
+      grid.innerHTML = '<div class="nomatch">No make matches that — try “Ford”, “Toyota” or “Honda”.</div>';
+      mb.style.display = "none";
       return;
     }
 
-    var row = e.target.closest ? e.target.closest(".row.expand") : null;
-    if (!row) return;
-    var kids = row.nextElementSibling;
-    if (!kids || !kids.classList.contains("kids")) return;
-    var opening = kids.hidden;
-    kids.hidden = !opening;
-    row.classList.toggle("open", opening);
-    row.querySelector(".sign").textContent = opening ? "\u2013" : "+";
+    var list = shown;
+    if (!q && !makesOpen && shown.length > TOP_N) {
+      list = TOP_MAKES.map(function (name) {
+        return shown.filter(function (m) { return m.name === name; })[0];
+      }).filter(Boolean);
+      var sel = shown.filter(function (m) { return m.name === state.make; })[0];
+      if (sel && !list.some(function (m) { return m.name === sel.name; })) list = list.concat([sel]);
+    }
+
+    if (q || shown.length <= TOP_N) {
+      mb.style.display = "none";
+    } else {
+      mb.style.display = "";
+      mb.setAttribute("aria-expanded", makesOpen ? "true" : "false");
+      mb.textContent = makesOpen ? "Show less ▴" : "See all " + shown.length + " makes ▾";
+    }
+
+    grid.innerHTML = list.map(function (m) {
+      var live = m.status === "live";
+      var count = live ? plural(makeCount(m.name), "model", "models") : "Coming soon";
+      return '<button type="button" class="makebtn' + (live ? "" : " soon") + '" data-make="' + esc(m.name) + '" aria-pressed="' + (state.make === m.name) + '">' +
+        '<span class="mk">' + esc(m.name) + '</span><span class="ct">' + esc(count) + '</span></button>';
+    }).join("");
+  }
+
+  function renderModels() {
+    var sel = $("modelSel"), gsel = $("genSel");
+    var mk = byMake[state.make];
+
+    if (!mk) {
+      sel.innerHTML = '<option>Models coming soon</option>';
+      gsel.innerHTML = '<option>—</option>';
+      sel.disabled = true; gsel.disabled = true;
+      return;
+    }
+
+    sel.disabled = false; gsel.disabled = false;
+    if (!state.model || !mk.models[state.model]) state.model = mk.order[0];
+
+    sel.innerHTML = mk.order.map(function (m) {
+      return '<option value="' + esc(m) + '"' + (m === state.model ? " selected" : "") + ">" + esc(m) + "</option>";
+    }).join("");
+
+    var gens = mk.models[state.model] || [];
+    if (state.genIdx >= gens.length) state.genIdx = 0;
+    gsel.innerHTML = gens.map(function (v, i) {
+      return '<option value="' + i + '"' + (i === state.genIdx ? " selected" : "") + ">" + esc(years(v)) + " — " + esc(v.generation) + "</option>";
+    }).join("");
+  }
+
+  function renderPlate() {
+    var v = currentVehicle();
+    var plate = $("plate");
+
+    if (!v) {
+      plate.classList.remove("show");
+      return;
+    }
+
+    var entries = carEntries();
+    var specs = plateSpecs(entries, v);
+    var rows = [
+      ["Bolt pattern", specs.pattern],
+      ["Centre bore", specs.bore],
+      ["Wheel stud", specs.studs],
+      ["Front rotor", specs.rotor]
+    ];
+
+    $("plateCar").textContent = years(v) + " " + v.make + " " + v.model;
+    $("specGrid").innerHTML = rows.map(function (r) {
+      var s = r[1];
+      var body = s && s.v
+        ? '<div class="v">' + esc(s.v) + "</div>"
+        : '<div class="v unk">' + (s && s.varies ? "Varies — check by VIN" : "Check by VIN") + "</div>";
+      return '<div class="spec"><div class="k">' + r[0] + "</div>" + body + "</div>";
+    }).join("");
+    plate.classList.add("show");
+  }
+
+  /* ---------- the car's own entries ---------- */
+  function carEntries() {
+    var v = currentVehicle();
+    var group = groupOf(v);
+    var all = group ? PART_CACHE[group] : null;
+    if (!v || !all) return [];
+    if (v._entries) return v._entries;
+
+    var mine = all.filter(function (e) {
+      return (e.fitsVehicles || []).some(function (f) { return fitsCar(f, v); });
+    });
+    v._entries = mine;
+    return mine;
+  }
+
+  function groupsOfEntries(list, cat) {
+    var map = {}, out = [];
+    list.forEach(function (e) {
+      if (e.category !== cat) return;
+      var key = e.partName;
+      if (!map[key]) { map[key] = { name: key, entries: [] }; out.push(map[key]); }
+      map[key].entries.push(e);
+    });
+    out.forEach(function (p) {
+      p.verified = p.entries.every(function (e) { return !e.uncertain && e.boltOn; });
+    });
+    out.sort(function (a, b) {
+      if (a.verified !== b.verified) return a.verified ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    return out;
+  }
+
+  function catParts(cat) {
+    return groupsOfEntries(carEntries().filter(function (e) { return e.boltOn !== false; }), cat);
+  }
+
+  function selectedPart() {
+    if (!state.cat || !state.partName) return null;
+    var list = catParts(state.cat);
+    for (var i = 0; i < list.length; i++) if (list[i].name === state.partName) return list[i];
+    return null;
+  }
+
+  /* ---------- rendering: step 2 ---------- */
+  function renderCats() {
+    var v = currentVehicle();
+    var entries = carEntries();
+
+    $("catGrid").innerHTML = MAIN_CATS.map(function (ct) {
+      var n = entries.filter(function (e) { return e.category === ct.id && e.boltOn !== false; }).length;
+      return '<button type="button" class="catbtn" data-cat="' + ct.id + '" aria-pressed="' + (state.cat === ct.id) + '"' + (n ? "" : " disabled") + ">" +
+        '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ct.icon + "</svg>" +
+        '<span class="cl">' + ct.label + "</span>" +
+        '<span class="cn">' + (v ? (n ? plural(n, "entry", "entries") : "none yet") : "—") + "</span></button>";
+    }).join("");
+  }
+
+  function renderParts() {
+    var row = $("partRow"), note = $("partNote");
+    var v = currentVehicle();
+    var group = groupOf(v);
+
+    note.hidden = true;
+
+    if (!v) {
+      row.innerHTML = "";
+      return;
+    }
+
+    var list = state.cat ? catParts(state.cat) : [];
+    if (!state.cat) {
+      row.innerHTML = '<span class="loadnote">Pick a system above to see the parts.</span>';
+      return;
+    }
+    if (!list.length) {
+      row.innerHTML = '<span class="loadnote">No ' + esc((MAIN_CATS.filter(function (c) { return c.id === state.cat; })[0] || {}).label || "") +
+        " entries for this car yet. The full list may still have a related part.</span>";
+    } else {
+      row.innerHTML = list.map(function (p) {
+        return '<button type="button" class="partbtn" data-part="' + esc(p.name) + '" aria-pressed="' + (state.partName === p.name) + '">' + esc(p.name) +
+          (p.entries.length > 1 ? '<span class="n">' + p.entries.length + "</span>" : "") + "</button>";
+      }).join("");
+    }
+
+    var others = Object.keys(OTHER_CATS).filter(function (cat) {
+      return carEntries().some(function (e) { return e.category === cat; });
+    });
+    if (group && others.length) {
+      note.hidden = false;
+      note.innerHTML = "Also in this car: " + others.map(function (c) { return OTHER_CATS[c]; }).join(", ") +
+        '. They live on the full list: <a href="' + GROUPS[group].page + '">' + esc(GROUPS[group].label) + " ›</a>";
+    }
+  }
+
+  /* ---------- rendering: step 3 ---------- */
+  function donorCardsFor(part) {
+    var v = currentVehicle();
+    var cards = [], seen = {};
+
+    function add(name, entry) {
+      var key = name + "|" + entry.partCode;
+      if (seen[key]) return;
+      seen[key] = 1;
+      cards.push({
+        name: name,
+        status: (!entry.uncertain && entry.boltOn) ? "v" : "c",
+        specs: specsOf(entry),
+        part: entry.partName,
+        code: entry.partCode
+      });
+    }
+
+    part.entries.forEach(function (e) {
+      (e.fitsVehicles || []).forEach(function (f) {
+        if (!fitsCar(f, v)) add(f, e);
+      });
+      (e.donorVehicles || []).forEach(function (d) { add(d, e); });
+    });
+
+    cards.sort(function (a, b) {
+      if (a.status !== b.status) return a.status === "v" ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    return cards;
+  }
+
+  function donorHTML(card) {
+    var badge = card.status === "v"
+      ? '<span class="badge v">✓ Verified bolt-on</span>'
+      : '<span class="badge c">Check first</span>';
+    var yr = (card.name.match(/(?:19|20)\d{2}\s*[-–]\s*(?:19|20)\d{2}/) || [""])[0].replace(/-/g, "–");
+    var specs = card.specs.map(function (s) {
+      return "<span>" + esc(s[0]) + " " + esc(s[1]) + "</span>";
+    }).join("");
+
+    return '<article class="donor' + (card.status === "v" ? " verified" : "") + '">' +
+      '<div class="yr"><span class="y">' + esc(yr || "—") + '</span><span class="g">donor</span></div>' +
+      '<div class="body"><h3>' + esc(card.name) + "</h3>" +
+        '<p class="note">' + esc(card.part) + (specs ? "" : "") + "</p>" +
+        (specs ? '<div class="specs">' + specs + "</div>" : "") +
+      "</div>" + badge + "</article>";
+  }
+
+  function renderResults() {
+    var v = currentVehicle();
+    var count = $("resCount"), list = $("donorList"), tip = $("yardTip");
+    var swapWrap = $("swapWrap"), swapList = $("swapList");
+    var group = groupOf(v);
+
+    swapWrap.hidden = true;
+    swapList.innerHTML = "";
+    tip.hidden = true;
+
+    if (!v) {
+      count.textContent = state.make ? state.make + " — coming soon" : "";
+      list.innerHTML = state.make
+        ? '<div class="empty"><b>' + esc(state.make) + "</b> is on the roadmap. Its slot in the finder is already here — when its cars and parts are built, they drop into this layout with nothing to redesign.</div>"
+        : "";
+      updateSticky();
+      return;
+    }
+
+    if (!group) {
+      count.textContent = "no parts indexed yet";
+      list.innerHTML = '<div class="empty">This car’s generation is in the vehicle list, but its parts slice has not been built yet. <a href="index.html">Start again</a> or open a full list from the footer.</div>';
+      updateSticky();
+      return;
+    }
+
+    if (GROUP_STATE[group] === "loading") {
+      count.textContent = "loading the parts file…";
+      list.innerHTML = '<div class="empty">Loading ' + esc(GROUPS[group].label) + " parts…</div>";
+      updateSticky();
+      return;
+    }
+    if (GROUP_STATE[group] === "error") {
+      count.textContent = "could not load";
+      list.innerHTML = '<div class="empty">The parts file for ' + esc(GROUPS[group].label) + " did not load. Check your connection and try again.</div>";
+      updateSticky();
+      return;
+    }
+
+    var part = selectedPart();
+    if (!part) {
+      count.textContent = state.cat ? "pick a part" : "";
+      list.innerHTML = '<div class="empty">Pick a part in step 2 and every car you can take it from shows up here.</div>';
+      updateSticky();
+      return;
+    }
+
+    var cards = donorCardsFor(part);
+    var shown = cards.filter(function (c) { return !state.verifiedOnly || c.status === "v"; });
+
+    count.textContent = plural(shown.length, "donor", "donors") + " for " + part.name + " — " + years(v) + " " + v.make + " " + v.model;
+
+    if (!shown.length) {
+      list.innerHTML = state.verifiedOnly
+        ? '<div class="empty">No <b>verified</b> donors for this part. Untick “Verified bolt-ons only” to see the check-first options.</div>'
+        : '<div class="empty">No other car is listed for this part yet in our data — treat it as a new replacement only. <a href="' + GROUPS[group].page + '">See the full list ›</a></div>';
+    } else {
+      list.innerHTML = shown.map(donorHTML).join("") +
+        '<p class="partnote">Full list for every part on this car: <a href="' + GROUPS[group].page + '">' + esc(GROUPS[group].label) + " ›</a></p>";
+    }
+
+    /* yard tip: the notes from the most-supported entry for the chosen part */
+    var primary = part.entries.slice().sort(function (a, b) {
+      var an = (a.donorVehicles || []).length + (a.fitsVehicles || []).length;
+      var bn = (b.donorVehicles || []).length + (b.fitsVehicles || []).length;
+      if (a.uncertain !== b.uncertain) return a.uncertain ? 1 : -1;
+      return bn - an;
+    })[0];
+    if (primary && primary.notes) {
+      tip.hidden = false;
+      tip.innerHTML = "<b>Yard tip — " + esc(years(v) + " " + v.make + " " + v.model) + ":</b> " + esc(primary.notes);
+    }
+
+    var swaps = carEntries().filter(function (e) { return e.category === state.cat && e.boltOn === false; });
+    if (swaps.length) {
+      swapWrap.hidden = false;
+      swapList.innerHTML = swaps.map(function (e) {
+        return '<div class="swap"><div class="sh"><span class="badge s">Swap — not bolt-on</span><h4>' + esc(e.partName) + "</h4></div>" +
+          (e.notes ? "<p>" + esc(e.notes) + "</p>" : "") + "</div>";
+      }).join("");
+    }
+
+    updateSticky();
+  }
+
+  /* ---------- step transitions ---------- */
+  function setLoading(on) {
+    var note = $("loadNote");
+    note.hidden = !on;
+    note.textContent = on ? "Loading the parts file for this car…" : "";
+  }
+
+  function autoPickPart() {
+    var entries = carEntries();
+    if (!entries.length) { state.cat = null; state.partName = null; return; }
+
+    if (!state.cat || !MAIN_CATS.some(function (c) { return c.id === state.cat; })) {
+      state.cat = (MAIN_CATS.filter(function (c) {
+        return entries.some(function (e) { return e.category === c.id && e.boltOn !== false; });
+      })[0] || {}).id || null;
+    }
+
+    var list = state.cat ? catParts(state.cat) : [];
+    if (!list.length) { state.partName = null; return; }
+
+    if (pendingWords && pendingWords.length) {
+      var best = null, bestScore = 0;
+      list.forEach(function (p) {
+        var hay = (p.name + " " + p.entries.map(function (e) {
+          return (e.fitsVehicles || []).join(" ") + " " + e.notes + " " + (e.partCode || "");
+        }).join(" ")).toLowerCase();
+        var score = 0;
+        var nameHay = (p.name + " " + p.entries.map(function (e) { return e.partCode || ""; }).join(" ")).toLowerCase();
+        pendingWords.forEach(function (w) {
+          if (nameHay.indexOf(w) >= 0) score += 24 + w.length;
+          else if (hay.indexOf(w) >= 0) score += 8 + w.length;
+          if (/\d/.test(w)) score += 12;  /* codes like FK8 or K24A2 matter more than words */
+        });
+        if (score) score += donorCardsFor(p).length + (p.verified ? 1 : 0);
+        if (score > bestScore) { bestScore = score; best = p; }
+      });
+      if (best) { state.partName = best.name; pendingWords = null; return; }
+    }
+
+    if (!state.partName || !list.some(function (p) { return p.name === state.partName; })) {
+      /* default to the best-documented verified part, so step 3 opens with real donors */
+      var bestPart = null, bestRank = -1;
+      list.forEach(function (p) {
+        var rank = donorCardsFor(p).length + (p.verified ? 1000 : 0);
+        if (rank > bestRank) { bestRank = rank; bestPart = p; }
+      });
+      state.partName = bestPart ? bestPart.name : list[0].name;
+    }
+  }
+
+  function renderAll() {
+    renderMakes();
+    renderModels();
+    renderPlate();
+    renderCats();
+    renderParts();
+    renderResults();
+    updateSticky();
+  }
+
+  var pendingCat = null;
+
+  function chooseVehicle() {
+    var v = currentVehicle();
+    var token = ++renderToken;
+    state.cat = pendingCat;
+    pendingCat = null;
+    state.partName = null;
+
+    renderModels();
+    renderPlate();
+    renderCats();
+    renderParts();
+    renderResults();
+
+    var group = groupOf(v);
+    if (!v || !group) { renderAll(); return; }
+
+    if (GROUP_STATE[group] === "ready") { autoPickPart(); renderAll(); return; }
+
+    setLoading(true);
+    renderResults();
+    loadGroup(group, function (err) {
+      if (token !== renderToken) return;
+      setLoading(false);
+      if (err) { renderResults(); renderCats(); renderParts(); return; }
+      autoPickPart();
+      renderAll();
+    });
+  }
+
+  /* ---------- static sections ---------- */
+  function renderMakeCards() {
+    $("makeCards").innerHTML = ["Honda", "Acura", "Toyota", "Lexus"].map(function (mk) {
+      var models = byMake[mk] ? byMake[mk].order.length : 0;
+      var cars = VEHICLES.filter(function (v) { return v.make === mk; }).length;
+      return '<div class="makecard"><h3>' + esc(mk) + "</h3>" +
+        '<div class="n">' + cars + " cars</div>" +
+        "<p>" + esc(MAKE_BLURB[mk]) + " " + plural(models, "model", "models") + " across " + cars + " generations.</p>" +
+        '<button type="button" data-mk="' + esc(mk) + '">Browse ' + esc(mk) + " in the finder ↑</button></div>";
+    }).join("");
+  }
+
+  function renderRoadmap() {
+    var soon = ALL_MAKES.filter(function (m) { return m.status === "soon"; });
+    var list = roadOpen ? soon : soon.slice(0, TOP_N);
+    $("roadGrid").innerHTML = list.map(function (m) {
+      return '<div class="roadtile"><span><span class="rn">' + esc(m.name) + '</span><span class="rg">' + esc(m.group || "") + "</span></span><span class=\"pill\">Soon</span></div>";
+    }).join("");
+    var rb = $("roadMore");
+    rb.setAttribute("aria-expanded", roadOpen ? "true" : "false");
+    rb.textContent = roadOpen ? "Show less ▴" : "See all " + soon.length + " upcoming makes ▾";
+  }
+
+  /* Junkyard favourites, wired to real entries. */
+  var PULLS = [
+    { t: "Integra brakes on an EK Civic", s: "262 mm front rotor — the cheap big-brake upgrade", jump: "ek-brakes" },
+    { t: "FJ Cruiser 319 mm front rotor", s: "And why the 338 mm figure is wrong", jump: "fj-rotor" },
+    { t: "GR Supra wheels", s: "5×112 — the BMW pattern, not Toyota’s 5×114.3", jump: "supra-wheels" },
+    { t: "10th-gen Accord wheels", s: "5×114.3 / 64.1 mm — modern Honda fits", jump: "accord-wheels" }
+  ];
+
+  var JUMPS = {
+    "ek-brakes": { make: "Honda", model: "Civic", gen: /6th gen/i, cat: "Brake", part: /262/ },
+    "fj-rotor": { make: "Toyota", model: "FJ Cruiser", gen: /1st gen/i, cat: "Brake", part: /rotor/i },
+    "supra-wheels": { make: "Toyota", model: "Supra", gen: /5th gen/i, cat: "Wheels", part: /wheel/i },
+    "accord-wheels": { make: "Honda", model: "Accord", gen: /10th gen/i, cat: "Wheels", part: /wheel/i }
+  };
+
+  function renderPulls() {
+    $("pullList").innerHTML = PULLS.map(function (p) {
+      return '<button type="button" class="pull" data-jump="' + p.jump + '"><span><span class="t">' + esc(p.t) + '</span><span class="s">' + esc(p.s) + '</span></span><span class="arr">→</span></button>';
+    }).join("");
+  }
+
+  function selectVehicle(make, model, genRe) {
+    if (!byMake[make] || !byMake[make].models[model]) return false;
+    state.make = make;
+    state.model = model;
+    var gens = byMake[make].models[model];
+    var idx = 0;
+    if (genRe) {
+      for (var i = 0; i < gens.length; i++) {
+        if (genRe.test(gens[i].generation)) { idx = i; break; }
+      }
+    }
+    state.genIdx = idx;
+    return true;
+  }
+
+  function applyJump(key) {
+    var j = JUMPS[key];
+    if (!j) return;
+    if (!selectVehicle(j.make, j.model, j.gen)) return;
+    pendingCat = j.cat;
+    state.partName = null;
+    pendingWords = null;
+    chooseVehicle();
+
+    var group = groupOf(currentVehicle());
+    if (!group) return;
+    loadGroup(group, function () {
+      state.cat = j.cat;
+      var list = catParts(j.cat);
+      var hits = list.filter(function (p) {
+        return j.part.test(p.name) || p.entries.some(function (e) { return j.part.test(e.partCode || "") || j.part.test(e.partName || ""); });
+      });
+      var pool = hits.length ? hits : list;
+      pool.sort(function (a, b) { return donorCardsFor(b).length - donorCardsFor(a).length; });
+      state.partName = pool[0] ? pool[0].name : null;
+      renderAll();
+      $("step3").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  /* ---------- search ---------- */
+  function searchVehicles(q) {
+    var s = " " + q.toLowerCase().replace(/\s+/g, " ") + " ";
+    var year = (s.match(/\b(?:19|20)\d{2}\b/) || [null])[0];
+    var best = null, bestScore = 0;
+
+    VEHICLES.forEach(function (v) {
+      var score = 0;
+      var make = v.make.toLowerCase(), model = v.model.toLowerCase();
+
+      if (s.indexOf(" " + make + " ") >= 0 || s.indexOf(" " + make) >= 0) score += 3;
+
+      var modelHit = modelAliases(v.model).some(function (a) {
+        return a.length >= 3 && s.indexOf(a) >= 0;
+      });
+      if (modelHit) score += 6;
+
+      var gen = genBase(v.generation).toLowerCase();
+      if (gen && s.indexOf(gen) >= 0) score += 3;
+
+      (v.chassisCodes || []).forEach(function (c) { if (hasWord(s, c)) score += 5; });
+      (v.engines || []).forEach(function (e) { if (hasWord(s, e)) score += 5; });
+      if (year && +year >= v.yearStart && +year <= v.yearEnd) score += 2;
+      if (v.uncertain) score -= 1;
+      if (!modelHit) score -= 4;
+
+      if (score > bestScore || (score === bestScore && score > 0 && best && v.yearEnd > best.yearEnd)) {
+        bestScore = score;
+        best = v;
+      }
+    });
+
+    return bestScore >= 3 ? best : null;
+  }
+
+  function catFromQuery(s) {
+    if (/brake|rotor|caliper|pads?\b|disc/.test(s)) return "Brake";
+    if (/wheel|rim\b|lug|stud|hub/.test(s)) return "Wheels";
+    if (/suspension|strut|spring|shock|control arm|bush|sway/.test(s)) return "Suspension";
+    if (/engine|motor|ecu|swap|transmission|gearbox/.test(s)) return "Engine";
+    return null;
+  }
+
+  function wordsForPart(q, v) {
+    var stop = { car: 1, cars: 1, brake: 1, brakes: 1, wheel: 1, wheels: 1, part: 1, parts: 1, front: 1, rear: 1, the: 1, for: 1, and: 1 };
+    var base = [v.make, v.model].join(" ").toLowerCase();
+    return q.toLowerCase().replace(new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), " ")
+      .split(/[^a-z0-9.]+/)
+      .filter(function (t) { return t.length >= 2 && !stop[t]; });
+  }
+
+  var searchSeq = 0;
+
+  function runSearch(q) {
+    var s = q.trim().toLowerCase();
+    if (!s) return;
+    var seq = ++searchSeq;
+    var v = searchVehicles(s);
+
+    if (v) {
+      state.make = v.make;
+      state.model = v.model;
+      var gens = byMake[v.make].models[v.model];
+      state.genIdx = gens.indexOf(v);
+      var cat = catFromQuery(s);
+      if (!cat) {
+        var engHit = (v.engines || []).some(function (code) {
+          return code && String(code).length >= 3 && hasWord(s, code);
+        });
+        if (engHit) cat = "Engine";
+      }
+      pendingCat = cat;
+      state.partName = null;
+      pendingWords = wordsForPart(s, v);
+      chooseVehicle();
+      $("finder").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    /* No car matched — search every parts file for the part itself. */
+    var note = $("loadNote");
+    note.hidden = false;
+    note.textContent = "Searching every parts list…";
+
+    var keys = Object.keys(GROUPS);
+    var found = null;
+
+    (function nextGroup(i) {
+      if (found || i >= keys.length) {
+        if (seq !== searchSeq) return;
+        note.hidden = true;
+        if (!found) {
+          $("resCount").textContent = "nothing matched “" + q + "”";
+          $("donorList").innerHTML = '<div class="empty">Nothing in the data matches that. Try a car and a part — “1999 Civic Si brakes”, “FJ Cruiser rotor”, “TSX engine” — or a chassis code like EK9 or FK8.</div>';
+          return;
+        }
+        var fv = null;
+        for (var i2 = 0; i2 < VEHICLES.length && !fv; i2++) {
+          var cand = VEHICLES[i2];
+          if ((found.fitsVehicles || []).some(function (f) { return fitsCar(f, cand); })) fv = cand;
+        }
+        if (!fv) {
+          $("resCount").textContent = "found “" + found.partName + "”";
+          $("donorList").innerHTML = '<div class="empty">Found that part in ' + esc(found.partName) + ", but none of the cars it fits are in the main vehicle list. Open a full list from the footer.</div>";
+          return;
+        }
+        state.make = fv.make;
+        state.model = fv.model;
+        state.genIdx = byMake[fv.make].models[fv.model].indexOf(fv);
+        pendingCat = found.category;
+        state.partName = null;
+        pendingWords = [found.partCode.toLowerCase(), found.partName.toLowerCase().split(" ")[0]];
+        chooseVehicle();
+        $("finder").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      loadGroup(keys[i], function () {
+        if (seq !== searchSeq) return;
+        if (!found) {
+          var toks = s.split(/[^a-z0-9.]+/).filter(function (t) { return t.length >= 3; });
+          var all = PART_CACHE[keys[i]] || [];
+          for (var j = 0; j < all.length; j++) {
+            var e = all[j];
+            var hay = ((e.partName || "") + " " + (e.partCode || "")).toLowerCase();
+            if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) { found = e; break; }
+          }
+        }
+        nextGroup(i + 1);
+      });
+    })(0);
+  }
+
+  /* ---------- sticky bar ---------- */
+  var step3InView = false;
+
+  function updateSticky() {
+    var bar = $("stickyBar");
+    if (!bar) return;
+    var v = currentVehicle();
+    $("stickyCar").textContent = v ? years(v) + " " + v.make + " " + v.model : (state.make ? state.make + " — coming soon" : "Pick your car");
+    var part = selectedPart();
+    var n = part ? donorCardsFor(part).filter(function (c) { return !state.verifiedOnly || c.status === "v"; }).length : 0;
+    $("stickyCount").textContent = part ? plural(n, "donor", "donors") + " found" : "";
+
+    var step2 = $("step2");
+    var past = window.scrollY > step2.offsetTop;
+    bar.classList.toggle("show", past && !step3InView);
+  }
+
+  /* ---------- events ---------- */
+  $("makeFilter").addEventListener("input", renderMakes);
+
+  $("makeMore").addEventListener("click", function () {
+    makesOpen = !makesOpen;
+    renderMakes();
   });
 
-  if (panel && !panel.innerHTML) panel.innerHTML = hintHTML();
+  $("makeGrid").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-make]");
+    if (!btn) return;
+    var mk = btn.getAttribute("data-make");
+    state.make = mk;
+    var info = byMake[mk];
+    if (info) {
+      state.model = info.order[0];
+      state.genIdx = 0;
+      chooseVehicle();
+    } else {
+      renderMakes(); renderModels(); renderPlate(); renderCats(); renderParts(); renderResults();
+      $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 
-  q.addEventListener("input", function () { render(q.value); });
-  render("");
+  $("modelSel").addEventListener("change", function () {
+    state.model = this.value;
+    state.genIdx = 0;
+    chooseVehicle();
+  });
+
+  $("genSel").addEventListener("change", function () {
+    state.genIdx = parseInt(this.value, 10) || 0;
+    chooseVehicle();
+  });
+
+  $("catGrid").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-cat]");
+    if (!btn || btn.disabled) return;
+    state.cat = btn.getAttribute("data-cat");
+    state.partName = null;
+    pendingWords = null;
+    autoPickPart();
+    renderAll();
+  });
+
+  $("partRow").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-part]");
+    if (!btn) return;
+    state.partName = btn.getAttribute("data-part");
+    renderParts();
+    renderResults();
+  });
+
+  $("verifiedOnly").addEventListener("change", function () {
+    state.verifiedOnly = this.checked;
+    renderResults();
+  });
+
+  $("makeCards").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-mk]");
+    if (!btn) return;
+    var mk = btn.getAttribute("data-mk");
+    state.make = mk;
+    if (byMake[mk]) { state.model = byMake[mk].order[0]; state.genIdx = 0; }
+    chooseVehicle();
+    $("finder").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("roadMore").addEventListener("click", function () {
+    roadOpen = !roadOpen;
+    renderRoadmap();
+  });
+
+  $("pullList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-jump]");
+    if (btn) applyJump(btn.getAttribute("data-jump"));
+  });
+
+  document.querySelector(".quick").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-jump]");
+    if (btn) applyJump(btn.getAttribute("data-jump"));
+  });
+
+  $("searchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    runSearch($("searchInput").value);
+  });
+
+  $("stickyGo").addEventListener("click", function () {
+    $("step3").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  window.addEventListener("scroll", updateSticky, { passive: true });
+  window.addEventListener("resize", updateSticky);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      step3InView = entries[0].isIntersecting;
+      updateSticky();
+    }, { threshold: 0.12 }).observe($("step3"));
+  }
+
+  /* ---------- boot ---------- */
+  $("statCars").textContent = VEHICLES.length;
+  renderMakeCards();
+  renderRoadmap();
+  renderPulls();
+
+  selectVehicle("Honda", "Civic", /6th gen/i);
+  chooseVehicle();
 })();
-
