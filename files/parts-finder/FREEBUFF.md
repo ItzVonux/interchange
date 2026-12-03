@@ -120,11 +120,11 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | mazda-vehicles-data.js | MAZDA_VEHICLES | 50 vehicles | — | 8 vehicles | — |
 | subaru-vehicles-data.js | SUBARU_VEHICLES | 43 vehicles | — | 2 vehicles | — |
 | mitsubishi-vehicles-data.js | MITSUBISHI_VEHICLES | 41 vehicles | — | 6 vehicles | — |
-| nissan-parts-data.js | NISSAN_PARTS | 373 | 63 | 310 | 10 |
-| infiniti-parts-data.js | INFINITI_PARTS | 150 | 29 | 121 | 8 |
-| mazda-parts-data.js | MAZDA_PARTS | 352 | 29 | 323 | 12 |
-| subaru-parts-data.js | SUBARU_PARTS | 318 | 56 | 262 | 12 |
-| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 250 | 69 | 181 | 10 |
+| nissan-parts-data.js | NISSAN_PARTS | 384 | 101 | 283 | 10 |
+| infiniti-parts-data.js | INFINITI_PARTS | 152 | 38 | 114 | 8 |
+| mazda-parts-data.js | MAZDA_PARTS | 359 | 41 | 318 | 12 |
+| subaru-parts-data.js | SUBARU_PARTS | 318 | 61 | 257 | 12 |
+| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 261 | 101 | 160 | 10 |
 | jeep-ram-parts-data.js | JEEP_RAM_PARTS | 312 | 131 | 181 | 10 |
 | dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 109 | 167 | 9 |
 | peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 88 | 157 | 8 |
@@ -186,8 +186,8 @@ Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
 Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Brands strictly separate, cross-references only.
 
-Popular extras total: 5 parts files, 1,443 entries (246 verified bolt-on,
-1,197 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
+Popular extras total: 5 parts files, 1,474 entries (342 verified bolt-on,
+1,132 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
 Subaru 43, Mitsubishi 41; 49 + 26 + 11 + 17 nameplates; 32 vehicles
 uncertain). Every one of the 231 vehicle entries is covered by exactly one
 parts file. Scope: 1990–2026, TRIMMED, Nissan + Infiniti + Mazda + Subaru +
@@ -420,6 +420,48 @@ by 18 because every swap is also marked uncertain — same convention as the
   remaining wheels, Lexus hubs.
 - **Full report:** `verification-toyota-safety-critical-pass2-2026-12-03.md`
   in this same folder. After this push, just re-deploy from this repo — no
+  index.html / home.js / list.js changes are needed for this pass.
+
+## Changes in this push — Popular extras full verification (2026-12-03)
+
+- **Full parts verification (brakes pass-2 remainder, then Mitsubishi
+  engines) across all 5 popular-extras files.** 96 entries newly verified
+  on 2+ independent public sources, ~25 corrected. Totals now: Nissan 384,
+  Infiniti 152, Mazda 359, Subaru 318, Mitsubishi 261 — **1,474 entries
+  (342 verified bolt-on, 1,132 uncertain, 52 swaps)**. Brakes are now
+  nearly done (uncertain left: Nissan 7, Infiniti 1, Mazda 16, Subaru 24,
+  Mitsubishi 12 — mostly pads/calipers/MC/ABS and multi-model lumps).
+- **Headline corrections:** Ascent front is 333mm, not 340mm (340 is the
+  STI size; rear 331mm); Raider front is 312mm, not 302mm (the Raider IS a
+  Dakota); Crosstrek GP is 294mm, not 277mm (277 came from a pad listing);
+  Pathfinder R50 283 vs 300mm resolved by build date (after 12/1998);
+  Altima L31 2005–06 3.5L = 320mm (not 296mm); Z32 TT and NA both 280mm
+  front; EBC GD7293 is the R50/WD22 rotor, not D22; CX-30 all 2.5 cars =
+  295mm front (USA/Canada dispute resolved); Mazdaspeed3 rear 280mm shared
+  by ALL BK/BL trims; 4G63-NA loses the Starion (Starion 2.0T is the G63B);
+  4B12 note now states the GM Outlander fitment is PHEV-only; Eclipse 2G
+  is 5x114.3 all trims; Galant 8G split JDM/EU 4x114.3 vs USDM 5x114.3;
+  Outlander GF split 294mm (2.0/2.2/2.4) vs 320mm (3.0, single source).
+  **Mitsubishi engines — 14 flips** (4G13/4G15/4G18/4G63/4G63T/4G64,
+  4B10/4B11/4B11T/4B12, 6G72/6G73/6G74/6G75).
+- **Reconciliation (vehicle-spec pass) done:** 71 strings — Mazda 929
+  HE→HD, CX-60 3.3 petrol H3T / diesel T3-VPTS; Triton 6th gen LC/MV;
+  Altima L34 ends 2026; Patrol Y61 ends 2024; QX50/QX55 end 2025; Outback
+  7th gen chassis BU.
+- **Still uncertain, left as-is:** engines for Nissan/Infiniti/Mazda/
+  Subaru (228), transmissions (85), cooling (84), exhaust (71), electrical
+  (105), suspension (146, no part-number research yet), body/interior
+  splits (199/126); single-source brake sizes (QX50/QX55 320mm, Outlander
+  GF 3.0 320mm, Montero V60/V80 front, V20 3.5 314mm, Lancer CS Ralliart
+  276mm, Mirage CA 236mm); pattern conflicts (B13 SE-R, B14 early, Qashqai
+  J10, Tribute 2005–07 278 vs 303mm); Subaru/Mazda pads, calipers, MC, ABS
+  need FMSI numbers. **Flagged, not flipped:** Mitsubishi 4G61/4G67 entries
+  are likely misattributed (CB Lancer 1.6/1.8 twin-cams are the Orion
+  4G92/4G93, not Sirius 4G61/4G67) and 4G69's Outlander CU fitment is
+  doubtful; Cube Z11 vs Z12 chassis-code discrepancy flagged for a Step 1
+  correction.
+- **Full report:** `verification-popular-extras-full-2026-12-03.md` in this
+  same folder. After this push, just re-deploy from this repo — no
   index.html / home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — Popular extras safety-critical verification pass 1 (2026-12-03)
