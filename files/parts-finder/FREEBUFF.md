@@ -112,9 +112,9 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | hyundai-parts-data.js | HYUNDAI_PARTS | 440 | 187 | 253 | 12 |
 | genesis-parts-data.js | GENESIS_PARTS | 108 | 41 | 67 | 5 |
 | byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 953 | 58 | 889 | 6 |
-| chevrolet-parts-data.js | CHEVROLET_PARTS | 1,069 | 230 | 835 | 4 |
-| buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,186 | 192 | 990 | 4 |
-| pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 622 | 81 | 537 | 4 |
+| chevrolet-parts-data.js | CHEVROLET_PARTS | 1,099 | 420 | 679 | 4 |
+| buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,221 | 386 | 835 | 4 |
+| pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 639 | 203 | 436 | 4 |
 | nissan-vehicles-data.js | NISSAN_VEHICLES | 72 vehicles | — | 12 vehicles | — |
 | infiniti-vehicles-data.js | INFINITI_VEHICLES | 25 vehicles | — | 4 vehicles | — |
 | mazda-vehicles-data.js | MAZDA_VEHICLES | 50 vehicles | — | 8 vehicles | — |
@@ -177,8 +177,8 @@ Volvo is NOT under Geely here. 43 of the 60 vehicle entries are uncertain
 only because BYD/Geely publish no VW-style chassis codes — years and
 engines are sourced, no codes were invented.
 
-General Motors total: 3 parts files, 2,877 entries (503 verified bolt-on,
-2,362 uncertain, 12 swaps) + 232 vehicles (Chevrolet 85, Buick 32, GMC 29,
+General Motors total: 3 parts files, 2,959 entries (1,009 verified bolt-on,
+1,938 uncertain, 12 swaps) + 232 vehicles (Chevrolet 85, Buick 32, GMC 29,
 Cadillac 35, Pontiac 23, Saturn 12, Oldsmobile 16; 4 vehicles uncertain).
 Every one of the 232 vehicle entries is covered by exactly one parts file.
 (Safety-critical verification pass 1, 2026-12-03: was 2,821 entries / 92 verified / 2,717 uncertain.)
@@ -474,6 +474,55 @@ by 18 because every swap is also marked uncertain — same convention as the
   350Z 2006, G35 2004 (verify by VIN). All suspension, plus ~40
   single-source brake leads recorded on entries. Freebuff: just re-deploy
   from the repo — no index/loader changes.
+
+## Changes in this push — General Motors full verification (2026-12-03)
+
+- **Full parts verification (engines/transmissions first, then the brake
+  pass) across all 3 GM files.** 506 entries newly verified on 2+
+  independent public sources (ENG/TRN pass +480, brake pass +26), ~50
+  corrected. Totals now: Chevrolet 1,099, Buick/GMC/Cadillac 1,221,
+  Pontiac/Saturn/Oldsmobile 639 — **2,959 entries (1,009 verified bolt-on,
+  1,938 uncertain, 12 swaps)**.
+- **Headline finding: the "W-body 303mm front rotor family" lead was wrong
+  for every one of those 10 cars.** The real families, each confirmed by
+  2+ catalogue sources: **267mm** (1990–early-95 W-body), **286mm**
+  (late-95–2001; the brakes changed mid-1995, so the 1995 model year is
+  split), **278mm** (1997+ Century/Regal/Grand Prix, H-body, G-body,
+  pre-2005 U-body, Intrigue), **297mm** (LaCrosse 1st / Grand Prix 7th +
+  2005 CSV minivans; rear 270mm), **303mm** (Impala 7th/8th, Monte Carlo
+  6th, Lucerne, DTS only), **323mm** (Bonneville GXP). 25 brake entries
+  flipped, 1 new verified split entry (Bonneville GXP, 323mm, donors
+  STS/CTS performance brakes). Corrections to pass-1 verified entries
+  (donors wrong, now fixed, stay verified): Impala 7th had Century 6th
+  (278mm) as a donor; Monte Carlo 6th had Grand Prix 7th (297mm); Impala
+  8th had LaCrosse 1st + Grand Prix 7th (both 297mm) — replaced with
+  Lucerne + DTS (303mm). Three wrong single-source 303mm leads removed
+  (LeSabre 8th, Bonneville 9th, Intrigue — all 278mm). Grand Prix GXP and
+  LaCrosse Super share the **297mm** rotor with the base cars (6+
+  sources). Impala 7th and 8th gen both use 303mm but do NOT share the
+  same rotor part number, so they're not listed as donors for each other.
+  ENG/TRN pass headline corrections: Cavalier 2.3 Quad 4, Camaro Z/28
+  LS7, G8 three-way RPO split, Trax 6AT correction.
+- **Reconciliation (vehicle-spec pass) done:** Villager 2nd gen V42→V41,
+  Sable/Taurus 3rd gen DN5→DN101, TRN-SABLE-02 deleted, Aura/Sky end 2010,
+  Envision 2014–2023, Envista 2023–2026, Corvette C6 7MT removed (4AT
+  added), Malibu 2.0T removed.
+- **Still uncertain, left as-is:** suspension rears (419 bolt-on
+  uncertain) untouched — Delta/Epsilon/Theta/GMT360 rears, GMT900 Bilstein
+  24-317825 (single source only), Ion front strut (single-source lead;
+  Ray's Ion stays removed as a front donor). Brakes for unresearched
+  models: Camaro 3rd gen, Trax/Encore/Envision, Acadia/Enclave 2nd/3rd,
+  XT4/XT5/XT6, SRX, CT4, Colorado 3rd, Equinox 4th, Terrain 3rd, Traverse
+  3rd, 2500-SUV split candidate; DeVille 9th/Seville 5th, Park Avenue 2nd
+  gen, Lumina APV/Silhouette 1st gen (1990–91 unconfirmed), Grand Prix
+  GXP + LaCrosse Super rear sizes. Cooling/Exhaust/Electrical twins and
+  Body/Interior not covered (left uncertain by design). Caveat: the
+  CSV-minivan 297mm flips rest on 2005-model-year catalogue confirmations
+  plus platform continuity for 2006–2009 — the entries say so explicitly
+  and still ask for a VIN check.
+- **Full report:** `verification-gm-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — General Motors safety-critical verification pass 1 (2026-12-03)
 
