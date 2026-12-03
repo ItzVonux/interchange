@@ -4,7 +4,16 @@
 (function () {
   "use strict";
 
-  var VEHICLES = [].concat(window.HONDA_VEHICLES || [], window.TOYOTA_VEHICLES || []);
+  var VEHICLES = [].concat(
+    window.HONDA_VEHICLES || [],
+    window.TOYOTA_VEHICLES || [],
+    window.VW_VEHICLES || [],
+    window.HYUNDAI_VEHICLES || [],
+    window.GM_VEHICLES || [],
+    window.STELLANTIS_VEHICLES || [],
+    window.FORD_VEHICLES || [],
+    window.BYD_SAIC_GEELY_VEHICLES || []
+  );
   VEHICLES.forEach(function (v, i) { v._i = i; });
 
   /* ---------- model -> family parts page (map carried over from the old home page) ---------- */
@@ -226,7 +235,71 @@
     "RX": "lexus.html",
     "SC": "lexus.html",
     "TX": "lexus.html",
-    "UX": "lexus.html"
+    "UX": "lexus.html",
+
+    /* Volkswagen Group */
+    "Polo": "vw-parts.html",
+    "Golf": "vw-parts.html",
+    "Jetta / Bora / Vento / Sagitar": "vw-parts.html",
+    "Passat": "vw-parts.html",
+    "Beetle": "vw-parts.html",
+    "Scirocco": "vw-parts.html",
+    "Tiguan": "vw-parts.html",
+    "Touareg": "vw-parts.html",
+    "T-Roc": "vw-parts.html",
+    "T-Cross": "vw-parts.html",
+    "Taigo": "vw-parts.html",
+    "Atlas / Teramont": "vw-parts.html",
+    "Taos": "vw-parts.html",
+    "Arteon / CC": "vw-parts.html",
+    "Touran": "vw-parts.html",
+    "Sharan": "vw-parts.html",
+    "Amarok": "vw-parts.html",
+    "Transporter": "vw-parts.html",
+    "Caddy": "vw-parts.html",
+    "up!": "vw-parts.html",
+
+    "A1": "audi-parts.html",
+    "A3": "audi-parts.html",
+    "A4": "audi-parts.html",
+    "A5": "audi-parts.html",
+    "A6": "audi-parts.html",
+    "A7": "audi-parts.html",
+    "A8": "audi-parts.html",
+    "Q2": "audi-parts.html",
+    "Q3": "audi-parts.html",
+    "Q5": "audi-parts.html",
+    "Q7": "audi-parts.html",
+    "Q8": "audi-parts.html",
+    "TT": "audi-parts.html",
+
+    "Fabia": "skoda-seat-cupra-parts.html",
+    "Octavia": "skoda-seat-cupra-parts.html",
+    "Superb": "skoda-seat-cupra-parts.html",
+    "Rapid": "skoda-seat-cupra-parts.html",
+    "Scala": "skoda-seat-cupra-parts.html",
+    "Kamiq": "skoda-seat-cupra-parts.html",
+    "Karoq": "skoda-seat-cupra-parts.html",
+    "Kodiaq": "skoda-seat-cupra-parts.html",
+    "Yeti": "skoda-seat-cupra-parts.html",
+    "Roomster": "skoda-seat-cupra-parts.html",
+    "Ibiza": "skoda-seat-cupra-parts.html",
+    "Leon": "skoda-seat-cupra-parts.html",
+    "Toledo": "skoda-seat-cupra-parts.html",
+    "Cordoba": "skoda-seat-cupra-parts.html",
+    "Altea": "skoda-seat-cupra-parts.html",
+    "Ateca": "skoda-seat-cupra-parts.html",
+    "Arona": "skoda-seat-cupra-parts.html",
+    "Tarraco": "skoda-seat-cupra-parts.html",
+    "Alhambra": "skoda-seat-cupra-parts.html",
+    "Formentor": "skoda-seat-cupra-parts.html",
+    "Terramar": "skoda-seat-cupra-parts.html",
+
+    "911": "porsche-parts.html",
+    "Boxster / Cayman": "porsche-parts.html",
+    "Cayenne": "porsche-parts.html",
+    "Macan": "porsche-parts.html",
+    "Panamera": "porsche-parts.html"
   };
 
   var PAGE_GROUP = {
@@ -242,7 +315,11 @@
     "toyota-cars.html": "toyota-cars",
     "toyota-suvs.html": "toyota-suvs",
     "toyota-trucks-vans.html": "toyota-trucks",
-    "lexus.html": "lexus"
+    "lexus.html": "lexus",
+    "vw-parts.html": "vw",
+    "audi-parts.html": "audi",
+    "skoda-seat-cupra-parts.html": "skoda",
+    "porsche-parts.html": "porsche"
   };
 
   /* Each group lists the data files the finder needs and the array each one declares.
@@ -262,7 +339,11 @@
     "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js", "TOYOTA_CARS_PARTS"]] },
     "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js", "TOYOTA_SUVS_PARTS"]] },
     "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js", "TOYOTA_TRUCKS_VANS_PARTS"]] },
-    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js", "LEXUS_PARTS"]] }
+    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js", "LEXUS_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js", "VW_PARTS"]] },
+    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js", "SKODA_SEAT_CUPRA_PARTS"]] },
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js", "PORSCHE_PARTS"]] }
   };
 
   var MAIN_CATS = [
@@ -274,47 +355,54 @@
 
   var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust" };
 
-  /* All 41 makes: 4 live, 37 laid out for later. BYD / SAIC / Geely stay trimmed (ICE + hybrid only). */
+  /* Every make with cars in the data, plus the ones still to come.
+     A make is live in the picker as soon as its vehicle file is loaded; the
+     makes without a parts slice yet say so plainly in step 3. */
   var ALL_MAKES = [
-    { name: "Honda", status: "live" }, { name: "Acura", status: "live" },
-    { name: "Toyota", status: "live" }, { name: "Lexus", status: "live" },
-    { name: "Volkswagen", group: "VW Group", status: "soon" },
-    { name: "Audi", group: "VW Group", status: "soon" },
-    { name: "Škoda", group: "VW Group", status: "soon" },
-    { name: "SEAT", group: "VW Group", status: "soon" },
-    { name: "Cupra", group: "VW Group", status: "soon" },
-    { name: "Porsche", group: "VW Group", status: "soon" },
-    { name: "Hyundai", group: "Hyundai–Kia", status: "soon" },
-    { name: "Kia", group: "Hyundai–Kia", status: "soon" },
-    { name: "Genesis", group: "Hyundai–Kia", status: "soon" },
-    { name: "Chevrolet", group: "GM", status: "soon" },
-    { name: "GMC", group: "GM", status: "soon" },
-    { name: "Cadillac", group: "GM", status: "soon" },
-    { name: "Buick", group: "GM", status: "soon" },
-    { name: "Jeep", group: "Stellantis", status: "soon" },
-    { name: "Ram", group: "Stellantis", status: "soon" },
-    { name: "Dodge", group: "Stellantis", status: "soon" },
-    { name: "Chrysler", group: "Stellantis", status: "soon" },
-    { name: "Fiat", group: "Stellantis", status: "soon" },
-    { name: "Alfa Romeo", group: "Stellantis", status: "soon" },
-    { name: "Peugeot", group: "Stellantis", status: "soon" },
-    { name: "Citroën", group: "Stellantis", status: "soon" },
-    { name: "Opel", group: "Stellantis", status: "soon" },
-    { name: "Vauxhall", group: "Stellantis", status: "soon" },
-    { name: "Ford", group: "Ford Motor Co.", status: "soon" },
-    { name: "Lincoln", group: "Ford Motor Co.", status: "soon" },
-    { name: "Nissan", group: "Nissan", status: "soon" },
-    { name: "Infiniti", group: "Nissan", status: "soon" },
-    { name: "Mitsubishi", group: "Mitsubishi", status: "soon" },
-    { name: "Mazda", group: "Mazda", status: "soon" },
-    { name: "Subaru", group: "Subaru", status: "soon" },
-    { name: "Suzuki", group: "Suzuki", status: "soon" },
-    { name: "Renault", group: "Renault Group", status: "soon" },
-    { name: "Dacia", group: "Renault Group", status: "soon" },
-    { name: "Volvo", group: "Volvo", status: "soon" },
-    { name: "Geely", group: "Geely Group", status: "soon" },
-    { name: "MG", group: "SAIC", status: "soon" },
-    { name: "BYD", group: "BYD", status: "soon" }
+    { name: "Honda" }, { name: "Acura" },
+    { name: "Toyota" }, { name: "Lexus" },
+    { name: "Volkswagen", group: "VW Group" },
+    { name: "Audi", group: "VW Group" },
+    { name: "Skoda", label: "Škoda", group: "VW Group" },
+    { name: "SEAT", group: "VW Group" },
+    { name: "Cupra", group: "VW Group" },
+    { name: "Porsche", group: "VW Group" },
+    { name: "Hyundai", group: "Hyundai–Kia" },
+    { name: "Kia", group: "Hyundai–Kia" },
+    { name: "Genesis", group: "Hyundai–Kia" },
+    { name: "Chevrolet", group: "GM" },
+    { name: "GMC", group: "GM" },
+    { name: "Cadillac", group: "GM" },
+    { name: "Buick", group: "GM" },
+    { name: "Jeep", group: "Stellantis" },
+    { name: "Ram", group: "Stellantis" },
+    { name: "Dodge", group: "Stellantis" },
+    { name: "Chrysler", group: "Stellantis" },
+    { name: "Fiat", group: "Stellantis" },
+    { name: "Alfa Romeo", group: "Stellantis" },
+    { name: "Peugeot", group: "Stellantis" },
+    { name: "Citroen", label: "Citroën", group: "Stellantis" },
+    { name: "Opel", group: "Stellantis" },
+    { name: "DS", group: "Stellantis" },
+    { name: "Lancia", group: "Stellantis" },
+    { name: "Maserati", group: "Stellantis" },
+    { name: "Ford", group: "Ford Motor Co." },
+    { name: "Lincoln", group: "Ford Motor Co." },
+    { name: "BYD", group: "BYD" },
+    { name: "MG", group: "SAIC" },
+    { name: "Roewe", group: "SAIC" },
+    { name: "Geely", group: "Geely Group" },
+    { name: "Lynk & Co", group: "Geely Group" },
+    { name: "Nissan", group: "Nissan" },
+    { name: "Infiniti", group: "Nissan" },
+    { name: "Mitsubishi", group: "Mitsubishi" },
+    { name: "Mazda", group: "Mazda" },
+    { name: "Subaru", group: "Subaru" },
+    { name: "Suzuki", group: "Suzuki" },
+    { name: "Renault", group: "Renault Group" },
+    { name: "Dacia", group: "Renault Group" },
+    { name: "Volvo", group: "Volvo" },
+    { name: "Vauxhall", group: "Stellantis" }
   ];
   var TOP_N = 8;
   var TOP_MAKES = ["Honda", "Acura", "Toyota", "Lexus", "Volkswagen", "Audi", "Hyundai", "Ford"];
@@ -323,7 +411,13 @@
     Honda: "Civic, Accord, CR-V, Fit and the rest of the main list.",
     Acura: "Integra, TLX, MDX — labelled Acura, cross-referenced with Honda.",
     Toyota: "Corolla, Camry, Tacoma, Land Cruiser, GR cars.",
-    Lexus: "IS, GS, LS, RX — with Toyota donors wired in where they fit."
+    Lexus: "IS, GS, LS, RX — with Toyota donors wired in where they fit.",
+    Volkswagen: "Polo, Golf, Jetta, Passat, Tiguan — PQ and MQB platform families.",
+    Audi: "A1 to A8, TT and the Q range — VW Group running gear, Audi part numbers.",
+    Skoda: "Fabia, Octavia, Superb, Kodiaq — VW Group hardware, Czech badge.",
+    SEAT: "Ibiza, Leon, Ateca, Alhambra — the Spanish side of the VW Group.",
+    Cupra: "Leon, Formentor, Ateca, Terramar — SEAT's performance brand since 2018.",
+    Porsche: "911, Boxster / Cayman, Cayenne, Macan, Panamera."
   };
 
   /* ---------- helpers ---------- */
@@ -594,10 +688,11 @@
     }
 
     grid.innerHTML = list.map(function (m) {
-      var live = m.status === "live";
-      var count = live ? plural(makeCount(m.name), "model", "models") : "Coming soon";
+      var n = makeCount(m.name);
+      var live = n > 0;
+      var count = live ? plural(n, "model", "models") : "Coming soon";
       return '<button type="button" class="makebtn' + (live ? "" : " soon") + '" data-make="' + esc(m.name) + '" aria-pressed="' + (state.make === m.name) + '">' +
-        '<span class="mk">' + esc(m.name) + '</span><span class="ct">' + esc(count) + '</span></button>';
+        '<span class="mk">' + esc(m.label || m.name) + '</span><span class="ct">' + esc(count) + '</span></button>';
     }).join("");
   }
 
@@ -977,21 +1072,22 @@
 
   /* ---------- static sections ---------- */
   function renderMakeCards() {
-    $("makeCards").innerHTML = ["Honda", "Acura", "Toyota", "Lexus"].map(function (mk) {
+    $("makeCards").innerHTML = ["Honda", "Acura", "Toyota", "Lexus", "Volkswagen", "Audi", "Skoda", "SEAT", "Cupra", "Porsche"].map(function (mk) {
+      var label = mk === "Skoda" ? "Škoda" : mk;
       var models = byMake[mk] ? byMake[mk].order.length : 0;
       var cars = VEHICLES.filter(function (v) { return v.make === mk; }).length;
-      return '<div class="makecard"><h3>' + esc(mk) + "</h3>" +
+      return '<div class="makecard"><h3>' + esc(label) + "</h3>" +
         '<div class="n">' + cars + " cars</div>" +
         "<p>" + esc(MAKE_BLURB[mk]) + " " + plural(models, "model", "models") + " across " + cars + " generations.</p>" +
-        '<button type="button" data-mk="' + esc(mk) + '">Browse ' + esc(mk) + " in the finder ↑</button></div>";
+        '<button type="button" data-mk="' + esc(mk) + '">Browse ' + esc(label) + " in the finder ↑</button></div>";
     }).join("");
   }
 
   function renderRoadmap() {
-    var soon = ALL_MAKES.filter(function (m) { return m.status === "soon"; });
+    var soon = ALL_MAKES.filter(function (m) { return !makeCount(m.name); });
     var list = roadOpen ? soon : soon.slice(0, TOP_N);
     $("roadGrid").innerHTML = list.map(function (m) {
-      return '<div class="roadtile"><span><span class="rn">' + esc(m.name) + '</span><span class="rg">' + esc(m.group || "") + "</span></span><span class=\"pill\">Soon</span></div>";
+      return '<div class="roadtile"><span><span class="rn">' + esc(m.label || m.name) + '</span><span class="rg">' + esc(m.group || "") + "</span></span><span class=\"pill\">Soon</span></div>";
     }).join("");
     var rb = $("roadMore");
     rb.setAttribute("aria-expanded", roadOpen ? "true" : "false");
