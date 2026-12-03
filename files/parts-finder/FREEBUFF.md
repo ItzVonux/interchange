@@ -109,8 +109,8 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
 | porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
-| hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
-| genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
+| hyundai-parts-data.js | HYUNDAI_PARTS | 400 | 12 | 376 | 12 |
+| genesis-parts-data.js | GENESIS_PARTS | 88 | 0 | 83 | 5 |
 | byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 953 | 58 | 889 | 6 |
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
@@ -125,11 +125,11 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | mazda-parts-data.js | MAZDA_PARTS | 349 | 16 | 333 | 12 |
 | subaru-parts-data.js | SUBARU_PARTS | 317 | 46 | 271 | 12 |
 | mitsubishi-parts-data.js | MITSUBISHI_PARTS | 243 | 60 | 183 | 10 |
-| jeep-ram-parts-data.js | JEEP_RAM_PARTS | 277 | 13 | 254 | 10 |
-| dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 262 | 4 | 249 | 9 |
-| peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 241 | 1 | 232 | 8 |
-| fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 249 | 0 | 241 | 8 |
-| opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 267 | 0 | 259 | 8 |
+| jeep-ram-parts-data.js | JEEP_RAM_PARTS | 307 | 72 | 225 | 10 |
+| dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 56 | 211 | 9 |
+| peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 38 | 199 | 8 |
+| fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 251 | 28 | 215 | 8 |
+| opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 272 | 33 | 231 | 8 |
 | ford-parts-data.js | FORD_PARTS | 1,638 | 28 | 1,610 | 8 |
 | lincoln-parts-data.js | LINCOLN_PARTS | 351 | 2 | 349 | 5 |
 | mercury-parts-data.js | MERCURY_PARTS | 309 | 2 | 307 | 5 |
@@ -155,8 +155,8 @@ list (excluded at Step 1 — donor notes only). Cupra is its own make (standalon
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
 entries vs ~215–230 worldwide-complete.)
 
-Hyundai Motor Group total: 2 parts files, 533 entries (174 verified bolt-on,
-342 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
+Hyundai Motor Group total: 2 parts files, 488 entries (12 verified bolt-on,
+476 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
 50 nameplates; 9 vehicles uncertain). Every one of the 131 vehicle entries is
 covered by exactly one parts file. Scope: 1990–2026, TRIMMED, Hyundai + Kia +
 Genesis, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
@@ -198,8 +198,8 @@ marked uncertain — shared platform alone is not proof a part bolts on.
 Mostly unverified starting lists, same posture as Toyota/VW Step 2 — a
 safety-critical verification pass is the natural next step.
 
-Stellantis total: 5 parts files, 1,296 entries (18 verified bolt-on,
-1,235 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
+Stellantis total: 5 parts files, 1,351 entries (227 verified bolt-on,
+1,081 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
 Chrysler 21, Peugeot 28, Citroën 22, Opel 38, Fiat 26, Alfa Romeo 12,
 DS 6, Lancia 6, Maserati 3, Vauxhall 38; 134 nameplates; 24 vehicles
 uncertain). Every one of the 257 vehicle entries is covered by exactly
@@ -212,6 +212,8 @@ Cavalier = Vectra A; the Opel twin is named in every Vauxhall entry).
 Joint-venture twins are filed on one side only with a cross-reference
 (e.g. Fiat 124 Spider → Mazda MX-5, Ram ProMaster → Fiat Ducato).
 SRT/Hellcat/Quadrifoglio/OPC/VXR trims are variant-specific.
+(Safety-critical verification pass 1, 2026-12-03: was 1,296 entries /
+18 verified / 1,235 uncertain.)
 
 Ford total: 3 parts files, 2,298 entries (32 verified bolt-on,
 2,266 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
@@ -322,16 +324,25 @@ by 18 because every swap is also marked uncertain — same convention as the
    5x114.3 (US, to 2011) then 6x139.7 (T6/P703); Transit is 5x160 (6x180 on
    dual-rear-wheel V363). No brake rotor diameters are stated in the Ford
    files — they vary by trim and must be checked by VIN.
-10. **Stellantis bolt patterns are safety-critical.** Ram 2500/3500 is
-   8x165.1 to 2018 and 8x200 from 2019; Ram 1500 is 5x139.7 to 2018 and
-   6x139.7 DT 2019+. LX/LD Charger/Challenger/300/Magnum are 5x115, NOT
-   5x114.3. Fiat/Alfa small cars are 4x98, NOT 4x100 (124 Spider is
-   4x100 — Mazda MX-5 underneath). PSA small cars are 4x108, NOT 4x100
-   (a C1 wheel never bolts onto a Toyota Aygo). Corsa A–E are 4x100 but
-   Corsa F is 4x108; Astra J 1.4 is 5x105 while 1.6+ cars are 5x115;
-   Astra K is 5x105, Astra L is 5x108, Insignia is 5x115.
-   Giulia/Stelvio Quadrifoglio are 5x114.3 while standard Giulia/Stelvio
-   are 5x110 — verify by VIN. ProMaster/Ducato wheels are 5x130.
+10. **Stellantis bolt patterns are safety-critical (corrected in
+   verification pass 1, 2026-12-03).** WJ Grand Cherokee (1999–2004) is
+   5x127, NOT 5x114.3. Ram 2500/3500 is 8x165.1 to 2018; 8x200 from 2019
+   is 3500 dually ONLY — SRW 2500/3500 stay 8x165.1. Ram 1500 is 5x139.7
+   to 2018 and 6x139.7 DT 2019+. Dakota ND (2005–2011) + Durango HB
+   (2004–2009) are 5x139.7, NOT 6x114.3. MK Compass/Patriot are
+   5x114.3/67.1mm, NOT 5x110 (Mitsubishi GS platform). Stud threads:
+   older Jeeps + JK are 1/2"-20, JL/JT/WK2/WL are M14x1.5, Ram 1500 is
+   M14x1.5 (9/16"-18 for 2009–2011 DS), LX/LD are M14x1.5. LX/LD
+   Charger/Challenger/300/Magnum are 5x115, NOT 5x114.3. Fiat/Alfa small
+   cars are 4x98, NOT 4x100 (124 Spider is 4x100 — Mazda MX-5
+   underneath); Giulietta is 5x110. PSA small cars are 4x108, NOT 4x100
+   (a C1 wheel never bolts onto a Toyota Aygo); 308 T7 is 4x108, T9 is
+   5x108. Corsa A–E are 4x100 but Corsa F is 4x108; Astra J 1.4 is 5x105
+   while 1.6+ cars are 5x115; Astra K is 5x105, Astra L is 5x108,
+   Insignia is 5x120, NOT 5x115. Giulia/Stelvio Quadrifoglio are
+   5x114.3 while standard Giulia/Stelvio are 5x110 — verify by VIN.
+   ProMaster/Ducato wheels are 5x130, bore 78.1mm, M16x1.5 bolts;
+   ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
 ## Changes in this push — BYD / SAIC / Geely safety-critical verification pass 1 (2026-12-03)
 
@@ -373,51 +384,45 @@ by 18 because every swap is also marked uncertain — same convention as the
   found at all. Freebuff: just re-deploy from the repo — no index/loader
   changes.
 
-## Changes in this push — Hyundai Motor Group safety-critical verification pass 1 (2026-12-03)
+## Changes in this push — Stellantis safety-critical verification pass 1 (2026-12-03)
 
 - **Safety-critical verification pass 1 (brakes / suspension / wheels) across
-  both Hyundai Motor Group parts files.** 162 entries flipped to verified (2+
-  independent sources agreeing, OEM part numbers + sources added to notes), 9
-  entries corrected, 46 new entries (42 verified, 4 uncertain). Totals now:
-  533 entries (was 488), 174 verified (was 12), 342 uncertain (was 476), 17
-  swaps unchanged. In-scope uncertain (brakes/suspension/wheels): 207 → 90.
-  Per file: Hyundai 436 entries / 154 verified (107 flips + 35 new verified),
-  Genesis 97 / 20 (13 flips + 7 new verified). Suspension: 0 flips — every
-  suspension entry is lumped across generations with no part-number research
-  in this pass; all stay uncertain.
-- **Headline corrections:** Mohave/Borrego wheels are 6x114.3/67.1, NOT 6x139.7
-  (the only 6-lug Kia; the old value looks copied from the Terracan);
-  Genesis G90/GV70/GV80 studs are M14x1.5, NOT M12x1.5 (G70 stays M12x1.5);
-  Veloster N was wrongly listed as a 360mm car (base 330/300mm, Performance
-  Package 345/314mm); Terracan/Mohave brakes were lumped into one entry and
-  have been split (Terracan 6x139.7, Mohave 6x114.3).
-- **Verified brake rotor sizes (front/rear mm):** Sonata YF 300/284; Sonata LF
-  base 305, 2.0T/Limited 320/284, Hybrid 300 front; Sonata DN8 305/284;
-  Elantra AD base 280/262, Sport 305 front; Elantra MD 280/262; Elantra CN7
-  305 front; Forte BD 1.6T/GT 305 front; Kona OS base 280/262, 1.6T 305 front;
-  Tucson TL / Sportage QL 305/302; Santa Fe DM/TM + Sorento XM/UM 320/302
-  (OEM front disc 51712-2W000); Sorento MQ4 325/305; Palisade LX2 / Telluride
-  ON 340/305; Carnival KA4 325/325 (OEM front disc 51712-R0150); Stinger GT
-  3.3T Brembo 350/340, 2.0T auto 320/314; Genesis Coupe Brembo 340/330,
-  non-Brembo 320/314; N models (Elantra N / i30 N facelift / Kona N) 360/314,
-  pre-facelift i30 N 345 front; G70 3.3T Brembo 350/340, 2.0T/2.5T auto
-  320/314; G80 RG3 3.3T/5.0 360/330, 3.8 base 345 front; GV80 3.5T 380 front,
-  2.5T 360 front.
-- **Verified wheels:** house spec 5x114.3/67.1/M12x1.5 across 74 Hyundai
-  entries; small cars 4x100/54.1/M12x1.5 (Accent LC/MC/RB/BN7, i10, i20,
-  Getz, Venue, Picanto, Rio, Stonic); early 4x114.3/67.1 (Scoupe, Carens RS,
-  Optima MS); Sportage JA 5x139.7/95.1; Terracan HP 6x139.7; all Genesis
-  5x114.3/67.1 (G70 M12x1.5; G90/GV70/GV80 M14x1.5).
-- **Still open (left uncertain):** Accent HC (2017–22) pattern disputed —
-  5x114.3 (Element Wheels, US) vs 4x100 (several other sources); verify by
-  VIN. Terracan bore 106.1 vs 106.2/106.5mm; Sportage JA bore 95.1 vs 70.6mm
-  (one forum thread); G80 stud thread unconfirmed (torque suggests M14);
-  Sonata LF Hybrid rear 283 vs 284mm; G70 2.0T rear 314 vs 330mm; G80 RG3 3.8
-  rear and GV80 3.5T rear are single-source each. No sources found for:
-  Sonata NF brakes, Tucson NX4 / Sportage NQ5 brakes, GV70/G90 brakes,
-  Accent RB front rotor, Grandeur/i40/Ioniq brakes, Forte BD base front,
-  i30 PD / Seltos / Soul / Niro brakes, and all suspension. Freebuff: just
-  re-deploy from the repo — no index/loader changes.
+  all 5 Stellantis parts files.** 209 entries flipped to verified (2+ independent
+  sources agreeing, OEM part numbers + sources added to notes): 123 existing
+  entries flipped in place + 86 new verified entries created by splits and
+  additions. 21 more entries corrected in place but left uncertain (single
+  source or platform inference only). Totals now: 1,351 entries (was 1,296),
+  227 verified (was 18), 1,081 uncertain (was 1,235), 43 swaps unchanged.
+  In-scope uncertain (brakes/suspension/wheels): 401 → 247. Per file:
+  jeep-ram 307 entries / 72 verified, dodge-chrysler 276 / 56,
+  peugeot-citroen-ds-lancia 245 / 38, fiat-alfa-maserati 251 / 28,
+  opel-vauxhall 272 / 33.
+- **Headline corrections:** WJ (1999–2004) is 5x127, NOT 5x114.3; stud threads
+  were wrong almost everywhere (older Jeeps + JK 1/2"-20, JL/JT/WK2/WL M14x1.5,
+  Ram 1500 M14x1.5, LX/LD M14x1.5); Ram HD 8x200 is 3500 dually only (2019+),
+  SRW stays 8x165.1, bore 121.3mm; Dakota ND + Durango HB are 5x139.7, NOT
+  6x114.3; MK Compass/Patriot are 5x114.3/67.1mm, NOT 5x110; ProMaster/Ducato
+  bore 78.1mm / M16x1.5 bolts (84.1mm is the Sprinter bore); ProMaster City /
+  Doblo 263 is 5x98, NOT 5x114.3; Insignia is 5x120, NOT 5x115; Giulietta is
+  5x110; 308 T7 4x108 / T9 5x108; C5 DC 4x108; K9 5x108; Ram 1500 front rotors
+  336/378mm + 352/375mm; WK2/WD 330/350mm; JL rear 328/342/350mm; Astra J
+  321mm; Insignia A 296/321mm. One entry deleted: `WHL-4X98-147-156` —
+  147/156 were never 4x98 (5x98 across the range). Rule 10 above now carries
+  the corrected patterns; where the Step 2 section's trap list below differs,
+  rule 10 wins.
+- **Still open (left uncertain):** WJ front rotor 302mm; WL front 350 vs
+  353mm; Trackhawk front 400mm; Ram HD 353mm + 3500 rear 365mm max-tow;
+  KJ front 288mm; ND Dakota front 336mm; ProMaster/Ducato 300mm; Viper
+  ZB/VX 355mm OE; Hellcat 390mm; LH 300mm; NS 305mm; Giulia 330mm;
+  Giulia QV 360mm; Ghibli/Levante 330mm; Trofeo 380mm; Giulia rear 292mm;
+  124 Spider 280mm; Maserati wheels 5x114.3; Giulia QV wheels 5x114.3
+  (verify by VIN); RCZ R 380mm; 3008/508 304mm; 407/C5 302mm; Corsa A/B
+  236mm; Vectra C 300 vs 302/280; Zafira C 278 vs 321; Vivaro 305mm;
+  5x118 (Vivaro/Combo D); Frontera 6x139.7; Insignia bore 67.1 vs 70.3mm;
+  Astra K 302mm; Insignia A 296mm; 106/Saxo 266mm; 405 266mm; 406 283mm;
+  Delta 305mm / Ypsilon 257mm; 500/Panda 257 vs 240mm base; Pacifica RU
+  wheels 5x114.3; JC Journey wheels 5x114.3. Freebuff: just re-deploy from
+  the repo — no new pages, no new script tags, no index/loader changes.
 
 ## Changes in this push — Stellantis Step 2: parts for all 257 vehicles (2026-12-03)
 
@@ -461,9 +466,9 @@ confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
 
 - **Two new parts files + two new pages.** `hyundai-parts-data.js` (`HYUNDAI_PARTS`, 400 entries: Engine 58, Transmission 20, Brake 37, Suspension 33, Body 46, Interior 26, Electrical 22, Cooling 19, Exhaust 19, Wheels 120; 12 verified bolt-on, 376 bolt-on-but-uncertain, 12 swaps) and `genesis-parts-data.js` (`GENESIS_PARTS`, 88 entries: Engine 14, Transmission 5, Brake 9, Suspension 9, Body 12, Interior 9, Electrical 7, Cooling 7, Exhaust 5, Wheels 11; 0 verified, 83 bolt-on-but-uncertain, 5 swaps). Pages `hyundai-parts.html` / `genesis-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 131 vehicle entries (Hyundai 64, Kia 56, Genesis 11) is in exactly one parts file. No loader files — Freebuff's rebuild removed per-family loaders. (Data files + pages landed in commit b7eae724; this push restores the FREEBUFF.md entry, which a concurrent GM push overwrote.)
 - **Only 12 verified, all wheels** (2+ independent public sources agreeing on pattern+bore+stud): Sorento BL 5x139.7/95.3mm/M12x1.5, and the early 4x114.3/67.1mm cars (Accent X2/X3, Elantra J1/J2/XD, Sonata Y2/Y3/EF, Tiburon RD/GK, Matrix). Everything else is a like-for-like starting entry marked uncertain — a safety-critical verification pass (brakes/suspension/wheels) is the natural next step.
-- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan is 6x139.7; Mohave/Borrego is 6x114.3/67.1 — corrected in the 2026-12-03 verification pass, it was wrongly filed as 6x139.7 (the only 6-lug Kia). Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1mm (2 sources) vs 70.6mm (one forum thread), Terracan bore 106.1 vs 106.2/106.5mm, Accent HC (2017–22) pattern 5x114.3 vs 4x100 (verify by VIN). Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Kia Pride, Clarus, K3 BL7, early Forte LD.
+- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan and Mohave are 6x139.7. Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1 vs 95.3mm, Terracan bore 106.1 vs 106.2/106.5mm. Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Accent BN7, Kia Pride, Clarus, K3 BL7, Mohave bore, early Forte LD.
 - **Brands strictly separate, cross-references only.** Hyundai ≠ Kia ≠ Genesis, never merged. Genesis is RWD — Hyundai/Kia engines (Lambda/Theta/Smartstream) are donors only, never direct fits (different sump/mounts). N models are variant-specific (360mm brakes, N suspension/exhaust do not fit base cars). Genesis Coupe BK stays under Hyundai.
-- **Brake rotor diameters now verified** for most models — see "Changes in this push — Hyundai Motor Group safety-critical verification pass 1" above. Trim varies; check by VIN where an entry is still marked uncertain. No glass entries (none verifiable by part number).
+- **No brake rotor diameters stated** except N 360mm, Genesis Coupe Brembo 340mm and Stinger GT Brembo 350mm front / 340mm rear — trim varies too much; check by VIN. No glass entries (none verifiable by part number).
 - **Freebuff to do:** add jump links to `hyundai-parts.html` and `genesis-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own); the vehicles file `hyundai-vehicles-data.js` is already wired in.
 
 ## Changes in this push — General Motors Step 2: parts for all 232 vehicles (2026-12-03)
