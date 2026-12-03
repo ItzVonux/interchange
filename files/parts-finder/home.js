@@ -12,7 +12,11 @@
     window.GM_VEHICLES || [],
     window.STELLANTIS_VEHICLES || [],
     window.FORD_VEHICLES || [],
-    window.BYD_SAIC_GEELY_VEHICLES || []
+    window.BYD_SAIC_GEELY_VEHICLES || [],
+    window.PONTIAC_VEHICLES || [],
+    window.SATURN_VEHICLES || [],
+    window.MERCURY_VEHICLES || [],
+    window.OLDSMOBILE_VEHICLES || []
   );
   VEHICLES.forEach(function (v, i) { v._i = i; });
 
@@ -388,6 +392,10 @@
     { name: "Maserati", group: "Stellantis" },
     { name: "Ford", group: "Ford Motor Co." },
     { name: "Lincoln", group: "Ford Motor Co." },
+    { name: "Mercury", group: "Ford Motor Co." },
+    { name: "Pontiac", group: "GM" },
+    { name: "Saturn", group: "GM" },
+    { name: "Oldsmobile", group: "GM" },
     { name: "BYD", group: "BYD" },
     { name: "MG", group: "SAIC" },
     { name: "Roewe", group: "SAIC" },
