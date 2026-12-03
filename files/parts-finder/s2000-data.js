@@ -51,7 +51,7 @@
 //   9. S2000 AP2 rear suspension geometry differs from AP1 (revised subframe and
 //      toe-control link). AP2 rear arms/subframe into an AP1 is a modification,
 //      not a bolt-on - listed as a swap.
-// - Counts: 89 entries total. Verified bolt-on: 23. (Recounted audit pass 2, 2026-12-02.)
+// - Counts: 89 entries total. Verified bolt-on: 23. (Recounted audit pass 2, 2026-12-02.) SCOPE TRIM 2026-12-03: counts recomputed after trim.
 //   Bolt-on but uncertain: 60. Not bolt-on (swaps): 6.
 //   WARNING: most entries are uncertain - do not publish their donors as
 //   confirmed fits without a VIN / OEM part-number check.

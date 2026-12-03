@@ -20,10 +20,13 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 34 files: 15 data files,
+  remove it. The full file list in this folder is 36 files: 15 data files,
   14 pages (`index.html` + 13 family pages), `list.js`, `home.js`,
-  `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`, and the two
-  verification reports listed below.
+  `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`,
+  `honda-master-list.md`, and `audit-full-2026-12-03.md`. (The two Toyota
+  verification reports are NOT in this folder — they live in the project
+  workspace, not the repo — so references to them below as in-folder files
+  are stale.)
 - **Jump links are done.** `index.html` links to all 13 family pages, and
   each family page links to every other family page and back to `index.html`.
   There is no outstanding jump-link work.
@@ -37,39 +40,42 @@ per-family loader files and no `app.js`.
 
 ## Data files — what they are
 
-Counts below were re-counted from the files in this folder on 2026-12-02.
+Counts below were re-counted from the files in this folder on 2026-12-03
+(scope trim applied — see "Changes in this push" below).
 "Verified bolt-on" = neither `uncertain` nor `boltOn: false`. A few entries
 are BOTH uncertain and a swap (1 in `parts-data.js`, 1 in
-`remaining-data.js`, 2 in `toyota-cars-data.js`, 26 in
+`remaining-data.js`, 1 in `toyota-cars-data.js`, 25 in
 `toyota-suvs-data.js`), so verified + uncertain + swaps can exceed the
 total by that overlap — that is correct, do not "fix" the arithmetic.
 
 | File | Array (`window.*`) | Entries | Verified bolt-on | Uncertain | Swaps (not bolt-on) |
 |---|---|---|---|---|---|
-| data.js | HONDA_VEHICLES | 183 vehicles | — | 56 vehicles | — |
+| data.js | HONDA_VEHICLES | 115 vehicles | — | 33 vehicles | — |
 | parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 76 | 49 | 22 | 6 |
 | brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 57 | 37 | 15 | 5 |
-| remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 580 | 181 | 355 | 45 |
-| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,260 | 412 | 813 | 35 |
+| remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 572 | 181 | 347 | 45 |
+| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,156 | 384 | 737 | 35 |
 | pilot-data.js | HONDA_PILOT_MDX_ODYSSEY_PARTS | 661 | 216 | 417 | 28 |
 | crv-data.js | HONDA_CRV_HRV_ELEMENT_PARTS | 421 | 102 | 302 | 17 |
-| fit-data.js | HONDA_FIT_JAZZ_PARTS | 231 | 19 | 202 | 10 |
+| fit-data.js | HONDA_FIT_JAZZ_PARTS | 212 | 16 | 186 | 10 |
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 23 | 60 | 6 |
-| kei-data.js | HONDA_KEI_PARTS | 169 | 14 | 149 | 6 |
-| toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 83 vehicles | — |
-| toyota-cars-data.js | TOYOTA_CARS_PARTS | 493 | 106 | 367 | 22 |
-| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,184 | 91 | 3,093 | 26 |
-| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 468 | 78 | 374 | 16 |
-| lexus-data.js | LEXUS_PARTS | 537 | 151 | 368 | 18 |
+| kei-data.js | HONDA_KEI_PARTS | 90 | 7 | 78 | 5 |
+| toyota-vehicles-data.js | TOYOTA_VEHICLES | 212 vehicles | — | 56 vehicles | — |
+| toyota-cars-data.js | TOYOTA_CARS_PARTS | 423 | 90 | 317 | 17 |
+| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 2,831 | 87 | 2,744 | 25 |
+| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 372 | 63 | 294 | 15 |
+| lexus-data.js | LEXUS_PARTS | 537 | 141 | 378 | 18 |
 
-Honda total: 9 parts files, 3,544 entries (1,053 verified bolt-on, 2,335 uncertain,
-158 swaps) + 183 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
-Hybrids with a petrol engine are in.
+Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
+157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
+Hybrids with a petrol engine are in. (Scope trim 2026-12-03: was 3,544 entries /
+1,053 verified / 183 vehicles.)
 
-Toyota total: 4 parts files, 4,682 entries (426 verified bolt-on, 4,202 uncertain,
-82 swaps) + 316 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
-Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 316
-vehicle entries is covered by exactly one parts file.
+Toyota total: 4 parts files, 4,163 entries (381 verified bolt-on, 3,733 uncertain,
+75 swaps) + 212 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
+Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 212
+vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
+4,682 entries / 426 verified / 316 vehicles.)
 
 ## Pages — which file loads which
 
@@ -121,6 +127,47 @@ vehicle entries is covered by exactly one parts file.
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
+
+## Changes in this push — scope trim (2026-12-03)
+
+- **Main vehicle lists cut to cars people actually drive.** Ray approved the
+  double-checked cut list (`vehicle-scope-cut-list.md` in the project
+  workspace). Vehicles: 499 → 327 (Honda 183 → 115, Toyota 316 → 212).
+  Parts: 8,226 → 7,497 (Honda 3,544 → 3,334, Toyota 4,682 → 4,163).
+  CUT vehicles (Honda 28, Toyota 15) are gone from the vehicle files and
+  their parts entries are deleted. DONOR ONLY vehicles (Honda 40, Toyota 89)
+  are gone from the vehicle files but their names stay inside the parts
+  entries of the popular cars they donate to. BORDERLINE vehicles (Honda 31,
+  Toyota 34) stay in the main lists untouched.
+- **Verified count correction — read this, the old estimate was wrong.**
+  Verified bolt-on is 1,396, not ~1,479: 73 verified entries were donor-solo
+  (their only vehicles were cut/donor-only cars — e.g. Torneo/Avancier/
+  Inspire body panels, Alphard engines, Fortuner brake rotors, Altezza
+  struts) and were deleted under Ray's rule, and 10 verified Lexus entries
+  were flipped to uncertain when Celsior/Soarer donors were wired in (below).
+  Swaps 240 → 232. The table above is the re-counted truth.
+- **Celsior / Soarer donor links wired in.** Toyota Celsior UCF20 = Lexus
+  LS400 2nd gen and UCF30 = LS430 3rd gen; Toyota Soarer Z40 = Lexus SC430
+  2nd gen (identities verified from Wikipedia, JDM Buy Sell, Ate Up With
+  Motor). 15 entries in `lexus-data.js` now list the Celsior/Soarer as
+  donors; the 10 that were verified were flipped to uncertain because the
+  donor fit itself was not verified by OEM part number (strut entries also
+  note Celsior C-spec grades had air suspension, so strut fit varies by
+  grade). The `SWP-WHL-5X120` warning entry was NOT given a Celsior donor —
+  it is a NOT-BOLT-ON warning, not a fit.
+- **Type R wheel entries untouched**, per Ray's standing decision: do NOT
+  change WHEEL-FK8TR-20, WHEEL-FL5TR-19, or WHEEL-DE5TS-19 in
+  `remaining-data.js`.
+- **Known quirks from this trim:** `SWAP-ISUZU-PASS` in `pilot-data.js` now
+  has an empty `fitsVehicles` (its 1st/2nd-gen Passport recipients were cut;
+  the kept 3rd/4th-gen Passports remain as donors) — it may not display
+  under Conversions until its recipients are re-pointed. `honda-master-list.md`
+  and `toyota-master-list.md` in this folder still list the cut vehicles and
+  are stale until updated. `platformSharedWith` in the vehicle files still
+  names some cut/donor vehicles (descriptive field, not a fitment claim).
+- **After this push, just re-deploy from this repo.** No `index.html`,
+  `home.js`, `list.js`, page, or loader changes are needed for this push.
+  Do not re-add deleted loader files.
 
 ## Changes in this push — full audit, two passes (2026-12-03)
 
@@ -251,7 +298,8 @@ vehicle entries is covered by exactly one parts file.
   5x120 only; 2004 Acura TSX K24A2 → TSX + Euro Accord CL9, never the US Accord.
   The live-site search test has not been reported yet — run it and confirm.
 - The full audit report (`audit-full-2026-12-03.md`) lists what is still
-  uncertain or unfixable per file: 6,537 uncertain entries remain, 47 Honda
+  uncertain or unfixable per file: 5,897 uncertain entries remain after the
+  2026-12-03 scope trim (was 6,537 before the trim), 47 Honda
   vehicles still have zero parts coverage (Stepwgn, Stream, Insight, CR-Z,
   Brio/Amaze, WR-V/BR-V, RDX 3rd gen, ZDX 1st gen and others — needs a new
   parts slice or an explicit out-of-scope decision), and 303 Toyota

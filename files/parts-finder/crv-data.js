@@ -47,7 +47,7 @@
 // - Hybrids (LFA1, LFB51, LEB/LEC e:HEV) are separate powertrain groups.
 //   Hybrid engines, transmissions, batteries and brake hardware are NOT
 //   donors for petrol cars and vice versa.
-// - Counts: 421 entries total. Verified bolt-on: 103. (Recounted audit pass 2, 2026-12-02.)
+// - Counts: 421 entries total. Verified bolt-on: 102. (Recounted audit pass 2, 2026-12-02.) SCOPE TRIM 2026-12-03: counts recomputed after trim.
 //   Bolt-on but uncertain: 301. Not bolt-on (swaps): 17.
 //   WARNING: most entries are uncertain - do not publish their donors as
 //   confirmed fits without a VIN / OEM part-number check.
