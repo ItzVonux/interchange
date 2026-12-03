@@ -8,7 +8,7 @@ and the rules for showing it. Read this before wiring anything in.
 There is ONE shared list renderer and ONE home-page script. There are no
 per-family loader files and no `app.js`.
 
-- **Family pages** (21 of them): each page sets `data-list="<GLOBAL_NAME>"` on
+- **Family pages** (23 of them): each page sets `data-list="<GLOBAL_NAME>"` on
   `<body>`, loads its own `-data.js` file FIRST (it declares its array on
   `window`), then loads the shared `list.js` SECOND. `list.js` reads the
   `window` array named by `data-list` and renders the searchable,
@@ -32,8 +32,8 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 75 files: 33 data files,
-  22 pages (`index.html` + 21 family pages), `list.js`, `home.js`,
+  remove it. The full file list in this folder is 77 files: 35 data files,
+  24 pages (`index.html` + 23 family pages), `list.js`, `home.js`,
   `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
   `redesign-prototype.html`, 12 master lists (`honda-master-list.md`,
   `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
@@ -98,6 +98,9 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
 | skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
 | porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
+| hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
+| hyundai-parts-data.js | HYUNDAI_PARTS | 400 | 12 | 376 | 12 |
+| genesis-parts-data.js | GENESIS_PARTS | 88 | 0 | 83 | 5 |
 | byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 951 | 13 | 932 | 6 |
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
@@ -123,6 +126,17 @@ with a petrol engine are included. Bentley / Lamborghini / Bugatti are NOT in th
 list (excluded at Step 1 — donor notes only). Cupra is its own make (standalone
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
 entries vs ~215–230 worldwide-complete.)
+
+Hyundai Motor Group total: 2 parts files, 488 entries (12 verified bolt-on,
+476 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
+50 nameplates; 9 vehicles uncertain). Every one of the 131 vehicle entries is
+covered by exactly one parts file. Scope: 1990–2026, TRIMMED, Hyundai + Kia +
+Genesis, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
+included. Genesis is its own make (BH/DH + Equus filed as G80/G90
+predecessors); the Hyundai Genesis Coupe (BK) stays under Hyundai — it was
+never sold as a Genesis-brand car. Hyundai/Kia twins (Elantra/Forte,
+Sonata/K5, Tucson/Sportage, Santa Fe/Sorento, Palisade/Telluride) are filed
+once with a cross-reference, never merged.
 
 BYD / SAIC / Geely total: 1 parts file, 951 entries (13 verified bolt-on,
 932 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
@@ -164,6 +178,8 @@ included. Brands strictly separate, cross-references only.
 | audi-parts.html | audi-parts-data.js | list.js (`data-list="AUDI_PARTS"`) |
 | skoda-seat-cupra-parts.html | skoda-seat-cupra-parts-data.js | list.js (`data-list="SKODA_SEAT_CUPRA_PARTS"`) |
 | porsche-parts.html | porsche-parts-data.js | list.js (`data-list="PORSCHE_PARTS"`) |
+| hyundai-parts.html | hyundai-parts-data.js | list.js (`data-list="HYUNDAI_PARTS"`) |
+| genesis-parts.html | genesis-parts-data.js | list.js (`data-list="GENESIS_PARTS"`) |
 | byd-saic-geely-parts.html | byd-saic-geely-parts-data.js | list.js (`data-list="BYD_SAIC_GEELY_PARTS"`) |
 | chevrolet-parts.html | chevrolet-parts-data.js | list.js (`data-list="CHEVROLET_PARTS"`) |
 | buick-gmc-cadillac-parts.html | buick-gmc-cadillac-parts-data.js | list.js (`data-list="BUICK_GMC_CADILLAC_PARTS"`) |
@@ -195,7 +211,8 @@ included. Brands strictly separate, cross-references only.
    11th-gen Accord front rotor 293mm vs 312mm; Avanza / Sienta wheel patterns;
    Hilux 2WD hub bore 59 vs 60.1mm; Coaster hub bore 106.1 vs 110.1mm;
    BYD F3 wheel bore 54.1 vs 56.1mm; MG ZS 1st-gen petrol wheel pattern
-   5x105 vs 5x112; Roewe RX5 wheel bore 66.6mm (1st gen) vs 57.1mm (3rd gen).
+   5x105 vs 5x112; Roewe RX5 wheel bore 66.6mm (1st gen) vs 57.1mm (3rd gen);
+   Sportage JA hub bore 95.1 vs 95.3mm; Terracan hub bore 106.1 vs 106.2/106.5mm.
    GM: Impala 9th gen / CTS 3rd gen / XTS / LaCrosse 2nd gen wheel pattern
    5x120 vs 5x115; Regal 5th gen 5x120 vs 5x115; Lambda bore 74.5 vs
    78.1mm (Enclave/Outlook); Colorado 1st-gen bore 100.3 vs 100.5mm;
@@ -206,6 +223,15 @@ included. Brands strictly separate, cross-references only.
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
+
+## Changes in this push — Hyundai Motor Group Step 2: parts for ALL Hyundai, Kia and Genesis models (2026-12-03)
+
+- **Two new parts files + two new pages.** `hyundai-parts-data.js` (`HYUNDAI_PARTS`, 400 entries: Engine 58, Transmission 20, Brake 37, Suspension 33, Body 46, Interior 26, Electrical 22, Cooling 19, Exhaust 19, Wheels 120; 12 verified bolt-on, 376 bolt-on-but-uncertain, 12 swaps) and `genesis-parts-data.js` (`GENESIS_PARTS`, 88 entries: Engine 14, Transmission 5, Brake 9, Suspension 9, Body 12, Interior 9, Electrical 7, Cooling 7, Exhaust 5, Wheels 11; 0 verified, 83 bolt-on-but-uncertain, 5 swaps). Pages `hyundai-parts.html` / `genesis-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 131 vehicle entries (Hyundai 64, Kia 56, Genesis 11) is in exactly one parts file. No loader files — Freebuff's rebuild removed per-family loaders. (Data files + pages landed in commit b7eae724; this push restores the FREEBUFF.md entry, which a concurrent GM push overwrote.)
+- **Only 12 verified, all wheels** (2+ independent public sources agreeing on pattern+bore+stud): Sorento BL 5x139.7/95.3mm/M12x1.5, and the early 4x114.3/67.1mm cars (Accent X2/X3, Elantra J1/J2/XD, Sonata Y2/Y3/EF, Tiburon RD/GK, Matrix). Everything else is a like-for-like starting entry marked uncertain — a safety-critical verification pass (brakes/suspension/wheels) is the natural next step.
+- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan and Mohave are 6x139.7. Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1 vs 95.3mm, Terracan bore 106.1 vs 106.2/106.5mm. Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Accent BN7, Kia Pride, Clarus, K3 BL7, Mohave bore, early Forte LD.
+- **Brands strictly separate, cross-references only.** Hyundai ≠ Kia ≠ Genesis, never merged. Genesis is RWD — Hyundai/Kia engines (Lambda/Theta/Smartstream) are donors only, never direct fits (different sump/mounts). N models are variant-specific (360mm brakes, N suspension/exhaust do not fit base cars). Genesis Coupe BK stays under Hyundai.
+- **No brake rotor diameters stated** except N 360mm, Genesis Coupe Brembo 340mm and Stinger GT Brembo 350mm front / 340mm rear — trim varies too much; check by VIN. No glass entries (none verifiable by part number).
+- **Freebuff to do:** add jump links to `hyundai-parts.html` and `genesis-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own); the vehicles file `hyundai-vehicles-data.js` is already wired in.
 
 ## Changes in this push — General Motors Step 2: parts for all 232 vehicles (2026-12-03)
 
