@@ -23,7 +23,8 @@ per-family loader files and no `app.js`.
   (Ford/Lincoln), `byd-saic-geely-vehicles-data.js` (BYD/MG/Roewe/
   Geely/Lynk & Co), `pontiac-vehicles-data.js` (Pontiac),
   `saturn-vehicles-data.js` (Saturn), `mercury-vehicles-data.js`
-  (Mercury) and `oldsmobile-vehicles-data.js` (Oldsmobile), then
+  (Mercury), `oldsmobile-vehicles-data.js` (Oldsmobile) and
+  `vauxhall-vehicles-data.js` (Vauxhall), then
   `home.js`, which renders make → model →
   generation and links each model to its family parts page. It also uses
   `simple.css`. (Freebuff: add the 5 new `-vehicles-data.js` script tags
@@ -32,15 +33,15 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 77 files: 35 data files,
+  remove it. The full file list in this folder is 79 files: 36 data files,
   24 pages (`index.html` + 23 family pages), `list.js`, `home.js`,
   `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
-  `redesign-prototype.html`, 12 master lists (`honda-master-list.md`,
+  `redesign-prototype.html`, 13 master lists (`honda-master-list.md`,
   `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
   `gm-master-list.md`, `stellantis-master-list.md`, `ford-master-list.md`,
   `byd-saic-geely-master-list.md`, `pontiac-master-list.md`,
   `saturn-master-list.md`, `mercury-master-list.md`,
-  `oldsmobile-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
+  `oldsmobile-master-list.md`, `vauxhall-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
   workspace, not the repo — so references to them below as in-folder files
   are stale.)
@@ -57,13 +58,15 @@ per-family loader files and no `app.js`.
    `gm-vehicles-data.js`, `stellantis-vehicles-data.js`,
    `ford-vehicles-data.js` and `byd-saic-geely-vehicles-data.js`, plus
    `pontiac-vehicles-data.js`, `saturn-vehicles-data.js`,
-   `mercury-vehicles-data.js` and `oldsmobile-vehicles-data.js`, then
+   `mercury-vehicles-data.js`, `oldsmobile-vehicles-data.js` and
+   `vauxhall-vehicles-data.js`, then
    `home.js` — that page is the vehicle search only. (Freebuff: add the 5
    new `-vehicles-data.js` script tags, and the 4 extra-make ones the same
    way; each declares its array on
    `window` — `HYUNDAI_VEHICLES`, `GM_VEHICLES`, `STELLANTIS_VEHICLES`,
    `FORD_VEHICLES`, `BYD_SAIC_GEELY_VEHICLES`, `PONTIAC_VEHICLES`,
-   `SATURN_VEHICLES`, `MERCURY_VEHICLES`, `OLDSMOBILE_VEHICLES` — same pattern as the
+   `SATURN_VEHICLES`, `MERCURY_VEHICLES`, `OLDSMOBILE_VEHICLES`,
+   `VAUXHALL_VEHICLES` — same pattern as the
    Toyota and VW files.)
 
 ## Data files — what they are
@@ -78,7 +81,7 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 
 | File | Array (`window.*`) | Entries | Verified bolt-on | Uncertain | Swaps (not bolt-on) |
 |---|---|---|---|---|---|
-| data.js | HONDA_VEHICLES | 115 vehicles | — | 33 vehicles | — |
+| data.js | HONDA_VEHICLES | 98 vehicles | — | 27 vehicles | — |
 | parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 76 | 49 | 22 | 6 |
 | brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 57 | 37 | 15 | 5 |
 | remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 572 | 181 | 347 | 45 |
@@ -105,12 +108,9 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
 | pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 618 | 18 | 596 | 4 |
-| ford-parts-data.js | FORD_PARTS | 1,638 | 28 | 1,610 | 8 |
-| lincoln-parts-data.js | LINCOLN_PARTS | 351 | 2 | 349 | 5 |
-| mercury-parts-data.js | MERCURY_PARTS | 309 | 2 | 307 | 5 |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
-157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
+157 swaps) + 98 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
 Hybrids with a petrol engine are in. (Scope trim 2026-12-03: was 3,544 entries /
 1,053 verified / 183 vehicles.)
 
@@ -159,14 +159,6 @@ Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
 Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Brands strictly separate, cross-references only.
 
-Ford total: 3 parts files, 2,298 entries (32 verified bolt-on,
-2,266 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
-Every one of the 146 vehicle entries is covered by exactly one parts file.
-Scope: 1990–2026, Ford + Lincoln + Mercury, no pure EVs. Hybrids / plug-in
-hybrids with a petrol engine are included. Mercury ended in 2011 — every
-Mercury entry is 1990–2011. (Verified + uncertain + swaps exceeds the total
-by 18 because every swap is also marked uncertain — same convention as the
-
 ## Pages — which file loads which
 
 | Page | Data file | Renderer |
@@ -195,9 +187,6 @@ by 18 because every swap is also marked uncertain — same convention as the
 | chevrolet-parts.html | chevrolet-parts-data.js | list.js (`data-list="CHEVROLET_PARTS"`) |
 | buick-gmc-cadillac-parts.html | buick-gmc-cadillac-parts-data.js | list.js (`data-list="BUICK_GMC_CADILLAC_PARTS"`) |
 | pontiac-saturn-oldsmobile-parts.html | pontiac-saturn-oldsmobile-parts-data.js | list.js (`data-list="PONTIAC_SATURN_OLDSMOBILE_PARTS"`) |
-| ford-parts.html | ford-parts-data.js | list.js (`data-list="FORD_PARTS"`) |
-| lincoln-parts.html | lincoln-parts-data.js | list.js (`data-list="LINCOLN_PARTS"`) |
-| mercury-parts.html | mercury-parts-data.js | list.js (`data-list="MERCURY_PARTS"`) |
 
 ## Rules — do not break these
 
@@ -237,16 +226,14 @@ by 18 because every swap is also marked uncertain — same convention as the
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
-9. **Ford bolt patterns are generation-specific — never assume one Ford pattern.**
-   Panther (Crown Victoria / Grand Marquis / Town Car) is 5x114.3 / 70.5mm /
-   1/2"-20; F-150 is 5x135 (1997–2003) then 6x135 (2004 on, M14x2.0 to 2014,
-   M14x1.5 from 2015); Mustang is 4x108 (Fox-body) then 5x114.3 / 70.5mm
-   (SN95 on, 1/2"-20 to 2014, M14x1.5 from 2015); Focus is 4x108 (Mk1/Mk2)
-   then 5x108 (Mk3 on); Explorer is 5x114.3 / 70.5mm (1991–2010), 63.4mm
-   bore (2011–2019), 70.5mm again (2020 on); Super Duty is 8x170; Ranger is
-   5x114.3 (US, to 2011) then 6x139.7 (T6/P703); Transit is 5x160 (6x180 on
-   dual-rear-wheel V363). No brake rotor diameters are stated in the Ford
-   files — they vary by trim and must be checked by VIN.
+
+## Changes in this push — 17 Hondas removed + leftover extras as own makes (2026-12-03)
+
+- **Honda main list: 115 → 98 entries.** Stepwgn (6), Amaze (3), Brio (2), Insight (2), BR-V (2), CR-Z (1) and Elevate (1) — 17 entries with no parts at all — removed from `data.js` (the live Honda/Acura vehicles file) and `honda-master-list.md`, per Ray's rule: no parts means not needed unless it works as a donor. Honda now 98 entries, 34 nameplates, 27 uncertain.
+- **5 engine entries wired as donors, all `uncertain: true`** (same engine code / long block only — verify by VIN/part number, NOT a verified complete-engine bolt-on): Amaze 1st gen + Brio 1st gen → City L13Z1; BR-V 1st gen → City L15Z1; BR-V 2nd gen → Fit/City L15ZF; Amaze 1st gen + BR-V 1st gen → City/Fit N15A1 diesel; Stepwgn 4th gen → CR-V R20A. Insight/CR-Z/Elevate and Stepwgn K20A/K24A were NOT wired (no matching entry, or a different hybrid/engine variant). Parts-file entry counts unchanged (`crv-data.js` 421, `fit-data.js` 212).
+- **Leftover extras added as their OWN separate makes, never combined:** Oldsmobile 12 → 16 (Eighty Eight 9th-gen tail + 10th gen, Ninety-Eight 12th gen, Cutlass 8th gen 1997–99), Pontiac 22 → 23 (G5 1st gen, Cobalt twin), Vauxhall NEW as its own brand — 38 entries cloned 1:1 from Opel (Corsa A filed as Nova, Vectra A as Cavalier; Opel twin named in every entry; pure-EV versions excluded). `vauxhall-vehicles-data.js` + `vauxhall-master-list.md` are new files. Opel entries untouched.
+- **All-makes total now: 1,269 − 17 + 4 + 1 + 38 = 1,295 vehicles.** Type R wheel entries untouched per Ray's standing decision.
+- **Freebuff to do:** add the `vauxhall-vehicles-data.js` script tag to `index.html` and re-deploy from the repo. No new parts pages in this push.
 
 ## Changes in this push — Hyundai Motor Group Step 2: parts for ALL Hyundai, Kia and Genesis models (2026-12-03)
 
@@ -273,59 +260,12 @@ by 18 because every swap is also marked uncertain — same convention as the
 - **Brands strictly separate, cross-references only.** BYD ≠ MG ≠ Roewe ≠ Geely ≠ Lynk & Co, never merged. Same-engine-code entries spanning MG and Roewe (e.g. 15E4E, 20L4E) are one SAIC engine family with a cross-reference, not a merged entry. MG RX5 is the Roewe RX5 rebadge — filed under both makes as separate entries, never merged. Volvo (XC40/XC90) appears only as a platform note on CMA/SPA entries, never as a fitment.
 - **Freebuff to do:** add a jump link to `byd-saic-geely-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts file itself (the page loads it); the vehicles file `byd-saic-geely-vehicles-data.js` is already wired in.
 
-## Changes in this push — Ford Step 2 (2026-12-03)
-
-- **Ford parts added (Step 2, all 146 vehicles).** 3 new data files, 2,298
-  entries total: `ford-parts-data.js` (1,638: 28 verified, 1,610 uncertain,
-  8 swaps), `lincoln-parts-data.js` (351: 2 verified, 349 uncertain, 5 swaps),
-  `mercury-parts-data.js` (309: 2 verified, 307 uncertain, 5 swaps).
-  Coverage verified at merge: every one of the 146 vehicle entries appears in
-  exactly one parts file's `fitsVehicles`, and every `fitsVehicles` and
-  `donorVehicles` string matches a real vehicle entry (or a named joint-venture
-  twin: Nissan Quest, Mazda MX-6, Fiat 500/Panda, VW Sharan/Caddy, Amarok).
-  0 duplicate partCodes per file, 0 swaps with `boltOn: true`.
-- **Pages use the shared renderer.** The 3 new pages (`ford-parts.html`,
-  `lincoln-parts.html`, `mercury-parts.html`) follow the current pattern:
-  `data-list` on `<body>`, own `-data.js` first, shared `list.js` second.
-  There are NO per-family loader files — do not add any.
-  Freebuff: add jump links to the 3 new pages in `index.html` and in each family
-  page's jumps section (the new pages already link to all 20 family pages),
-  then re-deploy.
-- **How the files were built:** per model family, one entry per distinct engine
-  string and per distinct transmission string (grouped across the generations
-  that share it); per generation, like-for-like starting entries for brakes,
-  suspension, wheels, body, interior, electrical, cooling and exhaust. Donors
-  come only from the platform-twin map (Panther, CD3/CD4, C1/C2, D3/D4, T6 and
-  the rest), limited to generations whose years overlap; body/interior entries
-  are like-for-like only. No rotor diameters are stated anywhere — they vary by
-  trim and must be checked by VIN (same call as the Toyota SUVs Step 2 file).
-- **Verified is deliberately low (32 of 2,298)** — same conservative policy as
-  Honda/Toyota/VW: verified only where 2+ independent sources agree. The 32
-  verified entries are all wheels: Panther 5x114.3/70.5 (Crown Victoria,
-  Grand Marquis, Town Car), F-150 5x135/6x135/87.1, Mustang 5x114.3/70.5,
-  Focus 4x108/5x108/63.4, Fiesta 4x108/63.4, Explorer 5x114.3/70.5 and
-  5x114.3/63.4 (1991–2019), US Ranger 5x114.3/70.5. A safety-critical
-  verification pass (brakes/suspension/wheels) is the natural next step.
-- **Safety-critical traps in these files (do not "fix" them away):** Panther
-  studs are 1/2"-20, not M12x1.5, and 2003+ Panther cars need higher-offset
-  wheels to clear the revised front brakes; F-150 stud thread changed
-  M14x2.0 → M14x1.5 in 2015 (pattern and bore unchanged); Explorer bore went
-  70.5mm → 63.4mm in 2011 and back to 70.5mm in 2020; Focus changed 4x108 →
-  5x108 in 2012; Fusion changed 5x114.3 → 5x108 in 2013; MKZ changed 5x114.3 →
-  5x108 in 2013; Galaxy Mk1 is a VW Sharan twin — 5x112 with wheel BOLTS, not
-  studs; Transit Connect is 5x108, full Transit is 5x160 (6x180 on dual-rear-wheel
-  V363); E-Series splits 5x139.7 (E-150) / 8x165.1 (E-250/E-350); Escape/Kuga
-  2nd gen splits 5x114.3 (Escape) / 5x108 (Kuga); Probe bore is 59.6mm (1st gen,
-  single source — verify by VIN). SVT/GT500/Raptor/SHO trims are
-  variant-specific — bigger brakes, different wheels/studs.
-
-
 ## Changes in this push — Extra makes Step 1: Pontiac, Saturn, Mercury, Oldsmobile (2026-12-03)
 
 - **Ray approved the four extra makes — 67 new entries, 40 nameplates, 8 uncertain, 0 duplicates, 0 pure EVs.** `pontiac-vehicles-data.js` (22 entries, 13 nameplates: Sunfire, Grand Am, Grand Prix, Bonneville, Firebird, G6, G8, GTO, Vibe, Torrent, Aztek, Montana, Solstice; 1 uncertain), `saturn-vehicles-data.js` (12 entries, 9 nameplates: S-Series, L-Series, Ion, Aura, Vue, Outlook, Relay, Sky, Astra; 2 uncertain), `mercury-vehicles-data.js` (21 entries, 10 nameplates: Grand Marquis, Sable, Mountaineer, Mariner, Milan, Mystique, Cougar, Monterey, Tracer, Villager; 5 uncertain), `oldsmobile-vehicles-data.js` (12 entries, 8 nameplates: Cutlass Supreme, Cutlass Ciera, Achieva, Alero, Aurora, Intrigue, Bravada, Silhouette; 0 uncertain). Plus the 4 matching master lists. All-makes totals now: 1,202 + 67 = **1,269 vehicles**. No parts yet for these 4 makes — Step 2 (parts) comes later, make by make.
 - **Saturn Ion 2 is in the list and correct.** Ray owns a 2005 Saturn Ion 2: Ion 1st gen 2003–2007, Delta (GMX357), Ion 2 trim is the 2.2 Ecotec L61, 140 hp. Correction recorded in the file: the 2005 Ion 2 automatic is the GM 4T45-E 4-speed, NOT the Aisin — the Aisin 5-speed auto (sedan) and VTi CVT (Quad Coupe) were 2003–2004 only and both were dropped for 2005. Manual is the Getrag F23 5-speed.
 - **Brands kept strictly separate.** Pontiac/Saturn/Oldsmobile are GM-platform cars but filed as their own makes, never merged into Chevrolet/Buick/GMC; Mercury is its own make, never merged into Ford/Lincoln. GM/Ford twins are named in each entry's notes only (e.g. Grand Marquis → Crown Victoria, G8 → Chevrolet SS, Ion → Cobalt/HHR, Bravada → TrailBlazer/Envoy).
-- **Left out on purpose, Ray's call if wanted:** Oldsmobile Eighty Eight, Ninety-Eight and the 1997–1999 Cutlass (N-body Malibu rebadge) — 4 more entries / 3 more nameplates; Pontiac G5 (Cobalt twin, 1 entry); Saturn EV1 (pure EV, out of scope). Vauxhall as its own picker brand is still open (~38 Opel clones).
+- **Left out on purpose:** Saturn EV1 (pure EV, out of scope). UPDATE 2026-12-03: the items formerly left out here are now IN — Oldsmobile Eighty Eight, Ninety-Eight and the 1997–1999 Cutlass (4 entries), Pontiac G5 (1 entry), and Vauxhall as its own picker brand (38 entries). See the newest "Changes in this push" section at the top.
 - **Freebuff: add the 4 new `-vehicles-data.js` script tags to `index.html` and re-deploy.** No parts pages exist yet for these 4 makes, so there are no jump links to add until Step 2.
 
 ## Changes in this push — All-makes vehicle lists, Step 1 complete (2026-12-03)

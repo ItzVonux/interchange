@@ -180,7 +180,7 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 
 **Platform shared with:** Gen 1 — developed from Acura MDX Gen 1 mule; only ~7% parts shared with other Hondas per Honda — treat as largely unique. Gen 2 ↔ Pilot Gen 3 (YF5/6), GLTP2 — **73% of components common with Pilot Gen 3** per Honda. A 3rd-gen Ridgeline was confirmed by Honda in July 2026 for release within ~2 years — outside 1990–2026 scope / not yet in production; do not list.
 
-## 1.6 Honda Odyssey, Stepwgn, Freed, Stream, Shuttle, City
+## 1.6 Honda Odyssey, Freed, Stream, Shuttle, City
 
 **Odyssey — JP/international and NA diverged after Gen 1. They are different platforms — do not interchange by name alone.**
 
@@ -209,20 +209,6 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 | 5th | 2018–2026 (MY 2018–present; 2027 still RL6) | RL6 | 5-dr minivan; US/CA | LX, EX, EX-L, Touring, Elite | J35Y7 3.5 DI (280 hp) — CORRECTED 2026-12-02: was listed as J35Y6; J35Y6 is the Pilot/Ridgeline/Passport code (NHTSA VIN decodes, RedVIN) | 9AT (early), 10AT |
 
 **Platform shared with:** RL1 ↔ Accord, Acura TL; RL3–RL6 ↔ Accord, Acura TL, Pilot, Ridgeline (J35Y family).
-
-### Honda Stepwgn / Step WGN
-**Make: Honda** | Japan-only (mainly) mid-size MPV.
-
-| Gen | Years | Chassis | Body | Main trims | Engines | Transmissions |
-|---|---|---|---|---|---|---|
-| 1st | 1996–2001 | RF1, RF2 | 4-dr minivan (asym. sliding doors) | — | B20B 2.0 (125 PS, 135 PS after update) [uncertain 135 PS] | 4AT |
-| 2nd | 2001–2005 | RF3–RF8 | 4-dr minivan | i-Series, S, Spada (from 2003) | K20A 2.0 (160 PS), K24A 2.4 (162 PS, from 2003) | 4AT (2.0), 5AT (2.4) |
-| 3rd | 2005–2009 | RG1–RG4 [code range uncertain] | 5-dr minivan, sliding doors both sides | —, Spada | K20A 2.0 (155 PS), K24A 2.4 (162 PS) | 4AT (2.0), CVT (2.4 FWD), 5AT (2.4 4WD) |
-| 4th | 2009–2015 | RK1–RK7 | 5-dr minivan | —, Spada | R20A 2.0 (150 PS) | CVT [uncertain — 5AT also cited for some RK] |
-| 5th | 2015–2022 | RP1–RP5 | 5-dr minivan, Waku Waku Gate split tailgate | Air, Spada, Spada Hybrid | L15BF/B 1.5 Turbo (150 PS, RP1–RP4), LFA1/LFB1 2.0 + 2 motors i-MMD Hybrid (215 PS system, RP5, from 2017) | CVT, e-CVT (Hybrid) |
-| 6th | 2022–present | RP6, RP7, RP8 | 5-dr minivan | Air, Spada, Spada Premium Line | L15C 1.5 Turbo (150 PS, RP6/RP7), LFA-H4 2.0 e:HEV Hybrid (RP8) | CVT, e-CVT (Hybrid) |
-
-**Platform shared with:** 1st gen ↔ Civic platform; 2nd ↔ Civic / 1st-gen Stepwgn; 4th ↔ Civic (R-series); 5th ↔ Honda Jade RS (L15B turbo).
 
 ### Honda Freed (incl. Freed Spike / Freed+)
 **Make: Honda** | Mini MPV, JP + SE Asia. Successor to Mobilio Gen 1.
@@ -286,14 +272,11 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 
 **Note:** Saber = Verno-channel twin of Inspire, 1995–2003, mechanically identical (UA1–UA5). Keep Saber as an alias row, not a separate generation list.
 
-## 1.8 Honda Insight, CR-Z, Clarity (hybrids — included)
+## 1.8 Honda Insight (1st gen), Clarity (hybrids — included)
 
 | Model | Years | Chassis | Body / Regions | Engines / Powertrain | Transmissions | Platform shared with |
 |---|---|---|---|---|---|---|
 | Insight 1st | 1999–2006 (MY 2000–2006 NA) | ZE1 | 3-dr 2-seat liftback coupe; JP, US, EU | ECA1 1.0 I3 (67 hp) + IMA motor (10 kW), 73 hp combined | 5MT, CVT (2001–06) | Unique aluminium body; IMA Gen 1 |
-| Insight 2nd | 2009–2014 (MY 2010–2014 NA) | ZE2, ZE3 | 5-dr 5-seat liftback; worldwide | LDA-MF3 1.3 I4 + IMA (98 hp combined); LEA 1.5 (JP Exclusive, ZE3) [uncertain] | CVT | Fit/Jazz 2nd gen — Global Small platform |
-| Insight 3rd | 2018–2022 (MY 2019–2022 NA) | ZE4 | 4-dr sedan; US, CA, JP | 1.5 Atkinson I4 (LEB family [uncertain code]) + 2-motor i-MMD (151–153 hp combined) | e-CVT | Civic 10th gen sedan — Global Compact platform |
-| CR-Z | 2010–2016 prod.; MY 2011–2016 | ZF1, ZF2 | 3-dr liftback coupe, 2+2 (2-seat NA); JP, US, EU | LEA 1.5 SOHC i-VTEC + IMA (111–112 hp engine + 13 hp motor; 20 hp / 15 kW from 2013, Li-ion) | 6MT (std), CVT | Insight 2nd gen, Fit Hybrid — IMA Gen 6 |
 | Clarity Plug-in Hybrid — **INCLUDE** | 2017–2021 | — (Clarity platform; code not confirmed) [uncertain] | 4-dr sedan; US, CA, JP | LEB 1.5 Atkinson (103 hp) + 181 hp traction motor, 17 kWh Li-ion, 212 hp combined, 47 mi EPA electric range | e-CVT / single-speed reduction | Shared Clarity platform with Fuel Cell / Electric variants — body/interior may interchange; powertrain does not |
 
 **Excluded Clarity variants:** Clarity Fuel Cell (2016–2021, hydrogen) and Clarity Electric (2017–2019, pure EV) — see §5. FCX Clarity (2008–2014, hydrogen) — excluded.
@@ -342,17 +325,9 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 | Mobilio 2nd | Jan 2014–Jun 2024 | DD4 petrol, DD5 diesel | 7-seat MPV; ID, IN, TH, PH, ZA | L15Z1 1.5 (118 PS), N15A1 1.5 diesel (IN) | 5MT, CVT | Brio/Amaze 1st gen, BR-V 1st gen — Brio platform |
 | Airwave | Apr 2005–Aug 2010 | GJ1 FWD, GJ2 4WD | 5-dr wagon; JP only | L15A1 1.5 VTEC (110 PS), L15A2 1.5 i-DSI (some grades) | CVT (incl. 7-speed mode on L) | Fit 1st gen, Fit Aria/City — Global Small Car |
 | Partner (GJ) — panel-van Airwave | Mar 2006–Sep 2010 | GJ3 FWD, GJ4 4WD | 5-dr panel van/wagon; JP | L15A 1.5 i-DSI (90 PS) | 5AT | Airwave GJ1/2 |
-| Brio 1st | Mar 2011–Apr 2020 (TH to 2020; IN to Nov 2018; ID to Jul 2018) | DD1 1.2, DD2 1.3 | 5-dr hatch; TH, IN, ID, PH, ZA, etc. | L12B3 1.2 (88–90 PS), L13Z1 1.3 (100 PS) | 5MT, 5AT, CVT | Amaze 1st gen, Mobilio 2nd gen, BR-V 1st gen |
-| Brio 2nd | Aug 2018–present | DD1 (reused code) | 5-dr hatch; ID, PH, VN, BN | L12B3 1.2 | 5MT, CVT | Brio 1st gen platform (carried over) |
-| Amaze 1st (Brio Amaze) | Apr 2013–2018 (IN); to 2020 TH | DF1 petrol, DF2 diesel | 4-dr sedan, sub-4m; IN, TH, PH, NP, ZA | L12B3 1.2 (90 PS), L13Z1 1.3 (100 PS, SEA), N15A1 1.5 diesel (80–100 PS) | 5MT, 5AT, CVT | Brio, Mobilio 2nd gen, BR-V 1st gen |
-| Amaze 2nd | Feb 2018–2024 | DF5 petrol, DF6 diesel | 4-dr sedan; IN, ZA | L12B4 1.2 (90 PS), N15A1 1.5 diesel (80 PS CVT / 100 PS MT) | 5MT, CVT | City 6th gen — derived platform; BR-V 2nd gen, WR-V 2nd gen |
-| Amaze 3rd | Dec 2024–present | DP9/DP10 [cited in one wiki mirror, not confirmed — mark uncertain] | 4-dr sedan; IN, ZA | L12B4 1.2, petrol only | 5MT, CVT | City 7th gen (GN), Elevate (DG5) |
 | WR-V 1st | Mar 2017–2023 (BR sales to 2022) | GL (GL2 = diesel) | 5-dr crossover hatch; IN, BR, SA | L12B 1.2 (90 PS, IN), L15A7 1.5 (120 PS, BR), N15A1 1.5 diesel (100 PS, IN) | 5MT petrol, 6MT diesel | Fit/Jazz 3rd gen — same body shell/doors/dashboard |
 | WR-V 2nd | Nov/Dec 2022–present | DG4 | 5-dr subcompact SUV; ID, TH, MY, BN | L15ZF 1.5 DOHC (121 PS) | 6MT, CVT | BR-V 2nd gen (DG3), Amaze 2nd gen — shortened BR-V platform |
 | WR-V (JP/SA, Elevate rebadge) | Nov 2023 / Mar 2024–present | DG5 | 5-dr subcompact SUV; JP, SG, SA | L15ZD/D 1.5 DOHC (121 PS) | 6MT, CVT | Elevate — same car, different badge |
-| BR-V 1st | Jan 2016–2021 (PK still builds 1st gen) | DG1 petrol, DG2 diesel | 5-dr subcompact SUV, 7-seat; ID, TH, PH, IN, MY, PK, etc. | L15Z1 1.5 SOHC (120 PS), N15A1 1.5 diesel | 6MT, CVT | Brio / Mobilio 2nd gen / Amaze 1st gen — Global Small Car |
-| BR-V 2nd | Dec 2021–present | DG3 | 5-dr SUV, 7-seat; ID, TH, PH, VN, PK, MX, ZA, etc. | L15ZF 1.5 DOHC (121 PS) | 6MT, CVT | WR-V 2nd gen (DG4), Amaze 2nd gen |
-| Elevate | Jun/Aug 2023–present | DG5 | 5-dr subcompact SUV; IN, JP (as WR-V), SG, ZA, SA (as WR-V) | L15ZD/D 1.5 DOHC (121 PS) | 6MT, CVT | City 7th gen (GN), Amaze 3rd gen — Global Small Car |
 | Concerto | Jun 1988–Oct 1992 JP; Oct 1989–1995 UK | JP: MA1 1.5, MA2 1.6, MA3 1.6 4WD; UK: HW (hatch), HWW (saloon) | 4-dr saloon, 5-dr liftback; JP, EU, AU | D14A1 1.4 (88 PS), D15B2 1.5 (90–91 PS), ZC 1.6 (106 PS), D16Z1/Z2/A8/A9/Z4 1.6 DOHC (112–131 PS), PSA XUD7 TE 1.8 diesel (EU, Rover-badged) | 5MT, 4AT | Civic 4th gen (larger platform), Rover 200/400 — jointly developed with Austin Rover; successor: Domani |
 | Domani 1st | Nov 1992–1997 | MA4–MA7 | 4-dr sedan; JP, E. Asia | D15B 1.5, ZC 1.6, B18B 1.8 DOHC (B18B1/B18B2) | 5MT, 4AT | Civic 5th gen (EG); Rover 400; Integra SJ, Isuzu Gemini |
 | Domani 2nd | Jan 1997–2000 (sales to 2001 some listings) | MB3 1.5, MB4 1.6 FWD, MB5 1.6 4WD | 4-dr sedan; JP, E. Asia; CA as Acura EL (§2 cross-ref) | D15B 1.5, D16A 1.6 (131 PS) | 5MT, 4AT | Civic 6th gen (EK); **Acura 1.6 EL (Canada, 1997–2000)** — same car, Acura badge. UK Civic MB6/MC2 with B18C4 VTEC are Civic-badged relatives, not Domani. |
@@ -529,7 +504,6 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 - **Pilot chassis codes:** Gen 2 is YF3/4, Gen 3 is YF5/6, Gen 4 is YG1/2 — not YF2/YF3/YF4 as in the brief. MDX Gen 4 is YD8/YE1 (not YD4). Passport Gen 3 is YF7/8 (2019–2025), Gen 4 is YF9 (2026–).
 - **HR-V Gen 3 is two cars:** Global RV3–RV6 vs North America RZ1/RZ2 (ZR-V outside NA). Do not merge.
 - **Odyssey JP RC:** Japan production 2013–2022, not to 2026; China continued after 2022.
-- **Stepwgn:** RG = 2005–2009; RK = 2009–2015 (brief's "RK 2005–2009" is wrong).
 - **Freed GB5:** 2016–2024, not to 2026; replaced by GT in June 2024.
 - **City GA:** GA1/GA2 is the 1986–1995 hatch; the 1996–2002 sedan is SX8, not GA.
 - **Odyssey RA:** production 1994–1999; NA model years 1995–1998.
@@ -538,7 +512,6 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 - **RL gap:** Acura 3.5RL / KA9, MY 1996–2004, sits between Legend KA7/KA8 and RL KB1 — included above as a bridge.
 - **RDX Gen 2 engine:** J35Z2 is VIN-confirmed; J35Y4 in secondary sources is not verified.
 - **Grace GM4/5 vs GM6/9** hybrid/petrol mapping conflicts in secondary sources — flag for VIN verification.
-- **Amaze Gen 3 chassis DP9/DP10** — single mirror source; not confirmed in Wikipedia main page.
 
 ---
 

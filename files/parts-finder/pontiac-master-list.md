@@ -16,15 +16,15 @@
 - **Vibe is filed Pontiac-side only.** Its twin is the Toyota Matrix — the Toyota twin is named in the notes, not duplicated as an entry. The Vibe's mechanical interchange is with the Matrix/Corolla, not with other Pontiacs.
 - **Montana vs Montana SV6 are two different entries** — the SV6 is the crossover-styled U-body successor (2005–2009), not a trim of the original Montana.
 - **Trans Sport is not a separate model.** The 1990–1998 Trans Sport was the Lumina APV twin; the Montana name started as its trim (1997–1998) and became its own model in 1999. The Montana entry covers it.
-- **G5 is not in this file** — see §5. It is a Chevrolet Cobalt twin (2007–2009) and a genuine donor candidate.
+- **G5 is in this file** — see Part 1. It is a Chevrolet Cobalt twin (2007–2009); the Cobalt twin is named in the notes, not duplicated as an entry.
 - SS / GT / GTP / GXP / WS6 / Firehawk / Ram Air are trims and performance packages throughout, never separate models.
 
 ## Summary
 
 - **Year span:** 1990–2010 (20 years — the brand's last two decades)
-- **Total nameplates covered:** 13 — Sunfire, Grand Am, Grand Prix, Bonneville, Firebird, G6, G8, GTO, Vibe, Torrent, Aztek, Montana, Solstice (Montana and Montana SV6 counted as one nameplate)
-- **Total model-generations covered:** 22 entries, of which **1 is marked uncertain**
-- **Trimmed vs worldwide-complete:** 22 entries vs ~24–25 worldwide-complete (the saving is the G5 and Trans Sport, see §5 — both are donor-only candidates, not main-list entries)
+- **Total nameplates covered:** 14 — Sunfire, G5, Grand Am, Grand Prix, Bonneville, Firebird, G6, G8, GTO, Vibe, Torrent, Aztek, Montana, Solstice (Montana and Montana SV6 counted as one nameplate)
+- **Total model-generations covered:** 23 entries, of which **1 is marked uncertain**
+- **Trimmed vs worldwide-complete:** 23 entries vs ~24–25 worldwide-complete (the saving is the Trans Sport, see §5 — a donor-only candidate, not a main-list entry)
 - **Excluded:** pure EVs (none existed) and the models in §5 (G5, Trans Sport, G3/Wave, LeMans, Fiero tail)
 
 ### The biggest shared-platform families — where most bolt-on interchange will come from
@@ -46,9 +46,9 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 
 ---
 
-# Part 1 — Sunfire / Grand Am
+# Part 1 — Sunfire / G5 / Grand Am
 
-The compact ladder — J-body and N-body.
+The compact ladder — J-body, Delta and N-body.
 
 ## Sunfire
 
@@ -57,6 +57,14 @@ J-body compact, the Cavalier's twin. One generation in scope.
 | Generation | Years | Chassis | Bodies | Regions | Main engines | Notes |
 |---|---|---|---|---|---|---|
 | 1st gen | 1995–2005 | J-body | 2-dr coupe, 4-dr sedan, 2-dr convertible | NA | 2.2, 2.3 Quad 4, 2.4 Twin Cam, 2.2 Ecotec | 2.3 Quad 4 (1995 only), 2.4 Twin Cam (1996–2002), 2.2 Ecotec from 2002. GT is 2.4 Twin Cam. Convertible to 2000. |
+
+## G5
+
+Delta compact — the Sunfire's replacement and a straight Chevrolet Cobalt rebadge. Added 2026-12-03.
+
+| Generation | Years | Chassis | Bodies | Regions | Main engines | Notes |
+|---|---|---|---|---|---|---|
+| 1st gen (Delta) | 2007–2009 | Delta | 2-dr coupe, 4-dr sedan | NA | 2.2 Ecotec, 2.4 Ecotec | US cars are coupe-only; sedan in Canada/Mexico. 2.2 Ecotec base (L61 2007–2008, LAP 2009); GT is the 2.4 LE5. No SS turbo/supercharged engine in a US G5. Also sold as Pursuit / G5 Pursuit in Canada (2005–2006) and G4 in Mexico (2005–2006) before the US G5. Cross-ref: Chevrolet Cobalt; Saturn Ion. |
 
 ## Grand Am
 
@@ -193,7 +201,6 @@ Kappa roadster, the Saturn Sky's twin.
 
 ## §5 — Excluded from the main list (do not create entries)
 
-- **Pontiac G5 (2007–2009)** — Chevrolet Cobalt twin on Delta. Excluded from the main list because it was a straight Cobalt rebadge sold for only three model years, but it is a genuine donor candidate: any Cobalt part that bolts on is a G5 part. Flagged here so it can be added as a Step 1 entry later if Ray wants it (it would add 1 entry, 1 nameplate).
 - **Pontiac Trans Sport (1990–1998)** — U-body minivan, Chevrolet Lumina APV twin. Not a separate model in this list: the Montana name started as its trim (1997–1998) and became its own model in 1999, and the Montana entry covers the line. Donor-only candidate (Trans Sport → Lumina APV / Venture).
 - **Pontiac G3 / Wave (2004–2009, Canada/Mexico only)** — Daewoo-built subcompact (Chevrolet Aveo twin). Never sold in the US; low parts-search volume. Donor-only candidate (G3/Wave → Aveo).
 - **Pontiac LeMans (1988–1993, tail 1990–1993)** — Daewoo-built compact (Opel Kadett E). Excluded as a single-market rebadge with no meaningful GM parts sharing; the tail years are out of scope under the trimmed rules.
@@ -203,7 +210,7 @@ Kappa roadster, the Saturn Sky's twin.
 
 ## §6 — Donor-only candidates (not in the main list — note only, no entries created)
 
-- **Pontiac G5 → Chevrolet Cobalt** — Delta twin; donor only (see §5).
+- **Pontiac G5 → Chevrolet Cobalt** — Delta twin; now a main-list entry (see Part 1), not donor-only.
 - **Pontiac Trans Sport → Chevrolet Lumina APV / Venture** — U-body twin; donor only (see §5).
 - **Pontiac G3 / Wave → Chevrolet Aveo** — Daewoo twin; donor only (see §5).
 - **Saturn — separate Step 1 task.** Saturn (S-Series, L-Series, Ion, Aura, Vue, Outlook, Relay, Sky) shares platforms and engines with the Pontiacs in this list (Delta, Epsilon, Theta, Lambda, Kappa, U-body). If Ray approves, it gets its own Step 1 file.
@@ -214,13 +221,13 @@ Kappa roadster, the Saturn Sky's twin.
 - **Opel GT → Solstice / Saturn Sky** — Kappa twin; donor only.
 - **Saab 9-7X / Isuzu Ascender → TrailBlazer / Envoy** — GMT360 twins; donor only (no Pontiac GMT360 — the Aztek/Rendezvous are GMT250, not GMT360).
 
-## §7 — Uncertain entries (1 of 22)
+## §7 — Uncertain entries (1 of 23)
 
 1. **Pontiac Montana SV6 (U-body)** — end year: US sales ended after MY2006; Canada continued to 2009. Filed as 2005–2009; verify by VIN for Canadian cars.
 
 ## §8 — Could not verify / open items
 
-- Pontiac G5 (2007–2009) — excluded from the main list per §5; add as a Step 1 entry (1 entry) if Ray wants it.
+- Pontiac G5 (2007–2009) — added as a Step 1 entry 2026-12-03 at Ray's approval. Some sources list a 2010 Canadian G5; US production ended with MY2009 — verify by VIN for 2010 cars.
 - Pontiac Trans Sport (1990–1998) — covered inside the Montana entry's notes; no separate entry unless Ray wants one.
 - Vibe 2nd gen platform code — filed as Toyota New MC platform (shared with Corolla E140 / Matrix 2nd gen); verify by VIN.
 - GTO chassis code — filed as V-body (Holden Monaro VZ); verify by VIN — do not confuse with the Zeta platform of the G8.
