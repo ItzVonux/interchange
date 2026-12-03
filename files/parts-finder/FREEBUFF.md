@@ -70,10 +70,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 372 | 63 | 294 | 15 |
 | lexus-data.js | LEXUS_PARTS | 537 | 141 | 378 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
-| vw-parts-data.js | VW_PARTS | 359 | 13 | 334 | 12 |
-| audi-parts-data.js | AUDI_PARTS | 378 | 50 | 308 | 20 |
-| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 648 | 46 | 592 | 10 |
-| porsche-parts-data.js | PORSCHE_PARTS | 302 | 14 | 278 | 10 |
+| vw-parts-data.js | VW_PARTS | 403 | 61 | 330 | 12 |
+| audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
+| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
+| porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
 157 swaps) + 115 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -86,8 +86,8 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
-Volkswagen Group total: 4 parts files, 1,687 entries (123 verified bolt-on,
-1,512 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
+Volkswagen Group total: 4 parts files, 1,783 entries (363 verified bolt-on,
+1,368 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
 SEAT 21, Cupra 4, Porsche 18; 61 nameplates; 24 vehicles uncertain). Every one
 of the 159 vehicle entries is covered by exactly one parts file. Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
 VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
@@ -151,6 +151,41 @@ entries vs ~215–230 worldwide-complete.)
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
 
+## Changes in this push — VW Group safety-critical verification pass 1 (2026-12-03)
+
+- **Safety-critical verification pass 1 (brakes / suspension / wheels) across
+  all 4 VW Group parts files.** 211 entries flipped to verified (2+ independent
+  sources agreeing, OEM part numbers + sources added to notes), dozens of
+  entries corrected (wrong rotor diameters, bolt patterns, bores and donors),
+  entries. Totals now: 1,783 entries (was 1,687), 363 verified (was 123),
+  1,368 uncertain (was 1,512), 52 swaps unchanged. In-scope uncertain
+  (brakes/suspension/wheels): 430 → 286. Per file: VW 403 entries / 61 verified
+  (48 flips), Audi 390 / 133 (72 flips + 12 new verified), Skoda/SEAT/Cupra 667
+  / 96 (50 flips), Porsche 323 / 73 (41 flips + 18 new verified).
+- **Disputes resolved:** Touareg 7L is a TRIM SPLIT — R5 = 5x120/65.1mm, all
+  other 7L engines = 5x130/71.6mm; Touareg CR was wrong in the file — it is
+  5x112/66.6mm, not 5x130; Amarok NF confirmed 6x139.7/93.1mm (Ranger-shared);
+  Fabia PJ is 5x100, NOT 5x112; Octavia RS NX front brake is 340mm, NOT 357mm;
+  old Ibiza 021A is 4x98, NOT 4x100; Macan 5x112/66.6mm/M14x1.5 confirmed
+  against multiple sources; Q7 4M/Q8 bore 66.6mm confirmed (second source);
+  A1 GB is 5x100, NOT 5x112; RS4 B9 / RS6 C8 bore is 66.6mm, NOT 57.1mm.
+- **Headline corrections:** 981 brakes were wrong throughout (base 315mm, S/GTS
+  330mm, GT4 380/380); 986 base front is 298mm not 288mm; Macan base front is
+  345mm (2014–18) / 350mm (2019+), not 330mm (330mm is the rear); Cayenne 958
+  base 350mm / S 360mm / Turbo 390mm; Panamera 970 base/S 360mm (330mm is the
+  rear), Turbo/GTS 390mm; Transporter T5/T6 small brake is 308mm not 300mm and
+  the rear is coil-sprung, not leaf-sprung; S4 B8 rear is 300mm not 330mm;
+  RS6 C7 steel front is 390mm not 400mm; MQB brake ladder verified (front
+  288/312/340mm, rear 272/300/310mm with OE numbers); 996/986 front-end and
+  996/997.1 brake sharing confirmed.
+- **Still open (left uncertain):** 992 GT3 double-wishbone vs 991 GT3 struts do
+  NOT interchange; Macan↔Q5 brake/strut sharing unproven; Q7 4M rear 330 vs
+  350mm by trim; S8 D5 ceramic front 420 vs 400mm; RS 1Z 2.0 TDI 170 front
+  (288 vs 312mm — verify by PR 1ZN); MQB Evo base cars may use a 306mm front
+  disc, not 288mm; Touareg 7L R5 308mm brake and 365mm R50/W12 disc
+  (single-source each). Freebuff: just re-deploy from the repo — no
+  index/loader changes.
+
 ## Changes in this push — Volkswagen Group Step 2 (2026-12-03)
 
 - **VW Group parts added (Step 2, all 159 vehicles).** 4 new data files, 1,687
@@ -174,19 +209,21 @@ entries vs ~215–230 worldwide-complete.)
   then re-deploy.
 - **Safety-critical traps in these files (do not "fix" them away):** Macan is
   5x112 / 66.6mm / M14x1.5 — the one Porsche that is NOT 5x130 / 71.6mm; Touareg
-  7L wheel pattern is DISPUTED (5x120 vs 5x130) — measure before buying; Amarok
-  NF wheel pattern is UNVERIFIED (Ranger-based, likely 6x139.7); Fabia PJ (4th
-  gen) wheel pattern is disputed (5x100 vs 5x112); Octavia RS NX front brake is
-  unresolved (340mm vs 357mm) — no size is stated, measure / PR-code; Q7 4M and
-  Q8 are 5x112 but 66.6mm bore, NOT 57.1mm; Q7 4L is 5x130 / 71.6mm; A3 8L / TT
-  8N / A1 8X are 5x100, 5x112 from A3 8P onward; 911 generations do NOT share
-  most parts — 996/997.1 brakes verified shared, 991 vs 992 very little.
-  R8 is NOT in the vehicle list (Step 1 has no R8 entry) — it appears only as a
-  swap note; if it is wanted, Step 1 needs an R8 entry first.
-- **Verified is deliberately low (123 of 1,687)** — same conservative policy as
-  Honda/Toyota: verified only where 2+ independent sources agree. A dedicated
-  safety-critical verification pass (brakes / suspension / wheels) is the
-  natural next step for these files.
+  7L is a TRIM SPLIT — R5 = 5x120/65.1mm, all other 7L engines = 5x130/71.6mm
+  (resolved in verification pass 1); Touareg CR is 5x112/66.6mm, NOT 5x130;
+  Amarok NF is 6x139.7/93.1mm (Ranger-shared, confirmed); Fabia PJ (4th gen)
+  is 5x100, NOT 5x112; Octavia RS NX front brake is 340mm, NOT 357mm; old
+  Ibiza 021A is 4x98, NOT 4x100; Q7 4M and Q8 are 5x112 but 66.6mm bore, NOT
+  57.1mm; Q7 4L is 5x130 / 71.6mm; A3 8L / TT 8N / A1 8X are 5x100, 5x112 from
+  A3 8P onward (A1 GB is 5x100, NOT 5x112); RS4 B9 / RS6 C8 bore is 66.6mm, NOT
+  57.1mm; 911 generations do NOT share most parts — 996/997.1 brakes verified
+  shared, 991 vs 992 very little. R8 is NOT in the vehicle list (Step 1 has no
+  R8 entry) — it appears only as a swap note; if it is wanted, Step 1 needs an
+  R8 entry first.
+- **Verified is deliberately low (363 of 1,783 after verification pass 1, was
+  123 of 1,687)** — same conservative policy as Honda/Toyota: verified only
+  where 2+ independent sources agree. 286 safety-critical entries remain
+  uncertain (mostly suspension and lumped brake entries needing splits).
 
 ## Changes in this push — Volkswagen Group Step 1 (2026-12-03)
 
