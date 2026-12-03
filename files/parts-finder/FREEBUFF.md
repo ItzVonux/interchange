@@ -109,9 +109,9 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
 | porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
-| hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
-| genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
-| byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 951 | 13 | 932 | 6 |
+| hyundai-parts-data.js | HYUNDAI_PARTS | 400 | 12 | 376 | 12 |
+| genesis-parts-data.js | GENESIS_PARTS | 88 | 0 | 83 | 5 |
+| byd-saic-geely-parts-data.js | BYD_SAIC_GEELY_PARTS | 953 | 58 | 889 | 6 |
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
 | pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 618 | 18 | 596 | 4 |
@@ -155,8 +155,8 @@ list (excluded at Step 1 — donor notes only). Cupra is its own make (standalon
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
 entries vs ~215–230 worldwide-complete.)
 
-Hyundai Motor Group total: 2 parts files, 533 entries (174 verified bolt-on,
-342 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
+Hyundai Motor Group total: 2 parts files, 488 entries (12 verified bolt-on,
+476 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
 50 nameplates; 9 vehicles uncertain). Every one of the 131 vehicle entries is
 covered by exactly one parts file. Scope: 1990–2026, TRIMMED, Hyundai + Kia +
 Genesis, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
@@ -166,8 +166,8 @@ never sold as a Genesis-brand car. Hyundai/Kia twins (Elantra/Forte,
 Sonata/K5, Tucson/Sportage, Santa Fe/Sorento, Palisade/Telluride) are filed
 once with a cross-reference, never merged.
 
-BYD / SAIC / Geely total: 1 parts file, 951 entries (13 verified bolt-on,
-932 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
+BYD / SAIC / Geely total: 1 parts file, 953 entries (58 verified bolt-on,
+889 uncertain, 6 swaps) + 60 vehicles (BYD 19, MG 15, Roewe 5, Geely 14,
 Lynk & Co 7; 52 nameplates; 43 vehicles uncertain). Every one of the 60
 vehicle entries is covered by exactly one parts file. Scope: 1990–2026,
 TRIMMED (Option A, Ray's decision), BYD + SAIC (MG/Roewe) + Geely
@@ -288,8 +288,19 @@ by 18 because every swap is also marked uncertain — same convention as the
    DE5 bore (above); TLX 2nd-gen / RLX 5x120 hub bore 64.1 vs 70.1mm;
    11th-gen Accord front rotor 293mm vs 312mm; Avanza / Sienta wheel patterns;
    Hilux 2WD hub bore 59 vs 60.1mm; Coaster hub bore 106.1 vs 110.1mm;
-   BYD F3 wheel bore 54.1 vs 56.1mm; MG ZS 1st-gen petrol wheel pattern
-   5x105 vs 5x112; Roewe RX5 wheel bore 66.6mm (1st gen) vs 57.1mm (3rd gen);
+   BYD S6/S7/Song wheel bore 60.1 vs 64.1mm; BYD Surui wheel bore 64.1 vs
+   60.1mm; MG ZS 1st-gen wheel bore 56.1 vs 57.1mm (PCD resolved 5x100,
+   2026-12-03 pass 1); MG GS wheel bore 57.1 vs 56.1mm; MG HS 1st-gen bore
+   split (pre-facelift 66.6 vs facelift 57.1mm, eHS itself disputed);
+   MG HS 2nd-gen / Roewe RX5 3rd-gen bore 66.6 vs 57.1mm (possible market
+   split); Lynk 06 market split (5x108 China vs 5x114.3 global); BYD Qin L
+   pattern single-source (5x114.3/60.1mm); BYD Seal DM-i single-source
+   (5x120/64.1mm, thread unsourced); Roewe RX5 wheel bore 66.6mm (1st gen)
+   vs 57.1mm (3rd gen). RESOLVED 2026-12-03 (pass 1): BYD F3 bore 54.1mm
+   (56.1mm was one retailer); MG ZS 1st-gen PCD 5x100 (5x105 and 5x112
+   both wrong); Roewe i6 / MG6 2nd-gen 5x100, not 5x112; BYD Surui/Qin 1st
+   5x114.3, not 4x100; BYD Qin L 5x114.3, not 5x120; S6/S7/Tang 1st studs
+   M12x1.5, not M14x1.5.
    Sportage JA hub bore 95.1 vs 95.3mm; Terracan hub bore 106.1 vs 106.2/106.5mm.
    GM: Impala 9th gen / CTS 3rd gen / XTS / LaCrosse 2nd gen wheel pattern
    5x120 vs 5x115; Regal 5th gen 5x120 vs 5x115; Lambda bore 74.5 vs
@@ -322,51 +333,45 @@ by 18 because every swap is also marked uncertain — same convention as the
    Giulia/Stelvio Quadrifoglio are 5x114.3 while standard Giulia/Stelvio
    are 5x110 — verify by VIN. ProMaster/Ducato wheels are 5x130.
 
-## Changes in this push — Hyundai Motor Group safety-critical verification pass 1 (2026-12-03)
+## Changes in this push — BYD / SAIC / Geely safety-critical verification pass 1 (2026-12-03)
 
-- **Safety-critical verification pass 1 (brakes / suspension / wheels) across
-  both Hyundai Motor Group parts files.** 162 entries flipped to verified (2+
-  independent sources agreeing, OEM part numbers + sources added to notes), 9
-  entries corrected, 46 new entries (42 verified, 4 uncertain). Totals now:
-  533 entries (was 488), 174 verified (was 12), 342 uncertain (was 476), 17
-  swaps unchanged. In-scope uncertain (brakes/suspension/wheels): 207 → 90.
-  Per file: Hyundai 436 entries / 154 verified (107 flips + 35 new verified),
-  Genesis 97 / 20 (13 flips + 7 new verified). Suspension: 0 flips — every
-  suspension entry is lumped across generations with no part-number research
-  in this pass; all stay uncertain.
-- **Headline corrections:** Mohave/Borrego wheels are 6x114.3/67.1, NOT 6x139.7
-  (the only 6-lug Kia; the old value looks copied from the Terracan);
-  Genesis G90/GV70/GV80 studs are M14x1.5, NOT M12x1.5 (G70 stays M12x1.5);
-  Veloster N was wrongly listed as a 360mm car (base 330/300mm, Performance
-  Package 345/314mm); Terracan/Mohave brakes were lumped into one entry and
-  have been split (Terracan 6x139.7, Mohave 6x114.3).
-- **Verified brake rotor sizes (front/rear mm):** Sonata YF 300/284; Sonata LF
-  base 305, 2.0T/Limited 320/284, Hybrid 300 front; Sonata DN8 305/284;
-  Elantra AD base 280/262, Sport 305 front; Elantra MD 280/262; Elantra CN7
-  305 front; Forte BD 1.6T/GT 305 front; Kona OS base 280/262, 1.6T 305 front;
-  Tucson TL / Sportage QL 305/302; Santa Fe DM/TM + Sorento XM/UM 320/302
-  (OEM front disc 51712-2W000); Sorento MQ4 325/305; Palisade LX2 / Telluride
-  ON 340/305; Carnival KA4 325/325 (OEM front disc 51712-R0150); Stinger GT
-  3.3T Brembo 350/340, 2.0T auto 320/314; Genesis Coupe Brembo 340/330,
-  non-Brembo 320/314; N models (Elantra N / i30 N facelift / Kona N) 360/314,
-  pre-facelift i30 N 345 front; G70 3.3T Brembo 350/340, 2.0T/2.5T auto
-  320/314; G80 RG3 3.3T/5.0 360/330, 3.8 base 345 front; GV80 3.5T 380 front,
-  2.5T 360 front.
-- **Verified wheels:** house spec 5x114.3/67.1/M12x1.5 across 74 Hyundai
-  entries; small cars 4x100/54.1/M12x1.5 (Accent LC/MC/RB/BN7, i10, i20,
-  Getz, Venue, Picanto, Rio, Stonic); early 4x114.3/67.1 (Scoupe, Carens RS,
-  Optima MS); Sportage JA 5x139.7/95.1; Terracan HP 6x139.7; all Genesis
-  5x114.3/67.1 (G70 M12x1.5; G90/GV70/GV80 M14x1.5).
-- **Still open (left uncertain):** Accent HC (2017–22) pattern disputed —
-  5x114.3 (Element Wheels, US) vs 4x100 (several other sources); verify by
-  VIN. Terracan bore 106.1 vs 106.2/106.5mm; Sportage JA bore 95.1 vs 70.6mm
-  (one forum thread); G80 stud thread unconfirmed (torque suggests M14);
-  Sonata LF Hybrid rear 283 vs 284mm; G70 2.0T rear 314 vs 330mm; G80 RG3 3.8
-  rear and GV80 3.5T rear are single-source each. No sources found for:
-  Sonata NF brakes, Tucson NX4 / Sportage NQ5 brakes, GV70/G90 brakes,
-  Accent RB front rotor, Grandeur/i40/Ioniq brakes, Forte BD base front,
-  i30 PD / Seltos / Soul / Niro brakes, and all suspension. Freebuff: just
-  re-deploy from the repo — no index/loader changes.
+- **Safety-critical verification pass 1 (brakes / suspension / wheels) in
+  `byd-saic-geely-parts-data.js`.** 45 entries flipped to verified (2+
+  independent sources agreeing, OEM part numbers + sources added to notes),
+  dozens corrected, 2 new entries from splits. Totals now: 953 entries (was
+  951), 58 verified (was 13), 889 uncertain (was 932), 6 swaps unchanged.
+  In-scope uncertain (brakes/suspension/wheels): 347 → 304. Wheels: 34 flips
+  (BYD 9, MG 8, Roewe 3, Geely 11, Lynk & Co 3); brakes: 8 front discs;
+  suspension: 3 front struts.
+- **Headline corrections:** Surui and Qin 1st gen are 5x114.3, not 4x100
+  (a 4x100 wheel will not bolt on); Roewe i6 and MG6 2nd gen are 5x100, not
+  5x112; Qin L is 5x114.3/60.1, not 5x120 (tirewheelguide single source,
+  thread unknown); S6/S7/Tang 1st gen studs are M12x1.5, not M14x1.5; MG ZS
+  1st-gen PCD is 5x100 (5x105 and 5x112 both wrong); MG GS 66.6mm bore claim
+  had no source and was removed; BYD F3 bore resolved 54.1mm (56.1mm was one
+  retailer). Donor lists rebuilt by PCD family; MG RX5 ↔ Roewe RX5
+  cross-listed (same AS22 car). 18 partCode renames (old codes survive in
+  the correction notes). Hubs stay uncertain throughout — no hub
+  part-number evidence was found.
+- **Brake rotor diameters now filled in where sources agree:** Tang 2nd gen
+  front 299mm, MG HS 1st gen front 312mm, MG GS front 312mm (same part as
+  HS), MG ZS 1st gen petrol front 280mm, MG3 1st gen front 257mm, Lynk 01
+  front 322mm, Lynk 09 front 322mm (Brembo 09.D251.11 shared with the 01),
+  MG6 1st gen front 284mm (1.8 NA + 1.9 diesel; 1.8T 296mm split out as a
+  new uncertain entry). Front struts verified: MG RX5 + Roewe RX5 + MG GS
+  2.0T share SAIC OE 10331147/10331148 (GS 1.5T uses 10342813/10342814,
+  split out as a new uncertain entry).
+- **Still open (left uncertain):** BYD S6/S7/Song bore 60.1 vs 64.1mm; BYD
+  Surui bore 64.1 vs 60.1mm; MG ZS 1st-gen bore 56.1 vs 57.1mm; MG GS bore
+  57.1 vs 56.1mm; MG HS bore split (pre-facelift 66.6 vs facelift 57.1mm,
+  eHS itself disputed); MG HS 2nd-gen / Roewe RX5 3rd-gen bore 66.6 vs
+  57.1mm (possible market split); Lynk 06 market split (5x108 China vs
+  5x114.3 global); BYD Qin L thread unknown; BYD Seal DM-i single-source;
+  MG5 2nd-gen front disc 280 vs 300mm; Tang 1st front disc 328mm
+  single-source; S6/Surui/MG5 1st/MG7 1st/MG6 2nd front discs still unknown;
+  MG GS 1.5T struts single-source; Lynk & Co suspension — no part numbers
+  found at all. Freebuff: just re-deploy from the repo — no index/loader
+  changes.
 
 ## Changes in this push — Stellantis Step 2: parts for all 257 vehicles (2026-12-03)
 
@@ -410,9 +415,9 @@ confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
 
 - **Two new parts files + two new pages.** `hyundai-parts-data.js` (`HYUNDAI_PARTS`, 400 entries: Engine 58, Transmission 20, Brake 37, Suspension 33, Body 46, Interior 26, Electrical 22, Cooling 19, Exhaust 19, Wheels 120; 12 verified bolt-on, 376 bolt-on-but-uncertain, 12 swaps) and `genesis-parts-data.js` (`GENESIS_PARTS`, 88 entries: Engine 14, Transmission 5, Brake 9, Suspension 9, Body 12, Interior 9, Electrical 7, Cooling 7, Exhaust 5, Wheels 11; 0 verified, 83 bolt-on-but-uncertain, 5 swaps). Pages `hyundai-parts.html` / `genesis-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 131 vehicle entries (Hyundai 64, Kia 56, Genesis 11) is in exactly one parts file. No loader files — Freebuff's rebuild removed per-family loaders. (Data files + pages landed in commit b7eae724; this push restores the FREEBUFF.md entry, which a concurrent GM push overwrote.)
 - **Only 12 verified, all wheels** (2+ independent public sources agreeing on pattern+bore+stud): Sorento BL 5x139.7/95.3mm/M12x1.5, and the early 4x114.3/67.1mm cars (Accent X2/X3, Elantra J1/J2/XD, Sonata Y2/Y3/EF, Tiburon RD/GK, Matrix). Everything else is a like-for-like starting entry marked uncertain — a safety-critical verification pass (brakes/suspension/wheels) is the natural next step.
-- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan is 6x139.7; Mohave/Borrego is 6x114.3/67.1 — corrected in the 2026-12-03 verification pass, it was wrongly filed as 6x139.7 (the only 6-lug Kia). Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1mm (2 sources) vs 70.6mm (one forum thread), Terracan bore 106.1 vs 106.2/106.5mm, Accent HC (2017–22) pattern 5x114.3 vs 4x100 (verify by VIN). Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Kia Pride, Clarus, K3 BL7, early Forte LD.
+- **Wheel-pattern traps — do not mix:** Elantra 4x114.3 → 5x114.3 at the HD (2007); Sonata 4x114.3 → 5x114.3 at the NF (2006); Accent X3 4x114.3 → LC onward 4x100; Sorento BL 5x139.7 → XM onward 5x114.3; Sportage JA 5x139.7 → JE/KM onward 5x114.3; Terracan and Mohave are 6x139.7. Hyundai/Kia use studs + nuts, NOT wheel bolts. Live disputes, all left uncertain: Sportage JA bore 95.1 vs 95.3mm, Terracan bore 106.1 vs 106.2/106.5mm. Patterns NOT verified in public sources (verify by VIN): Grandeur LX/XG, Accent BN7, Kia Pride, Clarus, K3 BL7, Mohave bore, early Forte LD.
 - **Brands strictly separate, cross-references only.** Hyundai ≠ Kia ≠ Genesis, never merged. Genesis is RWD — Hyundai/Kia engines (Lambda/Theta/Smartstream) are donors only, never direct fits (different sump/mounts). N models are variant-specific (360mm brakes, N suspension/exhaust do not fit base cars). Genesis Coupe BK stays under Hyundai.
-- **Brake rotor diameters now verified** for most models — see "Changes in this push — Hyundai Motor Group safety-critical verification pass 1" above. Trim varies; check by VIN where an entry is still marked uncertain. No glass entries (none verifiable by part number).
+- **No brake rotor diameters stated** except N 360mm, Genesis Coupe Brembo 340mm and Stinger GT Brembo 350mm front / 340mm rear — trim varies too much; check by VIN. No glass entries (none verifiable by part number).
 - **Freebuff to do:** add jump links to `hyundai-parts.html` and `genesis-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own); the vehicles file `hyundai-vehicles-data.js` is already wired in.
 
 ## Changes in this push — General Motors Step 2: parts for all 232 vehicles (2026-12-03)
