@@ -8,7 +8,7 @@ and the rules for showing it. Read this before wiring anything in.
 There is ONE shared list renderer and ONE home-page script. There are no
 per-family loader files and no `app.js`.
 
-- **Family pages** (23 of them): each page sets `data-list="<GLOBAL_NAME>"` on
+- **Family pages** (37 of them): each page sets `data-list="<GLOBAL_NAME>"` on
   `<body>`, loads its own `-data.js` file FIRST (it declares its array on
   `window`), then loads the shared `list.js` SECOND. `list.js` reads the
   `window` array named by `data-list` and renders the searchable,
@@ -33,21 +33,25 @@ per-family loader files and no `app.js`.
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 79 files: 36 data files,
-  24 pages (`index.html` + 23 family pages), `list.js`, `home.js`,
+  remove it. The full file list in this folder is 117 files: 54 data files,
+  38 pages (`index.html` + 37 family pages), `list.js`, `home.js`,
   `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
-  `redesign-prototype.html`, 13 master lists (`honda-master-list.md`,
+  18 master lists (`honda-master-list.md`,
   `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
   `gm-master-list.md`, `stellantis-master-list.md`, `ford-master-list.md`,
   `byd-saic-geely-master-list.md`, `pontiac-master-list.md`,
   `saturn-master-list.md`, `mercury-master-list.md`,
-  `oldsmobile-master-list.md`, `vauxhall-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
+  `oldsmobile-master-list.md`, `vauxhall-master-list.md`,
+  `nissan-master-list.md`, `infiniti-master-list.md`,
+  `mazda-master-list.md`, `subaru-master-list.md`,
+  `mitsubishi-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
   workspace, not the repo — so references to them below as in-folder files
   are stale.)
-- **Jump links are done.** `index.html` links to all 13 family pages, and
-  each family page links to every other family page and back to `index.html`.
-  There is no outstanding jump-link work.
+- **Jump links.** `index.html` links to 32 family pages, and each family
+  page links to every other family page and back to `index.html`. The 5 new
+  Stellantis pages still need jump links — see "Changes in this push —
+  Stellantis Step 2" below.
 
 ## Load order (script tags, in this order per page)
 
@@ -121,6 +125,11 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | mazda-parts-data.js | MAZDA_PARTS | 349 | 16 | 333 | 12 |
 | subaru-parts-data.js | SUBARU_PARTS | 317 | 46 | 271 | 12 |
 | mitsubishi-parts-data.js | MITSUBISHI_PARTS | 243 | 60 | 183 | 10 |
+| jeep-ram-parts-data.js | JEEP_RAM_PARTS | 275 | 13 | 252 | 10 |
+| dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 262 | 4 | 249 | 9 |
+| peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 241 | 1 | 232 | 8 |
+| fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 249 | 0 | 241 | 8 |
+| opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 267 | 0 | 259 | 8 |
 | ford-parts-data.js | FORD_PARTS | 1,638 | 28 | 1,610 | 8 |
 | lincoln-parts-data.js | LINCOLN_PARTS | 351 | 2 | 349 | 5 |
 | mercury-parts-data.js | MERCURY_PARTS | 309 | 2 | 307 | 5 |
@@ -189,6 +198,21 @@ marked uncertain — shared platform alone is not proof a part bolts on.
 Mostly unverified starting lists, same posture as Toyota/VW Step 2 — a
 safety-critical verification pass is the natural next step.
 
+Stellantis total: 5 parts files, 1,294 entries (18 verified bolt-on,
+1,233 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
+Chrysler 21, Peugeot 28, Citroën 22, Opel 38, Fiat 26, Alfa Romeo 12,
+DS 6, Lancia 6, Maserati 3, Vauxhall 38; 134 nameplates; 24 vehicles
+uncertain). Every one of the 257 vehicle entries is covered by exactly
+one parts file. Scope: 1990–2026, TRIMMED, Jeep + Ram + Dodge + Chrysler
++ Peugeot + Citroën + Opel + Vauxhall + DS + Fiat + Alfa Romeo + Lancia
++ Maserati, no pure EVs. Hybrids / plug-in hybrids with a petrol engine
+are included. Brands strictly separate, cross-references only — Opel and
+Vauxhall are twins filed separately (Vauxhall Nova = Opel Corsa A,
+Cavalier = Vectra A; the Opel twin is named in every Vauxhall entry).
+Joint-venture twins are filed on one side only with a cross-reference
+(e.g. Fiat 124 Spider → Mazda MX-5, Ram ProMaster → Fiat Ducato).
+SRT/Hellcat/Quadrifoglio/OPC/VXR trims are variant-specific.
+
 Ford total: 3 parts files, 2,298 entries (32 verified bolt-on,
 2,266 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
 Every one of the 146 vehicle entries is covered by exactly one parts file.
@@ -230,6 +254,11 @@ by 18 because every swap is also marked uncertain — same convention as the
 | mazda-parts.html | mazda-parts-data.js | list.js (`data-list="MAZDA_PARTS"`) |
 | subaru-parts.html | subaru-parts-data.js | list.js (`data-list="SUBARU_PARTS"`) |
 | mitsubishi-parts.html | mitsubishi-parts-data.js | list.js (`data-list="MITSUBISHI_PARTS"`) |
+| jeep-ram-parts.html | jeep-ram-parts-data.js | list.js (`data-list="JEEP_RAM_PARTS"`) |
+| dodge-chrysler-parts.html | dodge-chrysler-parts-data.js | list.js (`data-list="DODGE_CHRYSLER_PARTS"`) |
+| peugeot-citroen-ds-lancia-parts.html | peugeot-citroen-ds-lancia-parts-data.js | list.js (`data-list="PEUGEOT_CITROEN_DS_LANCIA_PARTS"`) |
+| fiat-alfa-maserati-parts.html | fiat-alfa-maserati-parts-data.js | list.js (`data-list="FIAT_ALFA_MASERATI_PARTS"`) |
+| opel-vauxhall-parts.html | opel-vauxhall-parts-data.js | list.js (`data-list="OPEL_VAUXHALL_PARTS"`) |
 | ford-parts.html | ford-parts-data.js | list.js (`data-list="FORD_PARTS"`) |
 | lincoln-parts.html | lincoln-parts-data.js | list.js (`data-list="LINCOLN_PARTS"`) |
 | mercury-parts.html | mercury-parts-data.js | list.js (`data-list="MERCURY_PARTS"`) |
@@ -282,6 +311,25 @@ by 18 because every swap is also marked uncertain — same convention as the
    5x114.3 (US, to 2011) then 6x139.7 (T6/P703); Transit is 5x160 (6x180 on
    dual-rear-wheel V363). No brake rotor diameters are stated in the Ford
    files — they vary by trim and must be checked by VIN.
+10. **Stellantis bolt patterns are safety-critical.** Ram 2500/3500 is
+   8x165.1 to 2018 and 8x200 from 2019; Ram 1500 is 5x139.7 to 2018 and
+   6x139.7 DT 2019+. LX/LD Charger/Challenger/300/Magnum are 5x115, NOT
+   5x114.3. Fiat/Alfa small cars are 4x98, NOT 4x100 (124 Spider is
+   4x100 — Mazda MX-5 underneath). PSA small cars are 4x108, NOT 4x100
+   (a C1 wheel never bolts onto a Toyota Aygo). Corsa A–E are 4x100 but
+   Corsa F is 4x108; Astra J 1.4 is 5x105 while 1.6+ cars are 5x115;
+   Astra K is 5x105, Astra L is 5x108, Insignia is 5x115.
+   Giulia/Stelvio Quadrifoglio are 5x114.3 while standard Giulia/Stelvio
+   are 5x110 — verify by VIN. ProMaster/Ducato wheels are 5x130.
+
+## Changes in this push — Stellantis Step 2: parts for all 257 vehicles (2026-12-03)
+
+- **Five new parts files + five new pages.** `jeep-ram-parts-data.js` (`JEEP_RAM_PARTS`, 275 entries: Engine 36, Transmission 25, Brake 33, Suspension 34, Body 49, Interior 20, Electrical 22, Cooling 18, Exhaust 14, Wheels 24; 13 verified bolt-on, 252 bolt-on-but-uncertain, 10 swaps), `dodge-chrysler-parts-data.js` (`DODGE_CHRYSLER_PARTS`, 262 entries: Engine 40, Transmission 23, Brake 29, Suspension 29, Body 54, Interior 18, Electrical 18, Cooling 17, Exhaust 12, Wheels 22; 4 verified, 249 uncertain, 9 swaps), `peugeot-citroen-ds-lancia-parts-data.js` (`PEUGEOT_CITROEN_DS_LANCIA_PARTS`, 241 entries: Engine 33, Transmission 15, Brake 32, Suspension 31, Body 45, Interior 17, Electrical 18, Cooling 16, Exhaust 11, Wheels 23; 1 verified, 232 uncertain, 8 swaps), `fiat-alfa-maserati-parts-data.js` (`FIAT_ALFA_MASERATI_PARTS`, 249 entries: Engine 50, Transmission 17, Brake 28, Suspension 27, Body 43, Interior 17, Electrical 17, Cooling 16, Exhaust 11, Wheels 23; 0 verified, 241 uncertain, 8 swaps) and `opel-vauxhall-parts-data.js` (`OPEL_VAUXHALL_PARTS`, 267 entries: Engine 36, Transmission 16, Brake 26, Suspension 30, Body 64, Interior 20, Electrical 18, Cooling 18, Exhaust 12, Wheels 27; 0 verified, 259 uncertain, 8 swaps). Total 1,294 entries (18 verified, 1,233 uncertain, 43 swaps). Pages `jeep-ram-parts.html`, `dodge-chrysler-parts.html`, `peugeot-citroen-ds-lancia-parts.html`, `fiat-alfa-maserati-parts.html`, `opel-vauxhall-parts.html` (shared `list.js`, `data-list` on `<body>`). Coverage verified: every one of the 257 vehicle entries (Jeep 20, Ram 13, Dodge 24, Chrysler 21, Peugeot 28, Citroën 22, Opel 38, Fiat 26, Alfa Romeo 12, DS 6, Lancia 6, Maserati 3, Vauxhall 38) is in exactly one parts file. No loader files — Freebuff's rebuild removed per-family loaders.
+- **Verified count is wheels/brakes only (18).** Only entries verified against 2+ independent public sources were flipped: Ram 2500/3500 8x165.1 → 8x200 pattern change (2019), Ram 1500 5x139.7 → 6x139.7 (DT 2019+), Astra K 5x105/56.6mm, and a handful of Jeep/Ram and Dodge/Chrysler brake and wheel entries. Everything else is a like-for-like starting entry marked uncertain — a safety-critical verification pass (brakes/suspension/wheels) is the natural next step.
+- **Wheel-pattern traps — do not mix:** Ram 2500/3500 is 8x165.1 to 2018 and 8x200 from 2019; Ram 1500 is 5x139.7 to 2018 and 6x139.7 DT 2019+; LX/LD Charger/Challenger/300/Magnum are 5x115, NOT 5x114.3; Fiat/Alfa small cars are 4x98, NOT 4x100 (124 Spider is 4x100 — Mazda MX-5 underneath); PSA small cars are 4x108, NOT 4x100 (a C1 wheel never bolts onto a Toyota Aygo); Corsa A–E are 4x100 but Corsa F is 4x108; Astra J 1.4 is 5x105 while 1.6+ cars are 5x115; Astra K is 5x105, Astra L is 5x108, Insignia is 5x115; Giulia/Stelvio Quadrifoglio are 5x114.3 while standard Giulia/Stelvio are 5x110 — verify by VIN. Live dispute, left uncertain: Giulia/Stelvio Quadrifoglio 5x114.3 vs standard 5x110 (verify by VIN).
+- **Brands strictly separate, cross-references only.** Jeep ≠ Ram ≠ Dodge ≠ Chrysler ≠ Peugeot ≠ Citroën ≠ Opel ≠ Vauxhall ≠ DS ≠ Fiat ≠ Alfa Romeo ≠ Lancia ≠ Maserati, never merged. Opel and Vauxhall are twins filed separately (Vauxhall Nova = Opel Corsa A, Cavalier = Vectra A; the Opel twin is named in every Vauxhall entry). Joint-venture twins are filed on one side only with a cross-reference (e.g. Fiat 124 Spider → Mazda MX-5, Ram ProMaster → Fiat Ducato). SRT/Hellcat/Quadrifoglio/OPC/VXR trims are variant-specific.
+- **No glass entries** (none verifiable by part number). No parts were invented; every unproven fit is marked uncertain.
+- **Freebuff to do:** add jump links to the 5 new pages (`jeep-ram-parts.html`, `dodge-chrysler-parts.html`, `peugeot-citroen-ds-lancia-parts.html`, `fiat-alfa-maserati-parts.html`, `opel-vauxhall-parts.html`) in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts files themselves (each page loads its own data file); the vehicles files `stellantis-vehicles-data.js` and `vauxhall-vehicles-data.js` are already wired in.
 
 ## Changes in this push — Popular extras Step 1 + Step 2: Nissan, Infiniti, Mazda, Subaru, Mitsubishi (2026-12-03)
 
