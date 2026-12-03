@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Interchange — New Layout Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eceff1; --bg2:#e2e6e9; --card:#ffffff; --card2:#f6f7f8;
+    --ink:#17191d; --ink2:#454b54; --ink3:#6b7280;
+    --line:#d3d8dd; --line2:#bcc3ca;
+    --orange:#e85d04; --orange-dark:#c24e02; --orange-soft:#fdeee2;
+    --green:#1e7d46; --green-soft:#e2f2e8;
+    --amber:#9a6a00; --amber-soft:#fdf3d3;
+    --red:#b3352b; --red-soft:#fbe9e7;
+    --steel:#37424e; --plate:#20242a; --plate-ink:#f2f4f6;
+    --shadow:0 1px 2px rgba(16,20,24,.06),0 8px 24px rgba(16,20,24,.07);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101215; --bg2:#0b0d0f; --card:#1a1d21; --card2:#22262c;
+      --ink:#f0f2f4; --ink2:#c3c9d1; --ink3:#8d95a1;
+      --line:#2e333b; --line2:#3d444f;
+      --orange:#f76707; --orange-dark:#ff8a3d; --orange-soft:#3a2412;
+      --green:#4cc07a; --green-soft:#153324;
+      --amber:#e8b93e; --amber-soft:#38300f;
+      --red:#e06a5f; --red-soft:#3a1b17;
+      --steel:#aeb9c4; --plate:#05070a; --plate-ink:#f2f4f6;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  a{color:var(--orange-dark)}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+  /* ---------- stat strip ---------- */
+  .strip{background:var(--plate);color:var(--plate-ink)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-top:9px;padding-bottom:9px;font-size:13.5px}
+  .strip b{font-family:"JetBrains Mono",monospace;font-weight:700;color:#ffb37a}
+  .strip .dot{opacity:.35}
+  .strip .proto{margin-left:auto;font-weight:700;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase;border:1.5px solid #ffb37a;color:#ffb37a;border-radius:5px;padding:3px 8px}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);border-bottom:3px solid var(--ink);padding:34px 0 30px}
+  .hero h1{font-size:clamp(44px,9vw,84px);font-weight:700}
+  .hero h1 .o{color:var(--orange)}
+  .hero p.lede{font-size:clamp(18px,2.6vw,22px);color:var(--ink2);max-width:620px;margin:12px 0 0;font-weight:500}
+  .searchbar{display:flex;gap:8px;margin-top:22px;max-width:680px}
+  .searchbar .field{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:0 14px;box-shadow:4px 4px 0 var(--ink)}
+  .searchbar svg{flex:none;color:var(--ink3)}
+  .searchbar input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;min-width:0;padding:12px 0}
+  .searchbar input:focus{outline:none}
+  .searchbar .field:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+  .searchbar button{background:var(--orange);color:#fff;border:2px solid var(--ink);border-radius:10px;font:inherit;font-weight:700;padding:0 22px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+  .searchbar button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .quick span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .chipbtn{border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;min-height:40px}
+  .chipbtn:hover{border-color:var(--orange);color:var(--orange-dark)}
+
+  /* ---------- finder ---------- */
+  .finder{padding:28px 0 8px}
+  .bay{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .step{padding:20px 20px 22px;border-bottom:1.5px dashed var(--line2)}
+  .step:last-child{border-bottom:0}
+  .stephead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .stepnum{flex:none;width:38px;height:38px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px}
+  .step.done .stepnum{background:var(--orange);color:#fff}
+  .stephead h2{font-size:27px;font-weight:700}
+  .stephead .sub{margin-left:auto;font-size:14px;color:var(--ink3);font-weight:600;text-align:right}
+  .makefilter{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:48px;margin-bottom:10px}
+  .makefilter:focus{border-color:var(--orange);outline:none}
+  .makegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-bottom:12px}
+  .makebtn{border:2px solid var(--line2);background:var(--card2);border-radius:10px;padding:10px 6px;font:inherit;cursor:pointer;text-align:center}
+  .makebtn .mk{font-family:"Barlow Condensed",sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;display:block;line-height:1.05}
+  .makebtn .ct{font-size:12px;color:var(--ink3);font-weight:600;display:block;margin-top:2px}
+  .makebtn.soon{border-style:dashed;background:var(--card)}
+  .makebtn[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 0 0 0 1px var(--orange)}
+  .makebtn[aria-pressed="true"] .ct{color:var(--orange-dark)}
+  .nomatch{grid-column:1/-1;text-align:center;color:var(--ink3);font-weight:600;padding:10px 0 2px}
+  .seemore{display:block;margin:0 auto 12px;background:transparent;border:0;color:var(--orange-dark);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;padding:8px 14px;min-height:40px}
+  .seemore:hover{text-decoration:underline}
+  .selrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .selrow label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+  select{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:48px}
+  select:focus{border-color:var(--orange);outline:none}
+
+  /* spec plate */
+  .plate{margin-top:16px;background:var(--plate);color:var(--plate-ink);border-radius:10px;padding:14px 16px;display:none}
+  .plate.show{display:block}
+  .plate .ptitle{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9fb0c0;border-bottom:1px solid #39424e;padding-bottom:8px;margin-bottom:10px}
+  .plate .ptitle b{color:#ffb37a}
+  .specgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .spec .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9fb0c0;font-weight:700}
+  .spec .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16.5px;margin-top:1px}
+  .spec .n{font-size:12.5px;color:#c6d0da}
+
+  /* part categories */
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .catbtn{border:2px solid var(--line2);background:var(--card2);border-radius:10px;padding:12px 8px 10px;font:inherit;cursor:pointer;text-align:center;color:var(--ink)}
+  .catbtn svg{display:block;margin:0 auto 6px;color:var(--steel)}
+  .catbtn .cl{font-weight:700;font-size:15px;display:block;line-height:1.15}
+  .catbtn[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 0 0 0 1px var(--orange)}
+  .catbtn[aria-pressed="true"] svg{color:var(--orange)}
+  .partrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .partbtn{border:1.5px solid var(--line2);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+  .partbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* results */
+  .reshead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .reshead h2{font-size:27px}
+  .rescount{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--orange-dark);font-size:15px}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;cursor:pointer;padding:8px 4px;min-height:44px}
+  .toggle input{appearance:none;-webkit-appearance:none;flex:none;width:50px;height:28px;min-height:28px;border-radius:999px;background:var(--line2);position:relative;transition:background .15s;cursor:pointer;margin:0;border:0}
+  .toggle input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .15s}
+  .toggle input:checked{background:var(--green)}
+  .toggle input:checked::after{left:25px}
+  .toggle input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  .donor{display:flex;gap:14px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:var(--card);align-items:flex-start}
+  .donor.verified{border-color:var(--green)}
+  .donor .yr{flex:none;text-align:center;background:var(--card2);border:1.5px solid var(--line2);border-radius:8px;padding:8px 6px;width:86px}
+  .donor .yr .y{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;line-height:1.25;display:block}
+  .donor .yr .g{font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .donor .body{flex:1;min-width:0}
+  .donor h3{font-size:22px;font-weight:600;text-transform:none;letter-spacing:0;font-family:"Barlow",sans-serif}
+  .donor h3 .mk2{color:var(--ink3);font-weight:600}
+  .donor .note{color:var(--ink2);font-size:15.5px;margin-top:2px}
+  .donor .specs{margin-top:7px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px}
+  .badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:5px 9px;margin-top:2px;white-space:nowrap}
+  .badge.v{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+  .badge.c{background:var(--amber-soft);color:var(--amber);border:1.5px solid var(--amber)}
+  .empty{border:2px dashed var(--line2);border-radius:12px;padding:22px;text-align:center;color:var(--ink2);margin-top:10px;font-weight:500}
+  .yardtip{margin-top:14px;background:var(--orange-soft);border-left:5px solid var(--orange);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15.5px}
+  .yardtip b{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+
+  /* ---------- sections ---------- */
+  section.block{padding:34px 0 6px}
+  .blockhead{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+  .blockhead h2{font-size:34px;font-weight:700}
+  .blockhead p{margin:0;color:var(--ink2);font-weight:500}
+  .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .legcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px}
+  .legcard h3{font-size:21px;margin:10px 0 4px}
+  .legcard p{margin:0;color:var(--ink2);font-size:15.5px}
+  .makes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .makecard{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+  .makecard h3{font-size:30px}
+  .makecard .n{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:26px;color:var(--orange-dark);margin-top:4px}
+  .makecard p{margin:4px 0 12px;color:var(--ink2);font-size:15px}
+  .makecard button{background:var(--ink);color:var(--bg);border:0;border-radius:8px;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer;width:100%}
+  .roadhead{font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 4px}
+  .roadsub{margin:0 0 12px;color:var(--ink2);font-size:15px;font-weight:500}
+  .roadgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+  .roadtile{background:var(--card);border:1.5px dashed var(--line2);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+  .roadtile .rn{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.05}
+  .roadtile .rg{font-size:12px;color:var(--ink3);font-weight:600;display:block}
+  .roadtile .pill{margin-left:auto;flex:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:5px;padding:2px 6px}
+  .pulls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pull{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);width:100%}
+  .pull:hover{border-color:var(--orange)}
+  .pull .arr{margin-left:auto;color:var(--orange);font-weight:700;font-size:20px}
+  .pull .t{font-weight:700;font-size:16.5px;line-height:1.25}
+  .pull .s{font-size:14px;color:var(--ink2)}
+  footer{margin-top:44px;background:var(--plate);color:#c6d0da;padding:26px 0 34px;font-size:14.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+  footer b{color:#fff;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:17px}
+
+  /* sticky mobile bar */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;background:var(--plate);color:var(--plate-ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:50;border-top:3px solid var(--orange);transform:translateY(110%);transition:transform .2s}
+  .stickybar.show{transform:translateY(0)}
+  .stickybar .car{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stickybar .go{margin-left:auto;flex:none;background:var(--orange);color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;padding:9px 16px;cursor:pointer;min-height:44px}
+  .stickybar .row{display:flex;align-items:center;gap:12px;max-width:1120px;margin:0 auto}
+  .stickybar .cnt{font-family:"JetBrains Mono",monospace;font-size:13px;color:#ffb37a;white-space:nowrap}
+
+  @media (max-width:820px){
+    .catgrid{grid-template-columns:repeat(2,1fr)}
+    .makegrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+    .specgrid{grid-template-columns:repeat(2,1fr)}
+    .legend,.makes{grid-template-columns:1fr 1fr}
+    .pulls{grid-template-columns:1fr}
+    .selrow{grid-template-columns:1fr}
+    .donor{flex-direction:column;gap:10px}
+    .donor .yr{width:auto;display:flex;gap:8px;align-items:baseline;padding:6px 10px;align-self:flex-start}
+    .donor .yr .y br{display:none}
+    .donor .badge{align-self:flex-start;margin-top:0}
+    .searchbar{flex-direction:column}
+    .searchbar .field{box-shadow:3px 3px 0 var(--ink)}
+    .searchbar button{padding:12px 22px;box-shadow:3px 3px 0 var(--ink)}
+    .stickybar{display:block}
+    body{padding-bottom:74px}
+    .stephead .sub{display:none}
+  }
+  @media (max-width:480px){ .legend,.makes{grid-template-columns:1fr} .hero{padding-top:24px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>327</b> cars in the main list</span><span class="dot">•</span>
+    <span><b>7,497</b> parts entries</span><span class="dot">•</span>
+    <span><b>1,396</b> verified bolt-ons</span><span class="dot">•</span>
+    <span>4 makes live · 37 more already in the layout</span>
+    <span class="proto">New layout prototype</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Find the part.<br /><span class="o">Pull it off another car.</span></h1>
+    <p class="lede">Pick your car, pick the part you need, and see every other car you can take that exact part from — bolt-on only, no cutting, no adapters, no guesswork.</p>
+    <form class="searchbar" id="searchForm">
+      <div class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="Try “EK Civic brakes” or “FJ Cruiser rotor”…" autocomplete="off" aria-label="Search by car or part" />
+      </div>
+      <button type="submit">Search</button>
+    </form>
+    <div class="quick">
+      <span>Popular pulls:</span>
+      <button class="chipbtn" type="button" data-jump="ek-brakes">Integra brakes → EK Civic</button>
+      <button class="chipbtn" type="button" data-jump="fj-rotor">FJ Cruiser front rotor</button>
+      <button class="chipbtn" type="button" data-jump="supra-wheels">GR Supra wheels</button>
+      <button class="chipbtn" type="button" data-jump="accord-wheels">Accord wheels</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= FINDER ================= -->
+  <div class="finder" id="finder">
+    <div class="bay">
+
+      <div class="step" id="step1">
+        <div class="stephead">
+          <div class="stepnum">1</div>
+          <h2>Your car</h2>
+          <div class="sub">The car you're working on —<br />not the donor.</div>
+        </div>
+        <input class="makefilter" id="makeFilter" type="search" placeholder="Filter makes — try “Ford” or “Jeep”…" autocomplete="off" aria-label="Filter makes" />
+        <div class="makegrid" id="makeGrid" role="group" aria-label="Make"></div>
+        <button type="button" class="seemore" id="makeMore" aria-expanded="false"></button>
+        <div class="selrow">
+          <div>
+            <label for="modelSel">Model</label>
+            <select id="modelSel"></select>
+          </div>
+          <div>
+            <label for="genSel">Years / generation</label>
+            <select id="genSel"></select>
+          </div>
+        </div>
+        <div class="plate" id="plate" aria-live="polite">
+          <div class="ptitle"><span>Spec plate — <b id="plateCar"></b></span><span>Check before you buy</span></div>
+          <div class="specgrid" id="specGrid"></div>
+        </div>
+      </div>
+
+      <div class="step" id="step2">
+        <div class="stephead">
+          <div class="stepnum">2</div>
+          <h2>The part you need</h2>
+          <div class="sub">Tap a system,<br />then the exact part.</div>
+        </div>
+        <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
+        <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
+      </div>
+
+      <div class="step" id="step3">
+        <div class="stephead">
+          <div class="stepnum">3</div>
+          <h2>What fits</h2>
+          <div class="sub">Verified = bolt-on as-is.<br />Check first = compare the spec<br />on the card before you buy.</div>
+        </div>
+        <div class="reshead">
+          <span class="rescount" id="resCount"></span>
+          <label class="toggle">
+            <input type="checkbox" id="verifiedOnly" aria-label="Verified bolt-ons only" />
+            Verified bolt-ons only
+          </label>
+        </div>
+        <div id="donorList"></div>
+        <div class="yardtip" id="yardTip"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= LEGEND ================= -->
+  <section class="block" aria-labelledby="legendH">
+    <div class="blockhead"><h2 id="legendH">How to read a result</h2><p>Three labels. No fine print.</p></div>
+    <div class="legend">
+      <div class="legcard">
+        <span class="badge v">✓ Verified bolt-on</span>
+        <h3>Take it, bolt it on</h3>
+        <p>Confirmed by two or more independent sources — parts catalogues, factory specs, owner forums. Same part, same mounting, same place on the car.</p>
+      </div>
+      <div class="legcard">
+        <span class="badge c">Check first</span>
+        <h3>Likely fit — verify the spec</h3>
+        <p>Looks right on paper but not fully proven. The donor card shows the exact spec to compare — rotor diameter, bolt pattern, bore — before you hand over cash.</p>
+      </div>
+      <div class="legcard">
+        <span class="badge" style="background:var(--red-soft);color:var(--red);border:1.5px solid var(--red)">Swap — not bolt-on</span>
+        <h3>Different job entirely</h3>
+        <p>Engine swaps and conversions live in their own section with mounts, wiring and ECU notes. They never show up mixed into bolt-on results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAKES ================= -->
+  <section class="block" aria-labelledby="makesH">
+    <div class="blockhead"><h2 id="makesH">Browse by make</h2><p>Four makes live now — every planned make is already laid out below, so nothing moves when they land.</p></div>
+    <div class="makes" id="makeCards"></div>
+    <h3 class="roadhead">On the roadmap</h3>
+    <p class="roadsub">Every other make the finished site will cover — names in place now, cars and parts to follow group by group.</p>
+    <div class="roadgrid" id="roadGrid"></div>
+    <button type="button" class="seemore" id="roadMore" aria-expanded="false" style="margin-top:10px"></button>
+  </section>
+
+  <!-- ================= POPULAR PULLS ================= -->
+  <section class="block" aria-labelledby="pullsH">
+    <div class="blockhead"><h2 id="pullsH">Junkyard favourites</h2><p>The pulls people ask about most — tap one to load it in the finder.</p></div>
+    <div class="pulls" id="pullList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Interchange</b></span>
+    <span>Bolt-on parts interchange, 1990–2026. Live: Honda, Acura, Toyota &amp; Lexus. Planned: Volkswagen, Audi, Škoda, SEAT, Cupra, Porsche, Hyundai, Kia, Genesis, Chevrolet, GMC, Cadillac, Buick, Jeep, Ram, Dodge, Chrysler, Fiat, Alfa Romeo, Peugeot, Citroën, Opel, Vauxhall, Ford, Lincoln, Nissan, Infiniti, Mitsubishi, Mazda, Subaru, Suzuki, Renault, Dacia, Volvo, MG, BYD &amp; Geely.</span>
+    <span>Prototype layout with sample entries drawn from the real database (7,497 entries). Counts and specs shown are from the verified files.</span>
+  </div>
+</footer>
+
+<div class="stickybar" aria-hidden="false">
+  <div class="row">
+    <div>
+      <div class="car" id="stickyCar">—</div>
+      <div class="cnt" id="stickyCount"></div>
+    </div>
+    <button class="go" id="stickyGo" type="button">See what fits ↓</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ==================== DATA (sample from the real database) ==================== */
+var CARS = [
+  { id:"ek", make:"Honda", model:"Civic", gen:"6th gen · EK hatch / coupe / sedan", years:"1996–2000",
+    specs:[["Bolt pattern","4×100",""],["Centre bore","56.1 mm",""],["Wheel stud","M12×1.5",""],["Front rotor","240 / 262 mm","Base / EX–Si"]],
+    tip:"EK Civics are everywhere in yards — but the smart money pulls the Integra bits below: bigger brakes for pocket money." },
+  { id:"fg", make:"Honda", model:"Civic", gen:"8th gen · FA / FG", years:"2006–2011",
+    specs:[["Bolt pattern","5×114.3",""],["Centre bore","64.1 mm",""],["Wheel stud","M12×1.5",""],["Front rotor","262 / 300 mm","Base / Si"]],
+    tip:"Si parts are the upgrade path for base 8th-gens — and Acura CSX parts are the same car in a nicer suit." },
+  { id:"dc2", make:"Acura", model:"Integra", gen:"3rd gen · DC2 / DB8", years:"1994–2001",
+    specs:[["Bolt pattern","4×100","Type R: 5×114.3"],["Centre bore","56.1 mm","Type R: 64.1 mm"],["Wheel stud","M12×1.5",""],["Front rotor","262 mm","Type R: 282 mm"]],
+    tip:"Watch the badge: Type R Integras run a 5-lug hub. Everything else is 4×100 — don't mix the two at the yard." },
+  { id:"cv", make:"Honda", model:"Accord", gen:"10th gen · CV sedan", years:"2018–2022",
+    specs:[["Bolt pattern","5×114.3",""],["Centre bore","64.1 mm",""],["Wheel stud","M12×1.5",""],["Front rotor","293 / 320 mm","1.5T / 2.0T"]],
+    tip:"10th-gen Accord shares its 5×114.3 / 64.1 mm hub with most modern Hondas — wheel choice is huge, just watch offsets." },
+  { id:"fj", make:"Toyota", model:"FJ Cruiser", gen:"GSJ15", years:"2007–2014",
+    specs:[["Bolt pattern","6×139.7",""],["Centre bore","106.1 mm",""],["Wheel stud","M12×1.5",""],["Front rotor","319 mm","Not 338 — see note"]],
+    tip:"The FJ sits on the 4Runner / Prado platform, so Toyota truck parts bins are your friend. Front rotor is 319 mm — the 338 mm figure floating around online is wrong." },
+  { id:"supra", make:"Toyota", model:"GR Supra", gen:"A90 / A91", years:"2020–2026",
+    specs:[["Bolt pattern","5×112","BMW pattern"],["Centre bore","66.5 mm",""],["Wheel stud","M14×1.25","Bolt, not stud"],["Front rotor","330 / 348 mm","2.0 / 3.0"]],
+    tip:"It's a BMW underneath — 5×112 wheels, wheel bolts instead of studs. Your Toyota 5×114.3 wheels will not fit, full stop." },
+  { id:"gx", make:"Lexus", model:"GX 470", gen:"J120", years:"2003–2009",
+    specs:[["Bolt pattern","6×139.7",""],["Centre bore","106.1 mm",""],["Wheel stud","M12×1.5",""],["Front rotor","319 mm",""]],
+    tip:"A GX is a Land Cruiser Prado in a Lexus suit — Toyota truck parts fit, usually for half the Lexus price." }
+];
+
+var CATS = [
+  { id:"brakes", label:"Brakes", icon:'<circle cx="17" cy="17" r="9"/><circle cx="17" cy="17" r="3.5"/><path d="M17 8v3M17 23v3M8 17h3M23 17h3"/>' },
+  { id:"wheels", label:"Wheels & Hubs", icon:'<circle cx="17" cy="17" r="10"/><circle cx="17" cy="17" r="2.6"/><path d="M17 9.5v5M10.5 21l4-2.5M23.5 21l-4-2.5"/>' },
+  { id:"suspension", label:"Suspension", icon:'<path d="M10 4v4M24 4v4M10 26v4M24 26v4M10 8c6 3 8-3 14 0M10 14c6 3 8-3 14 0M10 20c6 3 8-3 14 0M10 26c6-3 8 3 14 0"/>' },
+  { id:"engine", label:"Engine", icon:'<path d="M12 12V7h6v5M7 12h20v12H7zM12 18h10M7 18H4M27 15h3"/>' }
+];
+
+/* donors: [carId, category, part, donors[]] */
+var PARTS = [
+  { car:"ek", cat:"brakes", part:"Front rotor & caliper",
+    donors:[
+      { name:"Integra (non-Type R)", make:"Acura", years:"1994–2001", gen:"DC2 / DB8", status:"v",
+        note:"The classic EK upgrade. Same 4×100 hub, bigger 262 mm rotor — unbolt from the Integra, bolt onto your Civic knuckle.",
+        specs:["Rotor 262 mm","Pattern 4×100","Bore 56.1 mm"] },
+      { name:"Civic (5th gen)", make:"Honda", years:"1992–1995", gen:"EG", status:"c",
+        note:"EX/Si EGs run the same 262 mm front setup. Confirm rotor diameter with a tape before buying — base EGs are 240 mm.",
+        specs:["Rotor 240 / 262 mm","Pattern 4×100"] },
+      { name:"Del Sol VTEC", make:"Honda", years:"1994–1997", gen:"EG2", status:"c",
+        note:"B16 Del Sols carry the 262 mm brakes. Rare in yards now, but a straight fit if you find one.",
+        specs:["Rotor 262 mm","Pattern 4×100"] }
+    ]},
+  { car:"ek", cat:"wheels", part:"Wheels (4×100)",
+    donors:[
+      { name:"Integra (non-Type R)", make:"Acura", years:"1994–2001", gen:"DC2 / DB8", status:"v",
+        note:"Same 4×100 pattern and 56.1 mm bore. Integra alloys are a direct bolt-on, hub-centric, no rings needed.",
+        specs:["4×100","Bore 56.1 mm","M12×1.5"] },
+      { name:"Civic (8th gen steelies excluded)", make:"Honda", years:"1988–2005", gen:"EF – FG base", status:"c",
+        note:"Every 4-lug Civic up to 2005 shares the pattern. Check offset and tyre size — 7th-gen wheels sit slightly different.",
+        specs:["4×100","Bore 56.1 mm"] }
+    ]},
+  { car:"ek", cat:"suspension", part:"Front lower control arms",
+    donors:[
+      { name:"Integra", make:"Acura", years:"1994–2001", gen:"DC2 / DB8", status:"c",
+        note:"Arms interchange, and Integra arms give you the sway-bar mounting points base EK arms lack. Grab the bar and links too.",
+        specs:["Same pickup points","Adds sway-bar mounts"] }
+    ]},
+  { car:"fg", cat:"brakes", part:"Front rotor & caliper (Si upgrade)",
+    donors:[
+      { name:"Civic Si", make:"Honda", years:"2006–2011", gen:"FA5 / FG2", status:"v",
+        note:"300 mm Si front brakes bolt onto base 8th-gen knuckles. The standard cheap big-brake kit for R18 cars.",
+        specs:["Rotor 300 mm","Pattern 5×114.3","Bore 64.1 mm"] },
+      { name:"CSX", make:"Acura", years:"2006–2011", gen:"FD", status:"c",
+        note:"Canada's CSX is an 8th-gen Civic underneath — Type-S brakes match the Si spec. Verify rotor diameter at the yard.",
+        specs:["Rotor 300 mm (Type-S)","Pattern 5×114.3"] }
+    ]},
+  { car:"dc2", cat:"brakes", part:"Front rotor & caliper",
+    donors:[
+      { name:"Civic (6th gen EX / Si)", make:"Honda", years:"1996–2000", gen:"EK", status:"v",
+        note:"Works both ways: 262 mm EK EX/Si brakes are the same setup as non-Type R Integra fronts.",
+        specs:["Rotor 262 mm","Pattern 4×100","Bore 56.1 mm"] }
+    ]},
+  { car:"cv", cat:"wheels", part:"Wheels (5×114.3)",
+    donors:[
+      { name:"Civic (10th gen)", make:"Honda", years:"2016–2021", gen:"FC / FK", status:"v",
+        note:"Same 5×114.3 pattern, same 64.1 mm bore, same M12×1.5 studs. Civic wheels bolt straight onto the 10th-gen Accord.",
+        specs:["5×114.3","Bore 64.1 mm","M12×1.5"] },
+      { name:"CR-V (5th gen)", make:"Honda", years:"2017–2022", gen:"RW", status:"c",
+        note:"Pattern and bore match. CR-V offsets and taller tyre sizes are the catch — test-fit one corner before buying a set.",
+        specs:["5×114.3","Bore 64.1 mm","Check offset"] }
+    ]},
+  { car:"fj", cat:"brakes", part:"Front brake rotor",
+    donors:[
+      { name:"4Runner (4th gen)", make:"Toyota", years:"2003–2009", gen:"N210", status:"v",
+        note:"Same platform, same 319 mm front rotor. This is the correct FJ size — a 338 mm rotor will not fit under FJ calipers.",
+        specs:["Rotor 319 mm","Pattern 6×139.7","Bore 106.1 mm"] },
+      { name:"Land Cruiser Prado / GX470", make:"Toyota / Lexus", years:"2003–2009", gen:"J120", status:"c",
+        note:"Same family under the skin. Confirm the donor runs the 319 mm rotor — some trims were optioned differently.",
+        specs:["Rotor 319 mm","Pattern 6×139.7"] }
+    ]},
+  { car:"fj", cat:"wheels", part:"Wheels (6×139.7)",
+    donors:[
+      { name:"Tacoma (2nd / 3rd gen)", make:"Toyota", years:"2005–2023", gen:"N220 – N300", status:"v",
+        note:"Same 6×139.7 pattern and 106.1 mm bore. Tacoma take-offs are the cheapest FJ wheel upgrade there is.",
+        specs:["6×139.7","Bore 106.1 mm","M12×1.5"] },
+      { name:"4Runner", make:"Toyota", years:"2003–2024", gen:"N210 / N280", status:"v",
+        note:"Direct fit, hub-centric. Watch tyre diameter if you're mixing truck sizes with FJ gearing.",
+        specs:["6×139.7","Bore 106.1 mm"] }
+    ]},
+  { car:"supra", cat:"wheels", part:"Wheels (5×112)",
+    donors:[
+      { name:"Z4 (G29)", make:"BMW", years:"2019–2026", gen:"G29", status:"v",
+        note:"The Supra's twin — same platform, same 5×112 pattern and 66.5 mm bore. Z4 wheels bolt straight on.",
+        specs:["5×112","Bore 66.5 mm","M14×1.25 bolts"] },
+      { name:"3 Series (G20)", make:"BMW", years:"2019–2026", gen:"G20", status:"c",
+        note:"Pattern and bore match, offsets differ by trim. Test-fit and check caliper clearance on the 348 mm 3.0 brakes.",
+        specs:["5×112","Bore 66.5 mm","Check offset"] }
+    ]},
+  { car:"gx", cat:"wheels", part:"Wheels (6×139.7)",
+    donors:[
+      { name:"4Runner", make:"Toyota", years:"2003–2024", gen:"N210 / N280", status:"v",
+        note:"Same 6×139.7 pattern and 106.1 mm bore as the GX. Toyota take-offs bolt straight on — no Lexus tax.",
+        specs:["6×139.7","Bore 106.1 mm","M12×1.5"] },
+      { name:"FJ Cruiser", make:"Toyota", years:"2007–2014", gen:"GSJ15", status:"v",
+        note:"Same platform family, same hub spec. FJ steelies and alloys both fit the GX hub-centric.",
+        specs:["6×139.7","Bore 106.1 mm"] }
+    ]},
+  { car:"gx", cat:"brakes", part:"Front brake rotor",
+    donors:[
+      { name:"4Runner (4th gen)", make:"Toyota", years:"2003–2009", gen:"N210", status:"c",
+        note:"Same J120/N210 platform family and 319 mm front rotor spec. Confirm rotor diameter on the donor before buying.",
+        specs:["Rotor 319 mm","Pattern 6×139.7"] }
+    ]},
+  { car:"supra", cat:"brakes", part:"Front brake rotor",
+    donors:[
+      { name:"Z4 M40i (G29)", make:"BMW", years:"2019–2026", gen:"G29", status:"c",
+        note:"3.0 Supra runs 348 mm fronts shared with its BMW twin. Confirm the donor is the M40i — smaller Z4 trims run smaller brakes.",
+        specs:["Rotor 348 mm (3.0)","Pattern 5×112"] }
+    ]}
+];
+
+/* Every make the finished site will cover. Live makes have prototype cars;
+   the rest are laid out now so the grid never changes shape as they land. */
+var ALL_MAKES = [
+  { name:"Honda", status:"live" }, { name:"Acura", status:"live" },
+  { name:"Toyota", status:"live" }, { name:"Lexus", status:"live" },
+  { name:"Volkswagen", group:"VW Group", status:"soon" },
+  { name:"Audi", group:"VW Group", status:"soon" },
+  { name:"Škoda", group:"VW Group", status:"soon" },
+  { name:"SEAT", group:"VW Group", status:"soon" },
+  { name:"Cupra", group:"VW Group", status:"soon" },
+  { name:"Porsche", group:"VW Group", status:"soon" },
+  { name:"Hyundai", group:"Hyundai–Kia", status:"soon" },
+  { name:"Kia", group:"Hyundai–Kia", status:"soon" },
+  { name:"Genesis", group:"Hyundai–Kia", status:"soon" },
+  { name:"Chevrolet", group:"GM", status:"soon" },
+  { name:"GMC", group:"GM", status:"soon" },
+  { name:"Cadillac", group:"GM", status:"soon" },
+  { name:"Buick", group:"GM", status:"soon" },
+  { name:"Jeep", group:"Stellantis", status:"soon" },
+  { name:"Ram", group:"Stellantis", status:"soon" },
+  { name:"Dodge", group:"Stellantis", status:"soon" },
+  { name:"Chrysler", group:"Stellantis", status:"soon" },
+  { name:"Fiat", group:"Stellantis", status:"soon" },
+  { name:"Alfa Romeo", group:"Stellantis", status:"soon" },
+  { name:"Peugeot", group:"Stellantis", status:"soon" },
+  { name:"Citroën", group:"Stellantis", status:"soon" },
+  { name:"Opel", group:"Stellantis", status:"soon" },
+  { name:"Vauxhall", group:"Stellantis", status:"soon" },
+  { name:"Ford", group:"Ford Motor Co.", status:"soon" },
+  { name:"Lincoln", group:"Ford Motor Co.", status:"soon" },
+  { name:"Nissan", group:"Nissan", status:"soon" },
+  { name:"Infiniti", group:"Nissan", status:"soon" },
+  { name:"Mitsubishi", group:"Mitsubishi", status:"soon" },
+  { name:"Mazda", group:"Mazda", status:"soon" },
+  { name:"Subaru", group:"Subaru", status:"soon" },
+  { name:"Suzuki", group:"Suzuki", status:"soon" },
+  { name:"Renault", group:"Renault Group", status:"soon" },
+  { name:"Dacia", group:"Renault Group", status:"soon" },
+  { name:"Volvo", group:"Geely Group", status:"soon" },
+  { name:"Geely", group:"Geely Group", status:"soon" },
+  { name:"MG", group:"SAIC", status:"soon" },
+  { name:"BYD", group:"BYD", status:"soon" }
+];
+
+var MAKES = [
+  { name:"Honda", count:"—", blurb:"Civic, Accord, CR-V, Fit and the rest of the main list.", cars:["ek","fg","cv"] },
+  { name:"Acura", count:"—", blurb:"Integra, TLX, MDX — labelled Acura, cross-referenced with Honda.", cars:["dc2"] },
+  { name:"Toyota", count:"—", blurb:"Corolla, Camry, Tacoma, Land Cruiser, GR cars.", cars:["fj","supra"] },
+  { name:"Lexus", count:"—", blurb:"IS, GS, LS, RX — with Toyota donors wired in where they fit.", cars:["gx"] }
+];
+
+var PULLS = [
+  { t:"Integra brakes on an EK Civic", s:"The $100 big-brake kit, straight from the yard", jump:"ek-brakes" },
+  { t:"FJ Cruiser 319 mm front rotor", s:"4Runner donor — and why 338 mm is wrong", jump:"fj-rotor" },
+  { t:"BMW Z4 wheels on a GR Supra", s:"Same car underneath, 5×112 pattern", jump:"supra-wheels" },
+  { t:"Civic wheels on a 10th-gen Accord", s:"5×114.3 / 64.1 mm — bolts straight on", jump:"accord-wheels" }
+];
+
+var JUMPS = {
+  "ek-brakes":   { car:"ek", cat:"brakes", part:0 },
+  "fj-rotor":    { car:"fj", cat:"brakes", part:0 },
+  "supra-wheels":{ car:"supra", cat:"wheels", part:0 },
+  "accord-wheels":{ car:"cv", cat:"wheels", part:0 }
+};
+
+/* ==================== STATE + RENDER ==================== */
+var state = { make:"Honda", car:"ek", cat:"brakes", partIdx:0 };
+var $ = function(id){ return document.getElementById(id); };
+
+function carById(id){ for (var i=0;i<CARS.length;i++) if (CARS[i].id===id) return CARS[i]; return CARS[0]; }
+function partsFor(carId, catId){
+  var out=[]; for (var i=0;i<PARTS.length;i++) if (PARTS[i].car===carId && PARTS[i].cat===catId) out.push(PARTS[i]);
+  return out;
+}
+
+function currentCar(){
+  for (var i=0;i<CARS.length;i++) if (CARS[i].id===state.car) return CARS[i];
+  return null;
+}
+
+var makesOpen = false, roadOpen = false;
+var TOP_N = 8;
+
+function renderMakes(){
+  var q = ($("makeFilter").value || "").toLowerCase();
+  var shown = ALL_MAKES.filter(function(m){ return !q || m.name.toLowerCase().indexOf(q)>=0; });
+  var mb = $("makeMore");
+  if (!shown.length){
+    $("makeGrid").innerHTML = '<div class="nomatch">No make matches that — try “Ford”, “Jeep” or “Toyota”.</div>';
+    mb.style.display = "none";
+    return;
+  }
+  var list = shown;
+  if (!q && !makesOpen && shown.length > TOP_N){
+    list = shown.slice(0, TOP_N);
+    var selIn = list.some(function(m){ return m.name===state.make; });
+    if (!selIn){
+      var sel = shown.filter(function(m){ return m.name===state.make; })[0];
+      if (sel) list.push(sel);
+    }
+  }
+  if (q || shown.length <= TOP_N){
+    mb.style.display = "none";
+  } else {
+    mb.style.display = "";
+    mb.setAttribute("aria-expanded", makesOpen ? "true" : "false");
+    mb.textContent = makesOpen ? "Show less ▴" : "See all " + shown.length + " makes ▾";
+  }
+  $("makeGrid").innerHTML = list.map(function(m){
+    if (m.status==="live"){
+      var n=0; CARS.forEach(function(c){ if (c.make===m.name) n++; });
+      return '<button type="button" class="makebtn" data-make="'+m.name+'" aria-pressed="'+(state.make===m.name)+'"><span class="mk">'+m.name+'</span><span class="ct">'+n+' in prototype</span></button>';
+    }
+    return '<button type="button" class="makebtn soon" data-make="'+m.name+'" aria-pressed="'+(state.make===m.name)+'"><span class="mk">'+m.name+'</span><span class="ct">Coming soon</span></button>';
+  }).join("");
+  var btns = $("makeGrid").querySelectorAll("button");
+  for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
+    state.make = this.getAttribute("data-make");
+    var first=null; CARS.forEach(function(c){ if (c.make===state.make && !first) first=c; });
+    state.car = first ? first.id : null;
+    state.partIdx = 0; renderAll();
+  });
+}
+
+function renderModels(){
+  var hasCars = CARS.some(function(c){ return c.make===state.make; });
+  if (!hasCars){
+    $("modelSel").innerHTML = '<option>Models coming soon</option>';
+    $("genSel").innerHTML = '<option>—</option>';
+    $("modelSel").disabled = true; $("genSel").disabled = true;
+    return;
+  }
+  $("modelSel").disabled = false; $("genSel").disabled = false;
+  var models=[]; CARS.forEach(function(c){ if (c.make===state.make && models.indexOf(c.model)<0) models.push(c.model); });
+  var cur = carById(state.car);
+  $("modelSel").innerHTML = models.map(function(m){ return '<option '+(cur.model===m?'selected':'')+'>'+m+'</option>'; }).join("");
+  var gens = CARS.filter(function(c){ return c.make===state.make && c.model===cur.model; });
+  $("genSel").innerHTML = gens.map(function(c){ return '<option value="'+c.id+'" '+(c.id===state.car?'selected':'')+'>'+c.years+' — '+c.gen+'</option>'; }).join("");
+}
+
+function renderPlate(){
+  var c = currentCar();
+  if (!c){
+    $("plate").classList.remove("show");
+    $("stickyCar").textContent = state.make + " — coming soon";
+    return;
+  }
+  $("plateCar").textContent = c.years + " " + c.make + " " + c.model;
+  $("specGrid").innerHTML = c.specs.map(function(s){
+    return '<div class="spec"><div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div>'+(s[2]?'<div class="n">'+s[2]+'</div>':'')+'</div>';
+  }).join("");
+  $("plate").classList.add("show");
+  $("stickyCar").textContent = c.years + " " + c.make + " " + c.model;
+}
+
+function renderCats(){
+  $("catGrid").innerHTML = CATS.map(function(ct){
+    return '<button type="button" class="catbtn" data-cat="'+ct.id+'" aria-pressed="'+(state.cat===ct.id)+'">' +
+      '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ct.icon+'</svg>' +
+      '<span class="cl">'+ct.label+'</span></button>';
+  }).join("");
+  var btns = $("catGrid").querySelectorAll("button");
+  for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
+    state.cat = this.getAttribute("data-cat"); state.partIdx = 0; renderAll();
+  });
+}
+
+function renderParts(){
+  if (!currentCar()){
+    $("partRow").innerHTML = '<span style="color:var(--ink3);font-weight:600">'+state.make+' isn’t in the finder yet — its name is in the layout now, cars and parts land with its group.</span>';
+    return;
+  }
+  var list = partsFor(state.car, state.cat);
+  if (!list.length){
+    $("partRow").innerHTML = '<span style="color:var(--ink3);font-weight:600">No sample parts for this system yet in the prototype — brakes, wheels, suspension &amp; engine are being filled in first.</span>';
+    return;
+  }
+  if (state.partIdx >= list.length) state.partIdx = 0;
+  $("partRow").innerHTML = list.map(function(p,i){
+    return '<button type="button" class="partbtn" data-i="'+i+'" aria-pressed="'+(state.partIdx===i)+'">'+p.part+'</button>';
+  }).join("");
+  var btns = $("partRow").querySelectorAll("button");
+  for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
+    state.partIdx = parseInt(this.getAttribute("data-i"),10); renderAll();
+  });
+}
+
+function renderResults(){
+  if (!currentCar()){
+    $("resCount").textContent = state.make + " — coming soon";
+    $("donorList").innerHTML = '<div class="empty"><b>'+state.make+'</b> is on the roadmap. Its slot in the finder is already here — when its cars and parts are built, they drop into this exact layout with nothing to redesign.</div>';
+    $("yardTip").style.display = "none";
+    $("stickyCount").textContent = "";
+    return;
+  }
+  var c = carById(state.car);
+  var list = partsFor(state.car, state.cat);
+  var entry = list[state.partIdx];
+  var verifiedOnly = $("verifiedOnly").checked;
+  if (!entry){
+    $("resCount").textContent = "";
+    $("donorList").innerHTML = '<div class="empty">Pick a system above with sample data — <b>Brakes</b> and <b>Wheels &amp; Hubs</b> are loaded for every car in this prototype.</div>';
+    $("yardTip").style.display = "none";
+    $("stickyCount").textContent = "";
+    return;
+  }
+  var donors = entry.donors.filter(function(d){ return !verifiedOnly || d.status==="v"; });
+  $("resCount").textContent = donors.length + (donors.length===1?" donor":" donors") + " for: " + entry.part + " — " + c.make + " " + c.model + " " + c.years;
+  $("stickyCount").textContent = donors.length + " donor" + (donors.length===1?"":"s") + " found";
+  if (!donors.length){
+    $("donorList").innerHTML = '<div class="empty">No <b>verified</b> donors for this part yet — untick “Verified only” to see the check-first options.</div>';
+  } else {
+    $("donorList").innerHTML = donors.map(function(d){
+      var badge = d.status==="v" ? '<span class="badge v">✓ Verified bolt-on</span>' : '<span class="badge c">Check first</span>';
+      return '<article class="donor'+(d.status==="v"?' verified':'')+'">' +
+        '<div class="yr"><span class="y">'+d.years.replace("–","–<br/>")+'</span><span class="g">'+d.gen+'</span></div>' +
+        '<div class="body"><h3><span class="mk2">'+d.make+'</span> '+d.name+'</h3>' +
+        '<p class="note">'+d.note+'</p>' +
+        '<div class="specs">'+d.specs.map(function(s){ return '<span>'+s+'</span>'; }).join("")+'</div></div>' +
+        badge + '</article>';
+    }).join("");
+  }
+  $("yardTip").style.display = "";
+  $("yardTip").innerHTML = "<b>Yard tip — " + c.make + " " + c.model + ":</b> " + c.tip;
+  $("step1").classList.add("done"); $("step2").classList.add("done"); $("step3").classList.add("done");
+}
+
+function renderMakeCards(){
+  $("makeCards").innerHTML = MAKES.map(function(m){
+    return '<div class="makecard"><h3>'+m.name+'</h3><p>'+m.blurb+'</p><button type="button" data-mk="'+m.name+'">Browse '+m.name+' in the finder ↑</button></div>';
+  }).join("");
+  var btns = $("makeCards").querySelectorAll("button");
+  for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){
+    var mk = this.getAttribute("data-mk"); state.make = mk;
+    var first=null; CARS.forEach(function(c){ if (c.make===mk && !first) first=c; });
+    if (first) state.car = first.id;
+    state.partIdx = 0; renderAll();
+    document.getElementById("finder").scrollIntoView({behavior:"smooth"});
+  });
+}
+
+function renderRoadmap(){
+  var soon = ALL_MAKES.filter(function(m){ return m.status==="soon"; });
+  var list = roadOpen ? soon : soon.slice(0, TOP_N);
+  $("roadGrid").innerHTML = list.map(function(m){
+    return '<div class="roadtile"><span><span class="rn">'+m.name+'</span><span class="rg">'+m.group+'</span></span><span class="pill">Soon</span></div>';
+  }).join("");
+  var rb = $("roadMore");
+  rb.setAttribute("aria-expanded", roadOpen ? "true" : "false");
+  rb.textContent = roadOpen ? "Show less ▴" : "See all " + soon.length + " upcoming makes ▾";
+}
+
+function renderPulls(){
+  $("pullList").innerHTML = PULLS.map(function(p){
+    return '<button type="button" class="pull" data-jump="'+p.jump+'"><span><span class="t">'+p.t+'</span><br /><span class="s">'+p.s+'</span></span><span class="arr">→</span></button>';
+  }).join("");
+  var btns = $("pullList").querySelectorAll("button");
+  for (var i=0;i<btns.length;i++) btns[i].addEventListener("click", function(){ applyJump(this.getAttribute("data-jump")); });
+}
+
+function applyJump(key){
+  var j = JUMPS[key]; if (!j) return;
+  var c = carById(j.car);
+  state.make = c.make; state.car = j.car; state.cat = j.cat; state.partIdx = j.part;
+  renderAll();
+  document.getElementById("step3").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function renderAll(){ renderMakes(); renderModels(); renderPlate(); renderCats(); renderParts(); renderResults(); }
+
+$("modelSel").addEventListener("change", function(){
+  var m = this.value, first=null;
+  CARS.forEach(function(c){ if (c.make===state.make && c.model===m && !first) first=c; });
+  if (first){ state.car = first.id; state.partIdx = 0; renderAll(); }
+});
+$("genSel").addEventListener("change", function(){ state.car = this.value; state.partIdx = 0; renderAll(); });
+$("verifiedOnly").addEventListener("change", renderResults);
+$("makeFilter").addEventListener("input", renderMakes);
+$("makeMore").addEventListener("click", function(){ makesOpen = !makesOpen; renderMakes(); });
+$("roadMore").addEventListener("click", function(){ roadOpen = !roadOpen; renderRoadmap(); });
+$("stickyGo").addEventListener("click", function(){ document.getElementById("step3").scrollIntoView({behavior:"smooth", block:"center"}); });
+
+/* Sticky bar only appears once you've scrolled past the finder steps,
+   and hides again while Step 3 is on screen so it never covers results. */
+var step3InView = false;
+function updateSticky(){
+  var past = window.scrollY > document.getElementById("step2").offsetTop;
+  document.querySelector(".stickybar").classList.toggle("show", past && !step3InView);
+}
+window.addEventListener("scroll", updateSticky, { passive:true });
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ step3InView = es[0].isIntersecting; updateSticky(); }, { threshold:.12 })
+    .observe(document.getElementById("step3"));
+}
+
+var jumpBtns = document.querySelectorAll("[data-jump]");
+for (var i=0;i<jumpBtns.length;i++) jumpBtns[i].addEventListener("click", function(){ applyJump(this.getAttribute("data-jump")); });
+
+$("searchForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var q = $("searchInput").value.toLowerCase();
+  if (q.indexOf("fj")>=0 || q.indexOf("rotor")>=0) return applyJump("fj-rotor");
+  if (q.indexOf("supra")>=0 || q.indexOf("z4")>=0) return applyJump("supra-wheels");
+  if (q.indexOf("accord")>=0) return applyJump("accord-wheels");
+  if (q.indexOf("integra")>=0 || q.indexOf("ek")>=0 || q.indexOf("civic")>=0) return applyJump("ek-brakes");
+  document.getElementById("finder").scrollIntoView({behavior:"smooth"});
+});
+
+renderMakeCards();
+renderRoadmap();
+renderPulls();
+renderAll();
+</script>
+</body>
+</html>

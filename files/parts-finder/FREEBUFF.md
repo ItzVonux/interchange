@@ -304,3 +304,30 @@ vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: wa
   Brio/Amaze, WR-V/BR-V, RDX 3rd gen, ZDX 1st gen and others — needs a new
   parts slice or an explicit out-of-scope decision), and 303 Toyota
   safety-critical entries are still uncertain (mostly suspension).
+
+## Redesign — new layout (2026-12-03, Ray approved)
+
+Ray approved a redesigned homepage layout. The working prototype is in this
+folder: `redesign-prototype.html` (open it in a browser and use it), and the
+full instructions are in `REDESIGN-HANDOFF.md` — read that file before
+rebuilding anything.
+
+Short version: the homepage becomes a 3-step finder — 1) pick your car (make /
+model / generation + a spec plate with bolt pattern, bore, studs, rotor size),
+2) pick the part from big category tiles, 3) donor cards with "Verified
+bolt-on" (green) or "Check first" (amber) badges, swaps in their own separate
+section. Make picker shows the top 8 first with a "See all 41 makes" expander
+and a filter box; makes with no data yet show a clean coming-soon placeholder
+and never break the finder. Dark garage look, orange accent, big tap targets,
+phone first.
+
+**Layout change only.** Do not touch any `*-data.js` file. The live finder
+must read from the real data files in this folder (see the table above), NOT
+from the prototype's embedded sample data. The must-not-break rules in
+`REDESIGN-HANDOFF.md` §8 still apply — especially: search results must be
+live working buttons, uncertain is never shown as confirmed, swaps are never
+shown as bolt-on, Honda/Acura and Toyota/Lexus stay separate, bolt patterns
+never mix, and the Type R wheel entries stay as-is.
+
+After rebuilding the homepage: re-deploy, then run the 5 search tests in
+`freebuff-search-test-plan-2026-12-02.md` on the live site.
