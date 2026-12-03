@@ -58,15 +58,18 @@ per-family loader files and no `app.js`.
    `gm-vehicles-data.js`, `stellantis-vehicles-data.js`,
    `ford-vehicles-data.js` and `byd-saic-geely-vehicles-data.js`, plus
    `pontiac-vehicles-data.js`, `saturn-vehicles-data.js`,
-   `mercury-vehicles-data.js`, `oldsmobile-vehicles-data.js` and
-   `vauxhall-vehicles-data.js`, then
+   `mercury-vehicles-data.js`, `oldsmobile-vehicles-data.js`,
+   `vauxhall-vehicles-data.js`, `nissan-vehicles-data.js`,
+   `infiniti-vehicles-data.js`, `mazda-vehicles-data.js`,
+   `subaru-vehicles-data.js` and `mitsubishi-vehicles-data.js`, then
    `home.js` — that page is the vehicle search only. (Freebuff: add the 5
    new `-vehicles-data.js` script tags, and the 4 extra-make ones the same
    way; each declares its array on
    `window` — `HYUNDAI_VEHICLES`, `GM_VEHICLES`, `STELLANTIS_VEHICLES`,
    `FORD_VEHICLES`, `BYD_SAIC_GEELY_VEHICLES`, `PONTIAC_VEHICLES`,
    `SATURN_VEHICLES`, `MERCURY_VEHICLES`, `OLDSMOBILE_VEHICLES`,
-   `VAUXHALL_VEHICLES` — same pattern as the
+   `VAUXHALL_VEHICLES`, `NISSAN_VEHICLES`, `INFINITI_VEHICLES`,
+   `MAZDA_VEHICLES`, `SUBARU_VEHICLES`, `MITSUBISHI_VEHICLES` — same pattern as the
    Toyota and VW files.)
 
 ## Data files — what they are
@@ -108,9 +111,16 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | chevrolet-parts-data.js | CHEVROLET_PARTS | 1,037 | 39 | 994 | 4 |
 | buick-gmc-cadillac-parts-data.js | BUICK_GMC_CADILLAC_PARTS | 1,166 | 35 | 1,127 | 4 |
 | pontiac-saturn-oldsmobile-parts-data.js | PONTIAC_SATURN_OLDSMOBILE_PARTS | 618 | 18 | 596 | 4 |
-| ford-parts-data.js | FORD_PARTS | 1,638 | 28 | 1,610 | 8 |
-| lincoln-parts-data.js | LINCOLN_PARTS | 351 | 2 | 349 | 5 |
-| mercury-parts-data.js | MERCURY_PARTS | 309 | 2 | 307 | 5 |
+| nissan-vehicles-data.js | NISSAN_VEHICLES | 72 vehicles | — | 12 vehicles | — |
+| infiniti-vehicles-data.js | INFINITI_VEHICLES | 25 vehicles | — | 4 vehicles | — |
+| mazda-vehicles-data.js | MAZDA_VEHICLES | 50 vehicles | — | 8 vehicles | — |
+| subaru-vehicles-data.js | SUBARU_VEHICLES | 43 vehicles | — | 2 vehicles | — |
+| mitsubishi-vehicles-data.js | MITSUBISHI_VEHICLES | 41 vehicles | — | 6 vehicles | — |
+| nissan-parts-data.js | NISSAN_PARTS | 354 | 8 | 346 | 10 |
+| infiniti-parts-data.js | INFINITI_PARTS | 144 | 5 | 139 | 8 |
+| mazda-parts-data.js | MAZDA_PARTS | 349 | 16 | 333 | 12 |
+| subaru-parts-data.js | SUBARU_PARTS | 317 | 46 | 271 | 12 |
+| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 243 | 60 | 183 | 10 |
 
 Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
 157 swaps) + 98 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -162,13 +172,19 @@ Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
 Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Brands strictly separate, cross-references only.
 
-Ford total: 3 parts files, 2,298 entries (32 verified bolt-on,
-2,266 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
-Every one of the 146 vehicle entries is covered by exactly one parts file.
-Scope: 1990–2026, Ford + Lincoln + Mercury, no pure EVs. Hybrids / plug-in
-hybrids with a petrol engine are included. Mercury ended in 2011 — every
-Mercury entry is 1990–2011. (Verified + uncertain + swaps exceeds the total
-by 18 because every swap is also marked uncertain — same convention as the
+Popular extras total: 5 parts files, 1,407 entries (135 verified bolt-on,
+1,272 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
+Subaru 43, Mitsubishi 41; 49 + 26 + 11 + 17 nameplates; 32 vehicles
+uncertain). Every one of the 231 vehicle entries is covered by exactly one
+parts file. Scope: 1990–2026, TRIMMED, Nissan + Infiniti + Mazda + Subaru +
+Mitsubishi, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
+included. Infiniti is its own make, separate from Nissan (same as
+Lexus≠Toyota, Acura≠Honda). Cross-make donors are common here
+(Nissan-Renault-Mitsubishi alliance, Mazda-Ford sharing, Subaru-Toyota
+86/BRZ, Mitsubishi-Renault/Nissan/Chrysler) but each fit is verified or
+marked uncertain — shared platform alone is not proof a part bolts on.
+Mostly unverified starting lists, same posture as Toyota/VW Step 2 — a
+safety-critical verification pass is the natural next step.
 
 ## Pages — which file loads which
 
@@ -198,9 +214,11 @@ by 18 because every swap is also marked uncertain — same convention as the
 | chevrolet-parts.html | chevrolet-parts-data.js | list.js (`data-list="CHEVROLET_PARTS"`) |
 | buick-gmc-cadillac-parts.html | buick-gmc-cadillac-parts-data.js | list.js (`data-list="BUICK_GMC_CADILLAC_PARTS"`) |
 | pontiac-saturn-oldsmobile-parts.html | pontiac-saturn-oldsmobile-parts-data.js | list.js (`data-list="PONTIAC_SATURN_OLDSMOBILE_PARTS"`) |
-| ford-parts.html | ford-parts-data.js | list.js (`data-list="FORD_PARTS"`) |
-| lincoln-parts.html | lincoln-parts-data.js | list.js (`data-list="LINCOLN_PARTS"`) |
-| mercury-parts.html | mercury-parts-data.js | list.js (`data-list="MERCURY_PARTS"`) |
+| nissan-parts.html | nissan-parts-data.js | list.js (`data-list="NISSAN_PARTS"`) |
+| infiniti-parts.html | infiniti-parts-data.js | list.js (`data-list="INFINITI_PARTS"`) |
+| mazda-parts.html | mazda-parts-data.js | list.js (`data-list="MAZDA_PARTS"`) |
+| subaru-parts.html | subaru-parts-data.js | list.js (`data-list="SUBARU_PARTS"`) |
+| mitsubishi-parts.html | mitsubishi-parts-data.js | list.js (`data-list="MITSUBISHI_PARTS"`) |
 
 ## Rules — do not break these
 
@@ -240,16 +258,27 @@ by 18 because every swap is also marked uncertain — same convention as the
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
-9. **Ford bolt patterns are generation-specific — never assume one Ford pattern.**
-   Panther (Crown Victoria / Grand Marquis / Town Car) is 5x114.3 / 70.5mm /
-   1/2"-20; F-150 is 5x135 (1997–2003) then 6x135 (2004 on, M14x2.0 to 2014,
-   M14x1.5 from 2015); Mustang is 4x108 (Fox-body) then 5x114.3 / 70.5mm
-   (SN95 on, 1/2"-20 to 2014, M14x1.5 from 2015); Focus is 4x108 (Mk1/Mk2)
-   then 5x108 (Mk3 on); Explorer is 5x114.3 / 70.5mm (1991–2010), 63.4mm
-   bore (2011–2019), 70.5mm again (2020 on); Super Duty is 8x170; Ranger is
-   5x114.3 (US, to 2011) then 6x139.7 (T6/P703); Transit is 5x160 (6x180 on
-   dual-rear-wheel V363). No brake rotor diameters are stated in the Ford
-   files — they vary by trim and must be checked by VIN.
+
+## Changes in this push — Popular extras Step 1 + Step 2: Nissan, Infiniti, Mazda, Subaru, Mitsubishi (2026-12-03)
+
+Ray approved adding the four popular-extra makes (Nissan, Mazda, Subaru,
+Mitsubishi) on the condition their parts genuinely interchange with other
+vehicles — that holds (Nissan-Renault-Mitsubishi alliance, Mazda-Ford
+sharing, Subaru-Toyota 86/BRZ, Mitsubishi-Renault/Nissan/Chrysler), so they
+are in, with Infiniti as its own separate make from Nissan. Step 1 vehicle
+lists + Step 2 parts, all in this push: 231 vehicles (Nissan 72, Infiniti
+25, Mazda 50, Subaru 43, Mitsubishi 41) and 1,407 parts entries (135
+verified bolt-on, 1,272 uncertain, 52 swaps). New files:
+`nissan-vehicles-data.js`, `infiniti-vehicles-data.js`,
+`mazda-vehicles-data.js`, `subaru-vehicles-data.js`,
+`mitsubishi-vehicles-data.js` + 5 master lists +
+`nissan-parts-data.js`, `infiniti-parts-data.js`, `mazda-parts-data.js`,
+`subaru-parts-data.js`, `mitsubishi-parts-data.js` + 5 pages. Coverage
+231/231 verified at merge (Subaru Outback 7th gen 2026 has no chassis code
+yet — its fits string is "Subaru Outback 7th gen 2026-2026", verify by VIN).
+Mostly unverified starting lists — do not show uncertain donors as
+confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
+`index.html`, add jump links to the 5 new pages, then re-deploy.
 
 ## Changes in this push — 17 Hondas removed + leftover extras as own makes (2026-12-03)
 
@@ -283,53 +312,6 @@ by 18 because every swap is also marked uncertain — same convention as the
 - **Wheel-pattern traps — do not mix:** BYD F3 family is 4x100 but Tang/Song/Han are 5x120 and Qin Pro is 5x114.3; Geely CMA cars (Boyue L, Xingyue, Xingyue L, Preface, Lynk & Co 01/02/03/05/08/09) are 5x108/63.4/M14x1.5 while BMA Geelys (Coolray, Icon, Boyue Cool) are 5x114.3/54.1/M12x1.5; MG/Roewe SAIC cars are mostly 5x112 except MG3 1st gen (4x100) and MG6/MG7 1st gen + MG GT (5x100, Rover 75 family). Live disputes, all left uncertain: BYD F3 bore 54.1 vs 56.1mm, MG ZS 1st-gen petrol 5x105 vs 5x112, Roewe RX5 bore 66.6mm (1st gen) vs 57.1mm (3rd gen).
 - **Brands strictly separate, cross-references only.** BYD ≠ MG ≠ Roewe ≠ Geely ≠ Lynk & Co, never merged. Same-engine-code entries spanning MG and Roewe (e.g. 15E4E, 20L4E) are one SAIC engine family with a cross-reference, not a merged entry. MG RX5 is the Roewe RX5 rebadge — filed under both makes as separate entries, never merged. Volvo (XC40/XC90) appears only as a platform note on CMA/SPA entries, never as a fitment.
 - **Freebuff to do:** add a jump link to `byd-saic-geely-parts.html` in `index.html` and the family pages, then re-deploy from the repo. No script-tag change is needed for the parts file itself (the page loads it); the vehicles file `byd-saic-geely-vehicles-data.js` is already wired in.
-
-## Changes in this push — Ford Step 2 (2026-12-03)
-
-- **Ford parts added (Step 2, all 146 vehicles).** 3 new data files, 2,298
-  entries total: `ford-parts-data.js` (1,638: 28 verified, 1,610 uncertain,
-  8 swaps), `lincoln-parts-data.js` (351: 2 verified, 349 uncertain, 5 swaps),
-  `mercury-parts-data.js` (309: 2 verified, 307 uncertain, 5 swaps).
-  Coverage verified at merge: every one of the 146 vehicle entries appears in
-  exactly one parts file's `fitsVehicles`, and every `fitsVehicles` and
-  `donorVehicles` string matches a real vehicle entry (or a named joint-venture
-  twin: Nissan Quest, Mazda MX-6, Fiat 500/Panda, VW Sharan/Caddy, Amarok).
-  0 duplicate partCodes per file, 0 swaps with `boltOn: true`.
-- **Pages use the shared renderer.** The 3 new pages (`ford-parts.html`,
-  `lincoln-parts.html`, `mercury-parts.html`) follow the current pattern:
-  `data-list` on `<body>`, own `-data.js` first, shared `list.js` second.
-  There are NO per-family loader files — do not add any.
-  Freebuff: add jump links to the 3 new pages in `index.html` and in each family
-  page's jumps section (the new pages already link to all 20 family pages),
-  then re-deploy.
-- **How the files were built:** per model family, one entry per distinct engine
-  string and per distinct transmission string (grouped across the generations
-  that share it); per generation, like-for-like starting entries for brakes,
-  suspension, wheels, body, interior, electrical, cooling and exhaust. Donors
-  come only from the platform-twin map (Panther, CD3/CD4, C1/C2, D3/D4, T6 and
-  the rest), limited to generations whose years overlap; body/interior entries
-  are like-for-like only. No rotor diameters are stated anywhere — they vary by
-  trim and must be checked by VIN (same call as the Toyota SUVs Step 2 file).
-- **Verified is deliberately low (32 of 2,298)** — same conservative policy as
-  Honda/Toyota/VW: verified only where 2+ independent sources agree. The 32
-  verified entries are all wheels: Panther 5x114.3/70.5 (Crown Victoria,
-  Grand Marquis, Town Car), F-150 5x135/6x135/87.1, Mustang 5x114.3/70.5,
-  Focus 4x108/5x108/63.4, Fiesta 4x108/63.4, Explorer 5x114.3/70.5 and
-  5x114.3/63.4 (1991–2019), US Ranger 5x114.3/70.5. A safety-critical
-  verification pass (brakes/suspension/wheels) is the natural next step.
-- **Safety-critical traps in these files (do not "fix" them away):** Panther
-  studs are 1/2"-20, not M12x1.5, and 2003+ Panther cars need higher-offset
-  wheels to clear the revised front brakes; F-150 stud thread changed
-  M14x2.0 → M14x1.5 in 2015 (pattern and bore unchanged); Explorer bore went
-  70.5mm → 63.4mm in 2011 and back to 70.5mm in 2020; Focus changed 4x108 →
-  5x108 in 2012; Fusion changed 5x114.3 → 5x108 in 2013; MKZ changed 5x114.3 →
-  5x108 in 2013; Galaxy Mk1 is a VW Sharan twin — 5x112 with wheel BOLTS, not
-  studs; Transit Connect is 5x108, full Transit is 5x160 (6x180 on dual-rear-wheel
-  V363); E-Series splits 5x139.7 (E-150) / 8x165.1 (E-250/E-350); Escape/Kuga
-  2nd gen splits 5x114.3 (Escape) / 5x108 (Kuga); Probe bore is 59.6mm (1st gen,
-  single source — verify by VIN). SVT/GT500/Raptor/SHO trims are
-  variant-specific — bigger brakes, different wheels/studs.
-
 
 ## Changes in this push — Extra makes Step 1: Pontiac, Saturn, Mercury, Oldsmobile (2026-12-03)
 
