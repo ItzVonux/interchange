@@ -77,7 +77,7 @@
         p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
-      out += '<p class="panel-row"><b>Also bolts into</b></p><ul class="panel-list">' +
+      out += '<p class="panel-row"><b>' + (p.uncertain ? "Candidate donors — not confirmed" : "Also bolts into") + '</b></p><ul class="panel-list">' +
         p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += '<p class="panel-row">' + esc(p.notes) + "</p>";
@@ -94,7 +94,7 @@
       out += "<p><b>Fits:</b></p><ul>" + p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
-      out += "<p><b>Also bolts into:</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+      out += "<p><b>" + (p.uncertain ? "Candidate donors — not confirmed:" : "Also bolts into:") + "</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += "<p>" + esc(p.notes) + "</p>";
     return out + "</div>";
@@ -103,6 +103,7 @@
   function partLabel(p) {
     var tag = "";
     if (p.boltOn === false) tag = ' <span class="tag">conversion</span>';
+    if (p.uncertain) tag += ' <span class="tag grey">unverified</span>';
     return esc(p.partName) + tag;
   }
 
@@ -185,11 +186,9 @@
     if (total && f) {
       Array.prototype.forEach.call(list.querySelectorAll(".cat"), function (btn) {
         var kids = btn.nextElementSibling;
-        if (!kids.innerHTML) {
-          var parts = matched(btn.querySelector(".label b").textContent, f);
-          kids.innerHTML = partsHTML(parts);
-          bindParts(kids, parts);
-        }
+        var parts = matched(btn.querySelector(".label b").textContent, f);
+        if (!kids.innerHTML) kids.innerHTML = partsHTML(parts);
+        bindParts(kids, parts);
       });
     }
   }
@@ -203,3 +202,4 @@
   q.addEventListener("input", function () { render(q.value); });
   render("");
 })();
+

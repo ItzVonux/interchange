@@ -225,7 +225,7 @@
     "RX": "lexus.html",
     "SC": "lexus.html",
     "TX": "lexus.html",
-    UX: "lexus.html"
+    "UX": "lexus.html"
   };
 
   var list = document.getElementById("list");
@@ -416,10 +416,15 @@
         selectGen(gen);
         return;
       }
-      var wrap = gen.nextElementSibling;
-      if (!wrap || !wrap.classList.contains("detailwrap")) return;
       var found = genFor(gen);
       if (!found.g) return;
+      var page = found.model && PAGES[found.model.model];
+      if (page) {
+        window.location.href = page;
+        return;
+      }
+      var wrap = gen.nextElementSibling;
+      if (!wrap || !wrap.classList.contains("detailwrap")) return;
       if (!wrap.innerHTML) wrap.innerHTML = genPanelHTML(found.model, found.g);
       var opening = wrap.hidden;
       wrap.hidden = !opening;
@@ -443,3 +448,4 @@
   q.addEventListener("input", function () { render(q.value); });
   render("");
 })();
+

@@ -3,59 +3,92 @@
 This file tells the Freebuff agent exactly what each data file is, how to load it,
 and the rules for showing it. Read this before wiring anything in.
 
+## Architecture — how the site is built (current design)
+
+There is ONE shared list renderer and ONE home-page script. There are no
+per-family loader files and no `app.js`.
+
+- **Family pages** (13 of them): each page sets `data-list="<GLOBAL_NAME>"` on
+  `<body>`, loads its own `-data.js` file FIRST (it declares its array on
+  `window`), then loads the shared `list.js` SECOND. `list.js` reads the
+  `window` array named by `data-list` and renders the searchable,
+  expandable parts list. Every family page uses the stylesheet `simple.css`.
+- **Home page** (`index.html`): the vehicle search only. It loads `data.js`
+  (Honda/Acura vehicles) and `toyota-vehicles-data.js` (Toyota/Lexus
+  vehicles), then `home.js`, which renders make → model → generation and
+  links each model to its family parts page. It also uses `simple.css`.
+- **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
+  files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
+  If any page still references one of those names, the reference is stale —
+  remove it. The full file list in this folder is 34 files: 15 data files,
+  14 pages (`index.html` + 13 family pages), `list.js`, `home.js`,
+  `simple.css`, `FREEBUFF.md`, `toyota-master-list.md`, and the two
+  verification reports listed below.
+- **Jump links are done.** `index.html` links to all 13 family pages, and
+  each family page links to every other family page and back to `index.html`.
+  There is no outstanding jump-link work.
+
 ## Load order (script tags, in this order per page)
 
 1. The family's `-data.js` file FIRST (it declares its array on `window`).
-2. The family's loader `.js` SECOND (it reads that `window` array).
-3. `index.html` loads `data.js` then `app.js` — that page is the vehicle search only.
+2. The shared `list.js` SECOND (it reads the array named by `data-list`).
+3. `index.html` loads `data.js`, then `toyota-vehicles-data.js`, then
+   `home.js` — that page is the vehicle search only.
 
 ## Data files — what they are
 
+Counts below were re-counted from the files in this folder on 2026-12-02.
+"Verified bolt-on" = neither `uncertain` nor `boltOn: false`. A few entries
+are BOTH uncertain and a swap (1 in `parts-data.js`, 1 in
+`remaining-data.js`, 2 in `toyota-cars-data.js`, 26 in
+`toyota-suvs-data.js`), so verified + uncertain + swaps can exceed the
+total by that overlap — that is correct, do not "fix" the arithmetic.
+
 | File | Array (`window.*`) | Entries | Verified bolt-on | Uncertain | Swaps (not bolt-on) |
 |---|---|---|---|---|---|
-| data.js | HONDA_VEHICLES | 180 vehicles | — | 55 vehicles | — |
-| parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 76 | 43 | 28 | 6 |
-| brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 57 | 35 | 17 | 5 |
-| remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 580 | 178 | 358 | 45 |
-| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,260 | 411 | 814 | 35 |
-| pilot-data.js | HONDA_PILOT_MDX_ODYSSEY_PARTS | 661 | 209 | 424 | 28 |
-| crv-data.js | HONDA_CRV_HRV_ELEMENT_PARTS | 417 | 83 | 317 | 17 |
-| fit-data.js | HONDA_FIT_JAZZ_PARTS | 223 | 19 | 194 | 10 |
-| s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 17 | 66 | 6 |
-| kei-data.js | HONDA_KEI_PARTS | 168 | 14 | 148 | 6 |
-| toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 85 vehicles | — |
-| toyota-cars-data.js | TOYOTA_CARS_PARTS | 493 | 100 | 373 | 22 |
-| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,216 | 79 | 3,137 | 25 |
+| data.js | HONDA_VEHICLES | 183 vehicles | — | 56 vehicles | — |
+| parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 76 | 49 | 22 | 6 |
+| brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 57 | 37 | 15 | 5 |
+| remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 580 | 181 | 355 | 45 |
+| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,260 | 412 | 813 | 35 |
+| pilot-data.js | HONDA_PILOT_MDX_ODYSSEY_PARTS | 661 | 216 | 417 | 28 |
+| crv-data.js | HONDA_CRV_HRV_ELEMENT_PARTS | 421 | 102 | 302 | 17 |
+| fit-data.js | HONDA_FIT_JAZZ_PARTS | 231 | 19 | 202 | 10 |
+| s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 23 | 60 | 6 |
+| kei-data.js | HONDA_KEI_PARTS | 169 | 14 | 149 | 6 |
+| toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 83 vehicles | — |
+| toyota-cars-data.js | TOYOTA_CARS_PARTS | 493 | 106 | 367 | 22 |
+| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,184 | 91 | 3,093 | 26 |
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 468 | 78 | 374 | 16 |
-| lexus-data.js | LEXUS_PARTS | 532 | 136 | 378 | 18 |
+| lexus-data.js | LEXUS_PARTS | 537 | 151 | 368 | 18 |
 
-Honda total: 9 parts files, 3,531 entries (1,009 verified bolt-on, 2,366 uncertain,
-158 swaps) + 180 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
+Honda total: 9 parts files, 3,544 entries (1,053 verified bolt-on, 2,335 uncertain,
+158 swaps) + 183 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
 Hybrids with a petrol engine are in.
 
-Toyota total: 4 parts files, 4,709 entries (393 verified bolt-on, 4,262 uncertain,
-81 swaps) + 316 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
+Toyota total: 4 parts files, 4,682 entries (426 verified bolt-on, 4,202 uncertain,
+82 swaps) + 316 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
 Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 316
 vehicle entries is covered by exactly one parts file.
 
 ## Pages — which file loads which
 
-| Page | Data file | Loader |
+| Page | Data file | Renderer |
 |---|---|---|
-| index.html | data.js | app.js (vehicle search) |
-| civic-integra-parts.html | parts-data.js | parts.js |
-| civic-integra-brakes.html | brakes-data.js | brakes.js |
-| civic-integra-body.html | remaining-data.js | remaining.js |
-| accord-tsx-tl.html | accord-data.js | accord.js |
-| pilot-mdx-odyssey.html | pilot-data.js | pilot.js |
-| crv-hrv-element.html | crv-data.js | crv.js |
-| fit-jazz.html | fit-data.js | fit.js |
-| s2000-nsx.html | s2000-data.js | s2000.js |
-| kei.html | kei-data.js | kei.js |
-| toyota-cars.html | toyota-cars-data.js | toyota-cars.js |
-| toyota-suvs.html | toyota-suvs-data.js | toyota-suvs.js |
-| toyota-trucks-vans.html | toyota-trucks-vans-data.js | toyota-trucks-vans.js |
-| lexus.html | lexus-data.js | lexus.js |
+| index.html | data.js + toyota-vehicles-data.js | home.js (vehicle search) |
+| civic-integra-parts.html | parts-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_PARTS"`) |
+| civic-integra-brakes.html | brakes-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"`) |
+| civic-integra-body.html | remaining-data.js | list.js (`data-list="HONDA_CIVIC_INTEGRA_REMAINING_PARTS"`) |
+| accord-tsx-tl.html | accord-data.js | list.js (`data-list="HONDA_ACCORD_TSX_TL_PARTS"`) |
+| pilot-mdx-odyssey.html | pilot-data.js | list.js (`data-list="HONDA_PILOT_MDX_ODYSSEY_PARTS"`) |
+| crv-hrv-element.html | crv-data.js | list.js (`data-list="HONDA_CRV_HRV_ELEMENT_PARTS"`) |
+| fit-jazz.html | fit-data.js | list.js (`data-list="HONDA_FIT_JAZZ_PARTS"`) |
+| s2000-nsx.html | s2000-data.js | list.js (`data-list="HONDA_S2000_NSX_PARTS"`) |
+| kei.html | kei-data.js | list.js (`data-list="HONDA_KEI_PARTS"`) |
+| toyota-cars.html | toyota-cars-data.js | list.js (`data-list="TOYOTA_CARS_PARTS"`) |
+| toyota-suvs.html | toyota-suvs-data.js | list.js (`data-list="TOYOTA_SUVS_PARTS"`) |
+| toyota-trucks-vans.html | toyota-trucks-vans-data.js | list.js (`data-list="TOYOTA_TRUCKS_VANS_PARTS"`) |
+| lexus.html | lexus-data.js | list.js (`data-list="LEXUS_PARTS"`) |
 
 ## Rules — do not break these
 
@@ -65,8 +98,9 @@ vehicle entries is covered by exactly one parts file.
    clearly marked as NOT a bolt-on.
 2. **Uncertain entries are not confirmed fits.** `uncertain: true` means verify by
    VIN / OEM part number before publishing. Never show its `donorVehicles` as a
-   confirmed fit. Show them only as "Candidate donors — not confirmed" with the
-   VIN-check warning. The loaders already do this — do not change that behaviour.
+   confirmed fit. `list.js` shows them only as "Candidate donors — not confirmed"
+   with the VIN-check warning, and marks the part row itself with an
+   "unverified" tag. Do not change that behaviour.
 3. **Honda and Acura stay separate.** Never merge them. Cross-references only
    (e.g. "Acura MDX → fits Honda Pilot"). Same for every make pair.
 4. **US Accord ≠ Euro/JDM Accord.** TSX is the Euro/JDM Accord, not the US Accord.
@@ -78,32 +112,89 @@ vehicle entries is covered by exactly one parts file.
    remaining-data.js — those entries are intentionally left as-is (DE5 centre bore
    is disputed: 64.1mm in some sources, 70.1mm in others — verify by VIN).
 6. **Known disputes — leave marked uncertain, do not resolve by majority:**
-   DE5 bore (above); TLX 2nd-gen / RLX 5x120 hub bore 64.1 vs 70.1mm; TLX 2nd-gen
-   base studs M12 vs M14; 11th-gen Accord front rotor 293mm vs 312mm.
+   DE5 bore (above); TLX 2nd-gen / RLX 5x120 hub bore 64.1 vs 70.1mm;
+   11th-gen Accord front rotor 293mm vs 312mm; Avanza / Sienta wheel patterns;
+   Hilux 2WD hub bore 59 vs 60.1mm; Coaster hub bore 106.1 vs 110.1mm.
+   RESOLVED 2026-12-03 (audit Pass 2, 5 sources): TLX 2nd-gen base 2.0T studs
+   are M14x1.5, not M12x1.5 — all TLX 2nd-gen trims are 5x120 / 64.1mm / M14.
 7. **No glass/windshield entries exist on purpose** — they could not be verified
    by part number, so they were omitted rather than guessed. Do not invent them.
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
 
-## Still to do on the Freebuff side
+## Changes in this push — full audit, two passes (2026-12-03)
 
-- Add jump links to the 5 new family pages in `index.html` (jumps section) and in
-  each family page's jumps section, so every page links to every other family.
-  The 5 new pages already link to each other and back to the existing pages.
-- `app.js` (vehicle search) needs NO change — it reads `HONDA_VEHICLES` from
-  `data.js`, which already lists every Honda/Acura generation.
-- After this push, re-deploy from this repo so the live site picks up the new
-  files. Then run the search test in `freebuff-search-test-plan-2026-12-02.md`
-  (in the project workspace): 1999 Civic Si front brakes → 262mm rotor;
-  2017 Civic Type R FK8 wheel → 5x120 only; 2004 Acura TSX K24A2 → TSX + Euro
-  Accord CL9, never the US Accord.
+- **All 15 data files re-pushed with audit corrections** (see
+  `audit-full-2026-12-03.md` in this folder for the per-file, per-pass list).
+  Pass 1 checked every checkable claim against public web sources and forums;
+  Pass 2 re-verified every Pass 1 fix and flip from scratch and reverted the
+  ones that did not survive. Headline numbers: 8,226 parts entries total
+  (Honda 3,544 + Toyota 4,682), 1,479 verified bolt-on, 6,537 uncertain,
+  240 swaps. The four Toyota files are now the POST-verification-pass-1
+  versions again — Freebuff's rebuild had reverted them to the pre-pass
+  versions (the 219 verified flips were missing from the live site, e.g. FJ
+  Cruiser front rotor was back to the wrong 338mm). That revert is fixed by
+  this push; the warning below is removed.
+- **Vehicles:** `data.js` is now 183 entries — N-Van JJ1/JJ2 (2018+) and
+  Vamos HM1/HM2 (1999–2018) added (they were already in the Kei parts file
+  but missing from the vehicle list), and Inspire split into 6th gen
+  (CV4/CV6, 2018–2023) + 7th gen (CY, 2023–2026). Accord 11th-gen
+  `platformSharedWith` fixed to Inspire 7th gen.
+- `list.js`: clicking a search result now works — part rows pre-rendered by an
+  active search filter are bound like any other row (previously the click did
+  nothing on all 13 family pages). Uncertain entries now show their donors
+  under "Candidate donors — not confirmed" (side panel and inline detail),
+  and part rows for uncertain entries carry an "unverified" tag.
+- `home.js`: on narrow screens (<900px) tapping a generation row now navigates
+  to that model's family parts page instead of opening an inline detail that
+  went nowhere useful; wide screens still show the generation in the side
+  panel. The `PAGES` map key `UX` is now quoted like every other key.
+- `FREEBUFF.md` (this file): rewritten for the current `list.js` + `home.js`
+  architecture and re-counted from the files in this folder after the audit.
+  The old version described per-family loaders and `app.js`, which no longer
+  exist.
+- The two Toyota verification reports are now in this folder (see below),
+  plus the full audit report `audit-full-2026-12-03.md`.
 
-## Corrections already applied in this push (2026-12-02)
+## Toyota safety-critical verification pass 1 (2026-12-02) — done, re-pushed in the 2026-12-03 audit push
+
+- Brakes/Suspension/Wheels only, all 4 Toyota files. 219 entries flipped net to
+  verified on 2+ independent public sources; ~104 corrected. In-scope uncertain
+  466 → 303. Entry totals after the pass: Cars 493, SUVs 3,216, Trucks/Vans 468,
+  Lexus 532 (4,709 total — Lexus grew by splits of wrong multi-generation
+  groupings; Cars +1 from the GR Supra rotor split; Trucks +1 new Sienta wheel).
+- Biggest corrections in this pass: FJ Cruiser front rotor is 319mm, not 338mm
+  (338mm needs 4Runner calipers); RAV4 Prime brake pads are D1324, standard
+  RAV4 XA50 pads are D2076 — never mix them; Grand Highlander and Century SUV
+  are 5x120, not 5x114.3 (no 17in GH wheel, no 21in Century SUV wheel); LC200
+  front rotor 340mm (2008–2015) / 354mm (2016–2021), not 338mm; GR Supra 2.0 =
+  330mm front, 3.0 = 348mm front, bore 66.5mm (the old 340mm/60.1mm entry was
+  split); Supra A80 Turbo front rotor is 323mm (315mm is the rear disc); TX/LM
+  AH40 are 5x120/M14x1.5; CT200h is 5x100/54.1; LC500 front rotors are 400mm;
+  LiteAce S400 is 5x114.3, not 4x100; 1st-gen Sienta is 4x100, not 5x100.
+- Full report: `verification-toyota-safety-critical-2026-12-02.md` in this same
+  folder (Lexus detail: `verification-lexus-safety-critical-2026-12-02.md`).
+- Still uncertain after the pass (303 safety-critical entries, mostly
+  Suspension — springs, links, LCAs, rear shocks — and lumped brake entries
+  that need splitting). Disputes left open: Avanza W100 pattern, Sienta 3rd-gen
+  wheel size, Coaster bore 106.1 vs 110.1mm, Avanza 3rd-gen pattern, Pixis
+  4x100 vs 4x110, LS460 brake-size trim boundary, GX550/LX600 rear 335 vs 320mm.
+- **Re-pushed in the 2026-12-03 audit push** (this push also carries the audit
+  Pass 2 corrections on top: 2 reverts, 1 wording fix, 6 SUV flips reverted —
+  see `audit-full-2026-12-03.md`). After this push, just re-deploy from this
+  repo — no index.html / home.js / list.js changes are needed for that pass.
+
+## Corrections already applied in earlier pushes (2026-12-02)
 
 - `data.js`: Odyssey North America 5th gen (RL6) engine corrected J35Y6 → J35Y7.
+  Note: the Honda vehicle list has 54 uncertain entries, not 55 — the old
+  count included a header comment line.
 - `accord-data.js`: updated 1,251 → 1,260 entries (Inspire 6th-gen split into
   6th/7th gen, CL1 platform error fixed in 13 entries, ATTS claim removed, RLX
-  removed from the e-CVT entry, WHL-5X120-UB5 flipped to uncertain).
+  removed from the e-CVT entry). WHL-5X120-UB5 was flipped to uncertain in the
+  double-check, then back to verified in verification pass 1 and re-verified
+  in the 2026-12-03 audit (Pass 2, 5 sources): the whole TLX 2nd gen is 5x120,
+  and base 2.0T studs are M14x1.5, not M12x1.5.
 - New families added: Pilot/MDX/Odyssey, CR-V/HR-V/Element, Fit/Jazz, S2000/NSX, Kei.
 - `brakes-data.js` and `remaining-data.js` unchanged in this push.
 
@@ -126,21 +217,20 @@ vehicle entries is covered by exactly one parts file.
 
 ## Toyota Step 2 — parts for all Toyota + Lexus models (2026-12-02)
 
-- `toyota-cars-data.js` — array `TOYOTA_CARS_PARTS`, 492 entries (66 verified,
-  404 uncertain, 22 swaps). Cars, hatchbacks, coupes, sports cars, kei cars.
-  Page: `toyota-cars.html` + `toyota-cars.js`.
-- `toyota-suvs-data.js` — array `TOYOTA_SUVS_PARTS`, 3,216 entries (14 verified,
-  3,177 uncertain, 25 swaps). SUVs & crossovers. Page: `toyota-suvs.html` +
-  `toyota-suvs.js`.
-- `toyota-trucks-vans-data.js` — array `TOYOTA_TRUCKS_VANS_PARTS`, 467 entries
-  (59 verified, 392 uncertain, 16 swaps). Trucks, vans & MPVs. Page:
-  `toyota-trucks-vans.html` + `toyota-trucks-vans.js`.
-- `lexus-data.js` — array `LEXUS_PARTS`, 478 entries (35 verified, 425 uncertain,
+- `toyota-cars-data.js` — array `TOYOTA_CARS_PARTS`, 493 entries (106 verified,
+  367 uncertain, 22 swaps). Cars, hatchbacks, coupes, sports cars, kei cars.
+  Page: `toyota-cars.html` + shared `list.js`.
+- `toyota-suvs-data.js` — array `TOYOTA_SUVS_PARTS`, 3,184 entries (91 verified,
+  3,093 uncertain, 26 swaps). SUVs & crossovers. Page: `toyota-suvs.html` +
+  shared `list.js`. (32 bogus diesel-particulate-filter entries deleted in the
+  2026-12-03 audit — the DPF template had been applied to petrol/hybrid-only
+  models.)
+- `toyota-trucks-vans-data.js` — array `TOYOTA_TRUCKS_VANS_PARTS`, 468 entries
+  (78 verified, 374 uncertain, 16 swaps). Trucks, vans & MPVs. Page:
+  `toyota-trucks-vans.html` + shared `list.js`.
+- `lexus-data.js` — array `LEXUS_PARTS`, 537 entries (151 verified, 368 uncertain,
   18 swaps). Lexus only, labelled Lexus throughout. Page: `lexus.html` +
-  `lexus.js`.
-- **Still to do on the Freebuff side:** add jump links to the 4 new pages in
-  `index.html` and in each family page's jumps section, then re-deploy from
-  this repo. `app.js` needs no change.
+  shared `list.js`.
 - **Safety-critical traps in these files (do not "fix" them away):** GR Supra is
   5x112 / 66.6mm (BMW pattern); LC100/LC200 + Sequoia XK60 are 5x150, not
   6x139.7; Tundra pattern changed twice (6x139.7 → 5x150 → 6x139.7, bores
@@ -149,29 +239,20 @@ vehicle entries is covered by exactly one parts file.
   56.1mm. Avanza 3rd-gen pattern is disputed (5x100 vs 5x114.3) — leave
   uncertain. Most brake rotor diameters are deliberately unstated ("measure
   the rotor") — a verification pass is still needed; do not guess them.
+  (That verification pass is the one described above — done, and re-pushed
+  in the 2026-12-03 audit push.)
 
-## Toyota safety-critical verification pass 1 (2026-12-02)
+## Still to do on the Freebuff side
 
-- Brakes/Suspension/Wheels only, all 4 Toyota files. 219 entries flipped net to
-  verified on 2+ independent public sources; ~104 corrected. In-scope uncertain
-  466 → 303. Entry totals after the pass: Cars 493, SUVs 3,216, Trucks/Vans 468,
-  Lexus 532 (4,709 total — Lexus grew by splits of wrong multi-generation
-  groupings; Cars +1 from the GR Supra rotor split; Trucks +1 new Sienta wheel).
-- Biggest corrections in this pass: FJ Cruiser front rotor is 319mm, not 338mm
-  (338mm needs 4Runner calipers); RAV4 Prime brake pads are D1324, standard
-  RAV4 XA50 pads are D2076 — never mix them; Grand Highlander and Century SUV
-  are 5x120, not 5x114.3 (no 17in GH wheel, no 21in Century SUV wheel); LC200
-  front rotor 340mm (2008–2015) / 354mm (2016–2021), not 338mm; GR Supra 2.0 =
-  330mm front, 3.0 = 348mm front, bore 66.5mm (the old 340mm/60.1mm entry was
-  split); Supra A80 Turbo front rotor is 323mm (315mm is the rear disc); TX/LM
-  AH40 are 5x120/M14x1.5; CT200h is 5x100/54.1; LC500 front rotors are 400mm;
-  LiteAce S400 is 5x114.3, not 4x100; 1st-gen Sienta is 4x100, not 5x100.
-- **After this push, just re-deploy from this repo — no index.html / app.js /
-  loader changes are needed for this pass.** The pages and loaders are unchanged.
-- Full report: `verification-toyota-safety-critical-2026-12-02.md` in this same
-  folder (Lexus detail: `verification-lexus-safety-critical-2026-12-02.md`).
-- Still uncertain after the pass (303 safety-critical entries, mostly
-  Suspension — springs, links, LCAs, rear shocks — and lumped brake entries
-  that need splitting). Disputes left open: Avanza W100 pattern, Sienta 3rd-gen
-  wheel size, Coaster bore 106.1 vs 110.1mm, Avanza 3rd-gen pattern, Pixis
-  4x100 vs 4x110, LS460 brake-size trim boundary, GX550/LX600 rear 335 vs 320mm.
+- After this push, re-deploy from this repo so the live site picks up the fixed
+  `list.js` / `home.js` and this rewritten `FREEBUFF.md`. Then run the search
+  test in `freebuff-search-test-plan-2026-12-02.md` (in the project workspace):
+  1999 Civic Si front brakes → 262mm rotor; 2017 Civic Type R FK8 wheel →
+  5x120 only; 2004 Acura TSX K24A2 → TSX + Euro Accord CL9, never the US Accord.
+  The live-site search test has not been reported yet — run it and confirm.
+- The full audit report (`audit-full-2026-12-03.md`) lists what is still
+  uncertain or unfixable per file: 6,537 uncertain entries remain, 47 Honda
+  vehicles still have zero parts coverage (Stepwgn, Stream, Insight, CR-Z,
+  Brio/Amaze, WR-V/BR-V, RDX 3rd gen, ZDX 1st gen and others — needs a new
+  parts slice or an explicit out-of-scope decision), and 303 Toyota
+  safety-critical entries are still uncertain (mostly suspension).
