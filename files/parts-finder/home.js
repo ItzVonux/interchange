@@ -320,13 +320,14 @@
     var page = PAGES[m.model];
     return (
       '<div class="row deeper gen" data-key="' + esc(m.make + "|" + m.model) + '" data-gen="' + index + '">' +
-        '<span class="sign" style="color:#4b5561">\u00b7</span>' +
+        '<span class="sign">+</span>' +
         '<span class="label"><b>' + esc(g.generation) + "</b>" +
           '<span class="sub">' + years(g) + (codes ? " \u00b7 " + esc(codes) : "") +
             (engines ? " \u00b7 " + engines + " engines" : "") + "</span>" +
         "</span>" +
         (page ? '<a class="more" href="' + page + '">Parts \u203a</a>' : "") +
-      "</div>"
+      "</div>" +
+      '<div class="detailwrap" hidden></div>'
     );
   }
 
@@ -385,12 +386,18 @@
     empty.hidden = shown > 0;
   }
 
-  function selectGen(row) {
+  function genFor(row) {
     var key = row.getAttribute("data-key");
     var index = Number(row.getAttribute("data-gen"));
     var model = byKey[key];
     var gens = shownGens[key] || model.gens;
-    var g = gens[index];
+    return { model: model, g: gens[index] };
+  }
+
+  function selectGen(row) {
+    var found = genFor(row);
+    var model = found.model;
+    var g = found.g;
     if (!g || !panel) return;
     panel.innerHTML = genPanelHTML(model, g);
     panel.scrollTop = 0;
@@ -404,8 +411,20 @@
     if (e.target.closest("a")) return;
 
     var gen = e.target.closest ? e.target.closest(".row.gen") : null;
-    if (gen && wide()) {
-      selectGen(gen);
+    if (gen) {
+      if (wide()) {
+        selectGen(gen);
+        return;
+      }
+      var wrap = gen.nextElementSibling;
+      if (!wrap || !wrap.classList.contains("detailwrap")) return;
+      var found = genFor(gen);
+      if (!found.g) return;
+      if (!wrap.innerHTML) wrap.innerHTML = genPanelHTML(found.model, found.g);
+      var opening = wrap.hidden;
+      wrap.hidden = !opening;
+      gen.classList.toggle("open", opening);
+      gen.querySelector(".sign").textContent = opening ? "\u2013" : "+";
       return;
     }
 
