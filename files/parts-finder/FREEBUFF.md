@@ -24,16 +24,16 @@ and the rules for showing it. Read this before wiring anything in.
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 17 | 66 | 6 |
 | kei-data.js | HONDA_KEI_PARTS | 168 | 14 | 148 | 6 |
 | toyota-vehicles-data.js | TOYOTA_VEHICLES | 316 vehicles | — | 85 vehicles | — |
-| toyota-cars-data.js | TOYOTA_CARS_PARTS | 492 | 66 | 404 | 22 |
-| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,216 | 14 | 3,177 | 25 |
-| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 467 | 59 | 392 | 16 |
-| lexus-data.js | LEXUS_PARTS | 478 | 35 | 425 | 18 |
+| toyota-cars-data.js | TOYOTA_CARS_PARTS | 493 | 100 | 373 | 22 |
+| toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 3,216 | 79 | 3,137 | 25 |
+| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 468 | 78 | 374 | 16 |
+| lexus-data.js | LEXUS_PARTS | 532 | 136 | 378 | 18 |
 
 Honda total: 9 parts files, 3,531 entries (1,009 verified bolt-on, 2,366 uncertain,
 158 swaps) + 180 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
 Hybrids with a petrol engine are in.
 
-Toyota total: 4 parts files, 4,653 entries (174 verified bolt-on, 4,398 uncertain,
+Toyota total: 4 parts files, 4,709 entries (393 verified bolt-on, 4,262 uncertain,
 81 swaps) + 316 vehicles. Scope: 1990–2026, worldwide, Toyota + Lexus, no pure EVs.
 Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 316
 vehicle entries is covered by exactly one parts file.
@@ -149,3 +149,29 @@ vehicle entries is covered by exactly one parts file.
   56.1mm. Avanza 3rd-gen pattern is disputed (5x100 vs 5x114.3) — leave
   uncertain. Most brake rotor diameters are deliberately unstated ("measure
   the rotor") — a verification pass is still needed; do not guess them.
+
+## Toyota safety-critical verification pass 1 (2026-12-02)
+
+- Brakes/Suspension/Wheels only, all 4 Toyota files. 219 entries flipped net to
+  verified on 2+ independent public sources; ~104 corrected. In-scope uncertain
+  466 → 303. Entry totals after the pass: Cars 493, SUVs 3,216, Trucks/Vans 468,
+  Lexus 532 (4,709 total — Lexus grew by splits of wrong multi-generation
+  groupings; Cars +1 from the GR Supra rotor split; Trucks +1 new Sienta wheel).
+- Biggest corrections in this pass: FJ Cruiser front rotor is 319mm, not 338mm
+  (338mm needs 4Runner calipers); RAV4 Prime brake pads are D1324, standard
+  RAV4 XA50 pads are D2076 — never mix them; Grand Highlander and Century SUV
+  are 5x120, not 5x114.3 (no 17in GH wheel, no 21in Century SUV wheel); LC200
+  front rotor 340mm (2008–2015) / 354mm (2016–2021), not 338mm; GR Supra 2.0 =
+  330mm front, 3.0 = 348mm front, bore 66.5mm (the old 340mm/60.1mm entry was
+  split); Supra A80 Turbo front rotor is 323mm (315mm is the rear disc); TX/LM
+  AH40 are 5x120/M14x1.5; CT200h is 5x100/54.1; LC500 front rotors are 400mm;
+  LiteAce S400 is 5x114.3, not 4x100; 1st-gen Sienta is 4x100, not 5x100.
+- **After this push, just re-deploy from this repo — no index.html / app.js /
+  loader changes are needed for this pass.** The pages and loaders are unchanged.
+- Full report: `verification-toyota-safety-critical-2026-12-02.md` in this same
+  folder (Lexus detail: `verification-lexus-safety-critical-2026-12-02.md`).
+- Still uncertain after the pass (303 safety-critical entries, mostly
+  Suspension — springs, links, LCAs, rear shocks — and lumped brake entries
+  that need splitting). Disputes left open: Avanza W100 pattern, Sienta 3rd-gen
+  wheel size, Coaster bore 106.1 vs 110.1mm, Avanza 3rd-gen pattern, Pixis
+  4x100 vs 4x110, LS460 brake-size trim boundary, GX550/LX600 rear 335 vs 320mm.
