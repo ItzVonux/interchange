@@ -130,9 +130,9 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 38 | 199 | 8 |
 | fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 251 | 28 | 215 | 8 |
 | opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 272 | 33 | 231 | 8 |
-| ford-parts-data.js | FORD_PARTS | 1,653 | 214 | 1,431 | 8 |
-| lincoln-parts-data.js | LINCOLN_PARTS | 353 | 58 | 290 | 5 |
-| mercury-parts-data.js | MERCURY_PARTS | 311 | 40 | 266 | 5 |
+| ford-parts-data.js | FORD_PARTS | 1,668 | 263 | 1,405 | 8 |
+| lincoln-parts-data.js | LINCOLN_PARTS | 359 | 68 | 291 | 5 |
+| mercury-parts-data.js | MERCURY_PARTS | 318 | 71 | 247 | 5 |
 
 Honda total: 9 parts files, 3,344 entries (1,031 verified bolt-on, 2,158 uncertain,
 157 swaps) + 98 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
@@ -220,8 +220,8 @@ SRT/Hellcat/Quadrifoglio/OPC/VXR trims are variant-specific.
 (Safety-critical verification pass 1, 2026-12-03: was 1,296 entries /
 18 verified / 1,235 uncertain.)
 
-Ford total: 3 parts files, 2,317 entries (312 verified bolt-on,
-2,005 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
+Ford total: 3 parts files, 2,345 entries (402 verified bolt-on,
+1,943 uncertain, 18 swaps) + 146 vehicles (Ford 101, Lincoln 24, Mercury 21).
 Every one of the 146 vehicle entries is covered by exactly one parts file.
 Scope: 1990–2026, Ford + Lincoln + Mercury, no pure EVs. Hybrids / plug-in
 hybrids with a petrol engine are included. Mercury ended in 2011 — every
@@ -563,6 +563,54 @@ by 18 because every swap is also marked uncertain — same convention as the
   plus single-source brake leads (W-body 303mm front family, GMT900 front shock
   Bilstein 24-317825, Ion front strut part number) and the 2500-SUV brake split
   candidate. Freebuff: just re-deploy from the repo — no index/loader changes.
+
+## Changes in this push — Ford full verification (2026-12-03)
+
+- **Full parts verification (engines and transmissions first, then the
+  safety-critical remainder) across all 3 Ford/Lincoln/Mercury files.** 90
+  entries newly verified on 2+ independent public sources, ~40 corrected.
+  Totals now: Ford 1,668, Lincoln 359, Mercury 318 — **2,345 entries (402
+  verified bolt-on, 1,943 uncertain, 18 swaps)**. Wheels are now nearly
+  done (148/150 verified); brakes 236/331. Engines/transmissions barely
+  moved (8/389, 6/157) — most engine entries are single-vehicle placeholders
+  with no donor to verify.
+- **Headline corrections:** E-150 went 8-lug in 2007/2008 — wheel and brake
+  entries split (5-lug 1992–2006 at 87.1mm bore / 298mm front; 8-lug
+  2007–2014 at 331mm front); the 108mm bore figure is dead; Taurus 5th gen
+  front brake is 315mm, not 325mm (pass 1 wrongly filled it with the 6th-gen
+  D3 package); Continental FN9 front is 294mm and does NOT share the 2000
+  Taurus 276mm front — Taurus donors removed from the FN9 front entry;
+  Mariner/Escape 3.0 V6 is two engines (pre-VCT 2005–2008 vs VCT 2009–2011,
+  not interchangeable) — split, as is the "4AT" (4F27E for the 2.3, CD4E for
+  the 2.0/3.0, "do not swap"); Villager/Quest engines + transmission
+  flipped (VG30E / VG33E / RE4F04A — the Villager IS the Quest); Corsair
+  thread dispute resolved M12x1.5 (owner's manual); Monterey wheel thread
+  corrected M12x1.5 → 1/2"-20; Panther/Explorer/Ranger suspension partNames
+  corrected "strut" → shock / torsion-bar (those cars have no struts); VW
+  Caddy DSG removed from Transit Connect transmission entries and VW Caddy
+  Typ SB removed as an engine donor for the V408 Transit Connect (MQB/VW
+  engines, not Ford — the VW-rebadge Transit Connect is the 2024+ 3rd gen);
+  Galaxy Mk1 4AT corrected to the VW 01M/AG4 (Mondeo donors removed).
+- **Reconciliation (vehicle-spec pass) done:** Navigator generation codes
+  fixed on 188 strings (UN173 / U228 / U326 / U554 / U554 — the file had
+  Expedition codes on every generation); Taurus 3rd gen DN5 → DN101 (55);
+  Sable 3rd gen DN5 → DN101 (12); F-150 9th gen PN96 removed, years
+  1992–1996 (52); E-Series is the 4th gen (36); ENG-KA-03 and ENG-RANGER-01
+  deleted; ENG-TRANSIT-05 fixed.
+- **Still uncertain, left as-is:** suspension is the big remainder (292
+  uncertain, only Escape/Mariner front struts verified by part number);
+  Nautilus CDX707 wheel pattern (two OEM wheel part numbers, 5x114.3 vs
+  5x108, split rule unknown); Taurus 6th gen 2010–12 front rotor 315 vs
+  325mm; Panther 1998–2002 rear rotor; Continental 11th AWD front 345 vs
+  353mm; Explorer ST Street Pack; Escape 4th front 308 vs 320mm; Kuga 1st
+  variants; Electrical/Cooling need a Motorcraft part-number spot-check
+  pass; exhaust sets need per-variant checks (wheelbase differences).
+  Coverage gaps: Mercury Marauder still has no parts entries at all,
+  Fusion JU2 has no brake entry, 2008 Mariner 2nd-gen CD4E has no
+  transmission entry.
+- **Full report:** `verification-ford-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — Ford safety-critical verification pass 1 (2026-12-03)
 
