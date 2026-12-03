@@ -89,10 +89,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | File | Array (`window.*`) | Entries | Verified bolt-on | Uncertain | Swaps (not bolt-on) |
 |---|---|---|---|---|---|
 | data.js | HONDA_VEHICLES | 98 vehicles | — | 27 vehicles | — |
-| parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 76 | 49 | 22 | 6 |
-| brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 57 | 37 | 15 | 5 |
+| parts-data.js | HONDA_CIVIC_INTEGRA_PARTS | 77 | 52 | 20 | 6 |
+| brakes-data.js | HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION | 62 | 45 | 12 | 5 |
 | remaining-data.js | HONDA_CIVIC_INTEGRA_REMAINING_PARTS | 572 | 181 | 347 | 45 |
-| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,156 | 384 | 737 | 35 |
+| accord-data.js | HONDA_ACCORD_TSX_TL_PARTS | 1,160 | 389 | 736 | 35 |
 | pilot-data.js | HONDA_PILOT_MDX_ODYSSEY_PARTS | 661 | 216 | 417 | 28 |
 | crv-data.js | HONDA_CRV_HRV_ELEMENT_PARTS | 421 | 102 | 302 | 17 |
 | fit-data.js | HONDA_FIT_JAZZ_PARTS | 212 | 16 | 186 | 10 |
@@ -134,7 +134,7 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | lincoln-parts-data.js | LINCOLN_PARTS | 353 | 58 | 290 | 5 |
 | mercury-parts-data.js | MERCURY_PARTS | 311 | 40 | 266 | 5 |
 
-Honda total: 9 parts files, 3,334 entries (1,015 verified bolt-on, 2,164 uncertain,
+Honda total: 9 parts files, 3,344 entries (1,031 verified bolt-on, 2,158 uncertain,
 157 swaps) + 98 vehicles. Scope: 1990–2026, Honda + Acura only, no pure EVs.
 Hybrids with a petrol engine are in. (Scope trim 2026-12-03: was 3,544 entries /
 1,053 verified / 183 vehicles.)
@@ -696,6 +696,30 @@ yet — its fits string is "Subaru Outback 7th gen 2026-2026", verify by VIN).
 Mostly unverified starting lists — do not show uncertain donors as
 confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
 `index.html`, add jump links to the 5 new pages, then re-deploy.
+
+## Changes in this push — Honda full verification (2026-12-03)
+
+- **Full parts verification (engines/transmissions first, then the
+  safety-critical remainder, including the Honda safety pass 2 that never
+  happened) across all 9 Honda/Acura files.** 16 entries newly verified
+  on 2+ independent public sources, ~25 corrected. Totals now: **3,344
+  entries (1,031 verified bolt-on, 2,158 uncertain, 157 swaps)**.
+- **Headline corrections:** D16Y8 split OBD2A/OBD2B; B18C1 is Y80 throughout
+  (no Y80/S80 year split — S80 is Type R/LS); del Sol is NOT an EG
+  front-clip donor (removed from hood/fender/headlight entries); EG rear
+  drums split 180/200mm (OEM 42610-SB2-010 / 42610-SR3-000); front hubs
+  split 3 ways (38/43/42mm DA); EP3 vs DC5 struts by KYB numbers; Accord
+  CY 1.5T front rotor 293mm; KA9 1996–98 rotors 282mm; 9th-gen Accord
+  2.4L/Hybrid front strut KYB SR4777/78; **TL/RLX/TLX 5x120 bore dispute
+  RESOLVED at 64.1mm** (70.1mm is the rotor-hat centre hole, not the wheel
+  bore); R20A→R20A1. Type R wheel entries untouched per Ray's standing
+  decision (0 occurrences in the diff).
+- **Still uncertain, left as-is:** DE5 bore (64.1 ×5 sources vs 70.1 ×1 —
+  VIN check), 11th-gen Accord Hybrid rotor 293 vs 312mm, KA9 1999–2004
+  rotors, 9th-gen V6 strut, CR-V Gen 2/Element struts.
+- **Full report:** `verification-honda-full-2026-12-03.md` in this same
+  folder. After this push, just re-deploy from this repo — no index.html /
+  home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — 17 Hondas removed + leftover extras as own makes (2026-12-03)
 
