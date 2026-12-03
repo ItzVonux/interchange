@@ -20,21 +20,27 @@ per-family loader files and no `app.js`.
   `gm-vehicles-data.js` (Chevrolet/Buick/GMC/Cadillac),
   `stellantis-vehicles-data.js` (Jeep/Ram/Dodge/Chrysler/Fiat/Alfa Romeo/
   Peugeot/Citroën/Opel/DS/Lancia/Maserati), `ford-vehicles-data.js`
-  (Ford/Lincoln) and `byd-saic-geely-vehicles-data.js` (BYD/MG/Roewe/
-  Geely/Lynk & Co), then `home.js`, which renders make → model →
+  (Ford/Lincoln), `byd-saic-geely-vehicles-data.js` (BYD/MG/Roewe/
+  Geely/Lynk & Co), `pontiac-vehicles-data.js` (Pontiac),
+  `saturn-vehicles-data.js` (Saturn), `mercury-vehicles-data.js`
+  (Mercury) and `oldsmobile-vehicles-data.js` (Oldsmobile), then
+  `home.js`, which renders make → model →
   generation and links each model to its family parts page. It also uses
   `simple.css`. (Freebuff: add the 5 new `-vehicles-data.js` script tags
-  the same way the Toyota and VW ones were added.)
+  the same way the Toyota and VW ones were added, and the 4 extra-make
+  ones the same way again.)
 - **There is no `app.js`, no `styles.css`, and no per-family loader `.js`
   files** (no `parts.js`, `brakes.js`, `accord.js`, `toyota-cars.js`, etc.).
   If any page still references one of those names, the reference is stale —
-  remove it. The full file list in this folder is 59 files: 25 data files,
+  remove it. The full file list in this folder is 67 files: 29 data files,
   18 pages (`index.html` + 17 family pages), `list.js`, `home.js`,
   `simple.css`, `garage.css`, `FREEBUFF.md`, `REDESIGN-HANDOFF.md`,
-  `redesign-prototype.html`, 8 master lists (`honda-master-list.md`,
+  `redesign-prototype.html`, 12 master lists (`honda-master-list.md`,
   `toyota-master-list.md`, `vw-master-list.md`, `hyundai-master-list.md`,
   `gm-master-list.md`, `stellantis-master-list.md`, `ford-master-list.md`,
-  `byd-saic-geely-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
+  `byd-saic-geely-master-list.md`, `pontiac-master-list.md`,
+  `saturn-master-list.md`, `mercury-master-list.md`,
+  `oldsmobile-master-list.md`), and `audit-full-2026-12-03.md`. (The two Toyota
   verification reports are NOT in this folder — they live in the project
   workspace, not the repo — so references to them below as in-folder files
   are stale.)
@@ -49,11 +55,15 @@ per-family loader files and no `app.js`.
 3. `index.html` loads `data.js`, then `toyota-vehicles-data.js`,
    `vw-vehicles-data.js`, `hyundai-vehicles-data.js`,
    `gm-vehicles-data.js`, `stellantis-vehicles-data.js`,
-   `ford-vehicles-data.js` and `byd-saic-geely-vehicles-data.js`, then
+   `ford-vehicles-data.js` and `byd-saic-geely-vehicles-data.js`, plus
+   `pontiac-vehicles-data.js`, `saturn-vehicles-data.js`,
+   `mercury-vehicles-data.js` and `oldsmobile-vehicles-data.js`, then
    `home.js` — that page is the vehicle search only. (Freebuff: add the 5
-   new `-vehicles-data.js` script tags; each declares its array on
+   new `-vehicles-data.js` script tags, and the 4 extra-make ones the same
+   way; each declares its array on
    `window` — `HYUNDAI_VEHICLES`, `GM_VEHICLES`, `STELLANTIS_VEHICLES`,
-   `FORD_VEHICLES`, `BYD_SAIC_GEELY_VEHICLES` — same pattern as the
+   `FORD_VEHICLES`, `BYD_SAIC_GEELY_VEHICLES`, `PONTIAC_VEHICLES`,
+   `SATURN_VEHICLES`, `MERCURY_VEHICLES`, `OLDSMOBILE_VEHICLES` — same pattern as the
    Toyota and VW files.)
 
 ## Data files — what they are
@@ -165,6 +175,14 @@ entries vs ~215–230 worldwide-complete.)
 8. **Do not invent part numbers, fitments, or donors.** If a fitment cannot be
    verified from the data, leave it out or mark it uncertain.
 
+## Changes in this push — Extra makes Step 1: Pontiac, Saturn, Mercury, Oldsmobile (2026-12-03)
+
+- **Ray approved the four extra makes — 67 new entries, 40 nameplates, 8 uncertain, 0 duplicates, 0 pure EVs.** `pontiac-vehicles-data.js` (22 entries, 13 nameplates: Sunfire, Grand Am, Grand Prix, Bonneville, Firebird, G6, G8, GTO, Vibe, Torrent, Aztek, Montana, Solstice; 1 uncertain), `saturn-vehicles-data.js` (12 entries, 9 nameplates: S-Series, L-Series, Ion, Aura, Vue, Outlook, Relay, Sky, Astra; 2 uncertain), `mercury-vehicles-data.js` (21 entries, 10 nameplates: Grand Marquis, Sable, Mountaineer, Mariner, Milan, Mystique, Cougar, Monterey, Tracer, Villager; 5 uncertain), `oldsmobile-vehicles-data.js` (12 entries, 8 nameplates: Cutlass Supreme, Cutlass Ciera, Achieva, Alero, Aurora, Intrigue, Bravada, Silhouette; 0 uncertain). Plus the 4 matching master lists. All-makes totals now: 1,202 + 67 = **1,269 vehicles**. No parts yet for these 4 makes — Step 2 (parts) comes later, make by make.
+- **Saturn Ion 2 is in the list and correct.** Ray owns a 2005 Saturn Ion 2: Ion 1st gen 2003–2007, Delta (GMX357), Ion 2 trim is the 2.2 Ecotec L61, 140 hp. Correction recorded in the file: the 2005 Ion 2 automatic is the GM 4T45-E 4-speed, NOT the Aisin — the Aisin 5-speed auto (sedan) and VTi CVT (Quad Coupe) were 2003–2004 only and both were dropped for 2005. Manual is the Getrag F23 5-speed.
+- **Brands kept strictly separate.** Pontiac/Saturn/Oldsmobile are GM-platform cars but filed as their own makes, never merged into Chevrolet/Buick/GMC; Mercury is its own make, never merged into Ford/Lincoln. GM/Ford twins are named in each entry's notes only (e.g. Grand Marquis → Crown Victoria, G8 → Chevrolet SS, Ion → Cobalt/HHR, Bravada → TrailBlazer/Envoy).
+- **Left out on purpose, Ray's call if wanted:** Oldsmobile Eighty Eight, Ninety-Eight and the 1997–1999 Cutlass (N-body Malibu rebadge) — 4 more entries / 3 more nameplates; Pontiac G5 (Cobalt twin, 1 entry); Saturn EV1 (pure EV, out of scope). Vauxhall as its own picker brand is still open (~38 Opel clones).
+- **Freebuff: add the 4 new `-vehicles-data.js` script tags to `index.html` and re-deploy.** No parts pages exist yet for these 4 makes, so there are no jump links to add until Step 2.
+
 ## Changes in this push — All-makes vehicle lists, Step 1 complete (2026-12-03)
 
 - **Vehicle lists are now DONE for every make in scope — 1,202 vehicles
@@ -189,11 +207,10 @@ entries vs ~215–230 worldwide-complete.)
   own picker brand, the Opel entries clone mechanically); DS and Lancia
   included trimmed (DS 3/4/5/7, Ypsilon/Delta only); Maserati trimmed to
   Ghibli/Levante/Grecale only.
-- **Open extras Ray has NOT decided yet — do NOT add them yourself:**
-  Pontiac + Saturn (~30 entries, GM platforms) and Mercury (~15 entries,
-  Ford platforms) were left out of this push on purpose. Oldsmobile was also
-  flagged as a possible GM extra. If Ray approves, they slot in as small
-  Step 1 additions.
+- **Open extras — DECIDED 2026-12-03, added in the extras push above:**
+  Pontiac + Saturn, Mercury and Oldsmobile were approved by Ray and are
+  now in the repo as their own Step 1 files (67 entries). Vauxhall as its
+  own picker brand is still open (~38 Opel clones).
 - **Uncertain flags — do not "fix" them away:** 43 of the 60 BYD/SAIC/Geely
   entries are uncertain ONLY because BYD and Geely do not publish VW-style
   chassis codes — years and engines on those entries are sourced; Step 2
