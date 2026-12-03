@@ -104,10 +104,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 73 | 292 | 15 |
 | lexus-data.js | LEXUS_PARTS | 549 | 157 | 374 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
-| vw-parts-data.js | VW_PARTS | 407 | 103 | 292 | 12 |
-| audi-parts-data.js | AUDI_PARTS | 390 | 140 | 230 | 20 |
-| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 113 | 544 | 10 |
-| porsche-parts-data.js | PORSCHE_PARTS | 323 | 83 | 230 | 10 |
+| vw-parts-data.js | VW_PARTS | 403 | 61 | 330 | 12 |
+| audi-parts-data.js | AUDI_PARTS | 390 | 133 | 237 | 20 |
+| skoda-seat-cupra-parts-data.js | SKODA_SEAT_CUPRA_PARTS | 667 | 96 | 561 | 10 |
+| porsche-parts-data.js | PORSCHE_PARTS | 323 | 73 | 240 | 10 |
 | hyundai-vehicles-data.js | HYUNDAI_VEHICLES | 131 vehicles | — | 9 vehicles | — |
 | hyundai-parts-data.js | HYUNDAI_PARTS | 436 | 154 | 270 | 12 |
 | genesis-parts-data.js | GENESIS_PARTS | 97 | 20 | 72 | 5 |
@@ -120,11 +120,11 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | mazda-vehicles-data.js | MAZDA_VEHICLES | 50 vehicles | — | 8 vehicles | — |
 | subaru-vehicles-data.js | SUBARU_VEHICLES | 43 vehicles | — | 2 vehicles | — |
 | mitsubishi-vehicles-data.js | MITSUBISHI_VEHICLES | 41 vehicles | — | 6 vehicles | — |
-| nissan-parts-data.js | NISSAN_PARTS | 354 | 8 | 346 | 10 |
-| infiniti-parts-data.js | INFINITI_PARTS | 144 | 5 | 139 | 8 |
-| mazda-parts-data.js | MAZDA_PARTS | 349 | 16 | 333 | 12 |
-| subaru-parts-data.js | SUBARU_PARTS | 317 | 46 | 271 | 12 |
-| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 243 | 60 | 183 | 10 |
+| nissan-parts-data.js | NISSAN_PARTS | 373 | 63 | 310 | 10 |
+| infiniti-parts-data.js | INFINITI_PARTS | 150 | 29 | 121 | 8 |
+| mazda-parts-data.js | MAZDA_PARTS | 352 | 29 | 323 | 12 |
+| subaru-parts-data.js | SUBARU_PARTS | 318 | 56 | 262 | 12 |
+| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 250 | 69 | 181 | 10 |
 | jeep-ram-parts-data.js | JEEP_RAM_PARTS | 307 | 72 | 225 | 10 |
 | dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 56 | 211 | 9 |
 | peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 38 | 199 | 8 |
@@ -146,16 +146,15 @@ Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 21
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
-Volkswagen Group total: 4 parts files, 1,787 entries (439 verified bolt-on,
-1,296 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
+Volkswagen Group total: 4 parts files, 1,783 entries (363 verified bolt-on,
+1,368 uncertain, 52 swaps) + 159 vehicles (Volkswagen 57, Audi 39, Skoda 20,
 SEAT 21, Cupra 4, Porsche 18; 61 nameplates; 24 vehicles uncertain). Every one
 of the 159 vehicle entries is covered by exactly one parts file. Scope: 1990–2026, TRIMMED (mainstream NA/EU models only),
 VW + Audi + Skoda + SEAT + Cupra + Porsche, no pure EVs. Hybrids / plug-in hybrids
 with a petrol engine are included. Bentley / Lamborghini / Bugatti are NOT in the
 list (excluded at Step 1 — donor notes only). Cupra is its own make (standalone
 since 2018); pre-2018 Cupra-badged cars are SEAT trims. (Trimmed scope: ~159
-entries vs ~215–230 worldwide-complete.) (Safety-critical verification
-pass 2, 2026-12-03: was 1,783 entries / 363 verified / 1,368 uncertain.)
+entries vs ~215–230 worldwide-complete.)
 
 Hyundai Motor Group total: 2 parts files, 533 entries (174 verified bolt-on,
 342 uncertain, 17 swaps) + 131 vehicles (Hyundai 64, Kia 56, Genesis 11;
@@ -187,8 +186,8 @@ Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
 Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Brands strictly separate, cross-references only.
 
-Popular extras total: 5 parts files, 1,407 entries (135 verified bolt-on,
-1,272 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
+Popular extras total: 5 parts files, 1,443 entries (246 verified bolt-on,
+1,197 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
 Subaru 43, Mitsubishi 41; 49 + 26 + 11 + 17 nameplates; 32 vehicles
 uncertain). Every one of the 231 vehicle entries is covered by exactly one
 parts file. Scope: 1990–2026, TRIMMED, Nissan + Infiniti + Mazda + Subaru +
@@ -198,8 +197,11 @@ Lexus≠Toyota, Acura≠Honda). Cross-make donors are common here
 (Nissan-Renault-Mitsubishi alliance, Mazda-Ford sharing, Subaru-Toyota
 86/BRZ, Mitsubishi-Renault/Nissan/Chrysler) but each fit is verified or
 marked uncertain — shared platform alone is not proof a part bolts on.
-Mostly unverified starting lists, same posture as Toyota/VW Step 2 — a
-safety-critical verification pass is the natural next step.
+(Safety-critical verification pass 1, 2026-12-03: was 1,407 entries / 135
+verified / 1,272 uncertain.) Brakes and wheels are now mostly verified —
+see "Changes in this push — Popular extras safety-critical verification
+pass 1" below. Suspension is still unverified (no shared part numbers
+found in public sources).
 
 Stellantis total: 5 parts files, 1,351 entries (227 verified bolt-on,
 1,081 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
@@ -350,44 +352,6 @@ by 18 because every swap is also marked uncertain — same convention as the
    ProMaster/Ducato wheels are 5x130, bore 78.1mm, M16x1.5 bolts;
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
-## Changes in this push — VW Group safety-critical verification pass 2 (2026-12-03)
-
-- **Safety-critical verification pass 2 (brakes / suspension / wheels) across
-  all 4 VW Group parts files — the remainder after pass 1.** 76 newly verified
-  (72 flips in place + 4 new verified split entries), 19 entries corrected,
-  180 notes appended with single-source leads for a pass 3. Totals now: 1,787
-  entries (was 1,783), 439 verified (was 363), 1,328 uncertain (was 1,400),
-  52 swaps unchanged. In-scope uncertain (brakes/suspension/wheels): 286 →
-  214 (bolt-on 282 → 210). Per file: VW 407 entries / 103 verified (38 flips
-  + 4 new), Audi 390 / 140 (7 flips), Skoda/SEAT/Cupra 667 / 113 (17 flips),
-  Porsche 323 / 83 (10 flips).
-- **New verified splits:** Polo 9N GTI front disc 288mm, Polo AW GTI front disc
-  312mm, Atlas front disc 335mm (not 312/340 — dealer spec 13.2"), PQ35 345mm
-  front pads (TRW GDB1616, OE 1K0698151B/P).
-- **Disputes resolved:** Touareg 7L R5 front brake is 308mm (Bosch 0 986 479 R84,
-  PR 1LB/FN3); Macan base + Q5 8R 3.0T share the 345mm front disc (Brembo
-  09.B970.1X); 992 GT3 double-wishbone vs 991 GT3 struts do NOT interchange
-  (confirmed, kept separate); RS 1Z 2.0 TDI 170 front was already verified in
-  pass 1 (PR 1ZN).
-- **Headline corrections:** Passat B8 rear disc narrowed to Passat only (300mm,
-  Superb donor removed); PQ35 pads narrowed to 312mm; MQB carrier narrowed to
-  340mm; PQ35 front arm fits narrowed (Passat B6/B7, Tiguan 5N, CC, Beetle A5,
-  Jetta 6 use 3C0407151, not 1K0407151); TT 8N removed from PQ34 arm/rack donors;
-  Q7 4L removed from Touareg 7P compressor donors (its compressor is
-  4L0698007A); A8 D5 removed from C8 arm fits, Q5 FY added; Q5 FY removed from
-  B9 rack and Macan/Q5 brake donors (FY uses 330mm); Touareg 7P removed from Q7
-  air-spring/strut donors; RS3 8Y removed as VZ5 brake donor; 991 removed from
-  997 Turbo/GT3 calipers and 996/997 sway links; Macan/Q5 disc narrowed to
-  Macan base + Q5 8R 3.0T (345mm).
-- **Still open (left uncertain):** Touareg 7L 365mm R50/W12 disc (single-source);
-  Q7 4M rear 330 vs 350mm by trim (350mm verified, 330mm unconfirmed); S8 D5
-  ceramic front 420 vs 400mm (steel 400mm verified); MQB Evo base cars may use
-  a 306mm front disc, not 288mm (not confirmed, not refuted); MQB A0 1.5 TSI
-  front disc — base is 276mm, not 288mm; most wheel entries (offsets/brake
-  clearance); TPMS market frequency; 997.2 front caliper spacing; 991.2 S rear
-  rotor 330 vs 350mm; 981 Spyder rear 330mm single-source; 955 Turbo S front
-  350 vs 380mm. Freebuff: just re-deploy from the repo — no index/loader changes.
-
 ## Changes in this push — Toyota safety-critical verification pass 2 (2026-12-03)
 
 - **Safety-critical verification pass 2 (brakes / suspension / wheels) across
@@ -423,6 +387,59 @@ by 18 because every swap is also marked uncertain — same convention as the
 - **Full report:** `verification-toyota-safety-critical-pass2-2026-12-03.md`
   in this same folder. After this push, just re-deploy from this repo — no
   index.html / home.js / list.js changes are needed for this pass.
+
+## Changes in this push — Popular extras safety-critical verification pass 1 (2026-12-03)
+
+- **Safety-critical verification pass 1 (brakes / suspension / wheels) across
+  all 5 popular-extras parts files.** 111 entries newly verified (89 flipped
+  in place on 2+ independent sources agreeing, OEM part numbers + sources
+  added to notes, plus 22 new verified entries created by splits), 24
+  corrected, ~40 single-source leads recorded on uncertain entries. Totals
+  now: 1,443 entries (was 1,407), 246 verified (was 135), 1,197 uncertain
+  (was 1,272), 52 swaps unchanged. In-scope uncertain
+  (brakes/suspension/wheels): 353 → 278. Per file: Nissan 373 entries / 63
+  verified, Infiniti 150 / 29, Mazda 352 / 29, Subaru 318 / 56,
+  Mitsubishi 250 / 69. Suspension: 0 flips — all 144 in-scope suspension
+  entries stay uncertain (no shared OEM/aftermarket part numbers found in
+  public sources, same as the Hyundai pass).
+- **Headline corrections:** 370Z base front rotor is 320mm, NOT 324mm; 350Z
+  base split 296mm (2003–05) / 320mm (2006–08); SVX bore is 57.1mm, NOT
+  56.1mm, and its front rotor is 302mm, NOT 294mm; Hardbody D21 bore is
+  100.1mm, NOT 66.1mm; Versa C11 / Cube are 4x114.3, NOT 4x100; RX-8 Sport
+  front rotor is 323mm (302mm is the REAR); Miata NA 1.8 front rotor is
+  255mm, NOT 235mm (1.6 only); Titan / Armada studs split by generation
+  (M12x1.25 to 2015, M14x1.5 from 2016 XD / Y62 onward); 2004 STI is 5x100
+  (5x114.3 switch was 2005); Forester went 5x114.3 with the SK (2019), not
+  2014; VB WRX front rotor is 315mm, NOT 316mm; ND Miata bore is 54.1mm;
+  QX30 is 5x112/66.6/M14x1.5 (Mercedes GLA twin — 3 sources). GT-R R35
+  brakes added (CBA 380mm / DBA 390mm) — no R35 brake entry existed before.
+- **Verified brake rotor sizes (front mm):** Altima U13/L30 280, L31 296,
+  L32/L33/L34 296; Sentra B15 280, B17 280 (+ Nismo/SR Turbo 296), B18 280;
+  Maxima J30/A32 280, A33 280 (2000–01) / 296 (2002–03), A35/A36 320;
+  Frontier D22 260 (2WD 4-cyl) / 277 (V6+4WD), D40 283 (4-cyl) / 296 (V6);
+  Xterra N50 296; Pathfinder R51 296, R52 320; Rogue T32 320; Murano Z50/Z51/
+  Z52 320; Titan A60 320 (2004–07) / 350 (2008–15), A61 350; Armada WA60 same
+  split, Y62 350; Versa C11 1.8 280; 240SX S13 251 (non-ABS) / 257 (ABS), S14
+  257; 350Z Brembo 324, 370Z Akebono 355, Z RZ34 320 / 355 / 380 (Sport /
+  Performance / NISMO); G35 base 296 (2003–04) / 320 (2005–07), Brembo 324;
+  G37 base 320, Akebono 355; Q50 base 320 (+ Sport/Red Sport 355); Q60 V36
+  320, V37 base 320 (+ Red Sport 355); FX S50 320; QX56 JA60 320 (2004–07) /
+  350 (2008–10); QX80 350; QX60 L50 320, L51 350; M35/M45 320; M37/Q70 base
+  320; I30 280, I35 296; RX-8 Sport 323; Miata NA 1.6 235 / 1.8 255, NB 255 /
+  Sport 270, NC 290; RX-7 FC 276, FD 294; Mazda3 BM 2.0 + BP FWD 280, BM 2.5
+  + BP AWD/Turbo 295; SVX 302; Evo V–IX Brembo 320, Evo X 350; Outlander CU
+  276; Montero 1992–96 3.0 V6 276; Montero Sport 1997–99 276; Triton KA/KB+
+  294. Subaru front rotors were already verified in the build (STI 326/340,
+  WRX 294/316, Forester/Legacy/Outback 294/316) and were re-confirmed, plus a
+  new 277mm entry for non-WRX Imprezas + Crosstrek GP.
+- **Still open (left uncertain):** Eclipse 2G base pattern (4x114.3 vs
+  5x114.3); Galant 8G pattern (likely a 4-cyl/V6 split, unconfirmed);
+  Pathfinder R50 / Xterra WD22 / QX4 rotor conflict (283mm vs 300mm, same
+  FMSI D691); Frontier D22 283mm third claim; Crosstrek GP 2013–17 277 vs
+  294mm; early Subaru 260 vs 277mm; changeover boundaries Titan/Armada 2007,
+  350Z 2006, G35 2004 (verify by VIN). All suspension, plus ~40
+  single-source brake leads recorded on entries. Freebuff: just re-deploy
+  from the repo — no index/loader changes.
 
 ## Changes in this push — General Motors safety-critical verification pass 1 (2026-12-03)
 
