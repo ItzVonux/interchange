@@ -125,11 +125,11 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | mazda-parts-data.js | MAZDA_PARTS | 352 | 29 | 323 | 12 |
 | subaru-parts-data.js | SUBARU_PARTS | 318 | 56 | 262 | 12 |
 | mitsubishi-parts-data.js | MITSUBISHI_PARTS | 250 | 69 | 181 | 10 |
-| jeep-ram-parts-data.js | JEEP_RAM_PARTS | 307 | 72 | 225 | 10 |
-| dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 56 | 211 | 9 |
-| peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 38 | 199 | 8 |
-| fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 251 | 28 | 215 | 8 |
-| opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 272 | 33 | 231 | 8 |
+| jeep-ram-parts-data.js | JEEP_RAM_PARTS | 312 | 131 | 181 | 10 |
+| dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 109 | 167 | 9 |
+| peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 88 | 157 | 8 |
+| fiat-alfa-maserati-parts-data.js | FIAT_ALFA_MASERATI_PARTS | 250 | 106 | 144 | 8 |
+| opel-vauxhall-parts-data.js | OPEL_VAUXHALL_PARTS | 272 | 93 | 179 | 8 |
 | ford-parts-data.js | FORD_PARTS | 1,668 | 263 | 1,405 | 8 |
 | lincoln-parts-data.js | LINCOLN_PARTS | 359 | 68 | 291 | 5 |
 | mercury-parts-data.js | MERCURY_PARTS | 318 | 71 | 247 | 5 |
@@ -203,8 +203,8 @@ see "Changes in this push — Popular extras safety-critical verification
 pass 1" below. Suspension is still unverified (no shared part numbers
 found in public sources).
 
-Stellantis total: 5 parts files, 1,351 entries (227 verified bolt-on,
-1,081 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
+Stellantis total: 5 parts files, 1,355 entries (527 verified bolt-on,
+785 uncertain, 43 swaps) + 257 vehicles (Jeep 20, Ram 13, Dodge 24,
 Chrysler 21, Peugeot 28, Citroën 22, Opel 38, Fiat 26, Alfa Romeo 12,
 DS 6, Lancia 6, Maserati 3, Vauxhall 38; 134 nameplates; 24 vehicles
 uncertain). Every one of the 257 vehicle entries is covered by exactly
@@ -711,6 +711,53 @@ by 18 because every swap is also marked uncertain — same convention as the
   MG GS 1.5T struts single-source; Lynk & Co suspension — no part numbers
   found at all. Freebuff: just re-deploy from the repo — no index/loader
   changes.
+
+## Changes in this push — Stellantis full verification (2026-12-03)
+
+- **Full parts verification (engines and transmissions first, then the
+  safety-critical remainder) across all 5 Stellantis files.** 300 entries
+  newly verified on 2+ independent public sources (engines/transmissions
+  +228, brakes/wheels pass-2 remainder +68, suspension targeted pass +4).
+  Totals now: Jeep/Ram 312, Dodge/Chrysler 276, Peugeot/Citroën/DS/Lancia
+  245, Fiat/Alfa/Maserati 250, Opel/Vauxhall 272 — **1,355 entries (527
+  verified bolt-on, 785 uncertain, 43 swaps)**. Wheels are now fully
+  verified (127/127); Engine 160/199, Transmission 78/97, Brake 146/191,
+  Suspension 16/156.
+- **Headline corrections:** Journey JC and Pacifica RU are **5x127**, not
+  5x114.3; Giulia QV and Grecale are **5x110**, not 5x114.3; Combo D is
+  **5x98**, not 5x118 (5x118 was the Vivaro pattern, copy-pasted); Frontera
+  B is **6x139.7 for all trims** (5x110 alloy entry deleted, steel corrected
+  to 15x6.5/100mm bore); Calibra V6 is 15x6, not 16x7; WJ 305mm (was 302),
+  WL 353mm (was 350), Dakota ND 312mm + new Durango HB 336mm entry,
+  Hellcat split 390mm (2015–20) / new 400mm (2021+, incl. Durango Hellcat);
+  LH 297mm, NS 282mm, RS 281mm, 407/C5 283mm, 106/Saxo 247mm, Maserati
+  345mm (330mm was the rear size), Astra J 276mm (267mm entry deleted),
+  Astra K 300mm, Vectra C 302mm + new Zafira B 308mm entry, Vectra C rear
+  278mm, Insignia A rear 292mm, Corsa rear 240mm is Corsa C not D/E,
+  Vivaro 305mm is Vivaro A only, 500X 330mm entry deleted as a duplicate of
+  the verified 305mm entry, Giulietta/Delta 305mm donor fixes (Bravo/Delta
+  are 4x98, Giulietta is 5x110). Suspension targeted pass via Monroe part
+  numbers: WK/XK struts 171377L/R, MK struts 172367/172950, WK2/WD struts
+  172546L/173077, plus a new WK/XK rear-shock entry (Monroe 32407).
+  NV3500 and 6F24 were re-filed from the Dodge file into the Jeep/Ram file
+  where they belong (verified there).
+- **Reconciliation (vehicle-spec pass) done:** Ypsilon generation codes
+  fixed on 31 strings in the PSA file (840/843/846/L21); C5 Aircross C84,
+  Grandland A18/P1UO + OV64, Ram 5th gen DJ/D2, Grande Panda 2025–2026.
+- **Still uncertain, left as-is:** Body/Interior/Electrical/Cooling/
+  Exhaust 0 verified (no part-number cross-references found); suspension
+  140/156 still uncertain (MP/BU/500X front struts need a shared
+  part-number source; Jeep axles are families, not bolt-on assemblies, need
+  splitting by model); Insignia B front 300mm + Zafira C front 300mm
+  corrected but single-source. Open disputes: Giulietta 2.0 JTDM front
+  305 vs 330mm; Ram HD 353mm confirmed 2003–2008, 2009 by VIN. Not proven:
+  PT Cruiser diesels, export VM diesels (XJ/WJ), 2.0 CRD VW, 2.0/2.2
+  MultiJet (Jeep), ProMaster EcoDiesel year range (file says 2014–2026,
+  Wikipedia says 2014–2017), 6MT-EMP2/ML6 duplication, two PSA ECU entries
+  stay uncertain (VIN programming/immobiliser — not bolt-on).
+- **Full report:** `verification-stellantis-full-2026-12-03.md` in this
+  same folder. After this push, just re-deploy from this repo — no
+  index.html / home.js / list.js changes are needed for this pass.
 
 ## Changes in this push — Stellantis safety-critical verification pass 1 (2026-12-03)
 
