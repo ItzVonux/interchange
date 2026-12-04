@@ -353,6 +353,33 @@ by 18 because every swap is also marked uncertain — same convention as the
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
 
+## Changes in this push — Honda leftovers + Camry XV30 rear-disc split (2026-12-04)
+
+- DE5 Type S centre bore resolved: 64.1mm, verified 2026-12-03 (7 sources
+  agree; the 70.1mm claim rested on false logic — see
+  `honda-leftovers-xv30-2026-12-04.md`). Wording updated in the
+  `remaining-data.js` header, the `brakes-data.js` header, and the
+  `FRONT-ROTOR-350-TR` and `FRONT-HUB-5X120-TR` notes. `FRONT-HUB-5X120-TR`
+  stays uncertain: no DE5 hub/bearing OEM part number was found, so the
+  hub/bearing interchange itself is not proven by part number.
+  `SWAP-WHEEL-DE5-FL5-BORE` removed — its premise (the bore mismatch) is
+  resolved.
+- 11th-gen Accord CY front rotor: trim split verified — 1.5T 293mm, hybrids
+  312mm (Honda's own spec sheet). `FRONT-ROTOR-312-CY-HYBRID` flipped to
+  verified.
+- Camry XV30 rear disc: 269mm, NOT 281mm — split out of `BRK-RDISC-281-XV30`
+  (renamed `BRK-RDISC-281-XV40`) into new verified entry `BRK-RDISC-269-XV30`,
+  donor Lexus ES XV30 (Brembo 08.A108.11, OEM 42431-06020).
+- The three Type R wheel entries (`WHEEL-FK8TR-20`, `WHEEL-FL5TR-19`,
+  `WHEEL-DE5TS-19`) are UNTOUCHED per Ray — their notes still say 70.1mm
+  for the DE5 by design.
+- Counts after this push: 19,522 entries / 5,605 verified / 13,486 bolt-on
+  uncertain / 431 swaps. Files changed: `remaining-data.js` (571 entries,
+  195 verified, 44 swaps), `brakes-data.js` (counts unchanged),
+  `accord-data.js` (1,168 entries, 405 verified), `toyota-cars-data.js`
+  (463 entries, 212 verified).
+- Freebuff: re-deploy only. No index/home/list changes.
+
 ## Changes in this push — Suspension verification, open list item 1 (2026-12-03)
 
 All 8 make groups verified on shared OEM/aftermarket part numbers (KYB /

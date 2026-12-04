@@ -22,18 +22,20 @@
 // - Honda and Acura are kept separate in every vehicle string. Never merge them.
 // - No parts were invented. Where a code, size or fitment could not be verified,
 //   it is marked uncertain in notes.
-// - Counts: 572 entries total — Body 172, Interior 118, Electrical 78,
-//   Cooling 75, Exhaust 68, Wheels 61.
-//   Verified bolt-on: 181. Bolt-on but uncertain: 346. Not bolt-on (swaps): 45. (Recounted scope trim 2026-12-03.)
-//   WARNING: 346 of 572 entries are uncertain — do not publish their donors as
+// - Counts: 571 entries total — Body 172, Interior 118, Electrical 78,
+//   Cooling 75, Exhaust 68, Wheels 60.
+//   Verified bolt-on: 195. Bolt-on but uncertain: 332. Not bolt-on (swaps): 44. (Recounted 2026-12-04, array parse; SWAP-WHEEL-DE5-FL5-BORE removed.)
+//   WARNING: 332 of 571 entries are uncertain — do not publish their donors as
 //   confirmed fits without a VIN / OEM part-number check.
 // - GAPS: Body has no glass/windshield entries (could not be verified by part
 //   number). Cooling has no standalone Honda Domani entry (covered by EK/EL entries).
 // - CORRECTION NEEDED IN THE BRAKES FILE: FK8/FL5 Type R and DE5 Type S wheels
 //   are 5x120, NOT 5x114.3 (see Wheels notes). The brakes file lists Type R
 //   as 5x114.3 — correct that before Freebuff publishes, or Type R wheels will
-//   be shown as fitting base Civics. DE5 bore is reported as 70.1mm vs 64.1mm
-//   on FL5, so even 5x120 DE5/FL5 wheels do not interchange hub-centrically.
+//   be shown as fitting base Civics. DE5 bore is 64.1mm, verified 2026-12-03
+//   (7 sources agree; the 70.1mm claim rested on false logic) - DE5/FL5 wheels
+//   interchange hub-centrically. The three Type R wheel entries below
+//   (WHEEL-FK8TR-20, WHEEL-FL5TR-19, WHEEL-DE5TS-19) stay as-is per Ray.
 // - 4-lug is NOT 5-lug. A 5-lug wheel, hub or knuckle does not bolt onto a 4-lug car.
 // - Type R / Si wide-body panels, coupe vs sedan vs hatch panels, and halogen
 //   vs LED headlights (2016 on) are variant-specific — see notes per entry.
@@ -618,7 +620,6 @@ const HONDA_CIVIC_INTEGRA_REMAINING_PARTS = [
   {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: Alloy wheel 15x6 4x114.3 +50 — Integra Type R DC2 (96-spec, JDM)", "partCode": "WHEEL-DC2TR-15-96SPEC", "fitsVehicles": ["Honda Integra Type R DC2/DB8 1995-1997 (96-spec, Japan only)"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON within this project scope. 15x6 in alloy wheel, 4x114.3 bolt pattern (NOT 4x100 and NOT 5x114.3), 64.1mm centre bore, +50 offset. The 96-spec JDM Type R is the only car in scope with 4x114.3 hubs. Its wheels do NOT bolt onto any 4x100 Civic/Integra or any 5-lug car. Fitting them needs 4x114.3 hubs/knuckles — a conversion, never a direct fit. Verify by VIN / part number before publishing.", "boltOn": false, "uncertain": false},
   {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: Type R 5-lug wheels onto a 4-lug Civic/Integra (5-lug conversion)", "partCode": "SWAP-WHEEL-5LUG-CONV", "fitsVehicles": ["Honda Civic (4-lug, any gen)", "Acura Integra (4-lug, any gen)"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON. EK9/DC2 Type R 5x114.3 wheels (and EP3 2004-2005 / RSX 5x114.3 wheels) do NOT bolt onto a 4x100 Civic, del Sol or Integra. The conversion needs Type R or Prelude 5-lug front and rear knuckles, hubs, bearings, rotors and calipers as a set, plus 5-lug wheels — a wheel alone never makes the conversion. The knuckle is shared, the hub/rotor/wheel are not. Freebuff must show this only as a conversion, never as a direct fit.", "boltOn": false, "uncertain": false},
   {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: FK8/FL5/DE5 5x120 wheels onto a 5x114.3 Civic/Integra", "partCode": "SWAP-WHEEL-5X120", "fitsVehicles": ["Honda Civic (5x114.3, any gen)", "Acura Integra (5x114.3, any gen)"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON. FK8/FL5 Type R and DE5 Type S wheels are 5x120 with M14x1.5 studs — a different bolt circle and a larger stud than every 5x114.3 Civic/Integra (M12x1.5). They do NOT bolt onto a 5x114.3 hub, and 5x114.3 wheels do NOT bolt onto a 5x120 hub. Fitting them needs adapters or a full hub/knuckle/brake swap, plus wheels that clear the Brembo calipers. Freebuff must show this only as a conversion, never as a direct fit. FK2 Type R (2015-2017) is also 5x120 with M14x1.5 studs — it belongs in this swap group too, not with the 5x114.3 cars.", "boltOn": false, "uncertain": false},
-  {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: Integra Type S DE5 wheels onto Civic Type R FL5 (centre bore mismatch)", "partCode": "SWAP-WHEEL-DE5-FL5-BORE", "fitsVehicles": ["Honda Civic Type R FL5 2023-2026"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON. Both DE5 Type S and FL5 Type R wheels are 5x120, +60 offset and 19x9.5 — but the DE5 centre bore is reported as 70.1mm vs 64.1mm on the FL5. A 70.1mm-bore wheel will not centre hub-centrically on a 64.1mm hub, and a 64.1mm-bore wheel will not fit over a 70.1mm hub at all. Hub-centric rings or machining would be needed, which is a modification, not bolt-on. Verify both bores by VIN / part number before publishing either direction.", "boltOn": false, "uncertain": true},
   {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: Wheels needing spacers, adapters or hub-centric rings", "partCode": "SWAP-WHEEL-SPACER-RING", "fitsVehicles": ["Honda Civic (any gen)", "Acura Integra (any gen)"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON. Any wheel that only fits with spacers, bolt-pattern adapters, wobble bolts or hub-centric rings is NOT a direct bolt-on by this project's definition — even if the bolt pattern matches. That includes 5x114.3 wheels with a larger-than-64.1mm centre bore on a 64.1mm hub, and wheels whose offset is so different that spacers are needed to clear the caliper or fender. Freebuff must never show a spacer/adapter fitment as a direct fit.", "boltOn": false, "uncertain": false},
   {"category": "Wheels", "partName": "SWAP - NOT BOLT-ON: Small-diameter wheels onto big-brake cars (brake clearance)", "partCode": "SWAP-WHEEL-BRAKE-CLEAR", "fitsVehicles": ["Honda Civic (big-brake cars, any gen)", "Acura Integra (big-brake cars, any gen)"], "donorVehicles": [], "notes": "SWAP - NOT BOLT-ON. A wheel that matches on bolt pattern, bore and offset still does NOT bolt on if it does not clear the brakes: 13 in steel wheels do not clear 262mm front brakes; 14 in wheels do not clear 282mm Type R brakes; 15-17 in wheels do not clear 300mm/312mm Si or 350mm Brembo Type R brakes. Minimum wheel diameter is set by the brake package, not the bolt pattern. Check the brake size in the brakes file before listing any wheel as a donor for a bigger-brake car.", "boltOn": false, "uncertain": false}
 ];
