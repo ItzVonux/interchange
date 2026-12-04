@@ -1,0 +1,25 @@
+name: sync-web-files
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-web-files.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html stat
+        run: |
+          sed -i 's|<b id="statVerified">5,603</b>|<b id="statVerified">5,605</b>|' files/parts-finder/index.html
+          grep -n 'statVerified' files/parts-finder/index.html
+      - name: Commit and self-delete workflow
+        run: |
+          git config user.name 'interchange sync'
+          git config user.email 'sync@users.noreply.github.com'
+          git add files/parts-finder/index.html
+          git commit -m 'Homepage: verified bolt-on count 5,603 -> 5,605'
+          git rm .github/workflows/sync-web-files.yml
+          git commit -m 'Remove temporary sync workflow'
+          git push
