@@ -59,7 +59,7 @@
       '<p class="panel-hint">Pick a part on the left to see what it fits, what else it bolts into, and the notes for it.</p>' +
       '<div class="panel-legend">' +
         '<p><span class="tag">conversion</span>Famous swap, not a direct fit.</p>' +
-        '<p><span class="tag grey">unverified</span>Marked uncertain in the source. Check the VIN.</p>' +
+        '<p><span class="tag grey">Check first</span>Marked uncertain in the source. Check the VIN.</p>' +
         '<p>Fitment lists are a starting point. Confirm by VIN or OEM part number before buying.</p>' +
       "</div>";
   }
@@ -68,7 +68,7 @@
     var out = '<p class="panel-kicker">' + esc(p.category || "Part") + "</p>" +
       '<h2 class="panel-title">' + esc(p.partName) + "</h2>";
 
-    if (p.uncertain) out += '<p class="panel-hint"><span class="tag grey">unverified</span>Check this one by VIN.</p>';
+    if (p.uncertain) out += '<p class="panel-hint"><span class="tag grey">Check first</span>Check this one by VIN.</p>';
     if (p.boltOn === false) out += '<p class="panel-hint"><span class="tag">conversion</span>Not a direct bolt-on.</p>';
     if (p.partCode) out += '<p class="panel-row"><b>Code:</b> ' + esc(p.partCode) + "</p>";
 
@@ -88,7 +88,7 @@
   function detailHTML(p) {
     var out = '<div class="detail">';
     if (p.partCode) out += "<p><b>Code:</b> " + esc(p.partCode) + "</p>";
-    if (p.uncertain) out += '<p><span class="tag grey">unverified</span>Check this one by VIN before buying.</p>';
+    if (p.uncertain) out += '<p><span class="tag grey">Check first</span>Check this one by VIN before buying.</p>';
     if (p.boltOn === false) out += '<p><span class="tag">conversion</span>Not a direct bolt-on.</p>';
     if ((p.fitsVehicles || []).length) {
       out += "<p><b>Fits:</b></p><ul>" + p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
@@ -103,7 +103,7 @@
   function partLabel(p) {
     var tag = "";
     if (p.boltOn === false) tag = ' <span class="tag">conversion</span>';
-    if (p.uncertain) tag += ' <span class="tag grey">unverified</span>';
+    if (p.uncertain) tag += ' <span class="tag grey">Check first</span>';
     return esc(p.partName) + tag;
   }
 

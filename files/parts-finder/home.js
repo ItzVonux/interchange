@@ -874,19 +874,28 @@
 
     var entries = carEntries();
     var specs = plateSpecs(entries, v);
+    /* Only fields the data actually records. A plate full of “Check by VIN”
+       placeholders reads as unfinished — leave the field out instead. */
     var rows = [
       ["Bolt pattern", specs.pattern],
       ["Centre bore", specs.bore],
       ["Wheel stud", specs.studs],
       ["Front rotor", specs.rotor]
-    ];
+    ].filter(function (r) { return r[1] && (r[1].v || r[1].varies); });
 
     $("plateCar").textContent = years(v) + " " + v.make + " " + v.model;
+
+    if (!rows.length) {
+      $("specGrid").innerHTML = "";
+      plate.classList.remove("show");
+      return;
+    }
+
     $("specGrid").innerHTML = rows.map(function (r) {
       var s = r[1];
-      var body = s && s.v
+      var body = s.v
         ? '<div class="v">' + esc(s.v) + "</div>"
-        : '<div class="v unk">' + (s && s.varies ? "Varies — check by VIN" : "Check by VIN") + "</div>";
+        : '<div class="v unk">Varies — check by VIN</div>';
       return '<div class="spec"><div class="k">' + r[0] + "</div>" + body + "</div>";
     }).join("");
     plate.classList.add("show");
@@ -1128,12 +1137,35 @@
     note.textContent = on ? "Loading the parts file for this car…" : "";
   }
 
+  /* The best part in a list: most donors first, a verified one ahead of a
+     check-first one on a tie. */
+  function bestPartOf(list) {
+    var best = null, bestRank = -1;
+    list.forEach(function (p) {
+      var rank = donorCardsFor(p).length * 4 + (p.verified ? 2 : 0);
+      if (rank > bestRank) { bestRank = rank; best = p; }
+    });
+    return best;
+  }
+
   function autoPickPart() {
     var entries = carEntries();
     if (!entries.length) { state.cat = null; state.partName = null; return; }
 
     if (!state.cat || !MAIN_CATS.some(function (c) { return c.id === state.cat; })) {
-      state.cat = (MAIN_CATS.filter(function (c) {
+      /* Nobody named a category (a bare make/car search): open the system with the
+         most to pull from, so it never lands on a part with zero donors when the
+         car has donors elsewhere. */
+      var boltOn = entries.filter(function (e) { return e.boltOn !== false; });
+      var bestCat = null, bestCatRank = -1;
+      MAIN_CATS.forEach(function (c) {
+        var list = groupsOfEntries(boltOn, c.id);
+        if (!list.length) return;
+        var top = bestPartOf(list);
+        var rank = (top ? donorCardsFor(top).length * 4 + (top.verified ? 2 : 0) : 0) * 100 + list.length;
+        if (rank > bestCatRank) { bestCatRank = rank; bestCat = c.id; }
+      });
+      state.cat = bestCat || (MAIN_CATS.filter(function (c) {
         return entries.some(function (e) { return e.category === c.id && e.boltOn !== false; });
       })[0] || {}).id || null;
     }
@@ -1212,11 +1244,13 @@
     });
   }
 
+  /* Only parts with real donors get a jump: the FJ front rotor and the Accord
+     wheels have none in the data, and are never dressed up to look like they do. */
   var JUMPS = {
     "ek-brakes": { make: "Honda", model: "Civic", gen: /6th gen/i, cat: "Brake", part: /262/ },
-    "fj-rotor": { make: "Toyota", model: "FJ Cruiser", gen: /1st gen/i, cat: "Brake", part: /rotor/i },
+    "fj-pads": { make: "Toyota", model: "FJ Cruiser", gen: /1st gen/i, cat: "Brake", part: /brake pads/i },
     "supra-wheels": { make: "Toyota", model: "Supra", gen: /5th gen/i, cat: "Wheels", part: /wheel/i },
-    "accord-wheels": { make: "Honda", model: "Accord", gen: /10th gen/i, cat: "Wheels", part: /wheel/i },
+    "golf-wheels": { make: "Volkswagen", model: "Golf", gen: /7th gen/i, cat: "Wheels", part: /alloy wheel/i },
     "vibe-matrix": { make: "Pontiac", model: "Vibe", gen: /1st gen/i, cat: "Body", part: /panel|door|bumper|light|mirror|fender|hood|gate|glass/i },
     "supra-rotor": { make: "Toyota", model: "Supra", gen: /5th gen/i, cat: "Brake", part: /rotor/i },
     "fk8-wheels": { make: "Honda", model: "Civic", gen: /10th gen/i, cat: "Wheels", part: /alloy wheel[^|]*(FK8|FL5)/i }
@@ -1265,12 +1299,50 @@
   }
 
   /* ---------- search ---------- */
-  function searchVehicles(q) {
+  /* Other names people type for a make. A make named in the query always wins:
+     a make search must never land on another make's car just because a part
+     description happened to contain the word. */
+  var MAKE_ALIASES = {
+    Volkswagen: ["vw"],
+    Chevrolet: ["chevy"],
+    Skoda: ["skoda", "\u0161koda"],
+    Citroen: ["citroen", "citro\u00ebn"],
+    "Alfa Romeo": ["alfa romeo", "alfa"],
+    "Lynk & Co": ["lynk & co", "lynk and co", "lynk"]
+  };
+
+  function makeFromQuery(s) {
+    var best = null;
+    ALL_MAKES.forEach(function (m) {
+      var names = [m.name].concat(MAKE_ALIASES[m.name] || []);
+      names.forEach(function (n) {
+        if (n && hasWord(s, n) && (!best || n.length > best.alias.length)) best = { make: m.name, alias: n };
+      });
+    });
+    return best ? best.make : null;
+  }
+
+  /* A bare make search names no model: open the model this make's data covers most. */
+  function defaultModelFor(make) {
+    var info = byMake[make];
+    if (!info) return null;
+    var best = null;
+    info.order.forEach(function (m) {
+      var gens = info.models[m] || [];
+      if (!gens.length) return;
+      var score = gens.length * 100000 + gens[gens.length - 1].yearEnd;
+      if (!best || score > best.score) best = { model: m, score: score };
+    });
+    return best ? best.model : null;
+  }
+
+  function searchVehicles(q, onlyMake) {
     var s = " " + q.toLowerCase().replace(/\s+/g, " ") + " ";
     var year = (s.match(/\b(?:19|20)\d{2}\b/) || [null])[0];
     var best = null, bestScore = 0;
 
     VEHICLES.forEach(function (v) {
+      if (onlyMake && v.make !== onlyMake) return;
       var score = 0;
       var make = v.make.toLowerCase(), model = v.model.toLowerCase();
 
@@ -1284,11 +1356,14 @@
       var gen = genBase(v.generation).toLowerCase();
       if (gen && s.indexOf(gen) >= 0) score += 3;
 
-      (v.chassisCodes || []).forEach(function (c) { if (hasWord(s, c)) score += 5; });
-      (v.engines || []).forEach(function (e) { if (hasWord(s, e)) score += 5; });
+      /* A chassis code or engine code names the car as surely as its model name,
+         so it must not take the “no model named” penalty. */
+      var structural = false;
+      (v.chassisCodes || []).forEach(function (c) { if (hasWord(s, c)) { score += 5; structural = true; } });
+      (v.engines || []).forEach(function (e) { if (hasWord(s, e)) { score += 5; structural = true; } });
       if (year && +year >= v.yearStart && +year <= v.yearEnd) score += 2;
       if (v.uncertain) score -= 1;
-      if (!modelHit) score -= 4;
+      if (!modelHit && !structural) score -= 4;
 
       if (score > bestScore || (score === bestScore && score > 0 && best && v.yearEnd > best.yearEnd)) {
         bestScore = score;
@@ -1321,7 +1396,18 @@
     var s = q.trim().toLowerCase();
     if (!s) return;
     var seq = ++searchSeq;
-    var v = searchVehicles(s);
+    var makeHit = makeFromQuery(s);
+    var v = searchVehicles(s, makeHit);
+
+    /* A make name opens that make — with the model it names, or its most-covered
+       model when the query is just the make. Never a part-text hit elsewhere. */
+    if (makeHit && !v) {
+      var dm = defaultModelFor(makeHit);
+      if (dm) {
+        var dmGens = byMake[makeHit].models[dm];
+        v = dmGens[dmGens.length - 1];   /* newest generation, not the 1990 tail */
+      }
+    }
 
     if (v) {
       state.make = v.make;
@@ -1343,7 +1429,22 @@
       return;
     }
 
-    /* No car matched — search every parts file for the part itself. */
+    /* A make with no cars in the data yet: say so, and never fall through to a
+       part-text match from a different make. */
+    if (makeHit) {
+      state.make = makeHit;
+      state.model = null;
+      state.genIdx = 0;
+      state.cat = null;
+      state.partName = null;
+      pendingCat = null;
+      pendingWords = null;
+      chooseVehicle();
+      $("finder").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    /* No make and no car matched — search every parts file for the part itself. */
     var note = $("loadNote");
     note.hidden = false;
     note.textContent = "Searching every parts list…";
@@ -1389,7 +1490,7 @@
           for (var j = 0; j < all.length; j++) {
             var e = all[j];
             var hay = ((e.partName || "") + " " + (e.partCode || "")).toLowerCase();
-            if (toks.every(function (t) { return hay.indexOf(t) >= 0; })) { found = e; break; }
+            if (toks.every(function (t) { return hasWord(hay, t); })) { found = e; break; }
           }
         }
         nextGroup(i + 1);

@@ -78,7 +78,7 @@
   var foot = STATS
     ? "<strong>" + fmt(STATS.entries) + "</strong> parts entries · <strong>" + fmt(STATS.verified) +
       "</strong> verified bolt-ons · <strong>" + fmt(STATS.vehicles) + "</strong> vehicles"
-    : "<strong>19,522</strong> parts entries · <strong>5,605</strong> verified bolt-ons · <strong>1,526</strong> vehicles";
+    : "<strong>19,537</strong> parts entries · <strong>5,631</strong> verified bolt-ons · <strong>1,526</strong> vehicles";
 
   var drawerHTML =
     '<div class="hm-scrim" id="hmScrim"></div>' +
