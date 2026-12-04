@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Interchange — category</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Every part indexed in this category on Interchange — the part types, how many entries each one has, and how many are verified bolt-ons." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .hm-more { display: block; margin: 20px auto 0; min-height: 48px; padding: 10px 20px;
+             border: 1px solid #2e323b; border-radius: 10px; background: #1b1e24; color: #f3f1ec;
+             font: inherit; font-weight: 600; cursor: pointer; }
+  .hm-more:hover { border-color: #ff7a1a; }
+</style>
+</head>
+<body>
+
+<main class="hm-page">
+  <div class="hm-page-head">
+    <h1 id="catTitle">Category</h1>
+    <p id="catLede"></p>
+  </div>
+
+  <div class="hm-stats" id="catStats" hidden></div>
+  <div class="hm-partlist" id="partList"></div>
+  <div class="hm-empty" id="catEmpty" hidden></div>
+  <button type="button" class="hm-more" id="moreBtn" hidden></button>
+
+  <footer class="hm-page-foot">
+    <p><a href="browse-categories.html">← All categories</a> · <a href="index.html">Open the finder</a></p>
+  </footer>
+</main>
+
+<script src="site-stats.js"></script>
+<script src="header-menu.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.INTERCHANGE_STATS || { categories: {} };
+  var params = new URLSearchParams(location.search);
+  var code = params.get("cat");
+
+  var CATS = {
+    Brake: { label: "Brakes", slug: "brake", desc: "Rotors, calipers, pads and hubs — the most cross-checked parts on the site." },
+    Wheels: { label: "Wheels &amp; Hubs", slug: "wheels", desc: "Bolt patterns, centre bores and thread sizes — 5×120 is not 5×114.3, and it matters." },
+    Suspension: { label: "Suspension &amp; Steering", slug: "suspension", desc: "Struts, shocks, control arms and racks, platform by platform." },
+    Engine: { label: "Engine", slug: "engine", desc: "Bolt-on engine parts and accessories — full swaps live in their own section." },
+    Transmission: { label: "Transmission &amp; Drivetrain", slug: "transmission", desc: "Gearboxes, axles and differentials that bolt straight in." },
+    Cooling: { label: "Cooling", slug: "cooling", desc: "Radiators, fans and water pumps shared across whole model families." },
+    Electrical: { label: "Electrical", slug: "electrical", desc: "Alternators, starters, ECUs and sensors with matching plugs and outputs." },
+    Body: { label: "Body &amp; Panels", slug: "body", desc: "Doors, bumpers, lights and glass — badge twins are gold here." },
+    Interior: { label: "Interior", slug: "interior", desc: "Seats, consoles and trim that swap between platform siblings." },
+    Exhaust: { label: "Exhaust", slug: "exhaust", desc: "Manifolds, mid-pipes and mufflers with matching flanges and hangers." }
+  };
+
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  var title = document.getElementById("catTitle");
+  var lede = document.getElementById("catLede");
+  var stats = document.getElementById("catStats");
+  var list = document.getElementById("partList");
+  var empty = document.getElementById("catEmpty");
+  var more = document.getElementById("moreBtn");
+
+  var cat = CATS[code];
+  if (!cat) {
+    title.innerHTML = "Pick a <em>category</em>";
+    lede.innerHTML = "This link doesn&rsquo;t name a category. Pick one from the list:";
+    list.innerHTML = Object.keys(CATS).map(function (k) {
+      return '<div class="hm-part-row"><span class="hm-pn"><a href="category.html?cat=' + k + '" style="color:#f3f1ec;text-decoration:none">' + CATS[k].label + "</a></span>" +
+        '<span class="hm-pm">' + fmt((S.categories[k] || {}).entries) + " entries</span></div>";
+    }).join("");
+    return;
+  }
+
+  document.title = "Interchange — " + cat.label.replace(/&amp;/g, "and") + " interchange";
+
+  var s = S.categories[code] || { entries: 0, verified: 0, parts: 0 };
+  title.innerHTML = cat.label.replace(" &amp; ", " &amp; <em>") + "</em>";
+  lede.innerHTML = cat.desc + " Every part type indexed in this category, with how many entries it has and how many are confirmed bolt-ons.";
+
+  stats.hidden = false;
+  stats.innerHTML =
+    '<div class="hm-stat"><div class="num">' + fmt(s.entries) + '</div><div class="lbl">Entries</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(s.verified) + '</div><div class="lbl">Verified</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(s.parts) + '</div><div class="lbl">Part types</div></div>';
+
+  /* The full list is a big file; only this page loads it, and only for its category. */
+  var script = document.createElement("script");
+  script.src = "category-" + cat.slug + ".js";
+  script.onload = render;
+  script.onerror = function () {
+    empty.hidden = false;
+    empty.textContent = "The part list for this category did not load. Check your connection and refresh.";
+  };
+  document.body.appendChild(script);
+
+  var SHOW = 120;
+
+  function render() {
+    var data = window.INTERCHANGE_CATEGORY || { parts: [] };
+    var parts = data.parts || [];
+
+    if (!parts.length) {
+      empty.hidden = false;
+      empty.textContent = "No parts are indexed in this category yet.";
+      return;
+    }
+
+    function draw(n) {
+      var shown = parts.slice(0, n);
+      list.innerHTML = shown.map(function (p) {
+        var meta = fmt(p.e) + (p.e === 1 ? " entry" : " entries") + " · " + fmt(p.v) + " verified";
+        return '<div class="hm-part-row"><span class="hm-pn">' + esc(p.n) + '</span><span class="hm-pm">' + meta + "</span></div>";
+      }).join("");
+
+      if (parts.length > n) {
+        more.hidden = false;
+        more.textContent = "Show all " + fmt(parts.length) + " part types ▾";
+      } else {
+        more.hidden = true;
+      }
+    }
+
+    more.addEventListener("click", function () { draw(parts.length); });
+    draw(SHOW);
+  }
+})();
+</script>
+</body>
+</html>

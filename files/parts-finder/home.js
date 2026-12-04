@@ -1212,58 +1212,16 @@
     });
   }
 
-  /* ---------- static sections ---------- */
-  function renderMakeCards() {
-    var cards = ALL_MAKES.filter(function (m) { return makeCount(m.name) > 0; });
-    cards.sort(function (a, b) { return makeCount(b.name) - makeCount(a.name); });
-    $("makeCards").innerHTML = cards.map(function (card) {
-      var mk = card.name;
-      var label = card.label || mk;
-      var models = byMake[mk] ? byMake[mk].order.length : 0;
-      var cars = VEHICLES.filter(function (v) { return v.make === mk; }).length;
-      return '<div class="makecard"><h3>' + esc(label) + "</h3>" +
-        '<div class="n">' + cars + " cars</div>" +
-        "<p>" + esc(MAKE_BLURB[mk]) + " " + plural(models, "model", "models") + " across " + cars + " generations.</p>" +
-        '<button type="button" data-mk="' + esc(mk) + '">Browse ' + esc(label) + " in the finder ↑</button></div>";
-    }).join("");
-  }
-
-  function renderRoadmap() {
-    var soon = ALL_MAKES.filter(function (m) { return !makeCount(m.name); });
-    var list = roadOpen ? soon : soon.slice(0, TOP_N);
-    $("roadGrid").innerHTML = list.map(function (m) {
-      return '<div class="roadtile"><span><span class="rn">' + esc(m.label || m.name) + '</span><span class="rg">' + esc(m.group || "") + "</span></span><span class=\"pill\">Soon</span></div>";
-    }).join("");
-    var rb = $("roadMore");
-    if (!soon.length || soon.length <= TOP_N) {
-      rb.style.display = "none";
-      return;
-    }
-    rb.style.display = "";
-    rb.setAttribute("aria-expanded", roadOpen ? "true" : "false");
-    rb.textContent = roadOpen ? "Show less ▴" : "See all " + soon.length + " upcoming makes ▾";
-  }
-
-  /* Junkyard favourites, wired to real entries. */
-  var PULLS = [
-    { t: "Integra brakes on an EK Civic", s: "262 mm front rotor — the cheap big-brake upgrade", jump: "ek-brakes" },
-    { t: "FJ Cruiser 319 mm front rotor", s: "And why the 338 mm figure is wrong", jump: "fj-rotor" },
-    { t: "GR Supra wheels", s: "5×112 — the BMW pattern, not Toyota’s 5×114.3", jump: "supra-wheels" },
-    { t: "10th-gen Accord wheels", s: "5×114.3 / 64.1 mm — modern Honda fits", jump: "accord-wheels" }
-  ];
-
   var JUMPS = {
     "ek-brakes": { make: "Honda", model: "Civic", gen: /6th gen/i, cat: "Brake", part: /262/ },
     "fj-rotor": { make: "Toyota", model: "FJ Cruiser", gen: /1st gen/i, cat: "Brake", part: /rotor/i },
     "supra-wheels": { make: "Toyota", model: "Supra", gen: /5th gen/i, cat: "Wheels", part: /wheel/i },
-    "accord-wheels": { make: "Honda", model: "Accord", gen: /10th gen/i, cat: "Wheels", part: /wheel/i }
+    "accord-wheels": { make: "Honda", model: "Accord", gen: /10th gen/i, cat: "Wheels", part: /wheel/i },
+    "vibe-matrix": { make: "Pontiac", model: "Vibe", gen: /1st gen/i, cat: "Body", part: /panel|door|bumper|light|mirror|fender|hood|gate|glass/i },
+    "supra-rotor": { make: "Toyota", model: "Supra", gen: /5th gen/i, cat: "Brake", part: /rotor/i },
+    "fk8-wheels": { make: "Honda", model: "Civic", gen: /10th gen/i, cat: "Wheels", part: /alloy wheel[^|]*(FK8|FL5)/i }
   };
 
-  function renderPulls() {
-    $("pullList").innerHTML = PULLS.map(function (p) {
-      return '<button type="button" class="pull" data-jump="' + p.jump + '"><span><span class="t">' + esc(p.t) + '</span><span class="s">' + esc(p.s) + '</span></span><span class="arr">→</span></button>';
-    }).join("");
-  }
 
   function selectVehicle(make, model, genRe) {
     if (!byMake[make] || !byMake[make].models[model]) return false;
@@ -1282,8 +1240,8 @@
 
   function applyJump(key) {
     var j = JUMPS[key];
-    if (!j) return;
-    if (!selectVehicle(j.make, j.model, j.gen)) return;
+    if (!j) return false;
+    if (!selectVehicle(j.make, j.model, j.gen)) return false;
     pendingCat = j.cat;
     state.partName = null;
     pendingWords = null;
@@ -1303,6 +1261,7 @@
       renderAll();
       $("step3").scrollIntoView({ behavior: "smooth", block: "center" });
     });
+    return true;
   }
 
   /* ---------- search ---------- */
@@ -1513,26 +1472,6 @@
     renderResults();
   });
 
-  $("makeCards").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-mk]");
-    if (!btn) return;
-    var mk = btn.getAttribute("data-mk");
-    state.make = mk;
-    if (byMake[mk]) { state.model = byMake[mk].order[0]; state.genIdx = 0; }
-    chooseVehicle();
-    $("finder").scrollIntoView({ behavior: "smooth" });
-  });
-
-  $("roadMore").addEventListener("click", function () {
-    roadOpen = !roadOpen;
-    renderRoadmap();
-  });
-
-  $("pullList").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-jump]");
-    if (btn) applyJump(btn.getAttribute("data-jump"));
-  });
-
   document.querySelector(".quick").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-jump]");
     if (btn) applyJump(btn.getAttribute("data-jump"));
@@ -1559,10 +1498,15 @@
 
   /* ---------- boot ---------- */
   $("statCars").textContent = VEHICLES.length.toLocaleString("en-US");
-  renderMakeCards();
-  renderRoadmap();
-  renderPulls();
+
+  /* ?jump= loads a junkyard favourite, ?cat= opens a category from the menu pages. */
+  var params = new URLSearchParams(location.search);
+  var jumpKey = params.get("jump");
+  var catParam = params.get("cat");
 
   selectVehicle("Honda", "Civic", /6th gen/i);
-  chooseVehicle();
+  if (!(jumpKey && applyJump(jumpKey))) {
+    if (catParam && MAIN_CATS.some(function (c) { return c.id === catParam; })) pendingCat = catParam;
+    chooseVehicle();
+  }
 })();

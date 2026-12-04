@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="garage.css" />
+<link rel="stylesheet" href="header-menu.css" />
 </head>
 <body>
 
@@ -148,20 +149,6 @@
     </div>
   </section>
 
-  <section class="block" aria-labelledby="makesH">
-    <div class="blockhead"><h2 id="makesH">Browse by make</h2><p>All 46 makes have their cars and parts lists live now. Four makes are still on the roadmap — their vehicle lists aren't in yet.</p></div>
-    <div class="makes" id="makeCards"></div>
-    <h3 class="roadhead">On the roadmap</h3>
-    <p class="roadsub">Every make still to come — names in place now, cars and parts to follow group by group.</p>
-    <div class="roadgrid" id="roadGrid"></div>
-    <button type="button" class="seemore" id="roadMore" aria-expanded="false" style="margin-top:10px"></button>
-  </section>
-
-  <section class="block" aria-labelledby="pullsH" style="padding-bottom:26px">
-    <div class="blockhead"><h2 id="pullsH">Junkyard favourites</h2><p>The pulls people ask about most — tap one to load it in the finder.</p></div>
-    <div class="pulls" id="pullList"></div>
-  </section>
-
 </main>
 
 <footer>
@@ -203,5 +190,19 @@
 <script src="subaru-vehicles-data.js"></script>
 <script src="mitsubishi-vehicles-data.js"></script>
 <script src="home.js"></script>
+<script src="site-stats.js"></script>
+<script>
+  /* Keep the stat strip on the numbers generated from the data. */
+  (function () {
+    var s = window.INTERCHANGE_STATS;
+    if (!s) return;
+    var f = function (n) { return Number(n).toLocaleString("en-US"); };
+    var p = document.getElementById("statParts");
+    var v = document.getElementById("statVerified");
+    if (p) p.textContent = f(s.entries);
+    if (v) v.textContent = f(s.verified);
+  })();
+</script>
+<script src="header-menu.js"></script>
 </body>
 </html>

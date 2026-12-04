@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Interchange — site roadmap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Where Interchange stands: what is done, what is in progress and what comes next, with counts read from the live parts data." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+
+<main class="hm-page">
+  <div class="hm-page-head">
+    <h1>Site <em>roadmap</em></h1>
+    <p>Where Interchange stands and where it&rsquo;s headed — every make, every part, direct bolt-on only.</p>
+  </div>
+
+  <div class="hm-stats" id="stats"></div>
+  <div class="hm-road" id="road"></div>
+
+  <footer class="hm-page-foot">
+    <p>Counts are read from the parts data, not typed in. <a href="index.html">Back to the finder</a></p>
+  </footer>
+</main>
+
+<script src="site-stats.js"></script>
+<script src="header-menu.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.INTERCHANGE_STATS || { vehicles: 0, entries: 0, verified: 0, uncertain: 0, swaps: 0 };
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+
+  document.getElementById("stats").innerHTML =
+    '<div class="hm-stat"><div class="num">' + fmt(S.vehicles) + '</div><div class="lbl">Vehicles</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.entries) + '</div><div class="lbl">Parts entries</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>';
+
+  var ROAD = [
+    { state: "done", label: "Done", title: "Every in-scope make covered",
+      text: fmt(S.vehicles) + " vehicles across the top-10 groups plus the popular extras — Honda and Acura, Toyota and Lexus, VW Group, GM, Ford, Stellantis, Hyundai, BYD, SAIC, Geely, Nissan, Mazda, Subaru, Mitsubishi and more." },
+    { state: "done", label: "Done", title: fmt(S.entries) + " parts entries, " + fmt(S.verified) + " verified",
+      text: "Every entry is a direct bolt-on candidate. Verified means two or more independent sources agree on the fit — " + fmt(S.verified) + " of them so far." },
+    { state: "done", label: "Done", title: "Cross-make donors wired in",
+      text: "Platform twins across brands point at each other — Vibe ↔ Matrix, Prizm ↔ Corolla, 86 ↔ BRZ, Supra ↔ Z4, Escape ↔ Tribute." },
+    { state: "done", label: "Done", title: fmt(S.swaps) + " swaps and conversions, kept separate",
+      text: "Engine swaps and conversions are documented in their own guide — mounts, wiring and what is NOT bolt-on — and never mixed into the bolt-on results." },
+    { state: "done", label: "Done", title: "This header and menu, live",
+      text: "The hamburger menu with Browse Categories, Junkyard Favorites and this roadmap as their own pages — the layout you are looking at now." },
+    { state: "now", label: "In progress", title: "Verifying the remaining entries",
+      text: fmt(S.uncertain) + " entries are still marked Check first. Safety-critical parts went first — brakes, wheels and hubs, suspension — and the rest are being worked through make by make." },
+    { state: "next", label: "Up next", title: "More verification, make by make",
+      text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." }
+  ];
+
+  var ICON = {
+    done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>',
+    now: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg>'
+  };
+
+  document.getElementById("road").innerHTML = ROAD.map(function (item) {
+    return '<div class="hm-road-item ' + item.state + '">' +
+      '<span class="hm-road-dot">' + ICON[item.state] + "</span>" +
+      "<div><span class=\"hm-road-state\">" + item.label + "</span><h3>" + item.title + "</h3><p>" + item.text + "</p></div>" +
+      "</div>";
+  }).join("");
+})();
+</script>
+</body>
+</html>

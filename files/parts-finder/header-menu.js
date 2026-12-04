@@ -1,0 +1,127 @@
+/* Interchange — sticky header + slide-in menu.
+   One copy of the markup for every page: this script puts it at the top of
+   <body> so the header cannot drift between the finder and the family pages. */
+(function () {
+  "use strict";
+  if (document.querySelector(".hm-header")) return;
+
+  var PAGE = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var STATS = window.INTERCHANGE_STATS || null;
+
+  var NAV = [
+    {
+      href: "index.html", label: "Parts Finder", sub: "Pick your car, pick the part",
+      icon: '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>'
+    },
+    {
+      href: "browse-categories.html", label: "Browse Categories", sub: "Brakes, wheels, suspension &amp; more",
+      icon: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>'
+    },
+    {
+      href: "junkyard-favorites.html", label: "Junkyard Favorites", sub: "The donor picks everyone hunts",
+      icon: '<path d="M12 20.5 4.7 13a4.9 4.9 0 0 1 0-6.9 5 5 0 0 1 7 0l.3.4.3-.4a5 5 0 0 1 7 0 4.9 4.9 0 0 1 0 6.9Z"/>'
+    },
+    {
+      href: "site-roadmap.html", label: "Site Roadmap", sub: "What&rsquo;s done and what&rsquo;s coming",
+      icon: '<path d="M4 19.5v-15"/><path d="M4 5c4-2 8 2 12 0v9c-4 2-8-2-12 0"/>'
+    }
+  ];
+
+  var chev = '<svg class="hm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>';
+
+  var navHTML = '<div class="hm-nav-label">Find parts</div>' + NAV.slice(0, 1).map(itemHTML).join("") +
+    '<div class="hm-nav-label">Explore</div>' + NAV.slice(1).map(itemHTML).join("");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function fmt(n) {
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function itemHTML(item) {
+    var active = item.href === PAGE ? " hm-active" : "";
+    return '<a class="hm-nav-item' + active + '" href="' + item.href + '"' +
+      (active ? ' aria-current="page"' : "") + ">" +
+      '<span class="hm-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      item.icon + "</svg></span>" +
+      "<span><span class=\"hm-nav-name\">" + item.label + '</span><span class="hm-nav-sub">' + item.sub + "</span></span>" +
+      chev + "</a>";
+  }
+
+  var headerHTML =
+    '<header class="hm-header" role="banner">' +
+      '<div class="hm-left">' +
+        '<button class="hm-icon" id="hmMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="hmDrawer">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' +
+            '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
+        "</button>" +
+      "</div>" +
+      '<a class="hm-logo" href="index.html" aria-label="Interchange — back to the parts finder">' +
+        '<svg class="hm-nut" viewBox="0 0 48 48" aria-hidden="true">' +
+          '<path d="M24 3 41 13.5v21L24 45 7 34.5v-21Z" fill="#ff7a1a"/>' +
+          '<circle cx="24" cy="24" r="8.5" fill="#101114"/>' +
+        "</svg>" +
+        '<span><span class="hm-word">Inter<em>change</em></span><span class="hm-tag">Bolt-on parts finder</span></span>' +
+      "</a>" +
+      '<div class="hm-right">' +
+        '<a class="hm-icon" href="index.html" aria-label="Go to the parts finder">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
+            '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +
+        "</a>" +
+      "</div>" +
+    "</header>";
+
+  var foot = STATS
+    ? "<strong>" + fmt(STATS.entries) + "</strong> parts entries · <strong>" + fmt(STATS.verified) +
+      "</strong> verified bolt-ons · <strong>" + fmt(STATS.vehicles) + "</strong> vehicles"
+    : "<strong>19,522</strong> parts entries · <strong>5,605</strong> verified bolt-ons · <strong>1,526</strong> vehicles";
+
+  var drawerHTML =
+    '<div class="hm-scrim" id="hmScrim"></div>' +
+    '<aside class="hm-drawer" id="hmDrawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">' +
+      '<div class="hm-drawer-head"><span class="hm-cond">Menu</span>' +
+        '<button class="hm-icon" id="hmCloseBtn" type="button" aria-label="Close menu">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">' +
+            '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>' +
+        "</button>" +
+      "</div>" +
+      "<nav aria-label=\"Site\">" + navHTML + "</nav>" +
+      '<div class="hm-drawer-foot">' + foot + "</div>" +
+    "</aside>";
+
+  document.body.insertAdjacentHTML("afterbegin", headerHTML + drawerHTML);
+  document.documentElement.className += " hm-has-header";
+
+  var drawer = document.getElementById("hmDrawer");
+  var scrim = document.getElementById("hmScrim");
+  var menuBtn = document.getElementById("hmMenuBtn");
+  var closeBtn = document.getElementById("hmCloseBtn");
+
+  function open() {
+    drawer.classList.add("hm-open");
+    scrim.classList.add("hm-open");
+    drawer.setAttribute("aria-hidden", "false");
+    menuBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("hm-locked");
+    closeBtn.focus();
+  }
+
+  function close() {
+    drawer.classList.remove("hm-open");
+    scrim.classList.remove("hm-open");
+    drawer.setAttribute("aria-hidden", "true");
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("hm-locked");
+  }
+
+  menuBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  scrim.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drawer.classList.contains("hm-open")) close();
+  });
+})();
