@@ -353,6 +353,28 @@ by 18 because every swap is also marked uncertain — same convention as the
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
 
+## Changes in this push — Suspension verification, open list item 1 (2026-12-03)
+
+All 8 make groups verified on shared OEM/aftermarket part numbers (KYB /
+Monroe / Bilstein / OE), 2+ independent public sources per flip. **408
+entries flipped to verified** (GM 161, Toyota/Lexus 52, Ford/Lincoln/Mercury
+61, Honda/Acura 38, Stellantis 37, VW Group 20, Hyundai/Kia/Genesis 15,
+BYD/SAIC/Geely + popular extras 24). Site totals now 19,169 entries
+(18,993 + 176 splits), 5,353 verified (was 4,945), 13,384 bolt-on uncertain,
+432 swaps. Suspension verified 264 → 672; 1,310 suspension entries still
+uncertain (BYD 117 with no shared numbers in English sources, GM 258, Ford
+249, VW 109, Honda 127, Stellantis 128, Toyota/Lexus 111, Hyundai 42).
+Headline corrections: W-body rear KYB 335014 (not SR4026); Element/CR-V Gen 2
+struts NOT shared; Panther 2003 split; MLB Evo rear air spring OE 4M0 616
+001/002 (not 4M0616019/6020AD); Macan PASM OE 95B413031F vs standard
+95B413031D/E; KYB 3350026/3350027 are E210/XW50 not E150; JK/JL shocks do NOT
+interchange; Elantra CN7 base trims are torsion beam. Full per-make reports
+in this folder (`verification-*-suspension-2026-12-03.md` + roll-up
+`verification-suspension-2026-12-03.md`).
+
+Freebuff after this push: re-deploy only. NOTE: this push's data files already
+contain the window-export fix lines; window-export fix is already in the repo (433d463a).
+
 ## Changes in this push — Window export fix (2026-12-03)
 
 The live-site check found a real defect: 7 parts files declared their array
