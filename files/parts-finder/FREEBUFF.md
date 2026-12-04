@@ -455,6 +455,35 @@ for what was checked on each).
 
 Freebuff after this push: re-deploy only.
 
+## Changes in this push — Two flagged entries, open list item 6 (2026-12-03)
+
+Two corrections, no count changes (Mercury still 353 entries / 115
+verified; Buick-GMC-Cadillac still 1,221 / 463).
+- **Sable 3.8 Essex: the flag was stale.** `ENG-SABLE-05` ("3.8 V6 Essex
+  engine (Sable)") has existed since the Ford Step 2 push, with the
+  correct fits (Sable 1st-gen tail 1990–1991 + 2nd gen DN5 1992–1995)
+  and donors (Taurus 1st/2nd gen + Lincoln Continental 9th gen) —
+  verified against Wikipedia's Essex applications list, Consumer Guide
+  and SuperMotors. Only the name was strengthened (to match the file's
+  Duratec/Vulcan naming) and the note now records the facts: optional
+  engine, 140 hp / 215 lb-ft, dropped for the 1996 3rd gen; the
+  1991–1994 Continental 3.8 is a higher-output unit (155–160 hp) — match
+  the engine code. Entry stays uncertain (long-block interchange not
+  proven by part number).
+- **LaCrosse 3rd-gen rear rotor corrected: 315mm → 288mm (11.3 in)
+  solid.** Wagner BD180390E is the 2nd-gen (Epsilon II) 315mm vented
+  rear rotor (LaCrosse 2010–2016, Impala, XTS) and was misattributed to
+  the 3rd-gen car. Correct size per GM's 2018 LaCrosse product guide,
+  auto-data.net and thecarconnection 2018/2019. The BD180390E citations
+  in the 2nd-gen entries are correct and untouched. Entry stays
+  uncertain; one residual flag: some dealer feeds list the 2017 rear as
+  12.4 in (315mm) — most likely carryover data, verify a 2017 car by VIN.
+  Full report in this folder
+  (`flagged-entries-sable-lacrosse-2026-12-03.md`).
+
+Freebuff after this push: re-deploy only. (This push's `mercury-parts-data.js` is the latest version, including the Marauder slice.)
+
+
 
 
 
