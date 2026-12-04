@@ -103,7 +103,7 @@
 | 61 | Quest | 2nd gen (V41) | 1999–2002 | V41 | VG33E 3.3 V6 |
 | 62 | Quest | 3rd gen (V42) | 2004–2009 | V42 | VQ35DE 3.5 V6 |
 | 63 | Quest | 4th gen (RE52) | 2011–2017 | RE52 | VQ35DE 3.5 V6 |
-| 64 | Cube | 1st gen (Z11, NA) | 2009–2014 | Z11 | MR18DE 1.8 4-cyl |
+| 64 | Cube | 3rd gen (Z12, NA) | 2009–2014 | Z12 | MR18DE 1.8 4-cyl |
 | 65 | NV200 | 1st gen (M20) | 2013–2021 | M20 | HR16DE 1.6 4-cyl; MR20DE 2.0 4-cyl |
 | 66 | Patrol | Y60 | 1990–1997 | Y60 | TB42E 4.2 inline-6; TD42 4.2 diesel inline-6 [uncertain] |
 | 67 | Patrol | Y61 | 1997–2010 | Y61 | TB45E 4.5 inline-6; TB48DE 4.8 inline-6; ZD30DDTi 3.0 diesel 4-cyl [uncertain] |
@@ -411,8 +411,8 @@
 
 - Chassis: C11. Body: 4-dr sedan, 5-dr hatchback. Regions: NA.
 - Engines: MR18DE 1.8 4-cyl. Transmissions: 6MT, 4AT, CVT.
-- Shares with: Nissan Cube Z11 (MR18DE); Nissan Tiida C11 (same car, global name).
-- First Versa = Tiida C11. Sedan and hatchback. 4x100 / 60.1mm / M12x1.25 wheels.
+- Shares with: Nissan Cube Z12 (MR18DE); Nissan Tiida C11 (same car, global name).
+- First Versa = Tiida C11. Sedan and hatchback. 4x114.3 / 66.1mm / M12x1.25 wheels.
 
 ### Versa — 2nd gen (N17) (2012–2019)
 
@@ -554,12 +554,12 @@
 - Shares with: Nissan Pathfinder R52 (VQ35DE); Nissan Murano Z52 (VQ35DE).
 - Last Quest, VQ35DE 260 hp, CVT. 5x114.3 / 66.1mm / M12x1.25.
 
-### Cube — 1st gen (Z11, NA) (2009–2014)
+### Cube — 3rd gen (Z12, NA) (2009–2014)
 
-- Chassis: Z11. Body: 4-dr wagon. Regions: NA.
+- Chassis: Z12. Body: 4-dr wagon. Regions: NA.
 - Engines: MR18DE 1.8 4-cyl. Transmissions: 6MT, CVT.
 - Shares with: Nissan Versa C11 (MR18DE).
-- Cube sold in North America 2009-2014 only (Z11; earlier Z10 was Japan-only). MR18DE 122 hp. 4x100 / 60.1mm / M12x1.25.
+- Cube sold in North America 2009-2014 only (Z12; Z11 was the 2002–2008 JDM car, Z10 1998–2002). MR18DE 122 hp. 4x114.3 / 66.1mm / M12x1.25 (NA; JDM Z12 is 4x100 / 60.1mm).
 
 ### NV200 — 1st gen (M20) (2013–2021)
 

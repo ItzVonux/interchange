@@ -19,19 +19,20 @@
 //   M12x1.25 bolts (Ka 2nd gen, Fiat-based), 4x108/63.4mm/M12x1.5 (Fiesta, Ka 1st gen,
 //   Puma, Focus Mk1/Mk2, Mondeo Mk1/Mk2, Mystique, Cougar New Edge, B-Max, EcoSport),
 //   5x108/63.4mm/M12x1.5 (Focus Mk3/Mk4, Mondeo Mk3+, C-Max, S-Max, Galaxy Mk2/Mk3,
-//   Escape/Kuga Mk3/Mk4, Bronco Sport, Maverick, Transit Connect, Continental, LS,
-//   Mark VIII, MKZ Mk2, MKX/Nautilus, MKC, Corsair), 5x112/57.1mm/M14x1.5 bolts
-//   (Galaxy Mk1, VW Sharan twin), 5x114.3 with 70.5mm bore and 1/2"-20 nuts (Panther:
-//   Crown Victoria/Grand Marquis/Town Car; Mustang SN95/S197; Explorer 1991-2010;
+//   Escape/Kuga Mk3/Mk4, Bronco Sport, Maverick, Transit Connect, LS,
+//   Mark VIII, MKZ Mk2 2013-2016, MKC, Corsair; MKX 2016-2018, MKZ 2017-2020, Continental and Nautilus are M14x1.5),
+//   5x112/57.1mm/M14x1.5 bolts (Galaxy Mk1, VW Sharan twin), 5x114.3 with 70.5mm bore and 1/2"-20 nuts
+//   (Panther: Crown Victoria/Grand Marquis/Town Car; Mustang SN95/S197; Explorer 1991-2010;
 //   US Ranger; Mountaineer; Aviator Mk1; Aerostar; Mark VII), 5x114.3 with 67.1mm bore
-//   and M12x1.5 nuts (Fusion Mk1, Escape Mk1/Mk2, Mariner, Milan, MKZ Mk1, Freestar,
-//   Monterey), 5x114.3 with 63.4mm bore (Taurus Mk5/Mk6, Edge, Sable Mk5, MKS, MKX Mk1,
-//   Flex, MKT, Explorer 2011-2019), 5x135/87.1mm/M14x2.0 (F-150 10th gen, Expedition
-//   1st gen, Navigator 1st gen), 6x135/87.1mm (F-150 11th gen onward, Expedition 2nd gen
-//   onward, Navigator 2nd gen onward; M14x2.0 to 2014, M14x1.5 from 2015), 5x139.7/
-//   87.1mm/1/2"-20 (F-150 8th/9th gen, Bronco 5th gen, E-150 5-lug to 2006), 6x139.7/93.1mm/M12x1.5
-//   (Ranger T6/P703, Bronco 6th gen), 8x170/124.9mm/M14x1.5 (Super Duty 2008+; M14x2.0 to 2007), 8x165.1/
-//   124.9mm (E-250/E-350), 5x160/65.1mm/M14x1.5 (Transit; 6x180 DRW on V363).
+//   and M12x1.5 nuts (Fusion Mk1, Escape Mk1/Mk2, Mariner, Milan, MKZ Mk1), 5x114.3 with
+//   63.4mm bore and 1/2"-20 nuts (Taurus Mk5/Mk6, Sable Mk5, Flex, MKT, Explorer 2011-2019,
+//   Freestar, Monterey, Edge 2011-2014, MKX 2011-2015, MKS 2009-2014; MKS 2015-2016 and
+//   MKZ 2017-2020 are M14x1.5; Edge/MKX 2007-2010 are 70.5mm bore, 1/2"-20), 5x135/87.1mm/
+//   M14x2.0 (F-150 10th gen, Expedition 1st gen, Navigator 1st gen), 6x135/87.1mm (F-150 11th gen
+//   onward, Expedition 2nd gen onward, Navigator 2nd gen onward; M14x2.0 to 2014, M14x1.5 from 2015),
+//   5x139.7/87.1mm/1/2"-20 (F-150 8th/9th gen, Bronco 5th gen, E-150 5-lug to 2006), 6x139.7/93.1mm/
+//   M12x1.5 (Ranger T6/P703, Bronco 6th gen), 8x170/124.9mm/M14x1.5 (Super Duty 2008+; M14x2.0 to 2007),
+//   8x165.1/124.9mm/9/16"-18 (E-250/E-350), 5x160/65.1mm/M14x1.5 (Transit; 6x180 DRW on V363).
 // - Platform-sharing is a candidate donor only - platform does not equal parts.
 //   Panther, CD3/CD4, C1/C2, D3/D4 and T6 sharing are leads, not fits; SVT/GT500/
 //   Raptor/SHO trims are variant-specific (bigger brakes, different wheels/studs).
@@ -176,7 +177,7 @@ const MERCURY_PARTS = [
   {"category": "Brake", "partName": "Rear brake set — Monterey 1st gen (WIN96) 2004-2007", "partCode": "BRK-R-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": ["Ford Freestar 1st gen (WIN96) 2004-2007"], "notes": "Front brake disc: 293mm (11.54\"). Rear brake: 316mm (12.44\") — the rear disc is larger than the front on this van (drum-in-hat parking brake), that is correct. Sizes confirmed (Autopart Premium, TRQ BKA11584/BRA15282; OEM PNs 3F2Z2001SA / 3F2Z2200AA — same WIN96 package as the Freestar).", "boltOn": true, "uncertain": false},
   {"category": "Suspension", "partName": "Front strut and spring set — Monterey 1st gen (WIN96) 2004-2007", "partCode": "SUS-F-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": ["Ford Freestar 1st gen (WIN96) 2004-2007"], "notes": "Front struts, springs, top mounts and bump stops as fitted to this generation. Spring rates vary by engine and trim — match the spring code, not just the model.", "boltOn": true, "uncertain": true},
   {"category": "Suspension", "partName": "Rear suspension set — Monterey 1st gen (WIN96) 2004-2007", "partCode": "SUS-R-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": ["Ford Freestar 1st gen (WIN96) 2004-2007"], "notes": "Rear springs, dampers, links and bushes as fitted to this generation. Coil vs leaf vs air suspension varies by model and trim — check the fitted car or VIN.", "boltOn": true, "uncertain": true},
-  {"category": "Wheels", "partName": "Wheel and hub set — 5x114.3 / 67.1mm bore / 1/2\"-20 nuts — Monterey 1st gen (WIN96) 2004-2007", "partCode": "WHL-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": ["Ford Freestar 1st gen (WIN96) 2004-2007"], "notes": "Wheel and hub set: 5x114.3 bolt pattern, 67.1mm centre bore, 1/2\"-20 nuts. Pattern, bore and stud size confirmed by two or more independent fitment sources (tirewheelguide.com 2004/2005, allusedrims.com interchange 3757/3543U, RTX/TFS and Platinum Wheels fitment lists). CORRECTED: thread was listed as M12x1.5 — the Monterey is 1/2\"-20 UNF like the Freestar. Donor shares the same 5x114.3/67.1/1/2\"-20 spec. Offset and wheel diameter vary by trim — check brake clearance before buying.", "boltOn": true, "uncertain": false},
+  {"category": "Wheels", "partName": "Wheel and hub set — 5x114.3 / 63.4mm bore / 1/2\"-20 nuts — Monterey 1st gen (WIN96) 2004-2007", "partCode": "WHL-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": ["Ford Freestar 1st gen (WIN96) 2004-2007"], "notes": "Wheel and hub set: 5x114.3 bolt pattern, 63.4mm centre bore, 1/2\"-20 nuts. CORRECTED: bore was listed as 67.1mm — the Monterey is 63.4mm (limitlesstire 2004 Monterey 5x114.3/63.4; tiresizefit Monterey 5x114.3/63.3/1/2; A-Premium hub APHB0954 fits Freestar + Monterey, wheel pilot 63.20mm; same WIN96 hub as the Freestar, 63.4mm). Thread 1/2\"-20 UNF stands (Dorman 1/2-20 lug nut fits Monterey 2004-2007; A-Premium 2004-2006 Monterey 1/2-20). The 67.1mm bore belonged to the CD3 family, not WIN96. Pattern, bore and stud size confirmed by two or more independent fitment sources. Donor shares the same 5x114.3/63.4/1/2\"-20 spec. Offset and wheel diameter vary by trim — check brake clearance before buying.", "boltOn": true, "uncertain": false},
   {"category": "Body", "partName": "Front body set (bumper, grille, bonnet, wings) — Monterey 1st gen (WIN96) 2004-2007", "partCode": "BOD-F-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": [], "notes": "Front body panels as fitted to this generation. Panels are generation-specific — a facelift bumper does not bolt onto a pre-facelift car without the matching grille, lamps and brackets.", "boltOn": true, "uncertain": true},
   {"category": "Body", "partName": "Headlamp and tail lamp set — Monterey 1st gen (WIN96) 2004-2007", "partCode": "BOD-L-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": [], "notes": "Headlamps and tail lamps as fitted to this generation. Lamp shape and connectors change at facelifts — match the generation, not just the model.", "boltOn": true, "uncertain": true},
   {"category": "Interior", "partName": "Front seat set and interior trim — Monterey 1st gen (WIN96) 2004-2007", "partCode": "INT-MONTEREY-1ST-GEN-WIN96", "fitsVehicles": ["Mercury Monterey 1st gen (WIN96) 2004-2007"], "donorVehicles": [], "notes": "Front seats, door cards and dashboard trim as fitted to this generation. Seat rails, airbags and wiring vary by trim and year — match the trim level and check the airbag connectors.", "boltOn": true, "uncertain": true},
