@@ -483,6 +483,13 @@ verified; Buick-GMC-Cadillac still 1,221 / 463).
 
 Freebuff after this push: re-deploy only. (This push's `mercury-parts-data.js` is the latest version, including the Marauder slice.)
 
+## Changes in this push — Cross-make interchange, open list item 7 (2026-12-03)
+
+305 cross-make donors added to 209 entries across 16 parts files — genuine bolt-on fits only (shared platforms, joint ventures, rebadges, same supplier part with matching OEM number). 84 already-verified entries got 130 verified donors; 125 uncertain entries got 175 donors and stay uncertain. 0 flips, 0 new entries; site totals unchanged (19,522 entries, 5,603 verified, 13,487 bolt-on uncertain, 432 swaps). Headline pairs: Pontiac Vibe ↔ Toyota Matrix, Chevy Prizm ↔ Toyota Corolla, Toyota 86 ↔ Subaru BRZ, GR Supra ↔ BMW Z4 (348mm brakes only), Ford Escape ↔ Mazda Tribute, Mercury Villager ↔ Nissan Quest, Saturn Astra ↔ Opel Astra H, Saturn Vue ↔ Chevy Captiva Sport, Fiat 124 Spider ↔ Mazda MX-5 ND, Infiniti QX30 ↔ Mercedes GLA, Mitsubishi Outlander ↔ Peugeot 4007 / Citroën C-Crosser, Honda Odyssey ↔ Isuzu Oasis, Chrysler 300 ↔ Lancia Thema. Full per-pair findings, shared part numbers, sources, rejections and open questions in `cross-make-interchange-2026-12-03.md`.
+
+Freebuff after this push: re-deploy only.
+
+
 
 
 
