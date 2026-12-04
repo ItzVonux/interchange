@@ -398,6 +398,34 @@ roll-up `verification-body-interior-2026-12-03.md`).
 
 Freebuff after this push: re-deploy only. (This push's data files already contain the suspension work and the export lines.)
 
+## Changes in this push — Mercury Marauder parts slice, open list item 4 (2026-12-03)
+
+The Marauder had zero parts entries (only a swap note). **17 new entries**
+in `mercury-parts-data.js` — 9 verified, 8 uncertain. Engine: 4.6 DOHC 32V
+long block shared with 2003–04 Mustang Mach 1 / 2003–05 Lincoln Aviator.
+Transmission: 4R70W (2003) / 4R75W (2004), same-year Panther donors only.
+Rear axle: 3.55 LSD + aluminium driveshaft shared with Crown Victoria P71.
+Brakes: front 305mm / rear 295mm — the 2003–11 Panther set. Wheels:
+5x114.3 / 70.5mm bore / 1/2"-20, 18x8 +50mm. Cooling fan TYC 621290
+(OE 3W1Z-8C607-BD); starter Motorcraft F3LY-11002-A / F7LZ-11002-BA.
+Deliberately NOT claimed: Grand Marquis shocks (Marauder rears are Monroe
+5995, fronts Tokico monotube), SOHC 4.6 as an engine donor, Mach 1
+intake/exhaust manifolds (long block only), civilian Panther axles, CV rear
+air springs, alternator (no source lists the Marauder), cat-back exhaust,
+body, lamps, interior (all Marauder-specific). Mercury totals now 353
+entries (115 verified). Full report in this folder
+(`marauder-parts-2026-12-03.md`).
+
+Also in this push: the Marauder vehicle entry was missing from Step 1
+entirely — `mercury-vehicles-data.js` gains one entry (Marauder 3rd gen
+EN114, 2003–2004, 302 hp 4.6 DOHC) and `mercury-master-list.md` gains its
+section (22 entries / 11 nameplates now). Without it the site picker could
+not show the Marauder at all. No new pages or script tags needed — the
+existing Mercury files already load.
+
+Freebuff after this push: re-deploy only.
+
+
 
 ## Changes in this push — Window export fix (2026-12-03)
 

@@ -20,9 +20,9 @@
 ## Summary
 
 - **Year span:** 1990–2011 (Mercury ended in 2011; the 1990–2026 window applies, but no Mercury was built after January 2011)
-- **Total nameplates covered:** 10 — Grand Marquis, Sable, Mountaineer, Mariner, Milan, Mystique, Cougar, Monterey, Tracer, Villager
+- **Total nameplates covered:** 11 — Grand Marquis, Marauder, Sable, Mountaineer, Mariner, Milan, Mystique, Cougar, Monterey, Tracer, Villager
 - **Total model-generations covered:** 21 entries, of which **5 are marked uncertain**
-- **Trimmed vs worldwide-complete:** 21 entries vs ~21 worldwide-complete — nothing cut. Mercury sold almost entirely in North America, so the trimmed list is the complete list. The only judgement call is the missing Grand Marquis 1990–1991 tail (see §6).
+- **Trimmed vs worldwide-complete:** 22 entries vs ~22 worldwide-complete — nothing cut. Mercury sold almost entirely in North America, so the trimmed list is the complete list. The only judgement call is the missing Grand Marquis 1990–1991 tail (see §6). (Marauder added 2026-12-03 — it was missing from Step 1 entirely; the "21 entries" count in earlier versions of this file was the omission, not a trim cut.)
 - **Excluded:** pure EVs (none exist for Mercury) and the models in §5
 
 ### The biggest shared-platform families — where most bolt-on interchange will come from
@@ -43,6 +43,12 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 |---|---|---|---|---|---|---|
 | 1st gen (EN53) | 1992–1997 | EN53 | 4-dr sedan | NA, ME | 4.6 V8 | Panther platform. 4.6 Modular V8 only. The Mercury twin of the Ford Crown Victoria 1st gen (EN53) — the biggest Mercury parts pool in the project. No 1990-1991 tail entry: matches the Ford Crown Victoria treatment, which starts at 1992. |
 | 2nd gen (EN114) | 1998–2011 | EN114 | 4-dr sedan | NA, ME | 4.6 V8 | Panther platform. 4.6 Modular V8 only. Mercury's last car — final Grand Marquis built January 2011, the last Mercury ever built. LSE handling package and Handling Package are trims/options. One of the biggest parts-search cars in the project. |
+
+## Marauder
+
+| Generation | Years | Chassis | Bodies | Regions | Main engines | Notes |
+|---|---|---|---|---|---|---|
+| 3rd gen (EN114) | 2003–2004 | EN114 | 4-dr sedan | NA | 4.6 V8 DOHC | Panther platform. High-performance Grand Marquis — 302 hp 4.6 DOHC 32V V8 (shared with Mustang Mach 1 / Lincoln Aviator), 4R70W (2003) / 4R75W (2004), 3.55 LSD, P71 brakes/suspension, rear air springs. 11,052 built. Added 2026-12-03 — was missing from Step 1 (parts slice item 4). Verified: Wikipedia Mercury Marauder / FordMuscle / SuperMotors. |
 
 ## Sable
 
