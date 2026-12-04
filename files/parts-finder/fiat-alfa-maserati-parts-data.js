@@ -320,3 +320,5 @@ const FIAT_ALFA_MASERATI_PARTS = [
 ];
 
 if (typeof module !== "undefined") module.exports = FIAT_ALFA_MASERATI_PARTS;
+
+if (typeof window !== "undefined") window.FIAT_ALFA_MASERATI_PARTS = FIAT_ALFA_MASERATI_PARTS;

@@ -339,3 +339,5 @@ const OPEL_VAUXHALL_PARTS = [
 if (typeof module !== "undefined" && module.exports) {
   module.exports = OPEL_VAUXHALL_PARTS;
 }
+
+if (typeof window !== "undefined") window.OPEL_VAUXHALL_PARTS = OPEL_VAUXHALL_PARTS;

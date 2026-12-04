@@ -374,3 +374,5 @@ const JEEP_RAM_PARTS = [
 ];
 
 if (typeof module !== "undefined") module.exports = JEEP_RAM_PARTS;
+
+if (typeof window !== "undefined") window.JEEP_RAM_PARTS = JEEP_RAM_PARTS;

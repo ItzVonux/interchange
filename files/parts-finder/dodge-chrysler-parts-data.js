@@ -336,3 +336,5 @@ const DODGE_CHRYSLER_PARTS = [
 ];
 
 if (typeof module !== "undefined") module.exports = DODGE_CHRYSLER_PARTS;
+
+if (typeof window !== "undefined") window.DODGE_CHRYSLER_PARTS = DODGE_CHRYSLER_PARTS;

@@ -305,3 +305,5 @@ const PEUGEOT_CITROEN_DS_LANCIA_PARTS = [
 ];
 
 if (typeof module !== "undefined") module.exports = PEUGEOT_CITROEN_DS_LANCIA_PARTS;
+
+if (typeof window !== "undefined") window.PEUGEOT_CITROEN_DS_LANCIA_PARTS = PEUGEOT_CITROEN_DS_LANCIA_PARTS;

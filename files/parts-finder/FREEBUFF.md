@@ -353,6 +353,29 @@ by 18 because every swap is also marked uncertain — same convention as the
    ProMaster City / Doblo 263 is 5x98, NOT 5x114.3.
 
 
+## Changes in this push — Window export fix (2026-12-03)
+
+The live-site check found a real defect: 7 parts files declared their array
+with `const NAME = [...]` but never handed it to `window`, and the home-page
+loader reads `window[NAME]` — so every search for those makes failed with
+"The parts file for X did not load." The live homepage showed 17,028 parts
+instead of 18,993; the missing 1,903 entries are exactly these files.
+
+Fix: one line appended to the end of each file —
+`if (typeof window !== "undefined") window.NAME = NAME;` — no entries added
+or changed, counts identical before/after. Files:
+`dodge-chrysler-parts-data.js` (276), `fiat-alfa-maserati-parts-data.js`
+(250), `genesis-parts-data.js` (108), `hyundai-parts-data.js` (440),
+`jeep-ram-parts-data.js` (312), `opel-vauxhall-parts-data.js` (272),
+`peugeot-citroen-ds-lancia-parts-data.js` (245). Affected makes now working:
+Jeep, Ram, Dodge, Chrysler, Fiat, Alfa Romeo, Maserati, Peugeot, Citroën, DS,
+Lancia, Opel, Vauxhall, Hyundai, Kia, Genesis.
+
+Freebuff after this push: re-deploy only. After the re-deploy the live site
+should show all 18,993 entries and searches for the 15 affected makes should
+work. (Note: a 62-entry gap remains unexplained between the live 17,028 and
+18,993 − 1,903 = 17,090 — flagged for a later check, not part of this fix.)
+
 ## Changes in this push — Toyota + Lexus full verification (2026-12-03)
 
 - **Full parts verification (engines and transmissions first, then the
