@@ -106,3 +106,56 @@ These are live fixes and rules from the audit (2026-12-03) — the redesign must
 - `audit-full-2026-12-03.md` — the audit report; §8 above is a summary of its must-not-break items.
 
 *Prepared 2026-12-03. Ray approved the prototype (`interchange-new-layout-prototype`, top-8 make picker with "See all 41 makes" expander). Layout only — no data changes in this push.*
+
+---
+
+# Header + menu handoff (2026-12-04)
+
+**Status:** Ray approved this design on 2026-12-04. The working prototype is in this folder as `header-menu-prototype.html` — open it in a browser (phone or desktop) and use it before building anything. This is an ADDITION to the 2026-12-03 redesign above, not a replacement: the 3-step finder, the dark-garage look, and the §8 must-not-break rules all still apply. Where this section and the 2026-12-03 section disagree, this section wins (it is newer).
+
+## 1. Sticky header (every page, always at the top)
+
+- A header pinned to the top of the viewport on every page — it never scrolls away.
+- Left: hamburger button (menu icon). Centre: the main INTERCHANGE logo, bigger than the current one and centred. Tapping/clicking the logo goes back to the main finder page (home).
+- Same header on desktop and phone. On a phone it must not eat the page: logo and hamburger stay readable and tappable, nothing overlaps the finder.
+
+## 2. Hamburger menu (slide-in drawer)
+
+- Tapping the hamburger opens a slide-in menu (drawer) from the left. Tapping outside it, or the close control, closes it.
+- The menu has exactly three entries, each its own page:
+  1. **Browse Categories** — the 10 part categories (Brakes, Wheels & Hubs, Suspension & Steering, Engine, Transmission & Drivetrain, Cooling, Electrical, Body & Panels, Interior, Exhaust). Tapping a category opens that category's browse page.
+  2. **Junkyard Favorites** — the big donor picks people ask about most (in the prototype: Matrix → Pontiac Vibe, Z4 → GR Supra rotors, FL5 → FK8 wheels, plus the famous swaps — swaps are labelled as swaps, never as bolt-on). Tapping one loads it into the finder.
+  3. **Site Roadmap** — what is done, what is in progress, and what is next. The counts on the roadmap come from the LIVE data, not from hard-coded numbers: the prototype shows 1,526 vehicles / 19,522 entries / 5,603 verified because it was built before the 2026-12-04 Honda/Camry push; the live figures are now 5,605 verified. Update the numbers whenever the data changes — never ship a stale count.
+- Menu entries are real navigation: each opens its own page, not a scroll jump on the homepage.
+
+## 3. Main page — what changes vs the 2026-12-03 redesign
+
+- The finder from Step 1 "Your car" down is UNCHANGED: the original approved 3-step finder (make picker with all 41 makes, part-system tiles, donor cards with Verified / Check-first badges, swaps separate). Do not redesign it again.
+- REMOVED from the bottom of the main page: the "Browse by make" cards, the "On the roadmap" tiles, and the "Junkyard favourites" pulls. Those three now live ONLY in the hamburger menu (see §2). Do not put them back on the main page.
+- KEPT on the main page: the "How to read a result" legend (Verified bolt-on / Check first / Swap), directly under the finder.
+- The headline and stat boxes above Step 1 stay as they are.
+
+## 4. Wiring (prototype vs live site)
+
+- Same rule as the 2026-12-03 handoff §6: the prototype's data is SAMPLE data only. The live header/menu/finder must read from the real data files in this folder, not from the prototype's embedded sample list. The roadmap counts must come from the live data.
+- Keep the window-export fix working: the 7 parts files that hand their data to `window` (commit 433d463a) must keep doing so — the menu pages and finder both depend on `window[NAME]` arrays loading. Do not change how data files declare their arrays.
+
+## 5. What must NOT change
+
+- Everything in §8 of the 2026-12-03 handoff still applies — especially: uncertain is never shown as confirmed, swaps are never shown as bolt-on, Honda/Acura and Toyota/Lexus stay separate, bolt patterns never mix, Type R wheel entries stay as-is.
+- Opening/closing the menu never resets the car or part the user already picked in the finder.
+- The logo home link must always work, from every page including the menu pages.
+
+## 6. After building
+
+1. Re-deploy from this repo.
+2. Check on a phone: header stays pinned while scrolling; hamburger opens the drawer; each of the three menu entries opens its own page; the logo returns to the finder from every page; the main page no longer shows Browse by make / roadmap tiles / Junkyard favourites at the bottom; the legend is still under the finder; a Jeep/Ram search works end to end (the window-export fix).
+
+## 7. Reference files
+
+- `header-menu-prototype.html` — the approved working prototype for this change. Open it and use it. (Single self-contained file; its data is sample-only.)
+- `redesign-prototype.html` — the approved 2026-12-03 prototype; the finder below Step 1 is taken from it unchanged.
+- `REDESIGN-HANDOFF.md` — this document (§§1–10 are the 2026-12-03 redesign; this section is the 2026-12-04 header + menu addition).
+- `FREEBUFF.md` — data-file inventory and the header-menu entry.
+
+*Prepared 2026-12-04. Ray approved the prototype (`interchange-header-menu`): hamburger menu kept exactly as built; main page restored to the original Step 1 layout; menu sections removed from the main-page bottom. Layout only — no data changes in this push.*

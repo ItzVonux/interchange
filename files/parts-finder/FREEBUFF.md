@@ -1655,3 +1655,13 @@ never mix, and the Type R wheel entries stay as-is.
 
 After rebuilding the homepage: re-deploy, then run the 5 search tests in
 `freebuff-search-test-plan-2026-12-02.md` on the live site.
+
+## Header + menu — new design (2026-12-04, Ray approved)
+
+Ray approved a header and hamburger-menu addition to the redesign. The working prototype is in this folder: `header-menu-prototype.html` (open it in a browser and use it), and the full instructions are in `REDESIGN-HANDOFF.md` ("Header + menu handoff (2026-12-04)") — read that section before building anything.
+
+Short version: a sticky header on every page — hamburger button top-left, main INTERCHANGE logo bigger and centred, logo taps back to the main finder page. The hamburger opens a slide-in menu with three entries, each its own page: Browse Categories, Junkyard Favorites, Site Roadmap. The main finder page from Step 1 down is UNCHANGED from the approved 2026-12-03 redesign. The Browse by make / roadmap tiles / Junkyard favourites sections come OFF the bottom of the main page — they live in the menu only. The "How to read a result" legend stays under the finder. Roadmap counts come from the live data (the prototype shows 5,603 verified; the live figure is now 5,605) — never ship a stale count.
+
+**Layout change only.** Do not touch any `*-data.js` file. The live header/menu/finder must read from the real data files in this folder, NOT from the prototype's embedded sample data. Keep the window-export fix working (commit 433d463a — the 7 parts files that hand their data to `window`). The must-not-break rules in `REDESIGN-HANDOFF.md` §8 still apply.
+
+After building: re-deploy, then check on a phone — pinned header, drawer opens, all three menu pages work, logo returns home from every page, main page bottom is clean, and a Jeep/Ram search works end to end.
