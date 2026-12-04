@@ -489,6 +489,13 @@ Freebuff after this push: re-deploy only. (This push's `mercury-parts-data.js` i
 
 Freebuff after this push: re-deploy only.
 
+## Changes in this push — §10 donor coverage, open list item 8 (2026-12-03)
+
+486 donors added to 145 verified entries across 4 parts files — the §10 donor-coverage sweep, verified entries with zero donors first: Hyundai/Kia wheels (116 entries, 419 donors — Sonata↔Optima, Tucson↔Sportage, Elantra↔Forte, Santa Fe↔Sorento, Palisade↔Telluride), Genesis G70 ↔ Kia Stinger (17 entries, 50 donors), Lexus ES ↔ Toyota Camry brakes (12 entries, 17 donors). 0 flips, 0 new entries; site totals unchanged (19,522 entries, 5,603 verified, 13,487 bolt-on uncertain, 432 swaps). Zero-donor entries 12,988 → 12,843; verified zero-donor 2,810 → 2,665. §10 verdict is PARTIAL, not earned in full: 12,843 entries still have zero donors (2,665 verified), mostly legitimately donor-less model-specific parts or unresearched — see `section-10-final-checks-2026-12-03.md` for the per-file table and the remaining clusters. Counting correction in this pass: the true site totals are 19,522 / 5,603, not 19,521 / 5,602 — one Genesis entry shares a line with another, so all earlier line-based counts were 1 short (deltas unaffected).
+
+Freebuff after this push: re-deploy only.
+
+
 
 
 
