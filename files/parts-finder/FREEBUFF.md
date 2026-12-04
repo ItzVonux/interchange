@@ -375,6 +375,30 @@ in this folder (`verification-*-suspension-2026-12-03.md` + roll-up
 Freebuff after this push: re-deploy only. NOTE: this push's data files already
 contain the window-export fix lines; window-export fix is already in the repo (433d463a).
 
+## Changes in this push — Body / Interior / Electrical / Cooling / Exhaust verification, open list item 2 (2026-12-03)
+
+All 8 make groups verified on shared OEM part numbers, 2+ independent public
+sources per flip. **241 entries flipped to verified** (GM 76, VW Group 61,
+Ford/Lincoln/Mercury 37, Stellantis 23, Honda/Acura 21, Toyota/Lexus 10,
+BYD/SAIC/Geely + popular extras 7, Hyundai/Kia/Genesis 6). Entries grew
+19,168 → 19,504 (+336 splits, mostly Toyota single-vehicle splits). Site
+totals now 19,504 entries, 5,593 verified, 13,479 bolt-on uncertain, 432
+swaps. Almost all flips are Electrical and Cooling — Body/Interior/Exhaust
+barely moved, as expected: panels/trim are model-specific and exhausts
+differ by engine/output/market/wheelbase.
+Headline corrections: RNS510 is NOT an Audi part (A3 8P used RNS-E
+8P0035192); 1.8T MAF OE is 06A906461L; window regulators are
+door/model-specific, NOT platform-shared; GM pickup↔SUV exhaust donors
+removed (cat-backs differ by body/wheelbase, Avalanche donors emptied);
+Camaro↔ATS/CTS, Impala↔LaCrosse/XTS and other platform-sibling body donors
+removed; 5.7 Hemi has 8 coils / 16 plugs, not 16 coils; 9th-gen Si / ILX
+2.4 alternator is 31100-RX0-A01; M37/M56 engine mix-up fixed. Full per-make
+reports in this folder (`verification-*-body-interior-2026-12-03.md` +
+roll-up `verification-body-interior-2026-12-03.md`).
+
+Freebuff after this push: re-deploy only. (This push's data files already contain the suspension work and the export lines.)
+
+
 ## Changes in this push — Window export fix (2026-12-03)
 
 The live-site check found a real defect: 7 parts files declared their array
