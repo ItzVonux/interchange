@@ -1,0 +1,83 @@
+name: Sync built pages from the live site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the deployed files
+        run: |
+          set -euo pipefail
+          BASE="https://interchange-7rdudh.freebuff.site"
+          for f in \
+            index.html \
+            home.js \
+            header-menu.css \
+            header-menu.js \
+            site-stats.js \
+            browse-categories.html \
+            category.html \
+            junkyard-favorites.html \
+            site-roadmap.html \
+            category-brake.js \
+            category-wheels.js \
+            category-suspension.js \
+            category-engine.js \
+            category-transmission.js \
+            category-cooling.js \
+            category-electrical.js \
+            category-body.js \
+            category-interior.js \
+            category-exhaust.js \
+            accord-tsx-tl.html \
+            audi-parts.html \
+            buick-gmc-cadillac-parts.html \
+            byd-saic-geely-parts.html \
+            chevrolet-parts.html \
+            civic-integra-body.html \
+            civic-integra-brakes.html \
+            civic-integra-parts.html \
+            crv-hrv-element.html \
+            dodge-chrysler-parts.html \
+            fiat-alfa-maserati-parts.html \
+            fit-jazz.html \
+            ford-parts.html \
+            genesis-parts.html \
+            hyundai-parts.html \
+            infiniti-parts.html \
+            jeep-ram-parts.html \
+            kei.html \
+            lexus.html \
+            lincoln-parts.html \
+            mazda-parts.html \
+            mercury-parts.html \
+            mitsubishi-parts.html \
+            nissan-parts.html \
+            opel-vauxhall-parts.html \
+            peugeot-citroen-ds-lancia-parts.html \
+            pilot-mdx-odyssey.html \
+            pontiac-saturn-oldsmobile-parts.html \
+            porsche-parts.html \
+            s2000-nsx.html \
+            skoda-seat-cupra-parts.html \
+            subaru-parts.html \
+            toyota-cars.html \
+            toyota-suvs.html \
+            toyota-trucks-vans.html \
+            vw-parts.html
+          do
+            curl -fsSL -A "Mozilla/5.0 Chrome/124.0" "$BASE/$f" -o "files/parts-finder/$f"
+          done
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "Interchange sync"
+          git config user.email "sync@users.noreply.github.com"
+          git add files/parts-finder
+          git rm -q .github/workflows/sync-header-menu.yml
+          git commit -m "Build the approved header + menu design into the live pages"
+          git push
