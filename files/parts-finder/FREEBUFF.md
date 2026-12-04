@@ -425,6 +425,37 @@ existing Mercury files already load.
 
 Freebuff after this push: re-deploy only.
 
+## Changes in this push — Missing chassis codes, open list item 5 (2026-12-03)
+
+The brief said 63 blank chassis codes — stale: the vehicle-spec passes had
+already filled 68 of the 89 baseline blanks, so only **21 were actually
+blank**. One is now proven and filled, one wrong code corrected, 20 stay
+blank (all "no published code" cases, not "not yet looked" — see the report
+for what was checked on each).
+- **Kia Sephia II / Spectra (1997–2003) → FB** — Kia VIN vehicle-line code
+  (positions 4–5): FA = Sephia 1994–97, FB = Sephia 1998–2001 / Spectra
+  2000–mid-2004 (Wikibooks KIA VIN table + real KNAFB… VINs + GoAuto +
+  carsart). TecDoc filing all Sephias under FA is a catalogue grouping,
+  not the factory code.
+- **Correction: Sephia 1st gen is FA, not FB** — the file had FB on the
+  wrong generation (KNAFA… VINs for 1995/96 Sephias). Fixed here, and the
+  8 `Kia Sephia 1st gen (FB)` strings in `hyundai-parts-data.js` go to
+  `(FA)` (the `WHL-4X100-SEPHIA-FB` partCode is left unchanged as a stable
+  ID). `hyundai-vehicles-data.js` is now 0 missing chassis codes and
+  0 uncertain.
+- Still blank (20): 12 early BYD (no published factory code — QCJ numbers
+  are per-variant MIIT type-approval numbers, rejected), MG7 1st gen (R40
+  is Rover 75's, SAC528 is Roewe 750's), Ford Ranger NA ×3 + F-150 8th/9th
+  (Ford published no program code pre-T6/PN96 — a source calling the 9th
+  gen "PN-96" is wrong), Fiat Grande Panda ("Type GP" from one weak source
+  rejected; real VINs are Stellantis VYF…), VW T-Roc Mk2 (no Typ code
+  published yet; car only entered production Nov 2025). Re-check Grande
+  Panda and T-Roc Mk2 in ~6 months. Full report in this folder
+  (`missing-chassis-codes-2026-12-03.md`).
+
+Freebuff after this push: re-deploy only.
+
+
 
 
 ## Changes in this push — Window export fix (2026-12-03)
