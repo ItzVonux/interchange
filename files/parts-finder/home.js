@@ -1558,7 +1558,7 @@
   }
 
   /* ---------- boot ---------- */
-  $("statCars").textContent = VEHICLES.length;
+  $("statCars").textContent = VEHICLES.length.toLocaleString("en-US");
   renderMakeCards();
   renderRoadmap();
   renderPulls();
