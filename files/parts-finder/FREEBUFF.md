@@ -1714,3 +1714,11 @@ Ray approved adding full spec data to all 1,531 vehicles so the step-1 spec plat
 - **Follow-ups recorded in the slice-1 report, NOT changed here:** MDX 3rd-gen 5x114.3/5x120 split needs parts-file entries; Legend rear rotor 282mm has no entry yet; smaller notes (5th-gen Accord V6 wheels, rear drum 220mm CG/CM/CB/CD, N-Box disc, Acty/Vamos transmission entry).
 - Freebuff: re-deploy only — no index/home/list changes from Muse in this push. (The live site's spec plate still needs the update to consume `specs` — that's in the held site-update package, not this push.)
 
+## Specs enrichment slice 2 (2026-12-05)
+
+- **What changed:** all 214 Toyota/Lexus vehicles now carry `specs` (674 engine rows: 462 verified, 212 uncertain) — Toyota/Lexus is now fully specced, the largest single slice. Hybrid hp normalized to the pilot convention (combined system output) across all 8 research groups; 40 rows changed at apply time. No parts entries touched; no vehicle-entry fields changed.
+- **Counts after this push:** unchanged — 19,540 entries / 5,635 verified / 1,531 vehicles (no parts entries added or removed). Files changed: toyota-vehicles-data.js + this file + slice-2 report (3 paths).
+- **Headline findings:** LX 600 is 6x139.7, not 5x120; 4Runner 6th-gen hub change (bore 95.1/studs M14x1.5 — 5th-gen wheels do NOT fit); GR Supra A90 wheel + 86/GR86 stud contradictions in the parts file; Crown S180/S200 entry errors (nonexistent 3MZ-FE, 3GR-FXE typo).
+- **Follow-ups recorded in the slice-2 report, NOT changed here:** 18 items — entry corrections (Crown S180/S200, LC300 6AT, NX/GX/RX/LM, Noah/Veloz/Mark X, Agya WA-VE, GS/ES/LS gaps) + parts-file corrections (A90/86 wheels, T230 brakes, 4Runner N380 wheel entry, Grand Highlander/Hiace brakes, etc.).
+- Freebuff: re-deploy only — no index/home/list changes from Muse in this push. (The live site's spec plate still needs the update to consume `specs` — that's in the held site-update package, not this push.)
+
