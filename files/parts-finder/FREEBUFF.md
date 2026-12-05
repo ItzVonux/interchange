@@ -1706,3 +1706,11 @@ Ray approved adding full spec data to all 1,531 vehicles so the step-1 spec plat
 - **Follow-up needed on the Freebuff side:** the spec plate does not read the new `specs` field yet — it still reads chassis/engines/years + regex from part names/notes. A small plate update is needed to consume `specs` (Muse will hand over the field names). Until then the plate keeps working as today.
 - Counts after this push: unchanged — 19,540 entries / 5,635 verified / 13,474 bolt-on uncertain / 431 swaps / 1,531 vehicles (no parts entries added or removed; vehicle counts unchanged). Files changed: 4 vehicle files + this file + pilot report (6 paths).
 - Freebuff: re-deploy only — no index/home/list changes from Muse in this push.
+
+## Specs enrichment slice 1 (2026-12-05)
+
+- **What changed:** all 86 remaining Honda/Acura vehicles now carry `specs` (265 engine rows: 216 verified, 49 flagged uncertain) — Honda/Acura is now fully specced (98 entries, 342 engine rows total). In the same push: rear drum 230mm flipped verified on BRK-R-ION-1ST-GEN, BRK-R-COBALT-1ST-GEN, BRK-R-G5-1ST-GEN-DELTA; Cobalt SS Turbo Brembo brake split 315/292mm verified (HHR SS front 315mm verified, HHR SS Brembo rear stays unlisted); Acty 3rd gen gains truck 3AT, Acty 4th gen 4AT -> 3AT.
+- **Counts after this push:** unchanged — 19,540 entries / 5,635 verified / 1,531 vehicles (no parts entries added or removed). Files changed: data.js + 2 parts files + this file + slice-1 report (5 paths).
+- **Follow-ups recorded in the slice-1 report, NOT changed here:** MDX 3rd-gen 5x114.3/5x120 split needs parts-file entries; Legend rear rotor 282mm has no entry yet; smaller notes (5th-gen Accord V6 wheels, rear drum 220mm CG/CM/CB/CD, N-Box disc, Acty/Vamos transmission entry).
+- Freebuff: re-deploy only — no index/home/list changes from Muse in this push. (The live site's spec plate still needs the update to consume `specs` — that's in the held site-update package, not this push.)
+
