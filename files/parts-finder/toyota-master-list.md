@@ -1374,11 +1374,11 @@ These are the families to build Step 2 (parts) around first. Shared platform ≠
 
 | Gen | Years | Chassis | Body | Regions | Main trims | Engines | Transmissions |
 |---|---|---|---|---|---|---|---|
-| 1st (S200) | Dec 2011–Sept 2014 | S201, S211 | Kei pickup truck | JP | Standard, Extra | KF-VE 0.66 | 5MT, 4AT |
+| 1st (S200) | Dec 2011–Sept 2014 | S201, S211 | Kei pickup truck | JP | Standard, Extra | KF-VE 0.66 | 5MT, 3AT |
 | 2nd (S500) | Sept 2014–present | S500, S510 | Kei pickup truck | JP | Standard, Extra, Jumbo | KF-VE 0.66 | 5MT, 4AT |
 
 **Platform shared with:** Both gens ↔ Daihatsu Hijet Truck (same vehicle), Subaru Sambar Truck.
-**Pixis Truck notes:** S211/S510 are the 4WD codes. The S500 generation added the Jumbo extended-cab variant.
+**Pixis Truck notes:** S211/S510 are the 4WD codes. The S500 generation added the Jumbo extended-cab variant. CORRECTED 2026-12-05: 1st-gen auto is 3AT, not 4AT (MiniTruckGuide, Carmanji, AllMiniTrucks agree; 4AT arrived with the S500 2nd gen — Wikipedia Daihatsu Hijet).
 
 ## Toyota Pixis Van
 

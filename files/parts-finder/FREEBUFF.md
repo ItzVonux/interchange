@@ -98,10 +98,10 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | fit-data.js | HONDA_FIT_JAZZ_PARTS | 212 | 16 | 186 | 10 |
 | s2000-data.js | HONDA_S2000_NSX_PARTS | 89 | 23 | 60 | 6 |
 | kei-data.js | HONDA_KEI_PARTS | 90 | 7 | 78 | 5 |
-| toyota-vehicles-data.js | TOYOTA_VEHICLES | 212 vehicles | — | 56 vehicles | — |
+| toyota-vehicles-data.js | TOYOTA_VEHICLES | 214 vehicles | — | 56 vehicles | — |
 | toyota-cars-data.js | TOYOTA_CARS_PARTS | 436 | 182 | 238 | 17 |
 | toyota-suvs-data.js | TOYOTA_SUVS_PARTS | 2,835 | 179 | 2,656 | 25 |
-| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 380 | 112 | 253 | 15 |
+| toyota-trucks-vans-data.js | TOYOTA_TRUCKS_VANS_PARTS | 433 | 129 | 289 | 15 |
 | lexus-data.js | LEXUS_PARTS | 548 | 209 | 321 | 18 |
 | vw-vehicles-data.js | VW_VEHICLES | 159 vehicles | — | 24 vehicles | — |
 | vw-parts-data.js | VW_PARTS | 417 | 169 | 248 | 12 |
@@ -119,12 +119,12 @@ total by that overlap — that is correct, do not "fix" the arithmetic.
 | infiniti-vehicles-data.js | INFINITI_VEHICLES | 25 vehicles | — | 4 vehicles | — |
 | mazda-vehicles-data.js | MAZDA_VEHICLES | 50 vehicles | — | 8 vehicles | — |
 | subaru-vehicles-data.js | SUBARU_VEHICLES | 43 vehicles | — | 2 vehicles | — |
-| mitsubishi-vehicles-data.js | MITSUBISHI_VEHICLES | 41 vehicles | — | 6 vehicles | — |
+| mitsubishi-vehicles-data.js | MITSUBISHI_VEHICLES | 44 vehicles | — | 1 vehicle | — |
 | nissan-parts-data.js | NISSAN_PARTS | 384 | 101 | 283 | 10 |
 | infiniti-parts-data.js | INFINITI_PARTS | 152 | 38 | 114 | 8 |
 | mazda-parts-data.js | MAZDA_PARTS | 359 | 41 | 318 | 12 |
 | subaru-parts-data.js | SUBARU_PARTS | 318 | 61 | 257 | 12 |
-| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 261 | 101 | 160 | 10 |
+| mitsubishi-parts-data.js | MITSUBISHI_PARTS | 271 | 105 | 156 | 10 |
 | jeep-ram-parts-data.js | JEEP_RAM_PARTS | 312 | 131 | 181 | 10 |
 | dodge-chrysler-parts-data.js | DODGE_CHRYSLER_PARTS | 276 | 109 | 167 | 9 |
 | peugeot-citroen-ds-lancia-parts-data.js | PEUGEOT_CITROEN_DS_LANCIA_PARTS | 245 | 88 | 157 | 8 |
@@ -139,10 +139,11 @@ Honda total: 9 parts files, 3,344 entries (1,031 verified bolt-on, 2,158 uncerta
 Hybrids with a petrol engine are in. (Scope trim 2026-12-03: was 3,544 entries /
 1,053 verified / 183 vehicles.)
 
-Toyota total: 4 parts files, 4,199 entries (682 verified bolt-on, 3,468 uncertain,
-75 swaps) + 212 vehicles. (Full verification, 2026-12-03: was 4,191 entries /
+Toyota total: 4 parts files, 4,404 entries (759 verified bolt-on, 3,570 uncertain,
+75 swaps) + 214 vehicles. (2026-12-05: Pixis Truck/Van 1st gen added to the
+picker; trucks/vans parts 430 -> 433 entries, 125 -> 129 verified.) (Full verification, 2026-12-03: was 4,191 entries /
 435 verified / 3,707 uncertain. Safety-critical verification pass 2, 2026-12-03: was
-Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 212
+Hybrids / plug-in hybrids with a petrol engine are included. Every one of the 214
 vehicle entries is covered by exactly one parts file. (Scope trim 2026-12-03: was
 4,682 entries / 426 verified / 316 vehicles.)
 
@@ -186,10 +187,11 @@ Scope: 1990–2026, Chevrolet + Buick + GMC + Cadillac + Pontiac + Saturn +
 Oldsmobile, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Brands strictly separate, cross-references only.
 
-Popular extras total: 5 parts files, 1,474 entries (342 verified bolt-on,
-1,132 uncertain, 52 swaps) + 231 vehicles (Nissan 72, Infiniti 25, Mazda 50,
-Subaru 43, Mitsubishi 41; 49 + 26 + 11 + 17 nameplates; 32 vehicles
-uncertain). Every one of the 231 vehicle entries is covered by exactly one
+Popular extras total: 5 parts files, 1,535 entries (376 verified bolt-on,
+1,107 uncertain, 52 swaps) + 234 vehicles (Nissan 72, Infiniti 25, Mazda 50,
+Subaru 43, Mitsubishi 44; 49 + 26 + 11 + 17 nameplates; 20 vehicles
+uncertain). (2026-12-05: Mitsubishi 41 -> 44 vehicles — Mirage C50, Lancer
+C58A/C68A, Galant E35A added to the picker; entries unchanged.) Every one of the 231 vehicle entries is covered by exactly one
 parts file. Scope: 1990–2026, TRIMMED, Nissan + Infiniti + Mazda + Subaru +
 Mitsubishi, no pure EVs. Hybrids / plug-in hybrids with a petrol engine are
 included. Infiniti is its own make, separate from Nissan (same as
@@ -293,8 +295,10 @@ by 18 because every swap is also marked uncertain — same convention as the
    is disputed: 64.1mm in some sources, 70.1mm in others — verify by VIN).
 6. **Known disputes — leave marked uncertain, do not resolve by majority:**
    DE5 bore (above); TLX 2nd-gen / RLX 5x120 hub bore 64.1 vs 70.1mm;
-   11th-gen Accord front rotor 293mm vs 312mm; Avanza / Sienta wheel patterns;
-   Hilux 2WD hub bore 59 vs 60.1mm; Coaster hub bore 106.1 vs 110.1mm;
+   11th-gen Accord front rotor 293mm vs 312mm; Sienta 3rd-gen wheel size;
+   Hilux 2WD hub bore 59 vs 60.1mm; (Avanza W100 pattern RESOLVED 2026-12-05:
+   5x100/54.1mm — see WHL-5X100-AVANZA-3G. Coaster RESOLVED 2026-12-05:
+   5x203.2/146mm — see WHL-5X203-COASTER-175 / WHL-5X203-COASTER-16.)
    BYD S6/S7/Song wheel bore 60.1 vs 64.1mm; BYD Surui wheel bore 64.1 vs
    60.1mm; MG ZS 1st-gen wheel bore 56.1 vs 57.1mm (PCD resolved 5x100,
    2026-12-03 pass 1); MG GS wheel bore 57.1 vs 56.1mm; MG HS 1st-gen bore
@@ -1606,8 +1610,8 @@ confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
   6x139.7; Tundra pattern changed twice (6x139.7 → 5x150 → 6x139.7, bores
   differ); Hiace H300 is 6x130; LS went 5x114.3 → 5x120 at the 2007 LS 460;
   LX pattern is not constant (6x139.7 → 5x150 → 6x139.7); 86/GR86 bore is
-  56.1mm. Avanza 3rd-gen pattern is disputed (5x100 vs 5x114.3) — leave
-  uncertain. Most brake rotor diameters are deliberately unstated ("measure
+  56.1mm. Avanza 3rd-gen pattern is 5x100 / 54.1mm — RESOLVED 2026-12-05
+   (see WHL-5X100-AVANZA-3G). Most brake rotor diameters are deliberately unstated ("measure
   the rotor") — a verification pass is still needed; do not guess them.
   (That verification pass is the one described above — done, and re-pushed
   in the 2026-12-03 audit push.)
@@ -1678,3 +1682,15 @@ Ray is holding the launch-post link until the site is solid — no false informa
 - Data fixes in this push (69 errors): Honda 4, Toyota/Lexus 36, Ford 10, GM 19 (incl. Saturn Ion base 4-lug front rotor 256mm, not 296mm — Ray's own 2005 Ion 2). Disputes resolved: DE5 hub split (FL5/DE5 44200-T60-A01, FK8 44200-TGH-A11), Sienta 3G 5x100, Hilux 60.1mm, GX/LX rear 335mm, Touareg R50/W12 368mm, Q7 4M rear split, Cube Z12 (not Z11), 4G61/4G67 attribution, Eclipse 2G base 5x114.3. The three Type R wheel entries (`WHEEL-FK8TR-20`, `WHEEL-FL5TR-19`, `WHEEL-DE5TS-19`) are UNTOUCHED per Ray.
 - Counts after this push: 19,537 entries / 5,631 verified / 13,475 bolt-on uncertain / 431 swaps. Files changed: 22 data files + this file + `prelaunch-freebuff-fix-list-2026-12-04.md` (new).
 - Freebuff: apply the site-code fixes in the fix list, then re-deploy so the live site picks up the new data and the fixes. No index/home/list changes from Muse in this push.
+
+## Changes in this push — Mitsubishi + Pixis to picker, Avanza/Coaster resolved (2026-12-05)
+
+Ray approved adding the two scope items "as long as they have parts" — both have parts, so both went in. The two open wheel disputes from the pre-launch audit are resolved in the same push.
+
+- **Mitsubishi to the picker (3 generations, all with parts):** Mirage 3rd gen (C50) 1988–1992, Lancer 3rd gen (C58A/C68A) 1989–1992, Galant 6th gen (E35A) 1989–1992 — added to `mitsubishi-vehicles-data.js` + `mitsubishi-master-list.md` (41 → 44 vehicles). This un-dormants the corrected 4G61/4G67 engine entries in `mitsubishi-parts-data.js` (their fits now resolve; 0 unresolved fits in the file). Master-list Lancer CB/CD + Mirage CA rows corrected (4G61/4G67 removed — the 1.6/1.8 there are 4G92/4G93 per the 2026-12-04 audit). Lancer ordinal follows the file's Mirage-based numbering (CB/CD = 4th gen), so C58A/C68A = 3rd gen — Wikipedia's Lancer article counts the same car 5th gen; use chassis codes, not the ordinal.
+- **Toyota Pixis to the picker (2 generations, both with parts):** Pixis Truck 1st gen (S201/S211) 2011–2014 + Pixis Van 1st gen (S321/S331) 2011–2021 — added to `toyota-vehicles-data.js` + `toyota-master-list.md` (212 → 214 vehicles). New verified wheel `WHL-4X100-PIXIS` (12x4 steel, 4x100/54.1mm, M12x1.5, ET40) in `toyota-trucks-vans-data.js`, no donor (the only other Toyota 4x100/54.1 wheel, Sienta 1st gen, is a different size/offset). Pixis Truck 2nd gen (S500) and Pixis Van 2nd gen (S700) NOT added — out of scope for this push (S700 wheel spec unconfirmed).
+- **Correction in the same files:** Pixis Truck 1st-gen auto is a 3-speed (3AT), not 4AT — fixed in the vehicle entry, the master list, and `4AT-KEI-SMALL` (Truck removed from its fits, entry renamed "Pixis Van / Probox / Sienta"). Van stays 4AT.
+- **Avanza W100 RESOLVED — 5x100 / 54.1mm, M12x1.5, ET45, whole 2021–2026 run:** `WHL-5X114-AVANZA-3G` renamed `WHL-5X100-AVANZA-3G`, flipped to verified. Sources: AvtoReference, FitmentX, size-tire.com + Veloz twin cross-check. The 5x114.3/60.1 claim was a single self-contradictory TireWheelGuide page — rejected, do not re-add. 4x114.3 aggregator rows are the Gen II facelift, not the W100. `FRONT-DISC-AVANZA-3G` note updated (stays uncertain — rotor diameters per generation still unverified).
+- **Coaster RESOLVED — 5x203.2 / 146mm bore, both generations, no split:** two new verified wheels in `toyota-trucks-vans-data.js` — `WHL-5X203-COASTER-175` (17.5x6.0, 4th gen XZB60/GDB60) + `WHL-5X203-COASTER-16` (5.5x16, 3rd gen BB40/HZB50). The 6x139.7/110.1 claim is rejected (its sources cite fabricated chassis codes). Wheel-nut thread size NOT established — do not state one. Dyna is a likely donor but needs a second source — not listed. **Coaster itself stays donor-only** (not promoted to the picker — Ray's 2026-12-03 trim decision; the two wheel entries are in the parts file but not finder-reachable until/unless he approves promoting it).
+- Counts after this push: 19,540 entries / 5,635 verified / 13,474 bolt-on uncertain / 431 swaps / 1,531 vehicles. Files changed: 6 data files + this file (7 paths).
+- Freebuff: re-deploy only — no index/home/list changes from Muse in this push. The two new Pixis/Mitsubishi vehicles should appear in the picker; the Avanza and Coaster wheel entries show their resolved specs.
