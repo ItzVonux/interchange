@@ -1190,8 +1190,9 @@ confirmed. Freebuff: add the 5 new `-vehicles-data.js` script tags to
   RESOLVED at 64.1mm** (70.1mm is the rotor-hat centre hole, not the wheel
   bore); R20A→R20A1. Type R wheel entries untouched per Ray's standing
   decision (0 occurrences in the diff).
-- **Still uncertain, left as-is:** DE5 bore (64.1 ×5 sources vs 70.1 ×1 —
-  VIN check), 11th-gen Accord Hybrid rotor 293 vs 312mm, KA9 1999–2004
+- **Still uncertain, left as-is:** DE5 bore — RESOLVED 64.1mm (7 sources,
+  2026-12-04; 70.1mm is the rotor-hat centre hole, not the wheel bore),
+  11th-gen Accord Hybrid rotor 293 vs 312mm, KA9 1999–2004
   rotors, 9th-gen V6 strut, CR-V Gen 2/Element struts.
 - **Full report:** `verification-honda-full-2026-12-03.md` in this same
   folder. After this push, just re-deploy from this repo — no index.html /
@@ -1786,3 +1787,42 @@ Ray approved adding full spec data to all 1,531 vehicles so the step-1 spec plat
 - **Headline findings:** thinnest documentation of any slice — brakes verified on only 9/60 cars, ride height on 26/60; Qin DM system 299 hp/440 Nm vs 295/479; Xingyue L 2.0T HEV doesn't exist (real hybrid is 1.5T, 245 PS/540 Nm); MG5 1.5T torque 250 vs 275 Nm; D5X system output by analogy — uncertain.
 - **Follow-ups recorded in the slice-10 report, NOT changed here:** 34 entry corrections (missing engines/gearboxes, wrong codes); schema gap — the `fuel` enum has no LPG/CNG value (recorded as petrol with notes, same as slices 5/6/8/9).
 - Freebuff: re-deploy only — no index/home/list changes from Muse in this push. The spec plate already consumes `specs` (applied by the site update on 2026-12-06); a final data refresh after this push picks up the last 60 cars' specs.
+
+## Fixes pass (2026-12-06) — verified corrections from the specs rollout
+
+Ray approved "do everything that needs fixed". 805 changes across 44 data
+files (local commits `03540c5` + `6545f79` + report `20f5930`), all from the
+flagged-correction lists in the pilot + specs slices 1–10 reports. Full
+report: `fixes-report-2026-12-06.md` in this same folder.
+
+- **Insignia B wheel (safety-critical):** `WHL-ALLOY-5X120-INSIGNIA-B` was
+  Insignia A data — corrected to `WHL-ALLOY-5X115-INSIGNIA-B` (5x115/70.3mm/
+  M12x1.5, uncertain; GSi trim disputed, VIN check owed); new hub
+  `SUS-HUB-F-5X115-INSIGNIA-B`; A hub narrowed to Insignia A only.
+  Insignia A stays 5x120/67.1mm.
+- **Odyssey 2005+ corrected to 5x120/M14x1.5 (USDM)** — wheels, rotors,
+  pads, calipers, hubs, spares, SWAP entries, vehicle lines; all renamed
+  entries stay uncertain. (JDM RB-series stays 5x114.3 — that split explains
+  the earlier "do not flip" note.) MDX 3rd-gen split 5x114.3 (2014–16) /
+  5x120 (2017–20). Supra A90 wheels 66.5mm/M14x1.25.
+- **Accord/TSX/TL wheels:** 23 entries gained verified donors (92 donor
+  strings). **Fuel enum:** D11 + schema gain `lpg`/`cng`; 19 specs rows
+  re-tagged.
+- **Brakes:** Vue 296mm, DTS 323/330mm, Silverado HD 8x180, F-150 8th-gen
+  298/280mm, Mark VII 277mm, Corsair 308/302, C-Max 278mm, Galaxy 288mm,
+  S650 320/352/390, Alero/Cutlass 278mm; 6 new verified Jeep/Ram brake
+  entries. **Phantom engines/gearboxes removed** (F-150 7.5/7.3, Wagoneer
+  3.6, 300M 2.7, Xingyue L 2.0T HEV, MG5 1.8, Golf 2.0 TDI, and more).
+  Lynk 08 `(CX21)` → `(DX11)` (32 refs). Tribute hybrid code fixed.
+- **Counts after this pass (true recount, 36-file set): 19,552 entries /
+  5,654 verified / 13,467 bolt-on uncertain / 431 swaps / 1,531 vehicles**
+  (was 19,540 / 5,638 / 13,471 / 431). Header Counts lines recounted where
+  counts changed. Counting note: the two Honda Civic/Integra files
+  (`brakes-suspension`, `engines-transmissions`) don't end in `-parts.js` —
+  a `*-parts.js` glob misses 150 entries.
+- **Left flagged, NOT fixed:** ~150 single-sourced / VIN-check items (see the
+  report §4), Insignia GSi dispute, 4 Ray decisions, flex-fuel/E85 enum gap,
+  s3–s4 dropped specs rows need re-adding. Villager V42→V41 partCode renames
+  deliberately NOT applied (stable keys per Dec-3 verification).
+- **Also fixed in this file:** the stale "DE5 bore still uncertain" line now
+  reads resolved 64.1mm (7 sources, 2026-12-04).
