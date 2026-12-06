@@ -1,0 +1,30 @@
+name: mirror-home
+
+on:
+  push:
+    paths:
+      - .github/mirror-trigger.txt
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull home.js back from the published site
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0 Chrome/124.0" \
+            "https://interchange-7rdudh.freebuff.site/home.js" \
+            -o files/parts-finder/home.js
+          git config user.name "Interchange mirror"
+          git config user.email "mirror@users.noreply.github.com"
+          git add files/parts-finder/home.js
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "Spec plate: every system is pickable (body, transmission, electrical, cooling, exhaust)"
+          git push
