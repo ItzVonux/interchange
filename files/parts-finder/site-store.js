@@ -1,0 +1,175 @@
+/* Interchange — the visitor's own browser: My Garage and the pull list.
+   Nothing here is shared with anyone; it lives in this browser only, so it is
+   still there next visit. Community counts (fit confirmations, problem
+   reports) go to the site's own database through /api/.
+
+   This file changes no parts data. */
+window.IXStore = (function () {
+  "use strict";
+
+  var GARAGE_KEY = "ix.garage.v1";
+  var PULL_KEY = "ix.pull.v1";
+  var hasStorage = (function () {
+    try {
+      var k = "ix.test";
+      localStorage.setItem(k, "1");
+      localStorage.removeItem(k);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  function read(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      var list = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(list) === "[object Array]" ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function write(key, list) {
+    try {
+      localStorage.setItem(key, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function carId(car) {
+    return [car.make, car.model, car.genIdx || 0].join("|");
+  }
+
+  function carTitle(car) {
+    return (car.years ? car.years + " " : "") + car.make + " " + car.model;
+  }
+
+  /* ---------- My Garage ---------- */
+  function garage() { return read(GARAGE_KEY); }
+
+  function inGarage(car) {
+    var id = carId(car);
+    return garage().some(function (c) { return carId(c) === id; });
+  }
+
+  function addToGarage(car) {
+    var list = garage();
+    if (inGarage(car)) return { ok: true, already: true, list: list };
+    list.unshift({
+      make: car.make,
+      model: car.model,
+      genIdx: car.genIdx || 0,
+      generation: car.generation || "",
+      years: car.years || "",
+      savedAt: Date.now()
+    });
+    write(GARAGE_KEY, list);
+    return { ok: true, already: false, list: list };
+  }
+
+  function removeFromGarage(car) {
+    var id = carId(car);
+    var list = garage().filter(function (c) { return carId(c) !== id; });
+    write(GARAGE_KEY, list);
+    return list;
+  }
+
+  /* ---------- pull list ---------- */
+  function pull() { return read(PULL_KEY); }
+
+  function pullId(item) {
+    return [item.make, item.model, item.genIdx || 0, item.cat || "", item.part || ""].join("|");
+  }
+
+  function inPull(item) {
+    var id = pullId(item);
+    return pull().some(function (c) { return pullId(c) === id; });
+  }
+
+  function addToPull(item) {
+    var list = pull();
+    if (inPull(item)) return { ok: true, already: true, list: list };
+    list.unshift({
+      make: item.make,
+      model: item.model,
+      genIdx: item.genIdx || 0,
+      generation: item.generation || "",
+      years: item.years || "",
+      cat: item.cat || "",
+      part: item.part || "",
+      code: item.code || "",
+      donors: item.donors || [],
+      addedAt: Date.now()
+    });
+    write(PULL_KEY, list);
+    return { ok: true, already: false, list: list };
+  }
+
+  function removeFromPull(item) {
+    var id = pullId(item);
+    var list = pull().filter(function (c) { return pullId(c) !== id; });
+    write(PULL_KEY, list);
+    return list;
+  }
+
+  function clearPull() {
+    write(PULL_KEY, []);
+    return [];
+  }
+
+  /* ---------- the site's own database ---------- */
+  function postJSON(url, data) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.json().catch(function () { return { ok: false, error: "bad response" }; })
+        .then(function (json) {
+          json.status = res.status;
+          return json;
+        });
+    });
+  }
+
+  function submitReport(report) {
+    return postJSON("/api/report", report);
+  }
+
+  function fitCounts(keys) {
+    if (!keys || !keys.length) return Promise.resolve({});
+    return fetch("/api/fit?keys=" + encodeURIComponent(keys.join(",")))
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && j.counts) || {}; })
+      .catch(function () { return {}; });
+  }
+
+  function confirmFit(key) {
+    return postJSON("/api/fit", { key: key });
+  }
+
+  return {
+    available: hasStorage,
+    carId: carId,
+    carTitle: carTitle,
+    carLink: function (car) {
+      return "index.html?car=" + encodeURIComponent([car.make, car.model, car.genIdx || 0].join("|"));
+    },
+    garage: garage,
+    inGarage: inGarage,
+    addToGarage: addToGarage,
+    removeFromGarage: removeFromGarage,
+    pull: pull,
+    pullId: pullId,
+    inPull: inPull,
+    addToPull: addToPull,
+    removeFromPull: removeFromPull,
+    clearPull: clearPull,
+    submitReport: submitReport,
+    fitCounts: fitCounts,
+    confirmFit: confirmFit
+  };
+})();

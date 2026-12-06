@@ -64,6 +64,19 @@
       "</div>";
   }
 
+  /* A wrong-info link on every part: the form opens with this car and part
+     already filled in, so the visitor only has to say what is off. */
+  function reportHref(p) {
+    var car = (p.fitsVehicles || [])[0] || "";
+    return "report-problem.html?car=" + encodeURIComponent(car) +
+      "&part=" + encodeURIComponent(p.partName || "") +
+      "&cat=" + encodeURIComponent(p.category || "");
+  }
+
+  function reportLink(p) {
+    return '<p class="panel-row"><a href="' + esc(reportHref(p)) + '">Wrong info? Tell the site owner →</a></p>';
+  }
+
   function panelHTML(p) {
     var out = '<p class="panel-kicker">' + esc(p.category || "Part") + "</p>" +
       '<h2 class="panel-title">' + esc(p.partName) + "</h2>";
@@ -82,7 +95,7 @@
     }
     if (p.notes) out += '<p class="panel-row">' + esc(p.notes) + "</p>";
 
-    return out + '<div class="panel-legend"><p>Confirm by VIN or OEM part number before buying.</p></div>';
+    return out + reportLink(p) + '<div class="panel-legend"><p>Confirm by VIN or OEM part number before buying.</p></div>';
   }
 
   function detailHTML(p) {
@@ -97,6 +110,7 @@
       out += "<p><b>" + (p.uncertain ? "Candidate donors — not confirmed:" : "Also bolts into:") + "</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += "<p>" + esc(p.notes) + "</p>";
+    out += '<p><a href="' + esc(reportHref(p)) + '">Wrong info? Tell the site owner →</a></p>';
     return out + "</div>";
   }
 

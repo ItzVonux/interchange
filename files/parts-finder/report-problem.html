@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Interchange — report a problem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Tell the site owner what is wrong with a part, a car or a page on Interchange." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .rp-form { display: grid; gap: 18px; max-width: 620px; margin: 26px 0 10px; }
+  .rp-form label { display: grid; gap: 7px; font-weight: 600; font-size: 15px; }
+  .rp-form .hint { font-weight: 400; color: #9aa1ad; font-size: 13.5px; }
+  .rp-form select, .rp-form input, .rp-form textarea {
+    width: 100%; box-sizing: border-box; padding: 12px 13px; border-radius: 10px;
+    border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec;
+    font: inherit; font-size: 16px; min-height: 48px;
+  }
+  .rp-form textarea { min-height: 130px; resize: vertical; }
+  .rp-form select:focus, .rp-form input:focus, .rp-form textarea:focus {
+    outline: none; border-color: #ff7a1a;
+  }
+  .rp-form button {
+    min-height: 50px; padding: 12px 22px; border: 0; border-radius: 10px;
+    background: #ff7a1a; color: #14100a; font: inherit; font-weight: 700; font-size: 16px;
+    cursor: pointer;
+  }
+  .rp-form button:disabled { opacity: .6; cursor: default; }
+  .rp-status { margin: 0; font-size: 15px; line-height: 1.5; }
+  .rp-status.ok { color: #7ee08a; }
+  .rp-status.bad { color: #ff9b8a; }
+  .rp-note { color: #9aa1ad; font-size: 13.5px; line-height: 1.55; margin: 0; }
+</style>
+</head>
+<body>
+
+<main class="hm-page">
+  <div class="hm-page-head">
+    <h1>Report a <em>problem</em></h1>
+    <p>Wrong spec, a car that is missing, a button that does nothing — tell me and I will fix it. Reports go straight to the site owner.</p>
+  </div>
+
+  <form class="rp-form" id="rpForm" novalidate>
+    <label for="topic">What is this about?
+      <select id="topic" required>
+        <option>Wrong info</option>
+        <option>Button or page not working</option>
+        <option>Missing car or part</option>
+        <option>Feature request</option>
+        <option>Something else</option>
+      </select>
+    </label>
+
+    <label for="car">Car — make, model and year
+      <span class="hint">Filled in for you when you come from a part page.</span>
+      <input id="car" type="text" maxlength="200" autocomplete="off" placeholder="e.g. 1999 Honda Civic Si" />
+    </label>
+
+    <label for="part">Part name
+      <input id="part" type="text" maxlength="200" autocomplete="off" placeholder="e.g. Front brake pads" />
+    </label>
+
+    <label for="bodyText">What is wrong, or what should it say?
+      <textarea id="bodyText" rows="5" maxlength="4000" required placeholder="The rotor size says 262 mm but this car runs 282 mm."></textarea>
+    </label>
+
+    <label for="contact">Your name or a way to contact you <span class="hint">Optional — only if you want a reply.</span>
+      <input id="contact" type="text" maxlength="200" autocomplete="off" placeholder="Optional" />
+    </label>
+
+    <button type="submit" id="rpSend">Send report</button>
+    <p class="rp-status" id="rpStatus" role="status" aria-live="polite"></p>
+    <p class="rp-note">Fitment stays exactly as the data says. A report does not change a part from Check first to Verified — the site owner checks every one by hand.</p>
+  </form>
+
+  <footer class="hm-page-foot">
+    <p><a href="index.html">Back to the finder</a> · <a href="site-roadmap.html">Site roadmap</a></p>
+  </footer>
+</main>
+
+<script src="site-store.js"></script>
+<script src="header-menu.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(location.search);
+  var carField = document.getElementById("car");
+  var partField = document.getElementById("part");
+  var topicField = document.getElementById("topic");
+  var form = document.getElementById("rpForm");
+  var status = document.getElementById("rpStatus");
+  var send = document.getElementById("rpSend");
+
+  if (params.get("car")) carField.value = params.get("car").slice(0, 200);
+  if (params.get("part")) partField.value = params.get("part").slice(0, 200);
+  if (params.get("topic")) {
+    var wanted = params.get("topic");
+    Array.prototype.forEach.call(topicField.options, function (o) {
+      if (o.value === wanted) topicField.value = wanted;
+    });
+  }
+
+  function say(text, ok) {
+    status.textContent = text;
+    status.className = "rp-status " + (ok ? "ok" : "bad");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var body = document.getElementById("bodyText").value.trim();
+    if (body.length < 5) {
+      say("Please write a sentence or two about what is wrong.", false);
+      document.getElementById("bodyText").focus();
+      return;
+    }
+
+    send.disabled = true;
+    say("Sending…", true);
+
+    window.IXStore.submitReport({
+      topic: topicField.value,
+      car: carField.value.trim(),
+      part: partField.value.trim(),
+      body: body,
+      contact: document.getElementById("contact").value.trim(),
+      page: location.pathname + location.search
+    }).then(function (res) {
+      if (res && res.ok) {
+        form.reset();
+        if (params.get("car")) carField.value = "";
+        say("Thank you — your report is saved and the site owner can read it. Nothing else to do.", true);
+        send.textContent = "Report sent ✓";
+        setTimeout(function () { send.disabled = false; send.textContent = "Send report"; }, 4000);
+        return;
+      }
+      say((res && res.error) || "The report did not go through. Please try again in a moment.", false);
+      send.disabled = false;
+    }).catch(function () {
+      say("The report did not go through — check your connection and try again.", false);
+      send.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

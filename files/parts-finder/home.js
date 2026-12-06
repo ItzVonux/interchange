@@ -645,6 +645,11 @@
   var state = { make: null, model: null, genIdx: 0, cat: null, partName: null, verifiedOnly: false };
   var makesOpen = false, roadOpen = false;
 
+  /* "find" is the three-step finder; "reverse" answers "I have this part,
+     what does it fit?" from the same page. */
+  var MODE = "find";
+  var REV = { cat: null, part: null };
+
   var PART_CACHE = {};      /* group -> array of entries, once its files are loaded */
   var GROUP_STATE = {};     /* group -> "loading" | "ready" | "error" */
   var groupWaiters = {};
@@ -863,6 +868,96 @@
     }).join("");
   }
 
+  /* ---------- adaptive spec plate ----------
+     The plate follows the system picked in step 2 and reads only that car's own
+     specs block. A value the data does not record says "Not listed in the data";
+     nothing is estimated and no number is invented. */
+  var NOT_LISTED = "Not listed in the data";
+
+  var CAT_LABEL = {};
+  MAIN_CATS.forEach(function (c) { CAT_LABEL[c.id] = c.label; });
+  CAT_LABEL.Transmission = "Transmission";
+  CAT_LABEL.Body = "Body";
+  CAT_LABEL.Interior = "Interior";
+  CAT_LABEL.Electrical = "Electrical";
+  CAT_LABEL.Cooling = "Cooling";
+  CAT_LABEL.Exhaust = "Exhaust";
+
+  function uniq(list) {
+    var seen = {}, out = [];
+    list.forEach(function (v) {
+      var k = String(v);
+      if (v == null || v === "" || seen[k]) return;
+      seen[k] = 1;
+      out.push(v);
+    });
+    return out;
+  }
+
+  function dispText(cc) {
+    if (!cc) return "";
+    return cc + " cc (" + (Math.round((cc / 1000) * 10) / 10) + " L)";
+  }
+
+  function specRow(k, v, uncertain) {
+    return { k: k, v: v ? String(v) : "", unk: !v, check: !!(v && uncertain) };
+  }
+
+  function specRowsFor(v, cat) {
+    var s = (v && v.specs) || {};
+    var rows = [];
+
+    if (cat === "Engine") {
+      var eng = s.engines || [];
+      var warn = eng.some(function (e) { return e.uncertain; });
+      rows.push(specRow("Engine codes", uniq(eng.map(function (e) { return e.code; })).join(" · "), warn));
+      rows.push(specRow("Displacement", uniq(eng.map(function (e) { return e.dispCc; })).map(dispText).join(" · "), warn));
+      rows.push(specRow("Horsepower", uniq(eng.map(function (e) { return e.hp ? e.hp + " " + (e.hpUnit || "hp") : ""; })).join(" · "), warn));
+      rows.push(specRow("Torque", uniq(eng.map(function (e) { return e.torqueNm ? e.torqueNm + " Nm" : ""; })).join(" · "), warn));
+      return rows;
+    }
+
+    if (cat === "Suspension") {
+      var su = s.suspension || {};
+      rows.push(specRow("Front", su.front, su.uncertain));
+      rows.push(specRow("Rear", su.rear, su.uncertain));
+      rows.push(specRow("Ride height", su.rideHeightMm ? su.rideHeightMm + " mm" : "", su.uncertain));
+      return rows;
+    }
+
+    if (cat === "Wheels") {
+      var wh = s.wheels || {};
+      rows.push(specRow("Bolt pattern", wh.boltPattern ? String(wh.boltPattern).replace(/x/i, "×") : "", wh.uncertain));
+      rows.push(specRow("Centre bore", wh.centreBoreMm ? wh.centreBoreMm + " mm" : "", wh.uncertain));
+      rows.push(specRow("Wheel stud", wh.stud, wh.uncertain));
+      rows.push(specRow("Offset", wh.offsetMm != null && wh.offsetMm !== "" ? wh.offsetMm + " mm" : "", wh.uncertain));
+      return rows;
+    }
+
+    if (cat === "Brake") {
+      var br = s.brakes || {};
+      rows.push(specRow("Front rotor", br.frontRotorMm ? br.frontRotorMm + " mm" : "", br.uncertain));
+      rows.push(specRow("Rear rotor", br.rearRotorMm ? br.rearRotorMm + " mm" : "", br.uncertain));
+      rows.push(specRow("Rear drum", br.rearDrumMm ? br.rearDrumMm + " mm" : "", br.uncertain));
+      return rows;
+    }
+
+    if (cat === "Transmission") {
+      var tr = s.transmissions || [];
+      var twarn = tr.some(function (t) { return t.uncertain; });
+      rows.push(specRow("Gearbox codes", uniq(tr.map(function (t) { return t.code; })).join(" · "), twarn));
+      rows.push(specRow("Type", uniq(tr.map(function (t) { return t.type; })).join(" · "), twarn));
+      rows.push(specRow("Speeds", uniq(tr.map(function (t) { return t.speeds ? t.speeds + " speed" : ""; })).join(" · "), twarn));
+      return rows;
+    }
+
+    /* Body, interior, electrical, cooling, exhaust — and no system picked yet. */
+    rows.push(specRow("Chassis code", (v.chassisCodes || []).join(" · ")));
+    rows.push(specRow("Generation", v.generation));
+    rows.push(specRow("Years", years(v)));
+    return rows;
+  }
+
   function renderPlate() {
     var v = currentVehicle();
     var plate = $("plate");
@@ -872,31 +967,16 @@
       return;
     }
 
-    var entries = carEntries();
-    var specs = plateSpecs(entries, v);
-    /* Only fields the data actually records. A plate full of “Check by VIN”
-       placeholders reads as unfinished — leave the field out instead. */
-    var rows = [
-      ["Bolt pattern", specs.pattern],
-      ["Centre bore", specs.bore],
-      ["Wheel stud", specs.studs],
-      ["Front rotor", specs.rotor]
-    ].filter(function (r) { return r[1] && (r[1].v || r[1].varies); });
+    var rows = specRowsFor(v, state.cat);
+    var tag = $("plateTag");
+    if (tag) tag.textContent = state.cat ? (CAT_LABEL[state.cat] || state.cat) + " specs" : "Check before you buy";
 
     $("plateCar").textContent = years(v) + " " + v.make + " " + v.model;
-
-    if (!rows.length) {
-      $("specGrid").innerHTML = "";
-      plate.classList.remove("show");
-      return;
-    }
-
     $("specGrid").innerHTML = rows.map(function (r) {
-      var s = r[1];
-      var body = s.v
-        ? '<div class="v">' + esc(s.v) + "</div>"
-        : '<div class="v unk">Varies — check by VIN</div>';
-      return '<div class="spec"><div class="k">' + r[0] + "</div>" + body + "</div>";
+      var body = r.unk
+        ? '<div class="v unk">' + NOT_LISTED + "</div>"
+        : '<div class="v">' + esc(r.v) + (r.check ? ' <span class="chk">check by VIN</span>' : "") + "</div>";
+      return '<div class="spec"><div class="k">' + esc(r.k) + "</div>" + body + "</div>";
     }).join("");
     plate.classList.add("show");
   }
@@ -1054,6 +1134,7 @@
     swapWrap.hidden = true;
     swapList.innerHTML = "";
     tip.hidden = true;
+    renderResultBar(null);
 
     if (!v) {
       count.textContent = state.make ? state.make + " — coming soon" : "";
@@ -1092,6 +1173,8 @@
       return;
     }
 
+    renderResultBar(part);
+
     var cards = donorCardsFor(part);
     var shown = cards.filter(function (c) { return !state.verifiedOnly || c.status === "v"; });
 
@@ -1128,6 +1211,424 @@
     }
 
     updateSticky();
+  }
+
+  /* ---------- My Garage (this browser only) ---------- */
+  function currentCarRecord() {
+    var v = currentVehicle();
+    if (!v) return null;
+    return { make: v.make, model: v.model, genIdx: state.genIdx, generation: v.generation, years: years(v) };
+  }
+
+  function refreshSaveButton() {
+    var btn = $("saveGarage"), note = $("saveNote");
+    if (!btn) return;
+    var car = currentCarRecord();
+    var store = window.IXStore;
+    btn.disabled = !car;
+    btn.classList.remove("saved");
+    if (!car) {
+      btn.textContent = "Save to my Garage";
+      if (note) note.textContent = "";
+      return;
+    }
+    var saved = store && store.inGarage(car);
+    btn.textContent = saved ? "In your Garage ✓" : "Save to my Garage";
+    if (saved) btn.classList.add("saved");
+    if (note) note.innerHTML = saved ? '<a href="my-garage.html">Open My Garage ›</a>' : "";
+  }
+
+  /* ---------- result actions: this fit my car, pull list, wrong info ---------- */
+  function partKeyOf(part) {
+    for (var i = 0; i < part.entries.length; i++) {
+      if (part.entries[i].partCode) return part.entries[i].partCode;
+    }
+    return part.name;
+  }
+
+  function wrongInfoHref(v, part) {
+    var car = years(v) + " " + v.make + " " + v.model + (v.generation ? " · " + v.generation : "");
+    return "report-problem.html?car=" + encodeURIComponent(car) +
+      "&part=" + encodeURIComponent(part ? part.name : "") +
+      "&cat=" + encodeURIComponent(state.cat || "");
+  }
+
+  function countLine(n) {
+    if (!n) return "No one has confirmed this fit yet.";
+    return n + (n === 1 ? " person says" : " people say") + " this fit";
+  }
+
+  /* Community counts and the pull list sit beside the result. They never
+     change a part's Verified / Check first status — only the data does. */
+  function renderResultBar(part) {
+    var bar = $("resultBar");
+    if (!bar) return;
+    var v = currentVehicle();
+    if (!part || !v || MODE === "reverse") {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+
+    var store = window.IXStore;
+    var key = partKeyOf(part);
+    var alreadyPulled = store && store.inPull({ make: v.make, model: v.model, genIdx: state.genIdx, cat: state.cat, part: part.name });
+
+    bar.hidden = false;
+    bar.innerHTML =
+      '<button type="button" class="act go" id="fitBtn">This fit my car</button>' +
+      '<span class="fitcount" id="fitCount">Checking confirmations…</span>' +
+      '<button type="button" class="act' + (alreadyPulled ? " done" : "") + '" id="pullBtn">' +
+        (alreadyPulled ? "On your pull list ✓" : "Add to pull list") + "</button>" +
+      '<a class="act ghost" href="pull-list.html">Pull list ›</a>' +
+      '<a class="act ghost" id="wrongInfo" href="' + esc(wrongInfoHref(v, part)) + '">Wrong info?</a>';
+
+    var fitBtn = $("fitBtn"), fitCount = $("fitCount"), pullBtn = $("pullBtn");
+    if (!store) {
+      fitCount.textContent = "Confirmations need this browser's storage, which is switched off.";
+      fitBtn.disabled = true;
+      return;
+    }
+
+    var alreadyFit = false;
+    try {
+      alreadyFit = (JSON.parse(localStorage.getItem("ix.fits.v1") || "[]") || []).indexOf(key) >= 0;
+    } catch (e) { alreadyFit = false; }
+    if (alreadyFit) {
+      fitBtn.disabled = true;
+      fitBtn.textContent = "You confirmed this fit ✓";
+    }
+
+    store.fitCounts([key]).then(function (counts) {
+      if ($("fitCount") !== fitCount) return;
+      fitCount.textContent = countLine(counts[key] || 0);
+    }).catch(function () {
+      fitCount.textContent = "Confirmations are unavailable right now.";
+    });
+
+    fitBtn.addEventListener("click", function () {
+      if (fitBtn.disabled) return;
+      fitBtn.disabled = true;
+      fitBtn.textContent = "Saving…";
+      store.confirmFit(key).then(function (res) {
+        if (res && res.ok) {
+          try {
+            var seen = JSON.parse(localStorage.getItem("ix.fits.v1") || "[]") || [];
+            if (seen.indexOf(key) < 0) seen.push(key);
+            localStorage.setItem("ix.fits.v1", JSON.stringify(seen));
+          } catch (e) { /* the count still went through */ }
+          fitBtn.textContent = "You confirmed this fit ✓";
+          fitCount.textContent = countLine(res.count || 0);
+          return;
+        }
+        fitBtn.disabled = false;
+        fitBtn.textContent = "This fit my car";
+        fitCount.textContent = "That did not save — try again in a moment.";
+      }).catch(function () {
+        fitBtn.disabled = false;
+        fitBtn.textContent = "This fit my car";
+        fitCount.textContent = "That did not save — try again in a moment.";
+      });
+    });
+
+    pullBtn.addEventListener("click", function () {
+      var res = store.addToPull({
+        make: v.make,
+        model: v.model,
+        genIdx: state.genIdx,
+        generation: v.generation,
+        years: years(v),
+        cat: state.cat,
+        part: part.name,
+        code: key,
+        donors: donorCardsFor(part).map(function (c) { return c.name; })
+      });
+      pullBtn.textContent = res.already ? "Already on your pull list ✓" : "On your pull list ✓";
+      pullBtn.classList.add("done");
+    });
+  }
+
+  /* ---------- part-number search ---------- */
+  var PART_INDEX = null;
+  var indexWaiters = null;
+
+  function loadPartIndex(cb) {
+    if (PART_INDEX) { cb(null); return; }
+    if (indexWaiters) { indexWaiters.push(cb); return; }
+    indexWaiters = [cb];
+    var s = document.createElement("script");
+    s.src = "parts-index.js";
+    s.async = false;
+    s.onload = function () {
+      PART_INDEX = window.INTERCHANGE_INDEX || null;
+      var waiters = indexWaiters;
+      indexWaiters = null;
+      waiters.forEach(function (fn) { fn(PART_INDEX ? null : "error"); });
+    };
+    s.onerror = function () {
+      var waiters = indexWaiters;
+      indexWaiters = null;
+      waiters.forEach(function (fn) { fn("error"); });
+    };
+    document.head.appendChild(s);
+  }
+
+  function normCode(s) {
+    return String(s == null ? "" : s).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function entryHasCode(e, needle) {
+    if (normCode(e.partCode).indexOf(needle) >= 0) return true;
+    if (normCode(e.partName).indexOf(needle) >= 0) return true;
+    return normCode(e.notes).indexOf(needle) >= 0;
+  }
+
+  function runPartNumberSearch(raw) {
+    var block = $("pnBlock"), list = $("pnList"), head = $("pnHead");
+    if (!block || !list || !head) return;
+
+    var needle = normCode(raw);
+    block.hidden = false;
+    if (needle.length < 3) {
+      head.textContent = "Search by part number";
+      list.innerHTML = '<div class="empty">Type at least three characters of a part code or OEM number.</div>';
+      return;
+    }
+
+    head.textContent = "Searching “" + raw.trim() + "”…";
+    list.innerHTML = '<div class="empty">Loading the part-number index…</div>';
+    block.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    loadPartIndex(function (err) {
+      if (err) {
+        head.textContent = "Search by part number";
+        list.innerHTML = '<div class="empty">The part-number index did not load. Check your connection and try again.</div>';
+        return;
+      }
+      var tokens = PART_INDEX.tokens || {};
+      var groups = {};
+      Object.keys(tokens).forEach(function (tok) {
+        if (tok.indexOf(needle) >= 0) {
+          tokens[tok].forEach(function (g) { groups[g] = 1; });
+        }
+      });
+      var keys = Object.keys(groups);
+      if (!keys.length) {
+        head.textContent = "No match for “" + raw.trim() + "”";
+        list.innerHTML = '<div class="empty">No part code or OEM number in the data contains that. Check the number, or search by car above.</div>';
+        return;
+      }
+
+      var left = keys.length, found = [];
+      keys.forEach(function (g) {
+        loadGroup(g, function (gerr) {
+          if (!gerr) {
+            (PART_CACHE[g] || []).forEach(function (e) {
+              if (entryHasCode(e, needle)) found.push(e);
+            });
+          }
+          left -= 1;
+          if (left === 0) renderPartNumberResults(found, raw.trim());
+        });
+      });
+    });
+  }
+
+  function renderPartNumberResults(entries, label) {
+    var head = $("pnHead"), list = $("pnList");
+    if (!entries.length) {
+      head.textContent = "No match for “" + label + "”";
+      list.innerHTML = '<div class="empty">Nothing in those part lists carries that number.</div>';
+      return;
+    }
+
+    head.textContent = plural(entries.length, "entry", "entries") + " matching “" + label + "”";
+
+    /* A part whose own code carries the number comes first; a note that merely
+       mentions it comes after. */
+    var needle = normCode(label);
+    function rank(e) {
+      var c = normCode(e.partCode);
+      if (c === needle) return 0;
+      if (c.indexOf(needle) >= 0) return 1;
+      return 2;
+    }
+    entries.sort(function (a, b) {
+      return rank(a) - rank(b) || String(a.partCode || "").localeCompare(String(b.partCode || ""));
+    });
+
+    list.innerHTML = entries.slice(0, 60).map(function (e) {
+      var status = e.boltOn === false ? "s" : (e.uncertain ? "c" : "v");
+      var badge = status === "v" ? '<span class="badge v">✓ Verified bolt-on</span>'
+        : status === "c" ? '<span class="badge c">Check first</span>'
+        : '<span class="badge s">Swap — not bolt-on</span>';
+      var fits = e.fitsVehicles || [];
+      var donors = e.donorVehicles || [];
+      var fitsLine = fits.length
+        ? '<div class="specs"><span><b>Fits:</b> ' + esc(fits.slice(0, 6).join(" · ")) + (fits.length > 6 ? " …" : "") + "</span></div>"
+        : '<div class="specs"><span>No car is listed as fitting this part.</span></div>';
+      var donorLine = donors.length
+        ? '<div class="specs"><span><b>Donor cars:</b> ' + esc(donors.slice(0, 6).join(" · ")) + (donors.length > 6 ? " …" : "") + "</span></div>"
+        : "";
+      return '<article class="donor' + (status === "v" ? " verified" : "") + '">' +
+        '<div class="yr"><span class="y">' + esc(e.category || "Part") + '</span><span class="g">code</span></div>' +
+        '<div class="body">' +
+          "<h3>" + esc(e.partName) + "</h3>" +
+          '<p class="note mono">' + esc(e.partCode || "") + "</p>" +
+          fitsLine + donorLine +
+        "</div>" + badge + "</article>";
+    }).join("") +
+      (entries.length > 60 ? '<p class="partnote">Showing the first 60 of ' + entries.length + ". Type more of the number to narrow it.</p>" : "");
+  }
+
+  /* ---------- reverse lookup: I have this part, what does it fit? ---------- */
+  var REV_LIMIT = 80;
+
+  function renderRevCats() {
+    var grid = $("revCats");
+    if (!grid) return;
+    var all = (PART_INDEX && PART_INDEX.parts) || {};
+    var order = [];
+    MAIN_CATS.forEach(function (c) { if (all[c.id]) order.push(c.id); });
+    Object.keys(OTHER_CATS).forEach(function (id) { if (all[id]) order.push(id); });
+
+    if (!order.length) {
+      grid.innerHTML = '<div class="nomatch">The part index has not loaded yet.</div>';
+      return;
+    }
+
+    grid.innerHTML = order.map(function (id) {
+      var n = Object.keys(all[id] || {}).length;
+      return '<button type="button" class="catbtn" data-rcat="' + esc(id) + '" aria-pressed="' + (REV.cat === id) + '">' +
+        '<span class="cl">' + esc(CAT_LABEL[id] || id) + '</span>' +
+        '<span class="cn">' + plural(n, "part type", "part types") + "</span></button>";
+    }).join("");
+  }
+
+  function renderRevParts() {
+    var row = $("revParts");
+    if (!row) return;
+    if (!REV.cat) {
+      row.innerHTML = '<span class="loadnote">Pick a system above to see the parts.</span>';
+      return;
+    }
+    var all = ((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {};
+    var q = ($("revFilter") && $("revFilter").value ? $("revFilter").value : "").toLowerCase().trim();
+    var names = Object.keys(all).filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; });
+    names.sort();
+
+    row.innerHTML = (names.length
+      ? names.slice(0, REV_LIMIT).map(function (n) {
+          return '<button type="button" class="partbtn" data-rpart="' + esc(n) + '" aria-pressed="' + (REV.part === n) + '">' + esc(n) + "</button>";
+        }).join("")
+      : '<span class="loadnote">No part name matches that.</span>') +
+      (names.length > REV_LIMIT ? '<span class="loadnote">Showing ' + REV_LIMIT + " of " + names.length + " — type above to narrow it.</span>" : "");
+
+    var note = $("revNote");
+    if (note) {
+      note.hidden = !names.length;
+      note.textContent = names.length + (names.length === 1 ? " part type in this system." : " part types in this system.");
+    }
+  }
+
+  function renderRevResults() {
+    var count = $("resCount"), list = $("donorList");
+    if (!REV.cat || !REV.part) {
+      count.textContent = REV.cat ? "pick a part" : "";
+      list.innerHTML = '<div class="empty">Pick a system, then the part you have in your hand — every car it fits shows up here with the donor cars to pull it from.</div>';
+      return;
+    }
+
+    var groups = (((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {})[REV.part] || [];
+    count.textContent = "checking every entry…";
+    list.innerHTML = '<div class="empty">Checking every entry for “' + esc(REV.part) + "”…</div>";
+
+    var token = ++renderToken;
+    var left = groups.length, entries = [];
+    if (!left) { drawRevCars([]); return; }
+
+    groups.forEach(function (g) {
+      loadGroup(g, function () {
+        (PART_CACHE[g] || []).forEach(function (e) {
+          if (e.category === REV.cat && e.partName === REV.part) entries.push(e);
+        });
+        left -= 1;
+        if (left === 0 && token === renderToken) drawRevCars(entries);
+      });
+    });
+  }
+
+  function drawRevCars(entries) {
+    var count = $("resCount"), list = $("donorList");
+    var cars = [], seen = {};
+
+    entries.forEach(function (e) {
+      var status = (e.boltOn === false || e.uncertain) ? "c" : "v";
+      (e.fitsVehicles || []).forEach(function (f) {
+        for (var i = 0; i < VEHICLES.length; i++) {
+          var v = VEHICLES[i];
+          if (!fitsCar(f, v)) continue;
+          var key = v.make + "|" + v.model + "|" + v._i;
+          if (!seen[key]) {
+            seen[key] = { car: v, donors: [], status: status, part: e.partName };
+            cars.push(seen[key]);
+          }
+          if (status === "c") seen[key].status = "c";
+          (e.donorVehicles || []).forEach(function (d) {
+            var rec = seen[key];
+            if (rec.donors.indexOf(d) < 0 && rec.donors.length < 12) rec.donors.push(d);
+          });
+        }
+      });
+    });
+
+    cars.sort(function (a, b) { return a.car.make.localeCompare(b.car.make) || a.car.model.localeCompare(b.car.model); });
+
+    if (!cars.length) {
+      count.textContent = "no cars listed";
+      list.innerHTML = '<div class="empty">The data does not list any car fitting “' + esc(REV.part) + "” yet. That is a gap in the data, not a guess — use <a href=\"report-problem.html?part=" + encodeURIComponent(REV.part) + '\">Report a problem</a> and it gets checked.</div>';
+      return;
+    }
+
+    count.textContent = plural(cars.length, "car fits", "cars fit") + " “" + REV.part + "”";
+    list.innerHTML = cars.map(function (c) {
+      var badge = c.status === "v"
+        ? '<span class="badge v">✓ Verified bolt-on</span>'
+        : '<span class="badge c">Check first</span>';
+      var donorLine = c.donors.length
+        ? '<div class="specs"><span><b>Donor cars:</b> ' + esc(c.donors.join(" · ")) + "</span></div>"
+        : '<div class="specs"><span>No donor car is listed in the data.</span></div>';
+      return '<article class="donor' + (c.status === "v" ? " verified" : "") + '">' +
+        '<div class="yr"><span class="y">' + esc(years(c.car)) + '</span><span class="g">fits</span></div>' +
+        '<div class="body"><h3>' + esc(c.car.make + " " + c.car.model) + '</h3>' +
+          '<p class="note">' + esc(c.car.generation) + "</p>" + donorLine +
+        "</div>" + badge + "</article>";
+    }).join("");
+  }
+
+  function setupReverse() {
+    MODE = "reverse";
+    var step1 = $("step1");
+    if (step1) step1.style.display = "none";
+    var findBox = $("findBox");
+    if (findBox) findBox.hidden = true;
+    var revBox = $("revBox");
+    if (revBox) revBox.hidden = false;
+
+    var h2 = $("step2").querySelector("h2");
+    if (h2) h2.textContent = "The part you have";
+    var sub2 = $("step2").querySelector(".sub");
+    if (sub2) sub2.innerHTML = "Pick the system,<br />then the exact part.";
+    var h3 = $("step3").querySelector("h2");
+    if (h3) h3.textContent = "Cars it fits";
+    var sub3 = $("step3").querySelector(".sub");
+    if (sub3) sub3.innerHTML = "Every car this part bolts<br />onto — donor cars alongside.<br />No car is guessed.";
+
+    var tabFind = $("tabFind"), tabRev = $("tabReverse");
+    if (tabFind) tabFind.setAttribute("aria-selected", "false");
+    if (tabRev) tabRev.setAttribute("aria-selected", "true");
+
+    renderAll();
   }
 
   /* ---------- step transitions ---------- */
@@ -1204,12 +1705,20 @@
   }
 
   function renderAll() {
+    if (MODE === "reverse") {
+      renderRevCats();
+      renderRevParts();
+      renderRevResults();
+      updateSticky();
+      return;
+    }
     renderMakes();
     renderModels();
     renderPlate();
     renderCats();
     renderParts();
     renderResults();
+    refreshSaveButton();
     updateSticky();
   }
 
@@ -1504,6 +2013,7 @@
   function updateSticky() {
     var bar = $("stickyBar");
     if (!bar) return;
+    if (MODE === "reverse") { bar.classList.remove("show"); return; }
     var v = currentVehicle();
     $("stickyCar").textContent = v ? years(v) + " " + v.make + " " + v.model : (state.make ? state.make + " — coming soon" : "Pick your car");
     var part = selectedPart();
@@ -1583,6 +2093,49 @@
     runSearch($("searchInput").value);
   });
 
+  $("pnForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = $("pnInput").value.trim();
+    if (q) runPartNumberSearch(q);
+  });
+
+  $("pnClear").addEventListener("click", function () {
+    $("pnBlock").hidden = true;
+    $("pnList").innerHTML = "";
+    $("pnInput").value = "";
+  });
+
+  $("saveGarage").addEventListener("click", function () {
+    var car = currentCarRecord();
+    if (!car || !window.IXStore) return;
+    window.IXStore.addToGarage(car);
+    refreshSaveButton();
+    if ($("saveNote") && window.IXStore.inGarage(car)) {
+      $("saveNote").innerHTML = 'Saved — <a href="my-garage.html">open My Garage ›</a>';
+    }
+  });
+
+  /* Reverse lookup: system, then part. */
+  document.addEventListener("click", function (e) {
+    var catBtn = e.target.closest("button[data-rcat]");
+    if (catBtn) {
+      REV.cat = catBtn.getAttribute("data-rcat");
+      REV.part = null;
+      if ($("revFilter")) $("revFilter").value = "";
+      renderAll();
+      return;
+    }
+    var partBtn = e.target.closest("button[data-rpart]");
+    if (partBtn) {
+      REV.part = partBtn.getAttribute("data-rpart");
+      renderAll();
+    }
+  });
+
+  if ($("revFilter")) {
+    $("revFilter").addEventListener("input", function () { renderRevParts(); });
+  }
+
   $("stickyGo").addEventListener("click", function () {
     $("step3").scrollIntoView({ behavior: "smooth", block: "center" });
   });
@@ -1600,14 +2153,40 @@
   /* ---------- boot ---------- */
   $("statCars").textContent = VEHICLES.length.toLocaleString("en-US");
 
-  /* ?jump= loads a junkyard favourite, ?cat= opens a category from the menu pages. */
+  /* ?jump= a junkyard favourite · ?cat= a system · ?car=Make|Model|gen (garage
+     and pull list) · ?part= · ?mode=reverse for the reverse lookup. */
   var params = new URLSearchParams(location.search);
   var jumpKey = params.get("jump");
   var catParam = params.get("cat");
+  var carParam = params.get("car");
+  var partParam = params.get("part");
+  var modeParam = (params.get("mode") || "").toLowerCase();
 
-  selectVehicle("Honda", "Civic", /6th gen/i);
-  if (!(jumpKey && applyJump(jumpKey))) {
-    if (catParam && MAIN_CATS.some(function (c) { return c.id === catParam; })) pendingCat = catParam;
-    chooseVehicle();
+  function catIsKnown(c) {
+    if (!c) return false;
+    if (MAIN_CATS.some(function (x) { return x.id === c; })) return true;
+    return Object.prototype.hasOwnProperty.call(OTHER_CATS, c);
+  }
+
+  if (modeParam === "reverse") {
+    loadPartIndex(function () { setupReverse(); });
+  } else if (carParam) {
+    var bits = carParam.split("|");
+    if (bits.length >= 2 && selectVehicle(bits[0], bits[1], null)) {
+      state.genIdx = parseInt(bits[2], 10) || 0;
+      if (catIsKnown(catParam)) pendingCat = catParam;
+      if (partParam) pendingWords = [partParam.toLowerCase()];
+      chooseVehicle();
+      $("finder").scrollIntoView({ behavior: "smooth" });
+    } else {
+      selectVehicle("Honda", "Civic", /6th gen/i);
+      chooseVehicle();
+    }
+  } else {
+    selectVehicle("Honda", "Civic", /6th gen/i);
+    if (!(jumpKey && applyJump(jumpKey))) {
+      if (catIsKnown(catParam)) pendingCat = catParam;
+      chooseVehicle();
+    }
   }
 })();

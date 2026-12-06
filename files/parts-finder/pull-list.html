@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Interchange — pull list</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Your junkyard pull list — the parts you ticked, the car they are for and which donors to pull them from. Printable." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .plbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 18px; }
+  .plbar button {
+    min-height: 46px; padding: 10px 18px; border-radius: 10px; border: 1px solid #2e323b;
+    background: #1b1e24; color: #f3f1ec; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .plbar button:first-child { border-color: #ff7a1a; color: #ff9a4d; }
+  .plbar button:hover { border-color: #ff7a1a; }
+  .plist { display: grid; gap: 12px; }
+  .pitem {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 18px; border: 1px solid #2e323b; border-radius: 12px; background: #171a20;
+  }
+  .pcheck { flex: 0 0 auto; padding-top: 2px; }
+  .pcheck input { width: 22px; height: 22px; accent-color: #ff7a1a; }
+  .pbody { flex: 1 1 auto; min-width: 0; }
+  .pbody h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .pbody .pcar { margin: 0 0 6px; color: #ff9a4d; font-size: 14.5px; font-weight: 600; }
+  .pbody .pdonors { margin: 0; color: #9aa1ad; font-size: 14px; line-height: 1.5; }
+  .pbody .pcode { margin: 6px 0 0; color: #6f7681; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+  .prm {
+    flex: 0 0 auto; min-height: 40px; padding: 8px 12px; border-radius: 9px;
+    border: 1px solid #2e323b; background: #1b1e24; color: #c9ced7;
+    font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .prm:hover { border-color: #ff7a1a; color: #ff9a4d; }
+  .pempty { margin-top: 26px; padding: 20px; border: 1px dashed #2e323b; border-radius: 12px;
+            color: #9aa1ad; font-size: 15.5px; line-height: 1.6; }
+  .pempty a { color: #ff9a4d; }
+  .phint { color: #9aa1ad; font-size: 13.5px; margin: 14px 0 0; line-height: 1.55; }
+  @media print {
+    body { background: #fff; color: #000; }
+    .hm-header, .hm-drawer, .hm-scrim, .plbar, .prm, .hm-page-foot, .phint { display: none !important; }
+    .hm-page { padding: 0 !important; max-width: none !important; }
+    .hm-page-head h1 { font-size: 26px; color: #000; }
+    .hm-page-head p { color: #333; }
+    .pitem { border: 1px solid #bbb; background: #fff; page-break-inside: avoid; padding: 10px 12px; }
+    .pbody h3 { color: #000; font-size: 16px; }
+    .pbody .pcar { color: #000; }
+    .pbody .pdonors, .pbody .pcode { color: #333; }
+    .pcheck input { width: 18px; height: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="hm-page">
+  <div class="hm-page-head">
+    <h1>Pull <em>list</em></h1>
+    <p>Everything you ticked, ready for the yard — the part, the car it is for and the donors to pull it from. Print it or save it as a PDF.</p>
+  </div>
+
+  <div class="plbar">
+    <button type="button" id="printBtn">Print this list</button>
+    <button type="button" id="clearBtn">Clear the whole list</button>
+  </div>
+
+  <div class="plist" id="plist"></div>
+  <div class="pempty" id="pempty" hidden>
+    Your pull list is empty. Open the finder, pick a car and a part, then tap <strong>Add to pull list</strong> — <a href="index.html">start here</a>.
+  </div>
+  <p class="phint">Ticks you make here are only for this visit; the parts themselves stay on your list until you remove them or clear it.</p>
+
+  <footer class="hm-page-foot">
+    <p>Saved on this device only. <a href="index.html">Back to the finder</a> · <a href="my-garage.html">My Garage</a></p>
+  </footer>
+</main>
+
+<script src="site-store.js"></script>
+<script src="header-menu.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var list = document.getElementById("plist");
+  var empty = document.getElementById("pempty");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function draw() {
+    var items = window.IXStore.pull();
+    empty.hidden = items.length > 0;
+    list.innerHTML = items.map(function (it, i) {
+      var car = "For " + (it.years ? it.years + " " : "") + it.make + " " + it.model + (it.generation ? " · " + it.generation : "");
+      var donors = (it.donors || []).slice(0, 10);
+      var donorLine = donors.length
+        ? "Pull from: " + donors.join(" · ") + ((it.donors || []).length > 10 ? " …" : "")
+        : "No donor cars are listed for this part in the data.";
+      return '<div class="pitem">' +
+        '<label class="pcheck"><input type="checkbox" aria-label="Ticked off" /></label>' +
+        '<div class="pbody">' +
+          "<h3>" + esc(it.part) + "</h3>" +
+          '<p class="pcar">' + esc(car) + "</p>" +
+          '<p class="pdonors">' + esc(donorLine) + "</p>" +
+          (it.code ? '<p class="pcode">' + esc(it.code) + "</p>" : "") +
+        "</div>" +
+        '<button class="prm" type="button" data-i="' + i + '">Remove</button>' +
+      "</div>";
+    }).join("");
+  }
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-i]");
+    if (!btn) return;
+    var it = window.IXStore.pull()[Number(btn.getAttribute("data-i"))];
+    if (it) window.IXStore.removeFromPull(it);
+    draw();
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    if (!window.IXStore.pull().length) return;
+    if (!confirm("Clear every item from the pull list?")) return;
+    window.IXStore.clearPull();
+    draw();
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

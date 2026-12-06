@@ -46,20 +46,16 @@
     '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>';
 
   var ROAD = [
-    { state: "done", label: "Done", title: "Every in-scope make covered",
-      text: fmt(S.vehicles) + " vehicles across the top-10 groups plus the popular extras — Honda and Acura, Toyota and Lexus, VW Group, GM, Ford, Stellantis, Hyundai, BYD, SAIC, Geely, Nissan, Mazda, Subaru, Mitsubishi and more." },
-    { state: "done", label: "Done", title: fmt(S.entries) + " parts entries, " + fmt(S.verified) + " verified",
-      text: "Every entry is a direct bolt-on candidate. Verified means two or more independent sources agree on the fit — " + fmt(S.verified) + " of them so far." },
-    { state: "done", label: "Done", title: "Cross-make donors wired in",
-      text: "Platform twins across brands point at each other — Vibe ↔ Matrix, Prizm ↔ Corolla, 86 ↔ BRZ, Supra ↔ Z4, Escape ↔ Tribute." },
-    { state: "done", label: "Done", title: fmt(S.swaps) + " swaps and conversions, kept separate",
-      text: "Swaps and conversions sit in their own block under the results, marked “Swap — not bolt-on”, with the mounts, wiring and notes that make them a job rather than a fit. They are never listed as donors and never counted in the bolt-on results." },
-    { state: "done", label: "Done", title: "This header and menu, live",
-      text: "The hamburger menu with Browse Categories, Junkyard Favorites and this roadmap as their own pages — the layout you are looking at now." },
+    { state: "done", label: "Completed", title: "Completed so far",
+      text: fmt(S.vehicles) + " vehicles across every in-scope make; " + fmt(S.entries) + " parts entries, " + fmt(S.verified) + " verified bolt-ons; cross-make donors wired in (Vibe ↔ Matrix, Prizm ↔ Corolla, 86 ↔ BRZ, Supra ↔ Z4, Escape ↔ Tribute); " + fmt(S.swaps) + " swaps and conversions kept in their own block, never listed as donors; and the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
     { state: "now", label: "In progress", title: "Verifying the remaining entries",
       text: fmt(S.uncertain) + " entries are still marked Check first. Safety-critical parts went first — brakes, wheels and hubs, suspension — and the rest are being worked through make by make." },
     { state: "next", label: "Up next", title: "More verification, make by make",
-      text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." }
+      text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." },
+    { state: "next", label: "Up next", title: "Older cars — vehicles from before 1990",
+      text: "The site currently starts at 1990. Older cars will be added to the picker and parts lists at a later date." },
+    { state: "next", label: "Up next", title: "Engine swaps on the site",
+      text: "A swaps section will be added to the site at a later date, listing engine swaps with their mounts, wiring and ECU notes. Swaps stay in their own section, separate from bolt-on results — exactly as they are kept apart now." }
   ];
 
   var ICON = {

@@ -355,3 +355,62 @@ footer .fine { font-size: 12.5px; color: #8d9aa6; margin: 0; max-width: 100ch; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ---------- finder additions: modes, saved cars, result actions, part numbers ---------- */
+.modetabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+.modetab {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px;
+  border: 2px solid var(--line2); border-radius: 10px; background: var(--card);
+  color: var(--ink2); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.modetab:hover { border-color: var(--orange); color: var(--ink); }
+.modetab[aria-selected="true"] { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-dark); }
+
+.resultbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 6px 0 14px; }
+.resultbar[hidden] { display: none; }
+.act {
+  min-height: 44px; padding: 9px 15px; border: 1.5px solid var(--line2); border-radius: 9px;
+  background: var(--card2); color: var(--ink); font: inherit; font-weight: 600; font-size: 14.5px;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+}
+.act:hover { border-color: var(--orange); color: var(--orange-dark); }
+.act.go { border-color: var(--orange); background: var(--orange-soft); color: var(--orange-dark); }
+.act.ghost { background: transparent; border-style: dashed; color: var(--ink2); }
+.act:disabled { opacity: .8; cursor: default; }
+.act.done { border-color: var(--green); color: var(--green); }
+.fitcount { font-size: 14px; color: var(--ink2); }
+
+.savecar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.savecar .widebtn {
+  min-height: 46px; padding: 10px 18px; border-radius: 10px; border: 1.5px solid var(--orange);
+  background: var(--orange-soft); color: var(--orange-dark); font: inherit; font-weight: 700;
+  font-size: 15px; cursor: pointer;
+}
+.savecar .widebtn.saved { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.savecar .widebtn:disabled { opacity: .5; cursor: default; }
+.savecar .savenote { font-size: 14px; color: var(--ink2); }
+.savecar .savenote a { color: var(--orange-dark); }
+
+.spec .v .chk {
+  display: inline-block; margin-left: 6px; font-family: var(--sans); font-size: 11.5px;
+  font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .05em;
+}
+
+.pnlabel { margin: 18px 0 6px; font-weight: 600; font-size: 15px; color: var(--ink2); }
+.pnblock { margin-top: 8px; }
+.pnblock[hidden] { display: none; }
+.pnblock .blockhead .linkbtn {
+  margin-left: auto; background: transparent; border: 1.5px dashed var(--line2); border-radius: 8px;
+  color: var(--ink2); font: inherit; font-size: 14px; padding: 6px 14px; cursor: pointer;
+}
+.pnblock .blockhead .linkbtn:hover { border-color: var(--orange); color: var(--orange-dark); }
+
+.revbox { margin-top: 10px; }
+.revbox[hidden] { display: none; }
+.revbox .revfilter {
+  width: 100%; margin: 12px 0; padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line2); background: var(--card); color: var(--ink);
+  font: inherit; font-size: 16px;
+}
+.revbox .revfilter:focus { outline: none; border-color: var(--orange); }
+.revbox .catbtn .cn { display: block; }

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Interchange — reports inbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ob { max-width: 560px; margin: 24px 0; display: grid; gap: 12px; }
+  .ob input {
+    width: 100%; box-sizing: border-box; padding: 12px 13px; border-radius: 10px;
+    border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec; font: inherit; font-size: 16px; min-height: 48px;
+  }
+  .ob input:focus { outline: none; border-color: #ff7a1a; }
+  .ob button, .otools button {
+    min-height: 48px; padding: 11px 20px; border-radius: 10px; border: 1px solid #ff7a1a;
+    background: #ff7a1a; color: #14100a; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer;
+  }
+  .otools { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 16px; align-items: center; }
+  .otools button { background: #1b1e24; color: #f3f1ec; border-color: #2e323b; }
+  .otools button:hover { border-color: #ff7a1a; color: #ff9a4d; }
+  .otools .count { color: #9aa1ad; font-size: 14px; margin-left: auto; }
+  .rlist { display: grid; gap: 12px; }
+  .rcard { padding: 16px 18px; border: 1px solid #2e323b; border-radius: 12px; background: #171a20; }
+  .rhead { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
+  .rtopic { font-weight: 700; font-size: 16px; color: #ff9a4d; }
+  .rwhen { color: #6f7681; font-size: 13px; font-family: "JetBrains Mono", monospace; }
+  .rrow { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: #c9ced7; }
+  .rrow b { color: #f3f1ec; }
+  .rbody { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; white-space: pre-wrap; }
+  .rdel {
+    margin-top: 12px; min-height: 36px; padding: 6px 12px; border-radius: 8px;
+    border: 1px dashed #2e323b; background: transparent; color: #9aa1ad;
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .rdel:hover { border-color: #e06a5f; color: #ff9b8a; }
+  .omsg { font-size: 14.5px; line-height: 1.55; margin: 0; }
+  .omsg.bad { color: #ff9b8a; }
+  .omsg.ok { color: #7ee08a; }
+</style>
+</head>
+<body>
+
+<main class="hm-page">
+  <div class="hm-page-head">
+    <h1>Reports <em>inbox</em></h1>
+    <p>Everything visitors sent from the Report a problem page. This page is for the site owner only — nothing here is linked from the menu.</p>
+  </div>
+
+  <div id="setup" hidden>
+    <p class="omsg">First visit: choose a passphrase for this page. You will need it every time you come back.</p>
+    <div class="ob">
+      <input id="newPass" type="password" autocomplete="new-password" placeholder="New passphrase (at least 8 characters)" />
+      <input id="newPass2" type="password" autocomplete="new-password" placeholder="Type it again" />
+      <button type="button" id="claimBtn">Set the passphrase</button>
+      <p class="omsg" id="claimMsg"></p>
+    </div>
+  </div>
+
+  <div id="login" hidden>
+    <div class="ob">
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Passphrase" />
+      <button type="button" id="loginBtn">Open the inbox</button>
+      <p class="omsg" id="loginMsg"></p>
+    </div>
+  </div>
+
+  <section id="inbox" hidden>
+    <div class="otools">
+      <button type="button" id="reloadBtn">Refresh</button>
+      <button type="button" id="csvBtn">Download CSV</button>
+      <button type="button" id="outBtn">Lock this page</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </section>
+
+  <footer class="hm-page-foot">
+    <p><a href="index.html">Back to the finder</a></p>
+  </footer>
+</main>
+
+<script src="header-menu.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "ix.owner.key";
+  var setup = document.getElementById("setup");
+  var login = document.getElementById("login");
+  var inbox = document.getElementById("inbox");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function msg(el, text, ok) {
+    el.textContent = text || "";
+    el.className = "omsg " + (ok ? "ok" : "bad");
+  }
+
+  function key() { return sessionStorage.getItem(KEY) || ""; }
+
+  function show(which) {
+    setup.hidden = which !== "setup";
+    login.hidden = which !== "login";
+    inbox.hidden = which !== "inbox";
+  }
+
+  function fetchReports(pass) {
+    return fetch("/api/reports?limit=500", { headers: { "x-owner-key": pass } })
+      .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
+  }
+
+  function draw(json) {
+    document.getElementById("count").textContent =
+      (json.total || 0) + (json.total === 1 ? " report" : " reports") + " stored";
+    var rows = json.reports || [];
+    if (!rows.length) {
+      document.getElementById("rlist").innerHTML =
+        '<div class="rcard"><p class="rrow">Nothing yet. Reports sent from the Report a problem page show up here.</p></div>';
+      return;
+    }
+    document.getElementById("rlist").innerHTML = rows.map(function (r) {
+      var when = String(r.created_at || "").replace("T", " ").slice(0, 16);
+      return '<div class="rcard">' +
+        '<div class="rhead"><span class="rtopic">' + esc(r.topic) + '</span><span class="rwhen">#' + esc(r.id) + " · " + esc(when) + " UTC</span></div>" +
+        (r.car ? '<p class="rrow"><b>Car:</b> ' + esc(r.car) + "</p>" : "") +
+        (r.part ? '<p class="rrow"><b>Part:</b> ' + esc(r.part) + "</p>" : "") +
+        '<p class="rbody">' + esc(r.body) + "</p>" +
+        (r.contact ? '<p class="rrow" style="margin-top:8px"><b>Contact:</b> ' + esc(r.contact) + "</p>" : "") +
+        (r.page ? '<p class="rrow" style="margin-top:6px"><b>Sent from:</b> ' + esc(r.page) + "</p>" : "") +
+        '<button class="rdel" type="button" data-del="' + esc(r.id) + '">Delete this report</button>' +
+      "</div>";
+    }).join("");
+  }
+
+  function open(which) {
+    show(which);
+    if (which === "setup") document.getElementById("newPass").focus();
+    if (which === "login") document.getElementById("pass").focus();
+  }
+
+  function boot() {
+    fetch("/api/owner/status").then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.claimed) { open("setup"); return; }
+      if (!key()) { open("login"); return; }
+      fetchReports(key()).then(function (res) {
+        if (res.status === 401) { sessionStorage.removeItem(KEY); open("login"); return; }
+        if (!res.ok) { open("login"); msg(document.getElementById("loginMsg"), res.error || "Could not reach the database.", false); return; }
+        show("inbox");
+        draw(res);
+      }).catch(function () { open("login"); });
+    }).catch(function () {
+      document.getElementById("claims" ) && null;
+      open("setup");
+      msg(document.getElementById("claimMsg"), "The site's database is not answering yet. Deploy the site first, then reload this page.", false);
+    });
+  }
+
+  document.getElementById("claimBtn").addEventListener("click", function () {
+    var a = document.getElementById("newPass").value;
+    var b = document.getElementById("newPass2").value;
+    var out = document.getElementById("claimMsg");
+    if (a.length < 8) { msg(out, "Use at least 8 characters.", false); return; }
+    if (a !== b) { msg(out, "The two entries do not match.", false); return; }
+    msg(out, "Saving…", true);
+    fetch("/api/owner/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pass: a })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) { msg(out, j.error || "Could not set the passphrase.", false); return; }
+      sessionStorage.setItem(KEY, a);
+      boot();
+    }).catch(function () { msg(out, "Could not reach the database.", false); });
+  });
+
+  document.getElementById("loginBtn").addEventListener("click", function () {
+    var pass = document.getElementById("pass").value;
+    var out = document.getElementById("loginMsg");
+    if (!pass) return;
+    fetchReports(pass).then(function (res) {
+      if (res.status === 401) { msg(out, "That passphrase is not right.", false); return; }
+      if (!res.ok) { msg(out, res.error || "Could not open the inbox.", false); return; }
+      sessionStorage.setItem(KEY, pass);
+      show("inbox");
+      draw(res);
+    }).catch(function () { msg(out, "Could not reach the database.", false); });
+  });
+
+  document.getElementById("pass").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("loginBtn").click();
+  });
+
+  document.getElementById("rlist").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-del]");
+    if (!btn) return;
+    if (!confirm("Delete report #" + btn.getAttribute("data-del") + "?")) return;
+    fetch("/api/report?id=" + encodeURIComponent(btn.getAttribute("data-del")), {
+      method: "DELETE",
+      headers: { "x-owner-key": key() }
+    }).then(function (r) { return r.json(); }).then(function () {
+      return fetchReports(key()).then(function (res) { if (res.ok) draw(res); });
+    });
+  });
+
+  document.getElementById("reloadBtn").addEventListener("click", function () {
+    fetchReports(key()).then(function (res) { if (res.ok) draw(res); });
+  });
+
+  document.getElementById("outBtn").addEventListener("click", function () {
+    sessionStorage.removeItem(KEY);
+    open("login");
+  });
+
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    fetch("/api/reports.csv", { headers: { "x-owner-key": key() } })
+      .then(function (r) { if (!r.ok) throw new Error("no"); return r.blob(); })
+      .then(function (blob) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "interchange-reports.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      })
+      .catch(function () { alert("The download did not work. Try refreshing first."); });
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

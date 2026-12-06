@@ -24,13 +24,30 @@
     {
       href: "site-roadmap.html", label: "Site Roadmap", sub: "What&rsquo;s done and what&rsquo;s coming",
       icon: '<path d="M4 19.5v-15"/><path d="M4 5c4-2 8 2 12 0v9c-4 2-8-2-12 0"/>'
+    },
+    {
+      href: "my-garage.html", label: "My Garage", sub: "Your cars, kept on this device",
+      icon: '<path d="M3 20V9.5l5-2.5v13"/><path d="M8 20V4l7 3v13"/><path d="M15 20h6v-9l-3-1.5V20"/><path d="M2 20h20"/>'
+    },
+    {
+      href: "pull-list.html", label: "Pull list", sub: "What to grab at the yard",
+      icon: '<path d="M8 4h9l3 3v13H8z"/><path d="M8 4v16"/><path d="M11 10h6M11 14h6M11 18h4"/><path d="M5.5 7.5 4 9l1.5 1.5M5.5 14 4 15.5 5.5 17"/>'
+    },
+    {
+      href: "report-problem.html", label: "Report a problem", sub: "Wrong info or a broken page",
+      icon: '<path d="M12 4.5 21 20H3z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="17.6" r=".9" fill="currentColor" stroke="none"/>'
     }
   ];
 
   var chev = '<svg class="hm-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>';
 
-  var navHTML = '<div class="hm-nav-label">Find parts</div>' + NAV.slice(0, 1).map(itemHTML).join("") +
-    '<div class="hm-nav-label">Explore</div>' + NAV.slice(1).map(itemHTML).join("");
+  /* Three groups: finding parts, exploring, and the pages that keep your own
+     notes (garage, pull list) plus the one for telling me what is wrong. */
+  var navHTML = '<div class="hm-nav-label">Find parts</div>' +
+      NAV.slice(0, 1).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Explore</div>' + NAV.slice(1, 4).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(4, 6).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(6).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {

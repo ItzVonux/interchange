@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <title>Interchange — find the part, pull it off another car</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050709'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23f76707' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23f76707' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
-<meta name="description" content="Bolt-on parts interchange for every make and model: pick your car, pick the part, and see every other car you can pull that exact part from. 46 makes and 1,526 cars from 1990 onwards, with unverified fits kept apart from confirmed bolt-ons." />
+<meta name="description" content="Bolt-on parts interchange for every make and model: pick your car, pick the part, and see every other car you can pull that exact part from. 46 makes and 1,531 cars from 1990 onwards, with unverified fits kept apart from confirmed bolt-ons." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -19,9 +19,9 @@
 
 <div class="strip">
   <div class="wrap">
-    <span><b id="statCars">1,526</b> cars in the main list</span><span class="dot">•</span>
-    <span><b id="statParts">19,537</b> parts entries</span><span class="dot">•</span>
-    <span><b id="statVerified">5,631</b> verified bolt-ons</span><span class="dot">•</span>
+    <span><b id="statCars">1,531</b> cars in the main list</span><span class="dot">•</span>
+    <span><b id="statParts">19,540</b> parts entries</span><span class="dot">•</span>
+    <span><b id="statVerified">5,638</b> verified bolt-ons</span><span class="dot">•</span>
     <span>50 makes in the picker · 46 with parts lists</span>
     <span class="tag">junkyard reference</span>
   </div>
@@ -58,10 +58,24 @@
       <button class="chipbtn" type="button" data-jump="supra-wheels">GR Supra wheels</button>
       <button class="chipbtn" type="button" data-jump="golf-wheels">Golf Mk7 alloy wheels</button>
     </div>
+
+    <p class="pnlabel" id="pnLabel">Search by part number</p>
+    <form class="searchbar" id="pnForm" role="search">
+      <div class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+        <input id="pnInput" type="search" placeholder="WHL-5X100-AVANZA-3G or 45251-SR3-A00…" autocomplete="off" spellcheck="false" aria-labelledby="pnLabel" />
+      </div>
+      <button type="submit">Find part</button>
+    </form>
   </div>
 </header>
 
 <main class="wrap">
+
+  <div class="modetabs" role="tablist" aria-label="How to search">
+    <a class="modetab" id="tabFind" href="index.html" role="tab" aria-selected="true">Find parts for my car</a>
+    <a class="modetab" id="tabReverse" href="index.html?mode=reverse" role="tab" aria-selected="false">Reverse lookup — I have the part</a>
+  </div>
 
   <div class="finder" id="finder">
     <div class="bay">
@@ -86,8 +100,12 @@
           </div>
         </div>
         <div class="plate" id="plate" aria-live="polite">
-          <div class="ptitle"><span>Spec plate — <b id="plateCar"></b></span><span>Check before you buy</span></div>
+          <div class="ptitle"><span>Spec plate — <b id="plateCar"></b></span><span id="plateTag">Check before you buy</span></div>
           <div class="specgrid" id="specGrid"></div>
+        </div>
+        <div class="savecar">
+          <button type="button" class="widebtn" id="saveGarage">Save to my Garage</button>
+          <span class="savenote" id="saveNote"></span>
         </div>
       </div>
 
@@ -97,10 +115,19 @@
           <h2>The part you need</h2>
           <div class="sub">Tap a system,<br />then the exact part.</div>
         </div>
-        <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
-        <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
-        <p class="partnote" id="partNote" hidden></p>
-        <p class="loadnote" id="loadNote" hidden></p>
+        <div id="findBox">
+          <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
+          <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
+          <p class="partnote" id="partNote" hidden></p>
+          <p class="loadnote" id="loadNote" hidden></p>
+        </div>
+
+        <div class="revbox" id="revBox" hidden>
+          <div class="catgrid" id="revCats" role="group" aria-label="Part system"></div>
+          <input class="revfilter" id="revFilter" type="search" placeholder="Filter part names — “brake pads”, “rotor”…" autocomplete="off" aria-label="Filter part names" />
+          <div class="partrow" id="revParts" role="group" aria-label="Part"></div>
+          <p class="loadnote" id="revNote" hidden></p>
+        </div>
       </div>
 
       <div class="step" id="step3">
@@ -116,6 +143,7 @@
             Verified bolt-ons only
           </label>
         </div>
+        <div class="resultbar" id="resultBar" hidden></div>
         <div id="donorList"></div>
         <div class="yardtip" id="yardTip" hidden></div>
         <div class="swapwrap" id="swapWrap" hidden>
@@ -127,6 +155,14 @@
 
     </div>
   </div>
+
+  <section class="block pnblock" id="pnBlock" hidden aria-live="polite">
+    <div class="blockhead">
+      <h2 id="pnHead">Part number results</h2>
+      <button type="button" class="linkbtn" id="pnClear">Clear</button>
+    </div>
+    <div id="pnList"></div>
+  </section>
 
   <section class="block" aria-labelledby="legendH">
     <div class="blockhead"><h2 id="legendH">How to read a result</h2><p>Three labels. No fine print.</p></div>
@@ -189,6 +225,7 @@
 <script src="mazda-vehicles-data.js"></script>
 <script src="subaru-vehicles-data.js"></script>
 <script src="mitsubishi-vehicles-data.js"></script>
+<script src="site-store.js"></script>
 <script src="home.js"></script>
 <script src="site-stats.js"></script>
 <script>
