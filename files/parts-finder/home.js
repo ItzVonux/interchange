@@ -1018,6 +1018,19 @@
     return groupsOfEntries(carEntries().filter(function (e) { return e.boltOn !== false; }), cat);
   }
 
+  /* Every system the data can hold, not just the four headline ones — the plate
+     has specs for each, so each has to be pickable in step 2. */
+  function isKnownCat(c) {
+    if (!c) return false;
+    if (MAIN_CATS.some(function (x) { return x.id === c; })) return true;
+    return Object.prototype.hasOwnProperty.call(OTHER_CATS, c);
+  }
+
+  var EXTRA_ICON = '<path d="M27 8.5a6.5 6.5 0 0 1-8.6 8.6l-7 7a3 3 0 0 1-4.3-4.3l7-7A6.5 6.5 0 0 1 22.7 4L18.9 7.8l2.3 2.3L25 6.3a6.5 6.5 0 0 1 2 2.2Z"/>';
+  var EXTRA_CATS = Object.keys(OTHER_CATS).map(function (id) {
+    return { id: id, label: CAT_LABEL[id] || id, icon: EXTRA_ICON };
+  });
+
   function selectedPart() {
     if (!state.cat || !state.partName) return null;
     var list = catParts(state.cat);
@@ -1030,7 +1043,7 @@
     var v = currentVehicle();
     var entries = carEntries();
 
-    $("catGrid").innerHTML = MAIN_CATS.map(function (ct) {
+    $("catGrid").innerHTML = MAIN_CATS.concat(EXTRA_CATS).map(function (ct) {
       var n = entries.filter(function (e) { return e.category === ct.id && e.boltOn !== false; }).length;
       return '<button type="button" class="catbtn" data-cat="' + ct.id + '" aria-pressed="' + (state.cat === ct.id) + '"' + (n ? "" : " disabled") + ">" +
         '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ct.icon + "</svg>" +
@@ -1653,7 +1666,7 @@
     var entries = carEntries();
     if (!entries.length) { state.cat = null; state.partName = null; return; }
 
-    if (!state.cat || !MAIN_CATS.some(function (c) { return c.id === state.cat; })) {
+    if (!state.cat || !isKnownCat(state.cat)) {
       /* Nobody named a category (a bare make/car search): open the system with the
          most to pull from, so it never lands on a part with zero donors when the
          car has donors elsewhere. */
@@ -2162,19 +2175,13 @@
   var partParam = params.get("part");
   var modeParam = (params.get("mode") || "").toLowerCase();
 
-  function catIsKnown(c) {
-    if (!c) return false;
-    if (MAIN_CATS.some(function (x) { return x.id === c; })) return true;
-    return Object.prototype.hasOwnProperty.call(OTHER_CATS, c);
-  }
-
   if (modeParam === "reverse") {
     loadPartIndex(function () { setupReverse(); });
   } else if (carParam) {
     var bits = carParam.split("|");
     if (bits.length >= 2 && selectVehicle(bits[0], bits[1], null)) {
       state.genIdx = parseInt(bits[2], 10) || 0;
-      if (catIsKnown(catParam)) pendingCat = catParam;
+      if (isKnownCat(catParam)) pendingCat = catParam;
       if (partParam) pendingWords = [partParam.toLowerCase()];
       chooseVehicle();
       $("finder").scrollIntoView({ behavior: "smooth" });
@@ -2185,7 +2192,7 @@
   } else {
     selectVehicle("Honda", "Civic", /6th gen/i);
     if (!(jumpKey && applyJump(jumpKey))) {
-      if (catIsKnown(catParam)) pendingCat = catParam;
+      if (isKnownCat(catParam)) pendingCat = catParam;
       chooseVehicle();
     }
   }
