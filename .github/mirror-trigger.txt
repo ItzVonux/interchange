@@ -1,2 +1,0 @@
-Mirror the published Interchange site into files/parts-finder.
-Run: 2026-12-06 (data refresh to 19,540 entries / 1,531 vehicles).
