@@ -1,0 +1,36 @@
+name: mirror-published
+
+on:
+  push:
+    paths:
+      - .github/mirror-trigger.txt
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the published files into the repo
+        run: |
+          set -euo pipefail
+          B="https://interchange-7rdudh.freebuff.site"
+          UA="Mozilla/5.0 Chrome/124.0"
+          for f in index.html home.js list.js garage.css header-menu.js \
+                   site-stats.js site-roadmap.html site-store.js \
+                   my-garage.html pull-list.html report-problem.html owner-reports.html \
+                   parts-index.js category-brake.js category-transmission.js category-wheels.js; do
+            curl -fsSL -A "$UA" "$B/$f" -o "files/parts-finder/$f"
+            echo "fetched $f"
+          done
+          git config user.name "Interchange mirror"
+          git config user.email "mirror@users.noreply.github.com"
+          git add files/parts-finder
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          git commit -m "Mirror the published site: data refresh, adaptive spec plates, My Garage, pull list, problem reports"
+          git push
