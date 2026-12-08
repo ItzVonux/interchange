@@ -1826,3 +1826,7 @@ report: `fixes-report-2026-12-06.md` in this same folder.
   deliberately NOT applied (stable keys per Dec-3 verification).
 - **Also fixed in this file:** the stale "DE5 bore still uncertain" line now
   reads resolved 64.1mm (7 sources, 2026-12-04).
+
+- **Pull guides pilot (2026-12-07): Honda/Acura BRAKE entries now carry a `pull` object** — tools, socket sizes (socketsMm), per-fastener torque in Nm (torqueNm, whole Nm; lb-ft figure in the row note), removal time (timeMin), difficulty 1–5, notes, sources, uncertain flag. 220 of 225 bolt-on Honda brake entries covered; 682 torque rows (512 verified / 170 uncertain). Schema decision D13. Site totals unchanged: 19,563 entries / 5,672 verified / 13,460 uncertain / 431 swaps / 1,531 vehicles.
+  - Headline corrections baked into the guides: 8th/9th-gen Accord front spindle nut 328 Nm (not 245); Gen 5 CR-V front bracket 101 lb-ft (not 80).
+  - NOTE: the loader does not display `pull` yet — a separate display prompt covers showing sockets/tools/torque/time/difficulty on part cards. Do not invent tools or torques for entries without a `pull` object.
