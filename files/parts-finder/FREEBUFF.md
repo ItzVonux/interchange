@@ -1873,3 +1873,7 @@ report: `fixes-report-2026-12-06.md` in this same folder.
 
 ## Check-first double pass (2026-12-09)
 Two-pass verification over all 19,404 CHECK FIRST entries (9 family workers, then fresh-eyes re-verification; 512 verdicts applied, 163 split entries added, 37 phantom/duplicate entries deleted). New totals: 2,204 vehicles / 26,186 entries / 6,248 verified / 19,332 uncertain / 606 swaps. Most remaining CHECK FIRST entries are lumped generic clusters that cannot honestly flip whole — badges stay as data says. Display unchanged; stats from data.
+
+
+## Cluster-rebuild pilot: Honda/Acura brakes (2026-12-09)
+91 CHECK FIRST brake clusters rebuilt into specific entries (rotor size, pad FMSI, caliper, drum) with OEM-PN-proven donors; 120 flips, 36 corrections, 30 left CHECK FIRST with reasons. New totals: 2,204 vehicles / 26,244 entries / 6,367 verified / 19,271 uncertain / 606 swaps. Display unchanged; stats from data, badges as data says.
