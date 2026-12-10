@@ -1877,3 +1877,6 @@ Two-pass verification over all 19,404 CHECK FIRST entries (9 family workers, the
 
 ## Cluster-rebuild pilot: Honda/Acura brakes (2026-12-09)
 91 CHECK FIRST brake clusters rebuilt into specific entries (rotor size, pad FMSI, caliper, drum) with OEM-PN-proven donors; 120 flips, 36 corrections, 30 left CHECK FIRST with reasons. New totals: 2,204 vehicles / 26,244 entries / 6,367 verified / 19,271 uncertain / 606 swaps. Display unchanged; stats from data, badges as data says.
+
+## Cluster-rebuild rollout: all families (2026-12-09)
+Biggest CHECK FIRST lumped clusters rebuilt into specific entries (size/spec/OEM PN) across all 9 family groups, safety-critical first; fresh-eyes review reverted 116 unproven flips (Ford/GM whole-lump flips mostly). Net verified +244 after reverts. New totals: 2,204 vehicles / 26,383 entries / 6,611 verified / 19,166 uncertain / 606 swaps. Display unchanged; stats from data, badges as data says, uncertain stays CHECK FIRST.
