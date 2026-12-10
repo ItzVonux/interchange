@@ -1880,3 +1880,6 @@ Two-pass verification over all 19,404 CHECK FIRST entries (9 family workers, the
 
 ## Cluster-rebuild rollout: all families (2026-12-09)
 Biggest CHECK FIRST lumped clusters rebuilt into specific entries (size/spec/OEM PN) across all 9 family groups, safety-critical first; fresh-eyes review reverted 116 unproven flips (Ford/GM whole-lump flips mostly). Net verified +244 after reverts. New totals: 2,204 vehicles / 26,383 entries / 6,611 verified / 19,166 uncertain / 606 swaps. Display unchanged; stats from data, badges as data says, uncertain stays CHECK FIRST.
+
+## Cluster-rebuild wave 2 (2026-12-10)
+Smaller clusters/per-model generics rebuilt into specific entries across all families; fresh-eyes review downgraded 164 claimed verifies to CHECK FIRST and reverted 6 ops; BYD Tang front disc demoted to CHECK FIRST (299 vs 323mm conflict); Ram Van wheel pull guides added, flagged uncertain (socket/torque disputed). New totals: 2,204 vehicles / 26,565 entries / 6,747 verified / 19,212 uncertain / 606 swaps. Display unchanged; stats from data, uncertain stays CHECK FIRST.
