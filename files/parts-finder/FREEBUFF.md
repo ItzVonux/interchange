@@ -1883,3 +1883,7 @@ Biggest CHECK FIRST lumped clusters rebuilt into specific entries (size/spec/OEM
 
 ## Cluster-rebuild wave 2 (2026-12-10)
 Smaller clusters/per-model generics rebuilt into specific entries across all families; fresh-eyes review downgraded 164 claimed verifies to CHECK FIRST and reverted 6 ops; BYD Tang front disc demoted to CHECK FIRST (299 vs 323mm conflict); Ram Van wheel pull guides added, flagged uncertain (socket/torque disputed). New totals: 2,204 vehicles / 26,565 entries / 6,747 verified / 19,212 uncertain / 606 swaps. Display unchanged; stats from data, uncertain stays CHECK FIRST.
+
+## Cluster-rebuild wave 3 (2026-12-11)
+
+Rebuilt smaller CHECK FIRST clusters into specific verified parts across all families; fresh-eyes review re-verified all 178 claimed flips and downgraded 16 to CHECK FIRST, reverted 2 (incl. Honda 10AT "PYRA" code - PYRA is the 6-speed Odyssey transaxle, not the Pilot/Passport 10-speed; Eclipse 4G strut KYB 335057/335058 does not exist - real part is 339041/339042). Net +160 verified. New totals: 2,204 vehicles / 26,623 entries / 6,907 verified / 19,110 uncertain / 606 swaps. Display unchanged; stats from data, uncertain stays CHECK FIRST.
