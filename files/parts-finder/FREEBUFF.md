@@ -1887,3 +1887,11 @@ Smaller clusters/per-model generics rebuilt into specific entries across all fam
 ## Cluster-rebuild wave 3 (2026-12-11)
 
 Rebuilt smaller CHECK FIRST clusters into specific verified parts across all families; fresh-eyes review re-verified all 178 claimed flips and downgraded 16 to CHECK FIRST, reverted 2 (incl. Honda 10AT "PYRA" code - PYRA is the 6-speed Odyssey transaxle, not the Pilot/Passport 10-speed; Eclipse 4G strut KYB 335057/335058 does not exist - real part is 339041/339042). Net +160 verified. New totals: 2,204 vehicles / 26,623 entries / 6,907 verified / 19,110 uncertain / 606 swaps. Display unchanged; stats from data, uncertain stays CHECK FIRST.
+
+## Delta fuel filter entry + field note (2026-12-19)
+
+One new verified entry added to pontiac-saturn-oldsmobile-parts-data.js: ENG-FUELFILTER-DELTA-33980 — Delta-platform fuel filter (GM 15233471 / 22734980, ACDelco GF824, WIX 33980, Duralast FF4002DL) for Saturn Ion 2003-2007, Chevrolet Cobalt 2005-2010, Pontiac G5 2007-2010 (Pursuit 2005-2006 and G3/G3 Wave 2009-2010 noted). Chevrolet HHR is NOT on this filter — do not add it as a donor. The entry includes a pull guide with a field note from a real 2005 Ion replacement: engine-feed/out side of the filter is a female socket, the line is a plain male tube with a raised bead, remove the old filter's white locking insert and black O-ring from the tube before the new filter clicks on; tools include a quick-disconnect set and 10mm socket.
+
+New totals: 2,204 vehicles / 26,624 entries / 6,908 verified / 19,110 uncertain / 606 swaps / 55 makes in picker.
+
+Refresh the data from the repo files and regenerate all stats from the data — never hand-type counts. Change nothing else: display, layout, generation groupings, year ranges, and make separation (Acura/Honda, Ram/Dodge, etc.) stay exactly as they are. Badges as data says; uncertain stays CHECK FIRST. Verify after refresh: stats read 2,204 / 26,624 / 6,908, and Saturn Ion 1st gen Engine shows the fuel filter entry with its pull guide in the finder.
