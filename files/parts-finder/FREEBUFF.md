@@ -1895,3 +1895,11 @@ One new verified entry added to pontiac-saturn-oldsmobile-parts-data.js: ENG-FUE
 New totals: 2,204 vehicles / 26,624 entries / 6,908 verified / 19,110 uncertain / 606 swaps / 55 makes in picker.
 
 Refresh the data from the repo files and regenerate all stats from the data — never hand-type counts. Change nothing else: display, layout, generation groupings, year ranges, and make separation (Acura/Honda, Ram/Dodge, etc.) stay exactly as they are. Badges as data says; uncertain stays CHECK FIRST. Verify after refresh: stats read 2,204 / 26,624 / 6,908, and Saturn Ion 1st gen Engine shows the fuel filter entry with its pull guide in the finder.
+
+## Cluster-rebuild wave 4 (2026-12-19)
+
+Rebuilt lumped CHECK FIRST "set" clusters into specific verified parts across Ford, Mercury, Lincoln, Fiat/Alfa/Lancia, Peugeot/Citroën/DS, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Hyundai, Honda, VW, Skoda/SEAT/Cupra, Porsche, Toyota trucks/vans — Brake/Suspension/Cooling/Electrical first; Body/Interior/Exhaust clusters stay flagged. 207 claimed flips; fresh-eyes review downgraded 17 to CHECK FIRST (thin/single-source evidence) and reverted/fixed 13 (wrong donors removed, e.g. Lancia Beta and Uno out of classic Fiat disc entries, Type 4 disc drilling corrected 5x98 vs 4-hole, Favorit PCD is era-split 4x98 early / 4x100 late, Fusion radiator years narrowed). Net +190 verified.
+
+New totals: 2,204 vehicles / 26,756 entries / 7,098 verified / 19,052 uncertain / 606 swaps / 55 makes in picker.
+
+Refresh data from repo files, regenerate stats from data (never hand-type), change nothing else: display, layout, generation groupings, year ranges, make separation unchanged. Badges as data says; uncertain stays CHECK FIRST; swaps separate, never "Also bolts into." Verify after refresh: stats 2,204 / 26,756 / 7,098; "Ram Van" search still lands on Dodge B-Series Van; Saturn Ion fuel filter entry still present.
