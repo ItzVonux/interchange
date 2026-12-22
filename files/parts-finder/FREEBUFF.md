@@ -1944,3 +1944,15 @@ Ray's call: the CHECK FIRST pile was bloating the list with entries that name no
 **New site totals (array-parse recount, 40 parts files): 2,440 vehicles / 55 makes all with parts lists / 1,164 nameplates / 14,012 entries / 7,179 verified / 6,181 uncertain / 652 swaps** (was 29,015 / 7,179 / 21,184 / 652; 15,003 archived). Verified and swap counts are UNCHANGED — nothing verified was touched.
 
 Display: refresh data from the repo files and regenerate all stats from the data — never hand-type counts. Category tiles for Body/Interior/Exhaust will now show only verified entries (plus swaps under Conversions) and may be empty for many cars; that is intended, do not backfill or invent entries. Change nothing else: layout, generation groupings, year ranges, make separation (Renault ≠ Dacia, Volvo its own make, Acura/Honda, Ram/Dodge) stay exactly as they are. Badges as data says; uncertain stays CHECK FIRST; swaps separate, never "Also bolts into." Verify after refresh: stats 2,440 / 14,012 / 7,179; Suzuki/Renault/Dacia/Volvo still pickable end-to-end; "Ram Van" search still lands on Dodge B-Series Van; Saturn Ion fuel filter entry still present with pull guide; 1988–89 Regal still clean (no supercharged 3.8).
+
+
+## Home-garage design (2026-12-22)
+
+Design/structure change only — NO parts data changes. Counts stay exactly: 2,440 vehicles / 55 makes all with parts lists / 14,012 entries / 7,179 verified / 6,181 uncertain / 652 swaps. Header stats exactly: "2,440 cars in the main list • 14,012 parts entries • 7,179 verified bolt-ons • 55 makes in the picker · all 55 with parts lists".
+
+- **Structure:** finder is NOT embedded/mixed into the homepage. Homepage has one big visible toolbox-red "FIND PARTS" button above the fold leading to a dedicated finder page. Reverse lookup stays reachable.
+- **Background:** `assets/concrete-bg.css` --concrete-bg variable (approved 50-year-old garage floor, one big detailed foundation-shift crack down the middle) fixed behind homepage AND finder page, light dark veil, crack visible. No CSS/SVG concrete substitute, no grid/seams/metal plates.
+- **Text:** all text directly on the concrete with no card/button/label behind it is 100% white (#FFFFFF, full opacity), including headline accent words. Text on colored backgrounds keeps its colors.
+- **Look:** home-garage mechanic, mixed colors, not pro shop, not one accent: toolbox-red button, amber highlights on colored surfaces, shop-towel blue reverse lookup, olive verified stamps, cardboard/masking-tape labels, handwritten marker notes, cyan only on selected picks/tiny details. No orange theme, no all-cyan theme.
+- **Layout:** donor example as taped-up pegboard, stats as color-coded parts bins, popular pulls as peg-hook cards in different colors, proof swaps as cream index cards taped to the wall, finder search like a notepad.
+- Nothing hard to find; phone usability first. Make separation, generations, year ranges, badges, CHECK FIRST, swaps-separate all unchanged. Verify after: stats exact, all 55 makes pickable, Ram Van search, Ion fuel filter (2 verified donors), Civic EK Body/Interior/Exhaust clean, 1988-89 Regal Engine only 3.1 V6.
