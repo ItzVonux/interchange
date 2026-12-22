@@ -1918,3 +1918,29 @@ Cross-make donor wiring also landed in existing files (donor/note additions only
 **New site totals (array-parse recount, 40 parts files): 2,440 vehicles / 55 makes — ALL 55 now with full parts lists, zero coming-soon / 1,164 nameplates / 29,015 entries / 7,179 verified / 21,184 uncertain / 652 swaps** (was 2,204 / 51+4 coming-soon / 1,011 / 26,756 / 7,098 / 19,052 / 606).
 
 Picker/display: Suzuki, Renault, Dacia and Volvo tiles lose their coming-soon state and become pickable exactly like the other 51 makes; load the 4 new `-vehicles-data.js` and 4 new `-parts-data.js` files in the finder; generation options come from the vehicle files exactly — nothing regrouped, no years shifted, make separation unchanged (Renault ≠ Dacia, Volvo its own make). Regenerate all stats from the data, never hand-type counts. Badges as data says; uncertain stays CHECK FIRST; swaps separate, never "Also bolts into." Verify after refresh: stats 2,440 / 29,015 / 7,179; each of Suzuki/Renault/Dacia/Volvo pickable end-to-end (car → part → donors with pull guides); "Ram Van" search still lands on Dodge B-Series Van; Saturn Ion fuel filter entry still present.
+
+
+## Archive pass: no-donor generics + Body/Interior/Exhaust CHECK FIRST (2026-12-21)
+
+Ray's call: the CHECK FIRST pile was bloating the list with entries that name no donor car and carry no specific size/OEM number/code — they tell a visitor nothing about interchange. Body/interior don't bolt onto another car outside the same model/badge twin, and exhaust is cut-and-weld fabrication, not bolt-on. So, archived (moved out of the loaded data, NOT deleted — restorable local archive, not loaded by the site):
+
+- **ALL uncertain Body (4,395), Interior (2,791) and Exhaust (1,934) entries**, including the 508/476/532 that named donors. Verified Body/Interior/Exhaust entries STAY (badge-twin verified fits are real), swaps stay.
+- **Other categories: no-donor generic CHECK FIRST entries only** (5,883). Kept: every verified entry, every donor-named CHECK FIRST entry, every swap, and 2,577 no-donor entries that are specific (concrete size/dimension, bolt pattern/thread, OEM/aftermarket part number, rating, or engine/transmission code).
+- 4 picker vehicles would have dropped to zero parts and had their most specific entry kept: Dacia 500 Lastun, Vauxhall Victor FD/FE, Volvo 66, Volvo V40 Cross Country.
+
+| Category | Before | Archived | After |
+|---|---|---|---|
+| Engine | 3,346 | 716 | 2,630 |
+| Transmission | 1,817 | 553 | 1,264 |
+| Brake | 3,745 | 668 | 3,077 |
+| Suspension | 3,245 | 1,229 | 2,016 |
+| Body | 4,872 | 4,395 | 477 |
+| Interior | 2,940 | 2,791 | 149 |
+| Electrical | 2,837 | 1,443 | 1,394 |
+| Cooling | 2,342 | 1,228 | 1,114 |
+| Exhaust | 1,986 | 1,934 | 52 |
+| Wheels | 1,885 | 46 | 1,839 |
+
+**New site totals (array-parse recount, 40 parts files): 2,440 vehicles / 55 makes all with parts lists / 1,164 nameplates / 14,012 entries / 7,179 verified / 6,181 uncertain / 652 swaps** (was 29,015 / 7,179 / 21,184 / 652; 15,003 archived). Verified and swap counts are UNCHANGED — nothing verified was touched.
+
+Display: refresh data from the repo files and regenerate all stats from the data — never hand-type counts. Category tiles for Body/Interior/Exhaust will now show only verified entries (plus swaps under Conversions) and may be empty for many cars; that is intended, do not backfill or invent entries. Change nothing else: layout, generation groupings, year ranges, make separation (Renault ≠ Dacia, Volvo its own make, Acura/Honda, Ram/Dodge) stay exactly as they are. Badges as data says; uncertain stays CHECK FIRST; swaps separate, never "Also bolts into." Verify after refresh: stats 2,440 / 14,012 / 7,179; Suzuki/Renault/Dacia/Volvo still pickable end-to-end; "Ram Van" search still lands on Dodge B-Series Van; Saturn Ion fuel filter entry still present with pull guide; 1988–89 Regal still clean (no supercharged 3.8).
