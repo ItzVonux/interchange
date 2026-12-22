@@ -3,7 +3,7 @@
 // for the part you came for. Rule-based by part type: rules are ordered most-specific
 // first; the site uses the first rule in the part's category (or "Any") whose match
 // keyword is a substring of the lowercase partName, else categoryFallback[category].
-// Coverage (array-parse vs 14,012 entries): every entry resolves to a rule or its
+// Coverage (array-parse vs 13,887 entries after 2026-12-22 2-pass fixes; rules unchanged): every entry resolves to a rule or its
 // category fallback — see oem-xref-while-youre-there-report-2026-12-22.md.
 // Suggestion list only, not a fitment claim: no badges, no torque/spec figures.
 window.WHILE_YOURE_THERE = {
