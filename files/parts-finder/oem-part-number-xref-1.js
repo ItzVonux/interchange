@@ -1,41 +1,41 @@
-// OEM / aftermarket part-number cross-reference, part 1 of 2 — built 2026-12-22 (roadmap item 2).
+// OEM / aftermarket part-number cross-reference, part 1 of 2 — built 2026-12-22, patched same day for 2-pass fixes.
 // ONLY part numbers already stated in the parts data files; none invented. Load BOTH
 // parts and merge numbers[]. Each match: partCode + file + category + status
 // (verified / check-first / swap — swaps never bolt-on). Resolve partName and
 // fitsVehicles + donorVehicles from the referenced parts file. Search: normalize
 // query (uppercase, strip spaces/dashes/dots/slashes), match searchKeys.
-// Totals across both parts: {"entriesTotal":14012,"entriesWithNumbers":3132,"numberRefs":7687,"uniqueNumbers":4864,"matches":8022,"byCategory":{"Engine":{"withNumbers":25,"total":2630},"Transmission":{"withNumbers":44,"total":1264},"Brake":{"withNumbers":1427,"total":3077},"Suspension":{"withNumbers":823,"total":2016},"Electrical":{"withNumbers":373,"total":1394},"Cooling":{"withNumbers":259,"total":1114},"Wheels":{"withNumbers":164,"total":1839},"Interior":{"withNumbers":3,"total":149},"Body":{"withNumbers":3,"total":477},"Exhaust":{"withNumbers":11,"total":52}}}
+// Totals across both parts: {"entriesTotal":13887,"entriesWithNumbers":3145,"numberRefs":8034,"uniqueNumbers":4880,"matches":8034,"byCategory":{"Engine":{"withNumbers":25,"total":2632},"Transmission":{"withNumbers":45,"total":1264},"Brake":{"withNumbers":1432,"total":3077},"Suspension":{"withNumbers":827,"total":2017},"Electrical":{"withNumbers":376,"total":1395},"Cooling":{"withNumbers":259,"total":1114},"Wheels":{"withNumbers":164,"total":1840},"Interior":{"withNumbers":3,"total":108},"Body":{"withNumbers":3,"total":399},"Exhaust":{"withNumbers":11,"total":41}}}
 window.OEM_PART_NUMBER_XREF_1 = {
  "version": "2026-12-22",
- "generated": "2026-12-22",
+ "generated": "2026-12-22 (2-pass fixes patch)",
  "part": 1,
  "of": 2,
  "counts": {
-  "entriesTotal": 14012,
-  "entriesWithNumbers": 3132,
-  "numberRefs": 7687,
-  "uniqueNumbers": 4864,
-  "matches": 8022,
+  "entriesTotal": 13887,
+  "entriesWithNumbers": 3145,
+  "numberRefs": 8034,
+  "uniqueNumbers": 4880,
+  "matches": 8034,
   "byCategory": {
    "Engine": {
     "withNumbers": 25,
-    "total": 2630
+    "total": 2632
    },
    "Transmission": {
-    "withNumbers": 44,
+    "withNumbers": 45,
     "total": 1264
    },
    "Brake": {
-    "withNumbers": 1427,
+    "withNumbers": 1432,
     "total": 3077
    },
    "Suspension": {
-    "withNumbers": 823,
-    "total": 2016
+    "withNumbers": 827,
+    "total": 2017
    },
    "Electrical": {
-    "withNumbers": 373,
-    "total": 1394
+    "withNumbers": 376,
+    "total": 1395
    },
    "Cooling": {
     "withNumbers": 259,
@@ -43,19 +43,19 @@ window.OEM_PART_NUMBER_XREF_1 = {
    },
    "Wheels": {
     "withNumbers": 164,
-    "total": 1839
+    "total": 1840
    },
    "Interior": {
     "withNumbers": 3,
-    "total": 149
+    "total": 108
    },
    "Body": {
     "withNumbers": 3,
-    "total": 477
+    "total": 399
    },
    "Exhaust": {
     "withNumbers": 11,
-    "total": 52
+    "total": 41
    }
   }
  },
@@ -1313,6 +1313,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
      "file": "vw-parts.js",
      "category": "Electrical",
      "status": "check-first"
+    }
+   ]
+  },
+  {
+   "number": "04465-04090",
+   "normalized": "0446504090",
+   "searchKeys": [
+    "0446504090"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "PAD-FRONT-TACOMA-3G",
+     "file": "toyota-trucks-vans-parts.js",
+     "category": "Brake",
+     "status": "verified"
     }
    ]
   },
@@ -3165,6 +3181,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
      "partCode": "BRK-F-CTS-3RD-GEN-ALPHA",
      "file": "buick-gmc-cadillac-parts.js",
      "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "08200-HCF2",
+   "normalized": "08200HCF2",
+   "searchKeys": [
+    "08200HCF2"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "TRANS-FLUID-HCF2",
+     "file": "honda-crv-hrv-element-parts.js",
+     "category": "Transmission",
      "status": "verified"
     }
    ]
@@ -14170,6 +14202,38 @@ window.OEM_PART_NUMBER_XREF_1 = {
    ]
   },
   {
+   "number": "27060-0D010",
+   "normalized": "270600D010",
+   "searchKeys": [
+    "270600D010"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "ELEC-ALT-1ZZFE-PRIZM",
+     "file": "toyota-cars-parts.js",
+     "category": "Electrical",
+     "status": "check-first"
+    }
+   ]
+  },
+  {
+   "number": "27060-0D110",
+   "normalized": "270600D110",
+   "searchKeys": [
+    "270600D110"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "ELEC-ALT-1ZZFE",
+     "file": "toyota-cars-parts.js",
+     "category": "Electrical",
+     "status": "verified"
+    }
+   ]
+  },
+  {
    "number": "27060-0P140",
    "normalized": "270600P140",
    "searchKeys": [
@@ -15497,6 +15561,38 @@ window.OEM_PART_NUMBER_XREF_1 = {
     {
      "partCode": "SUS-HUB-F-206",
      "file": "peugeot-citroen-ds-lancia-parts.js",
+     "category": "Suspension",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "341163",
+   "normalized": "341163",
+   "searchKeys": [
+    "341163"
+   ],
+   "kind": "Aftermarket",
+   "matches": [
+    {
+     "partCode": "SUS-ECL2G-F",
+     "file": "mitsubishi-parts.js",
+     "category": "Suspension",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "341198",
+   "normalized": "341198",
+   "searchKeys": [
+    "341198"
+   ],
+   "kind": "Aftermarket",
+   "matches": [
+    {
+     "partCode": "REAR-STRUT-EK",
+     "file": "honda-civic-integra-brakes-suspension.js",
      "category": "Suspension",
      "status": "verified"
     }
@@ -20924,6 +21020,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
     {
      "partCode": "REAR-PADS-D1698-RL6",
      "file": "honda-pilot-mdx-odyssey-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "43153-S10-A01",
+   "normalized": "43153S10A01",
+   "searchKeys": [
+    "43153S10A01"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-SHOES-R-CRV1",
+     "file": "honda-crv-hrv-element-parts.js",
      "category": "Brake",
      "status": "verified"
     }
@@ -28896,6 +29008,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
    ]
   },
   {
+   "number": "4G0 615 403",
+   "normalized": "4G0615403",
+   "searchKeys": [
+    "4G0615403"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-EPB-R-C7",
+     "file": "audi-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
    "number": "4G0 616 001",
    "normalized": "4G0616001",
    "searchKeys": [
@@ -30187,6 +30315,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
     {
      "partCode": "SUS-SWAYLINK-Y6",
      "file": "honda-pilot-mdx-odyssey-parts.js",
+     "category": "Suspension",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "51350-S01-A00",
+   "normalized": "51350S01A00",
+   "searchKeys": [
+    "51350S01A00"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "FRONT-LCA-EK",
+     "file": "honda-civic-integra-brakes-suspension.js",
      "category": "Suspension",
      "status": "verified"
     }
@@ -31940,6 +32084,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
      "partCode": "BRK-ROT-F-302-KK-KA",
      "file": "jeep-ram-parts.js",
      "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "52350-S04-000",
+   "normalized": "52350S04000",
+   "searchKeys": [
+    "52350S04000"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "REAR-LCA-EK",
+     "file": "honda-civic-integra-brakes-suspension.js",
+     "category": "Suspension",
      "status": "verified"
     }
    ]
@@ -34634,6 +34794,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
    ]
   },
   {
+   "number": "5Q0 611 701",
+   "normalized": "5Q0611701",
+   "searchKeys": [
+    "5Q0611701"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-HOSE-F-8V",
+     "file": "audi-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
    "number": "5Q0611701C",
    "normalized": "5Q0611701C",
    "searchKeys": [
@@ -35378,6 +35554,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
     {
      "partCode": "MASTER-MQB-5Q1614019Q",
      "file": "vw-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "5Q1 614 019",
+   "normalized": "5Q1614019",
+   "searchKeys": [
+    "5Q1614019"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-MC-8V",
+     "file": "audi-parts.js",
      "category": "Brake",
      "status": "verified"
     }
@@ -38257,6 +38449,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
      "partCode": "BRK-ROT-F-305-COUPE20VT",
      "file": "fiat-alfa-maserati-parts.js",
      "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "72250-S9V-A02",
+   "normalized": "72250S9VA02",
+   "searchKeys": [
+    "72250S9VA02"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "ELEC-WINREG-PILOT1",
+     "file": "honda-pilot-mdx-odyssey-parts.js",
+     "category": "Electrical",
      "status": "verified"
     }
    ]
@@ -41536,6 +41744,38 @@ window.OEM_PART_NUMBER_XREF_1 = {
    ]
   },
   {
+   "number": "8K0 611 021",
+   "normalized": "8K0611021",
+   "searchKeys": [
+    "8K0611021"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-MC-B8",
+     "file": "audi-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "8K0 615 403",
+   "normalized": "8K0615403",
+   "searchKeys": [
+    "8K0615403"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-EPB-R-B8",
+     "file": "audi-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
    "number": "8K0 698 151",
    "normalized": "8K0698151",
    "searchKeys": [
@@ -42226,6 +42466,22 @@ window.OEM_PART_NUMBER_XREF_1 = {
     {
      "partCode": "PADS-REAR-MQB-EPB",
      "file": "vw-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "8V1 611 021",
+   "normalized": "8V1611021",
+   "searchKeys": [
+    "8V1611021"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "BRK-MC-8V",
+     "file": "audi-parts.js",
      "category": "Brake",
      "status": "verified"
     }
@@ -46406,134 +46662,6 @@ window.OEM_PART_NUMBER_XREF_1 = {
      "partCode": "ARM-R-997-987",
      "file": "porsche-parts.js",
      "category": "Suspension",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "99734301801",
-   "normalized": "99734301801",
-   "searchKeys": [
-    "99734301801"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "MOUNT-F-996-997",
-     "file": "porsche-parts.js",
-     "category": "Suspension",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "99734306904",
-   "normalized": "99734306904",
-   "searchKeys": [
-    "99734306904"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "LINK-F-996-991",
-     "file": "porsche-parts.js",
-     "category": "Suspension",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "99735103193",
-   "normalized": "99735103193",
-   "searchKeys": [
-    "99735103193"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "PCCB-997-FRONT-380",
-     "file": "porsche-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "99735193902",
-   "normalized": "99735193902",
-   "searchKeys": [
-    "99735193902"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "PAD-F-996-997",
-     "file": "porsche-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "997602104",
-   "normalized": "997602104",
-   "searchKeys": [
-    "997602104"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "COIL-M96-M97",
-     "file": "porsche-parts.js",
-     "category": "Electrical",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "997.602.104.00",
-   "normalized": "99760210400",
-   "searchKeys": [
-    "99760210400"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "COIL-M96-M97",
-     "file": "porsche-parts.js",
-     "category": "Electrical",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "99760210404",
-   "normalized": "99760210404",
-   "searchKeys": [
-    "99760210404"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "COIL-M96-M97",
-     "file": "porsche-parts.js",
-     "category": "Electrical",
-     "status": "verified"
-    }
-   ]
-  },
-  {
-   "number": "997.602.107.00",
-   "normalized": "99760210700",
-   "searchKeys": [
-    "99760210700"
-   ],
-   "kind": "OEM",
-   "matches": [
-    {
-     "partCode": "COIL-M96-M97",
-     "file": "porsche-parts.js",
-     "category": "Electrical",
      "status": "verified"
     }
    ]

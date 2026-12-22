@@ -1,41 +1,41 @@
-// OEM / aftermarket part-number cross-reference, part 2 of 2 — built 2026-12-22 (roadmap item 2).
+// OEM / aftermarket part-number cross-reference, part 2 of 2 — built 2026-12-22, patched same day for 2-pass fixes.
 // ONLY part numbers already stated in the parts data files; none invented. Load BOTH
 // parts and merge numbers[]. Each match: partCode + file + category + status
 // (verified / check-first / swap — swaps never bolt-on). Resolve partName and
 // fitsVehicles + donorVehicles from the referenced parts file. Search: normalize
 // query (uppercase, strip spaces/dashes/dots/slashes), match searchKeys.
-// Totals across both parts: {"entriesTotal":14012,"entriesWithNumbers":3132,"numberRefs":7687,"uniqueNumbers":4864,"matches":8022,"byCategory":{"Engine":{"withNumbers":25,"total":2630},"Transmission":{"withNumbers":44,"total":1264},"Brake":{"withNumbers":1427,"total":3077},"Suspension":{"withNumbers":823,"total":2016},"Electrical":{"withNumbers":373,"total":1394},"Cooling":{"withNumbers":259,"total":1114},"Wheels":{"withNumbers":164,"total":1839},"Interior":{"withNumbers":3,"total":149},"Body":{"withNumbers":3,"total":477},"Exhaust":{"withNumbers":11,"total":52}}}
+// Totals across both parts: {"entriesTotal":13887,"entriesWithNumbers":3145,"numberRefs":8034,"uniqueNumbers":4880,"matches":8034,"byCategory":{"Engine":{"withNumbers":25,"total":2632},"Transmission":{"withNumbers":45,"total":1264},"Brake":{"withNumbers":1432,"total":3077},"Suspension":{"withNumbers":827,"total":2017},"Electrical":{"withNumbers":376,"total":1395},"Cooling":{"withNumbers":259,"total":1114},"Wheels":{"withNumbers":164,"total":1840},"Interior":{"withNumbers":3,"total":108},"Body":{"withNumbers":3,"total":399},"Exhaust":{"withNumbers":11,"total":41}}}
 window.OEM_PART_NUMBER_XREF_2 = {
  "version": "2026-12-22",
- "generated": "2026-12-22",
+ "generated": "2026-12-22 (2-pass fixes patch)",
  "part": 2,
  "of": 2,
  "counts": {
-  "entriesTotal": 14012,
-  "entriesWithNumbers": 3132,
-  "numberRefs": 7687,
-  "uniqueNumbers": 4864,
-  "matches": 8022,
+  "entriesTotal": 13887,
+  "entriesWithNumbers": 3145,
+  "numberRefs": 8034,
+  "uniqueNumbers": 4880,
+  "matches": 8034,
   "byCategory": {
    "Engine": {
     "withNumbers": 25,
-    "total": 2630
+    "total": 2632
    },
    "Transmission": {
-    "withNumbers": 44,
+    "withNumbers": 45,
     "total": 1264
    },
    "Brake": {
-    "withNumbers": 1427,
+    "withNumbers": 1432,
     "total": 3077
    },
    "Suspension": {
-    "withNumbers": 823,
-    "total": 2016
+    "withNumbers": 827,
+    "total": 2017
    },
    "Electrical": {
-    "withNumbers": 373,
-    "total": 1394
+    "withNumbers": 376,
+    "total": 1395
    },
    "Cooling": {
     "withNumbers": 259,
@@ -43,23 +43,151 @@ window.OEM_PART_NUMBER_XREF_2 = {
    },
    "Wheels": {
     "withNumbers": 164,
-    "total": 1839
+    "total": 1840
    },
    "Interior": {
     "withNumbers": 3,
-    "total": 149
+    "total": 108
    },
    "Body": {
     "withNumbers": 3,
-    "total": 477
+    "total": 399
    },
    "Exhaust": {
     "withNumbers": 11,
-    "total": 52
+    "total": 41
    }
   }
  },
  "numbers": [
+  {
+   "number": "99734301801",
+   "normalized": "99734301801",
+   "searchKeys": [
+    "99734301801"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "MOUNT-F-996-997",
+     "file": "porsche-parts.js",
+     "category": "Suspension",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "99734306904",
+   "normalized": "99734306904",
+   "searchKeys": [
+    "99734306904"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "LINK-F-996-991",
+     "file": "porsche-parts.js",
+     "category": "Suspension",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "99735103193",
+   "normalized": "99735103193",
+   "searchKeys": [
+    "99735103193"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "PCCB-997-FRONT-380",
+     "file": "porsche-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "99735193902",
+   "normalized": "99735193902",
+   "searchKeys": [
+    "99735193902"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "PAD-F-996-997",
+     "file": "porsche-parts.js",
+     "category": "Brake",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "997602104",
+   "normalized": "997602104",
+   "searchKeys": [
+    "997602104"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "COIL-M96-M97",
+     "file": "porsche-parts.js",
+     "category": "Electrical",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "997.602.104.00",
+   "normalized": "99760210400",
+   "searchKeys": [
+    "99760210400"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "COIL-M96-M97",
+     "file": "porsche-parts.js",
+     "category": "Electrical",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "99760210404",
+   "normalized": "99760210404",
+   "searchKeys": [
+    "99760210404"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "COIL-M96-M97",
+     "file": "porsche-parts.js",
+     "category": "Electrical",
+     "status": "verified"
+    }
+   ]
+  },
+  {
+   "number": "997.602.107.00",
+   "normalized": "99760210700",
+   "searchKeys": [
+    "99760210700"
+   ],
+   "kind": "OEM",
+   "matches": [
+    {
+     "partCode": "COIL-M96-M97",
+     "file": "porsche-parts.js",
+     "category": "Electrical",
+     "status": "verified"
+    }
+   ]
+  },
   {
    "number": "997603012",
    "normalized": "997603012",
@@ -12356,12 +12484,6 @@ window.OEM_PART_NUMBER_XREF_2 = {
      "status": "verified"
     },
     {
-     "partCode": "BRK-R-VENTURE-1ST-GEN-U-BODY-DISC278-290",
-     "file": "chevrolet-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    },
-    {
      "partCode": "BRK-R-VENTURE-1ST-GEN-U-BODY-AWD-290",
      "file": "chevrolet-parts.js",
      "category": "Brake",
@@ -12369,12 +12491,6 @@ window.OEM_PART_NUMBER_XREF_2 = {
     },
     {
      "partCode": "BRK-R-AZTEK-1ST-GEN-GMT250-290",
-     "file": "pontiac-saturn-oldsmobile-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    },
-    {
-     "partCode": "BRK-R-MONTANA-1ST-GEN-U-BODY-DISC278-290",
      "file": "pontiac-saturn-oldsmobile-parts.js",
      "category": "Brake",
      "status": "verified"
@@ -47312,12 +47428,6 @@ window.OEM_PART_NUMBER_XREF_2 = {
      "status": "verified"
     },
     {
-     "partCode": "BRK-R-VENTURE-1ST-GEN-U-BODY-DISC278-290",
-     "file": "chevrolet-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    },
-    {
      "partCode": "BRK-R-VENTURE-1ST-GEN-U-BODY-AWD-290",
      "file": "chevrolet-parts.js",
      "category": "Brake",
@@ -47325,12 +47435,6 @@ window.OEM_PART_NUMBER_XREF_2 = {
     },
     {
      "partCode": "BRK-R-AZTEK-1ST-GEN-GMT250-290",
-     "file": "pontiac-saturn-oldsmobile-parts.js",
-     "category": "Brake",
-     "status": "verified"
-    },
-    {
-     "partCode": "BRK-R-MONTANA-1ST-GEN-U-BODY-DISC278-290",
      "file": "pontiac-saturn-oldsmobile-parts.js",
      "category": "Brake",
      "status": "verified"
