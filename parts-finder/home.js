@@ -1691,7 +1691,7 @@
     var guide = $("findGuide");
     var group = groupOf(v);
 
-    var wytSection = $("wytSection"), pnLine = $("partNumbers");
+    var wytSection = $("wytSection"), pnLine = $("partNumbers"), kiSection = $("kiSection");
     swapWrap.hidden = true;
     swapList.innerHTML = "";
     tip.hidden = true;
@@ -1699,6 +1699,7 @@
     guide.hidden = true;
     if (pnLine) { pnLine.hidden = true; pnLine.innerHTML = ""; }
     if (wytSection) { wytSection.hidden = true; wytSection.innerHTML = ""; }
+    if (kiSection) { kiSection.hidden = true; kiSection.innerHTML = ""; }
     renderResultBar(null);
 
     if (!v) {
@@ -1806,6 +1807,16 @@
       if (wyt) {
         wytSection.hidden = false;
         wytSection.innerHTML = wytHTML(wyt);
+      }
+    }
+
+    /* Known issues: sourced failure patterns for this part type on this make.
+       Guidance only — never a fitment badge. */
+    if (kiSection) {
+      var kis = knownIssuesFor(state.cat, part.name, currentVehicle());
+      if (kis.length) {
+        kiSection.hidden = false;
+        kiSection.innerHTML = knownIssuesHTML(kis);
       }
     }
 
@@ -2434,6 +2445,43 @@
       }).join("") + "</ul>" +
       (rule.note ? '<p class="wyt-note">' + esc(rule.note) + "</p>" : "") +
       "</div>";
+  }
+
+  /* ---------- Known issues per part ---------- */
+  function kiKw(kw, name) {
+    if (kw.length <= 3 || /\d/.test(kw)) {
+      return new RegExp("(^|[^a-z0-9])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(name);
+    }
+    return name.indexOf(kw) >= 0;
+  }
+  function knownIssuesFor(category, partName, vehicle) {
+    var d = window.KNOWN_ISSUES;
+    if (!d || !d.rules) return [];
+    var name = String(partName || "").toLowerCase();
+    var make = vehicle ? vehicle.make : "";
+    var gated = [], generic = [];
+    d.rules.forEach(function (r) {
+      if ((r.categories || []).indexOf(category) < 0) return;
+      var hit = (r.match || []).some(function (k) { return kiKw(String(k).toLowerCase(), name); });
+      if (!hit) return;
+      if (r.makes && r.makes.length) { if (r.makes.indexOf(make) >= 0) gated.push(r); }
+      else generic.push(r);
+    });
+    return gated.concat(generic).slice(0, 3);
+  }
+  function knownIssuesHTML(rules) {
+    return '<div class="wyt-card ki-card">' +
+      '<h3 class="wyt-title">Known issues</h3>' +
+      '<p class="wyt-sub">Common failures for this kind of part — what to watch for at the yard. Guidance, not a fitment claim.</p>' +
+      rules.map(function (r) {
+        return '<div class="ki-item"><p class="ki-applies"><b>' + esc(r.appliesTo) + '</b></p>' +
+          '<p>' + esc(r.issue) + '</p>' +
+          (r.grabInstead ? '<p><b>Grab instead:</b> ' + esc(r.grabInstead) + '</p>' : '') +
+          (r.yardCheck ? '<p><b>Yard check:</b> ' + esc(r.yardCheck) + '</p>' : '') +
+          '<p class="ki-src">Sources: ' + (r.sources || []).map(function (u, i) {
+            return '<a href="' + esc(u) + '" target="_blank" rel="noopener">[' + (i + 1) + ']</a>';
+          }).join(' ') + '</p></div>';
+      }).join('') + '</div>';
   }
 
   /* ---------- reverse lookup: I have this part, what does it fit? ---------- */
