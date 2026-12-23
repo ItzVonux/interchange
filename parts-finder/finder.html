@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="garage.css?v=20261223d" />
 <link rel="stylesheet" href="header-menu.css?v=20261223d" />
 <link rel="stylesheet" href="assets/concrete-bg.css?v=20261223d" />
-<link rel="stylesheet" href="home-garage.css?v=20261223m" />
+<link rel="stylesheet" href="home-garage.css?v=20261223n" />
 <link rel="canonical" href="https://interchangegarage.com/finder.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
@@ -74,6 +74,16 @@
           <button class="chipbtn" type="button" data-jump="supra-wheels">GR Supra wheels</button>
           <button class="chipbtn" type="button" data-jump="golf-wheels">Golf Mk7 alloy wheels</button>
         </div>
+      </div>
+
+      <div class="vinbox" id="vinBox">
+        <label class="hg-padlabel" for="vinInput">Got a VIN? Decode it here</label>
+        <div class="hg-padrow">
+          <div class="hg-padfield"><input id="vinInput" type="text" maxlength="19" placeholder="17-character VIN" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Vehicle identification number" /></div>
+          <button type="button" id="vinBtn">Decode</button>
+        </div>
+        <p class="vin-privacy">Decoded in your browser only. Your VIN is not saved and not sent anywhere — close the page and it is gone.</p>
+        <div class="vin-result" id="vinResult" hidden aria-live="polite"></div>
       </div>
 
       <div class="step" id="step1">
@@ -236,7 +246,8 @@
 <script src="oem-part-number-xref-2.js?v=20261223d"></script>
 <script src="while-youre-there.js?v=20261223d"></script>
 <script src="known-issues-data.js?v=20261223m"></script>
-<script src="home.js?v=20261223m"></script>
+<script src="vin-data.js?v=20261223n"></script>
+<script src="home.js?v=20261223n"></script>
 <script src="site-stats.js?v=20261223j"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */

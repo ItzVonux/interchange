@@ -3083,6 +3083,100 @@
     bar.classList.toggle("show", past && !step3InView);
   }
 
+
+  /* ---------- VIN lookup: decode in this browser only ----------
+     Pure no-save (Ray, 2026-12-23): the VIN is never stored, never sent
+     anywhere, no localStorage. Public WMI + year-code data only. */
+  function vinCheckDigit(vin) {
+    var tr = {A:1,J:1,B:2,K:2,S:2,C:3,L:3,T:3,D:4,M:4,U:4,E:5,N:5,V:5,F:6,W:6,G:7,P:7,X:7,H:8,Y:8,R:9,Z:9};
+    var w = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2], sum = 0;
+    for (var i = 0; i < 17; i++) {
+      var c = vin[i], v = /\d/.test(c) ? +c : tr[c];
+      if (v == null) return null;
+      sum += v * w[i];
+    }
+    var r = sum % 11;
+    return r === 10 ? "X" : String(r);
+  }
+  function decodeVin(raw) {
+    var vin = String(raw || "").toUpperCase().replace(/[\s-]/g, "");
+    var out = { vin: vin, errors: [], warnings: [] };
+    if (vin.length !== 17) { out.errors.push("That is " + vin.length + " characters — a modern VIN is 17. Pre-1981 VINs are shorter and vary by make, so pick your car below instead."); return out; }
+    if (/[IOQ]/.test(vin)) { out.errors.push("VINs never use the letters I, O or Q — check for a 1 or 0 misread."); return out; }
+    var D = window.VIN_DATA || { wmi: [], fallback: [], yearCodes: {}, hondaFrames: [] };
+    var wmi = vin.slice(0, 3);
+    var hit = D.wmi.filter(function (w) { return w.code === wmi; })[0];
+    if (hit) { out.makes = hit.makes; out.manufacturer = hit.manufacturer; out.country = hit.country; out.ambiguous = hit.ambiguous || hit.makes.length > 1; }
+    else {
+      var fb = D.fallback.filter(function (w) { return w.prefix === vin.slice(0, 2); })[0];
+      if (fb) { out.makes = fb.makes; out.ambiguous = true; out.warnings.push("Exact factory code " + wmi + " is not in our public table — these makes share the " + vin.slice(0,2) + " prefix."); }
+      else out.errors.push("Factory code " + wmi + " is not in our public table. Pick your car below — we would rather say unknown than guess.");
+    }
+    var cd = vinCheckDigit(vin);
+    out.checkOk = cd !== null && cd === vin[8];
+    if (!out.checkOk) {
+      if (/^[1-5]/.test(vin)) out.warnings.push("Check digit does not match — on a North American VIN that usually means a typo. Double-check each character.");
+      else out.warnings.push("Check digit does not match — many non-North-American VINs use a filler there, so this may still be right.");
+    }
+    var yc = D.yearCodes[vin[9]];
+    if (!yc) out.errors.push("Position 10 (" + vin[9] + ") is not a valid model-year code.");
+    else {
+      out.years = yc;
+      if (/^[1-57]/.test(vin)) out.year = /[A-Z]/.test(vin[6]) ? yc[1] : yc[0];
+    }
+    if (out.makes && out.makes.indexOf("Honda") >= 0) {
+      var fr = (D.hondaFrames || []).filter(function (f) { return f.code === vin.slice(3, 6); })[0];
+      if (fr) out.modelHint = fr.model + " (" + fr.years + ")" + (fr.engineHint ? " — " + fr.engineHint : "");
+    }
+    return out;
+  }
+  function vinCandidates(dec, year) {
+    if (!dec.makes || !year) return [];
+    return VEHICLES.filter(function (v) {
+      return dec.makes.indexOf(v.make) >= 0 && v.yearStart <= year && (v.yearEnd || 9999) >= year;
+    });
+  }
+  function renderVin() {
+    var box = $("vinResult"); if (!box) return;
+    var dec = decodeVin($("vinInput").value);
+    var html = "";
+    dec.errors.forEach(function (e) { html += '<p class="vin-err">' + esc(e) + "</p>"; });
+    if (dec.makes) {
+      html += "<p><b>" + esc(dec.makes.join(" / ")) + "</b>" +
+        (dec.country ? " — built in " + esc(dec.country) : "") +
+        (dec.manufacturer ? " (" + esc(dec.manufacturer) + ")" : "") + "</p>";
+      if (dec.ambiguous) html += '<p class="vin-warn">That factory code covers more than one badge — pick yours from the matches below, we will not guess.</p>';
+      if (dec.modelHint) html += "<p>Model hint from the frame code: <b>" + esc(dec.modelHint) + "</b> — confirm it matches your car.</p>";
+      else html += '<p class="vin-warn">Trim and engine are not decoded from this VIN with public data — pick the exact car below.</p>';
+    }
+    dec.warnings.forEach(function (w) { html += '<p class="vin-warn">' + esc(w) + "</p>"; });
+    var years = dec.year ? [dec.year] : (dec.years || []);
+    years.forEach(function (y) {
+      var cands = vinCandidates(dec, y);
+      html += "<p><b>" + y + "</b>" + (dec.year ? "" : " (one of two possible years — VIN year codes repeat every 30 years)") + "</p>";
+      if (!cands.length) html += '<p class="vin-warn">No picker car matches that make and year.</p>';
+      else html += '<div class="vin-cands">' + cands.slice(0, 40).map(function (v) {
+        return '<button type="button" class="chipbtn" data-vinveh="' + v._i + '">' + esc(years(v) + " " + v.make + " " + v.model + (v.generation ? " · " + v.generation : "")) + "</button>";
+      }).join("") + "</div>";
+    });
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  var vinBtn = $("vinBtn");
+  if (vinBtn) {
+    vinBtn.addEventListener("click", renderVin);
+    $("vinInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); renderVin(); } });
+    $("vinResult").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-vinveh]"); if (!btn) return;
+      var v = VEHICLES[+btn.getAttribute("data-vinveh")]; if (!v) return;
+      clearPin();
+      state.make = v.make; state.model = v.model;
+      state.genIdx = Math.max(0, currentGens().indexOf(v));
+      chooseVehicle();
+      $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   /* ---------- events ---------- */
   $("makeFilter").addEventListener("input", renderMakes);
 

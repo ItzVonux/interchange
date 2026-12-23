@@ -978,3 +978,12 @@ body.home-garage :focus-visible { outline-color: var(--hg-amber-ink); }
 .home-garage .ki-item p { margin: 0 0 8px; }
 .home-garage .ki-applies { color: #6b2317; }
 .home-garage .ki-src { font-size: 12.5px; color: #5a4a32; }
+
+/* VIN lookup (2026-12-23) */
+.home-garage .vinbox { margin: 18px 0; }
+.home-garage .vin-privacy { font-size: 13px; color: #fff; opacity: .92; margin: 8px 2px 0; }
+.home-garage .vin-result { background: #f3e9d2; color: #201b14; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.45; }
+.home-garage .vin-result p { margin: 0 0 8px; }
+.home-garage .vin-err { color: #8c1d1d; font-weight: 700; }
+.home-garage .vin-warn { color: #5a4a32; }
+.home-garage .vin-cands { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
