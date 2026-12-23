@@ -4,7 +4,11 @@
   "use strict";
 
   var GLOBAL = document.body.getAttribute("data-list");
-  var PARTS = (GLOBAL && window[GLOBAL]) || [];
+  var PARTS = ((GLOBAL && window[GLOBAL]) || []).slice();
+  for (var pi = 2; pi <= 9; pi++) {
+    var extra = GLOBAL && window[GLOBAL + "_" + pi];
+    if (extra && extra.length) PARTS = PARTS.concat(extra);
+  }
   var list = document.getElementById("list");
   var empty = document.getElementById("empty");
   var q = document.getElementById("q");
