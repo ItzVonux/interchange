@@ -420,47 +420,47 @@
      A Civic-family car needs its parts, brakes and body files, so all three are listed. */
   var GROUPS = {
     civic: { label: "Civic / Integra", page: "civic-integra-parts.html", files: [
-      ["parts-data.js?v=20261223d", "HONDA_CIVIC_INTEGRA_PARTS"],
-      ["brakes-data.js?v=20261223d", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261223d", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["parts-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_PARTS"],
+      ["brakes-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
-    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223d", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223d", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
-    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223d", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
-    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223d", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
-    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223d", "HONDA_FIT_JAZZ_PARTS"]] },
-    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223d", "HONDA_S2000_NSX_PARTS"]] },
-    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223d", "HONDA_KEI_PARTS"]] },
-    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223d", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223d", "TOYOTA_CARS_PARTS_2"]] },
-    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223d", "TOYOTA_SUVS_PARTS"]] },
-    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223d", "TOYOTA_TRUCKS_VANS_PARTS"]] },
-    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223d", "LEXUS_PARTS"]] },
-    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223d", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223d", "VW_PARTS_2"]] },
-    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223d", "AUDI_PARTS"]] },
-    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223d", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223d", "SKODA_SEAT_CUPRA_PARTS_2"]] },
-    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223d", "PORSCHE_PARTS"]] },
-    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223d", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223d", "HYUNDAI_PARTS_2"]] },
-    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223d", "GENESIS_PARTS"]] },
-    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223d", "BYD_SAIC_GEELY_PARTS"]] },
-    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261223d", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261223d", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261223d", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261223d", "CHEVROLET_PARTS_4"]] },
-    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261223d", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261223d", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261223d", "BUICK_GMC_CADILLAC_PARTS_3"]] },
-    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261223d", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261223d", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
-    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261223d", "NISSAN_PARTS"]] },
-    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261223d", "INFINITI_PARTS"]] },
-    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261223d", "MAZDA_PARTS"]] },
-    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261223d", "SUBARU_PARTS"]] },
-    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261223d", "MITSUBISHI_PARTS"]] },
-    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261223d", "JEEP_RAM_PARTS"]] },
-    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261223d", "DODGE_CHRYSLER_PARTS"]] },
-    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261223d", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
-    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261223d", "FIAT_ALFA_MASERATI_PARTS"]] },
-    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261223d", "OPEL_VAUXHALL_PARTS"]] },
-    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261223d", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261223d", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261223d", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261223d", "FORD_PARTS_4"]] },
-    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261223d", "LINCOLN_PARTS"]] },
-    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261223d", "MERCURY_PARTS"]] },
-    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223d", "SUZUKI_PARTS"]] },
-    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223d", "RENAULT_PARTS"]] },
-    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223d", "DACIA_PARTS"]] },
-    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223d", "VOLVO_PARTS"]] }
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
+    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223h", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
+    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223h", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223h", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223h", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223h", "HONDA_KEI_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223h", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223h", "TOYOTA_CARS_PARTS_2"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223h", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223h", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223h", "LEXUS_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223h", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223h", "VW_PARTS_2"]] },
+    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223h", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS_2"]] },
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223h", "PORSCHE_PARTS"]] },
+    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223h", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223h", "HYUNDAI_PARTS_2"]] },
+    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223h", "GENESIS_PARTS"]] },
+    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223h", "BYD_SAIC_GEELY_PARTS"]] },
+    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261223h", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261223h", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261223h", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261223h", "CHEVROLET_PARTS_4"]] },
+    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_3"]] },
+    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
+    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261223h", "NISSAN_PARTS"]] },
+    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261223h", "INFINITI_PARTS"]] },
+    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261223h", "MAZDA_PARTS"]] },
+    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261223h", "SUBARU_PARTS"]] },
+    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261223h", "MITSUBISHI_PARTS"]] },
+    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261223h", "JEEP_RAM_PARTS"]] },
+    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261223h", "DODGE_CHRYSLER_PARTS"]] },
+    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261223h", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
+    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261223h", "FIAT_ALFA_MASERATI_PARTS"]] },
+    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261223h", "OPEL_VAUXHALL_PARTS"]] },
+    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261223h", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261223h", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261223h", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261223h", "FORD_PARTS_4"]] },
+    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261223h", "LINCOLN_PARTS"]] },
+    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261223h", "MERCURY_PARTS"]] },
+    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223h", "SUZUKI_PARTS"]] },
+    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223h", "RENAULT_PARTS"]] },
+    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223h", "DACIA_PARTS"]] },
+    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223h", "VOLVO_PARTS"]] }
   };
 
   var MAIN_CATS = [
@@ -470,7 +470,7 @@
     { id: "Engine", label: "Engine", icon: '<path d="M12 12V7h6v5M7 12h20v12H7zM12 18h10M7 18H4M27 15h3"/>' }
   ];
 
-  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust" };
+  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust", Lighting: "lighting", Audio: "audio" };
 
   /* Every make with cars in the data, plus the ones still to come.
      A make is live in the picker as soon as its vehicle file is loaded; the
@@ -618,6 +618,185 @@
     return String(model || "").toLowerCase().split(/\s*\/\s*/).filter(function (a) { return a.length > 0; });
   }
 
+  /* ---------- sibling-generation veto (phase 2, 2026-12-23) ----------
+     The ordinal/Mk veto in fitsCar only covers generations named that way.
+     Strings naming a sibling generation by its full generation name
+     ("3rd gen Global", "991", "B2", "70 series") or by a chassis code that
+     belongs only to a sibling generation (RV3 vs RZ1, XP130 vs XP150, DL3
+     vs JF) leaked across boundary years, and a shared family code (FG, DC,
+     K5) let even ordinal-labelled strings escape the old veto. This veto
+     fires only when the string positively names a different generation of
+     the same make/model and names nothing of this car's generation: not its
+     generation name, not its ordinal/Mk stem (except against a same-ordinal
+     regional sibling), and no chassis-code token of its own. A string whose
+     earliest model alias is a different model (Yaris Cross, Celica Supra)
+     is a twin application and is never vetoed. Simulated over all 2,440
+     vehicles before shipping: no provably-correct show was lost. */
+  var SIBLING_IDENTITIES = {};
+  var MODEL_ALIASES_BY_MAKE = {};
+  (function buildSiblingIndex() {
+    var seenModel = {};
+    VEHICLES.forEach(function (v) {
+      var mk = v.make + "|" + v.model;
+      if (!seenModel[mk]) {
+        seenModel[mk] = true;
+        if (!MODEL_ALIASES_BY_MAKE[v.make]) MODEL_ALIASES_BY_MAKE[v.make] = [];
+        modelAliases(v.model).forEach(function (alias) {
+          MODEL_ALIASES_BY_MAKE[v.make].push({ model: v.model, alias: alias });
+        });
+      }
+      if (!SIBLING_IDENTITIES[mk]) SIBLING_IDENTITIES[mk] = {};
+      var base = genBase(v.generation).toLowerCase();
+      var id = SIBLING_IDENTITIES[mk][base];
+      if (!id) id = SIBLING_IDENTITIES[mk][base] = { base: base, codes: {}, tokens: {} };
+      (v.chassisCodes || []).forEach(function (c) {
+        var code = String(c).toLowerCase();
+        id.codes[code] = true;
+        id.tokens[code] = true;
+        var fam = code.replace(/[0-9].*$/, "");
+        if (fam.length >= 2) id.tokens[fam] = true;
+      });
+      /* Code-like tokens from the generation name's parentheses: B6, XP130. */
+      var aliases = modelAliases(v.model);
+      var parens = String(v.generation || "").match(/\(([^)]*)\)/g) || [];
+      parens.forEach(function (p) {
+        (p.match(/[A-Z][A-Z0-9]*/g) || []).forEach(function (t) {
+          var tok = t.toLowerCase();
+          if (t.length >= 2 && /\d/.test(t) && aliases.indexOf(tok) < 0 && tok !== v.make.toLowerCase()) {
+            id.tokens[tok] = true;
+          }
+        });
+      });
+    });
+  })();
+
+  /* Is this car's model the string's own model? The earliest model alias
+     after a make name wins, longest alias among the earliest (so "Yaris
+     Cross" is not a Yaris string and "Celica Supra" is a Supra string). */
+  function stringNamesModel(s, v) {
+    var best = null;
+    Object.keys(MODEL_ALIASES_BY_MAKE).forEach(function (make) {
+      var mk = make.toLowerCase();
+      var at = s.indexOf(" " + mk + " ");
+      while (at >= 0) {
+        var afterStart = at + mk.length + 2;
+        var after = s.slice(afterStart).split(" ").slice(0, 5).join(" ");
+        MODEL_ALIASES_BY_MAKE[make].forEach(function (entry) {
+          var alias = entry.alias;
+          var hit = alias.length >= 2 ? hasWord(after, alias) : after.indexOf(" " + alias + " ") >= 0;
+          if (!hit) return;
+          var start = s.indexOf(alias, afterStart);
+          if (!best || start < best.start || (start === best.start && alias.length > best.len)) {
+            best = { start: start, len: alias.length, models: {} };
+            best.models[make + "|" + entry.model] = true;
+          } else if (start === best.start && alias.length === best.len) {
+            best.models[make + "|" + entry.model] = true;
+          }
+        });
+        at = s.indexOf(" " + mk + " ", at + 1);
+      }
+    });
+    return !!(best && best.models[v.make + "|" + v.model]);
+  }
+
+  var VETO_CACHE = {}, VETO_CACHE_N = 0;
+  function siblingGenerationVeto(str, v, s) {
+    var ownBase = genBase(v.generation).toLowerCase();
+    var cacheKey = str + "|" + v.make + "|" + v.model + "|" + ownBase;
+    if (Object.prototype.hasOwnProperty.call(VETO_CACHE, cacheKey)) return VETO_CACHE[cacheKey];
+    var result = siblingGenerationVetoInner(str, v, s, ownBase);
+    if (VETO_CACHE_N > 30000) { VETO_CACHE = {}; VETO_CACHE_N = 0; }
+    VETO_CACHE[cacheKey] = result;
+    VETO_CACHE_N++;
+    return result;
+  }
+
+  function siblingGenerationVetoInner(str, v, s, ownBase) {
+    var identities = SIBLING_IDENTITIES[v.make + "|" + v.model];
+    if (!identities) return false;
+    var bases = Object.keys(identities);
+    if (bases.length < 2) return false;
+    if (!stringNamesModel(s, v)) return false;
+    var own = identities[ownBase];
+    if (!own) return false;
+
+    var ownBasePresent = !!(ownBase && s.indexOf(ownBase) >= 0);
+    var stems = [];
+    ownBase.replace(/\b(\d{1,2}(?:st|nd|rd|th))\b/g, function (m, stem) { stems.push(stem); return m; });
+    ownBase.replace(/\bmk\s*(\d{1,2})\b/g, function (m, n) { stems.push("mk" + n); return m; });
+    var stemPresent = stems.some(function (stem) {
+      return hasWord(s, stem) || s.indexOf(stem + "/") >= 0;
+    });
+    /* A compound label naming this generation outright ("2nd/3rd gen")
+       exempts entirely: the part is stated to span both generations. */
+    if (stems.some(function (stem) {
+      return s.indexOf(stem + "/") >= 0 || s.indexOf("/" + stem) >= 0;
+    })) return false;
+
+    /* Uppercase code-like tokens in the string: EK9, RV3, DA, B2. */
+    var toks = {};
+    (String(str).match(/[A-Z][A-Z0-9]*/g) || []).forEach(function (t) {
+      if (t.length >= 2 && (/\d/.test(t) || t.length === 2)) toks[t.toLowerCase()] = true;
+    });
+    var siblingTokens = {}, siblingCodes = {};
+    bases.forEach(function (base) {
+      if (base === ownBase) return;
+      Object.keys(identities[base].tokens).forEach(function (t) { siblingTokens[t] = true; });
+      Object.keys(identities[base].codes).forEach(function (c) { siblingCodes[c] = true; });
+    });
+    var triggerTok = null, ownOnlyTok = false;
+    Object.keys(toks).forEach(function (t) {
+      if (siblingTokens[t] && !own.tokens[t]) triggerTok = t;
+      if (own.tokens[t] && !siblingTokens[t]) ownOnlyTok = true;
+    });
+    if (ownOnlyTok) return false;
+    /* This generation's own chassis code named outright (GMT400, A-body
+       head/tail rows) exempts, unless a sibling-only code is also named. */
+    if (!triggerTok) {
+      var ownCodes = Object.keys(own.codes);
+      for (var i = 0; i < ownCodes.length; i++) {
+        if (ownCodes[i].length >= 2 && hasWord(s, ownCodes[i])) return false;
+      }
+    }
+
+    /* Sibling generation name in the string. Identities sharing a chassis
+       code with this one (head/tail rows, platform twins) do not count as
+       a proven different generation here. */
+    for (var b = 0; b < bases.length; b++) {
+      var base = bases[b];
+      if (base === ownBase || base.length < 2) continue;
+      if (!/\d/.test(base) && base.length < 4) continue;
+      var shares = Object.keys(identities[base].codes).some(function (c) { return own.codes[c]; });
+      if (shares) continue;
+      if (!hasWord(s, base)) continue;
+      /* Head/tail label variant of this same generation ("2nd gen — North
+         America, tail only" against "2nd gen — North America"). */
+      if (base.indexOf(ownBase) === 0 &&
+          ownBase.replace(/\b\d{1,2}(?:st|nd|rd|th)\b|\bgen\b|\bmk\s*\d+\b/g, "").trim().length >= 3) continue;
+      if (ownBasePresent && !(base.indexOf(ownBase) >= 0 && base.length > ownBase.length)) continue;
+      /* Own ordinal stem exempts only against a different-ordinal sibling
+         ("5th/6th gen" fits the 5th); same-ordinal regional siblings
+         ("3rd gen Global" vs "3rd gen North America") still veto. */
+      if (stemPresent && !stems.some(function (stem) { return base.indexOf(stem) >= 0; })) continue;
+      return true;
+    }
+
+    /* Sibling-only chassis-code token, both sides carrying codes. An
+       alpha-only token (engine code ED) does not override an explicit
+       own-generation label, nor a string that also names this generation's
+       own code family without naming a sibling generation (DA/DC). */
+    var ownTokPresent = Object.keys(toks).some(function (t) { return own.tokens[t]; });
+    var siblingBasePresent = bases.some(function (base) {
+      return base !== ownBase && base.length >= 2 && hasWord(s, base);
+    });
+    if (triggerTok && Object.keys(own.codes).length &&
+        !(ownBasePresent && !/\d/.test(triggerTok)) &&
+        !(ownTokPresent && !siblingBasePresent && !/\d/.test(triggerTok))) {
+      return true;
+    }
+    return false;
+  }
+
   /* Does one fitsVehicles / donorVehicles string describe this vehicle?
      With strict, only a generation name or chassis code counts (no year
      overlap), which is how a car's own bolt pattern is established. */
@@ -674,6 +853,11 @@
       var sameLabel = labels.some(function (l) { return picked.indexOf(l) >= 0; });
       if (!sameLabel && !((gen && hasWord(s, gen)) || codeHit)) return false;
     }
+
+    /* Sibling-generation veto: the string names a different generation of
+       this model (full name or sibling-only chassis code) and nothing of
+       this car's generation, whatever a shared family code says. */
+    if (siblingGenerationVeto(str, v, s)) return false;
 
     if (strict) return genHit || codeHit;
     if (genHit || codeHit) return true;
@@ -826,6 +1010,7 @@
     groupWaiters[group] = [cb];
 
     var files = GROUPS[group].files.slice();
+    files.push(["lighting-audio-data.js?v=20261223h", "LIGHTING_AUDIO_PARTS"]);
     var entries = [];
 
     function done(err) {
@@ -1032,6 +1217,8 @@
   CAT_LABEL.Electrical = "Electrical";
   CAT_LABEL.Cooling = "Cooling";
   CAT_LABEL.Exhaust = "Exhaust";
+  CAT_LABEL.Lighting = "Lighting";
+  CAT_LABEL.Audio = "Audio";
 
   function uniq(list) {
     var seen = {}, out = [];
@@ -1504,7 +1691,7 @@
     var guide = $("findGuide");
     var group = groupOf(v);
 
-    var wytSection = $("wytSection"), pnLine = $("partNumbers");
+    var wytSection = $("wytSection"), pnLine = $("partNumbers"), kiSection = $("kiSection");
     swapWrap.hidden = true;
     swapList.innerHTML = "";
     tip.hidden = true;
@@ -1512,6 +1699,7 @@
     guide.hidden = true;
     if (pnLine) { pnLine.hidden = true; pnLine.innerHTML = ""; }
     if (wytSection) { wytSection.hidden = true; wytSection.innerHTML = ""; }
+    if (kiSection) { kiSection.hidden = true; kiSection.innerHTML = ""; }
     renderResultBar(null);
 
     if (!v) {
@@ -1619,6 +1807,16 @@
       if (wyt) {
         wytSection.hidden = false;
         wytSection.innerHTML = wytHTML(wyt);
+      }
+    }
+
+    /* Known issues: sourced failure patterns for this part type on this make.
+       Guidance only — never a fitment badge. */
+    if (kiSection) {
+      var kis = knownIssuesFor(state.cat, part.name, currentVehicle());
+      if (kis.length) {
+        kiSection.hidden = false;
+        kiSection.innerHTML = knownIssuesHTML(kis);
       }
     }
 
@@ -2249,6 +2447,43 @@
       "</div>";
   }
 
+  /* ---------- Known issues per part ---------- */
+  function kiKw(kw, name) {
+    if (kw.length <= 3 || /\d/.test(kw)) {
+      return new RegExp("(^|[^a-z0-9])" + kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z0-9]|$)").test(name);
+    }
+    return name.indexOf(kw) >= 0;
+  }
+  function knownIssuesFor(category, partName, vehicle) {
+    var d = window.KNOWN_ISSUES;
+    if (!d || !d.rules) return [];
+    var name = String(partName || "").toLowerCase();
+    var make = vehicle ? vehicle.make : "";
+    var gated = [], generic = [];
+    d.rules.forEach(function (r) {
+      if ((r.categories || []).indexOf(category) < 0) return;
+      var hit = (r.match || []).some(function (k) { return kiKw(String(k).toLowerCase(), name); });
+      if (!hit) return;
+      if (r.makes && r.makes.length) { if (r.makes.indexOf(make) >= 0) gated.push(r); }
+      else generic.push(r);
+    });
+    return gated.concat(generic).slice(0, 3);
+  }
+  function knownIssuesHTML(rules) {
+    return '<div class="wyt-card ki-card">' +
+      '<h3 class="wyt-title">Known issues</h3>' +
+      '<p class="wyt-sub">Common failures for this kind of part — what to watch for at the yard. Guidance, not a fitment claim.</p>' +
+      rules.map(function (r) {
+        return '<div class="ki-item"><p class="ki-applies"><b>' + esc(r.appliesTo) + '</b></p>' +
+          '<p>' + esc(r.issue) + '</p>' +
+          (r.grabInstead ? '<p><b>Grab instead:</b> ' + esc(r.grabInstead) + '</p>' : '') +
+          (r.yardCheck ? '<p><b>Yard check:</b> ' + esc(r.yardCheck) + '</p>' : '') +
+          '<p class="ki-src">Sources: ' + (r.sources || []).map(function (u, i) {
+            return '<a href="' + esc(u) + '" target="_blank" rel="noopener">[' + (i + 1) + ']</a>';
+          }).join(' ') + '</p></div>';
+      }).join('') + '</div>';
+  }
+
   /* ---------- reverse lookup: I have this part, what does it fit? ---------- */
   var REV_LIMIT = 80;
 
@@ -2846,6 +3081,100 @@
     var step2 = $("step2");
     var past = window.scrollY > step2.offsetTop;
     bar.classList.toggle("show", past && !step3InView);
+  }
+
+
+  /* ---------- VIN lookup: decode in this browser only ----------
+     Pure no-save (Ray, 2026-12-23): the VIN is never stored, never sent
+     anywhere, no localStorage. Public WMI + year-code data only. */
+  function vinCheckDigit(vin) {
+    var tr = {A:1,J:1,B:2,K:2,S:2,C:3,L:3,T:3,D:4,M:4,U:4,E:5,N:5,V:5,F:6,W:6,G:7,P:7,X:7,H:8,Y:8,R:9,Z:9};
+    var w = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2], sum = 0;
+    for (var i = 0; i < 17; i++) {
+      var c = vin[i], v = /\d/.test(c) ? +c : tr[c];
+      if (v == null) return null;
+      sum += v * w[i];
+    }
+    var r = sum % 11;
+    return r === 10 ? "X" : String(r);
+  }
+  function decodeVin(raw) {
+    var vin = String(raw || "").toUpperCase().replace(/[\s-]/g, "");
+    var out = { vin: vin, errors: [], warnings: [] };
+    if (vin.length !== 17) { out.errors.push("That is " + vin.length + " characters — a modern VIN is 17. Pre-1981 VINs are shorter and vary by make, so pick your car below instead."); return out; }
+    if (/[IOQ]/.test(vin)) { out.errors.push("VINs never use the letters I, O or Q — check for a 1 or 0 misread."); return out; }
+    var D = window.VIN_DATA || { wmi: [], fallback: [], yearCodes: {}, hondaFrames: [] };
+    var wmi = vin.slice(0, 3);
+    var hit = D.wmi.filter(function (w) { return w.code === wmi; })[0];
+    if (hit) { out.makes = hit.makes; out.manufacturer = hit.manufacturer; out.country = hit.country; out.ambiguous = hit.ambiguous || hit.makes.length > 1; }
+    else {
+      var fb = D.fallback.filter(function (w) { return w.prefix === vin.slice(0, 2); })[0];
+      if (fb) { out.makes = fb.makes; out.ambiguous = true; out.warnings.push("Exact factory code " + wmi + " is not in our public table — these makes share the " + vin.slice(0,2) + " prefix."); }
+      else out.errors.push("Factory code " + wmi + " is not in our public table. Pick your car below — we would rather say unknown than guess.");
+    }
+    var cd = vinCheckDigit(vin);
+    out.checkOk = cd !== null && cd === vin[8];
+    if (!out.checkOk) {
+      if (/^[1-5]/.test(vin)) out.warnings.push("Check digit does not match — on a North American VIN that usually means a typo. Double-check each character.");
+      else out.warnings.push("Check digit does not match — many non-North-American VINs use a filler there, so this may still be right.");
+    }
+    var yc = D.yearCodes[vin[9]];
+    if (!yc) out.errors.push("Position 10 (" + vin[9] + ") is not a valid model-year code.");
+    else {
+      out.years = yc;
+      if (/^[1-57]/.test(vin)) out.year = /[A-Z]/.test(vin[6]) ? yc[1] : yc[0];
+    }
+    if (out.makes && out.makes.indexOf("Honda") >= 0) {
+      var fr = (D.hondaFrames || []).filter(function (f) { return f.code === vin.slice(3, 6); })[0];
+      if (fr) out.modelHint = fr.model + " (" + fr.years + ")" + (fr.engineHint ? " — " + fr.engineHint : "");
+    }
+    return out;
+  }
+  function vinCandidates(dec, year) {
+    if (!dec.makes || !year) return [];
+    return VEHICLES.filter(function (v) {
+      return dec.makes.indexOf(v.make) >= 0 && v.yearStart <= year && (v.yearEnd || 9999) >= year;
+    });
+  }
+  function renderVin() {
+    var box = $("vinResult"); if (!box) return;
+    var dec = decodeVin($("vinInput").value);
+    var html = "";
+    dec.errors.forEach(function (e) { html += '<p class="vin-err">' + esc(e) + "</p>"; });
+    if (dec.makes) {
+      html += "<p><b>" + esc(dec.makes.join(" / ")) + "</b>" +
+        (dec.country ? " — built in " + esc(dec.country) : "") +
+        (dec.manufacturer ? " (" + esc(dec.manufacturer) + ")" : "") + "</p>";
+      if (dec.ambiguous) html += '<p class="vin-warn">That factory code covers more than one badge — pick yours from the matches below, we will not guess.</p>';
+      if (dec.modelHint) html += "<p>Model hint from the frame code: <b>" + esc(dec.modelHint) + "</b> — confirm it matches your car.</p>";
+      else html += '<p class="vin-warn">Trim and engine are not decoded from this VIN with public data — pick the exact car below.</p>';
+    }
+    dec.warnings.forEach(function (w) { html += '<p class="vin-warn">' + esc(w) + "</p>"; });
+    var years = dec.year ? [dec.year] : (dec.years || []);
+    years.forEach(function (y) {
+      var cands = vinCandidates(dec, y);
+      html += "<p><b>" + y + "</b>" + (dec.year ? "" : " (one of two possible years — VIN year codes repeat every 30 years)") + "</p>";
+      if (!cands.length) html += '<p class="vin-warn">No picker car matches that make and year.</p>';
+      else html += '<div class="vin-cands">' + cands.slice(0, 40).map(function (v) {
+        return '<button type="button" class="chipbtn" data-vinveh="' + v._i + '">' + esc(years(v) + " " + v.make + " " + v.model + (v.generation ? " · " + v.generation : "")) + "</button>";
+      }).join("") + "</div>";
+    });
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  var vinBtn = $("vinBtn");
+  if (vinBtn) {
+    vinBtn.addEventListener("click", renderVin);
+    $("vinInput").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); renderVin(); } });
+    $("vinResult").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-vinveh]"); if (!btn) return;
+      var v = VEHICLES[+btn.getAttribute("data-vinveh")]; if (!v) return;
+      clearPin();
+      state.make = v.make; state.model = v.model;
+      state.genIdx = Math.max(0, currentGens().indexOf(v));
+      chooseVehicle();
+      $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
   /* ---------- events ---------- */

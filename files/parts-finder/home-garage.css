@@ -972,58 +972,18 @@ body.home-garage :focus-visible { outline-color: var(--hg-amber-ink); }
   .home-garage .hg-note, .home-garage .hg-pegpaper, .home-garage .hg-indexcard, .home-garage .hg-bin-label { transform: none; }
 }
 
+/* Known issues (2026-12-23) */
+.home-garage .ki-card { margin-top: 14px; }
+.home-garage .ki-item { border-top: 1px dashed rgba(90,70,30,.3); padding: 10px 0 2px; font-size: 15.5px; line-height: 1.45; color: #201b14; }
+.home-garage .ki-item p { margin: 0 0 8px; }
+.home-garage .ki-applies { color: #6b2317; }
+.home-garage .ki-src { font-size: 12.5px; color: #5a4a32; }
 
-/* ---------- homepage cleanup 2026-12-23 (scoped to .hg-home, finder untouched) ---------- */
-.hg-home .hg-hero { padding: 18px 0 0; }
-.hg-home .hg-kicker { margin-bottom: 8px; }
-.hg-home .hg-hero h1 { font-size: clamp(40px, 7vw, 72px); }
-.hg-home .hg-lede { margin-top: 12px; }
-.hg-home .hg-points { margin-top: 12px; }
-.hg-home .hg-note { margin-top: 10px; font-size: clamp(20px, 2.6vw, 26px); }
-.hg-home .hg-cta { margin-top: 16px; }
-.hg-home .hg-sec { padding-top: 34px; }
-.hg-home .hg-sechead { margin-bottom: 14px; }
-.hg-home .hg-sechead h2 { font-size: clamp(27px, 4vw, 38px); }
-.hg-home .hg-subhead {
-  margin: 30px 0 4px; font-size: clamp(23px, 3.4vw, 31px); font-weight: 700; color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
-}
-.hg-home .hg-subnote { margin: 0 0 4px; font-size: 15.5px; font-weight: 500; color: #ffffff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
-.hg-home .hg-hooks { gap: 22px 18px; }
-.hg-home .hg-hook { padding: 26px 18px 14px; }
-.hg-home .hg-teaser {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
-  background: rgba(22, 18, 14, .72); border: 2px dashed rgba(255, 255, 255, .45);
-  border-radius: 12px; padding: 16px 18px;
-}
-.hg-home .hg-teaser h2 { margin: 0; font-size: clamp(23px, 3.4vw, 30px); font-weight: 700; color: #ffffff; }
-.hg-home .hg-teaser p { margin: 0; flex: 1 1 320px; font-size: 15.5px; font-weight: 500; line-height: 1.45; color: #ffffff; }
-.hg-home .hg-teaser a { color: #ffffff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.hg-home .hg-teaser .hg-stamp-red { background: var(--hg-red); border-color: var(--hg-red-dk); color: #ffffff; }
-.hg-home .hg-verdicts { gap: 16px; }
-.hg-home .hg-verdict {
-  background: rgba(22, 18, 14, .72); border: 1.5px solid rgba(255, 255, 255, .28);
-  border-radius: 12px; padding: 16px;
-}
-.hg-home .hg-verdict h3 { margin: 10px 0 4px; font-size: clamp(19px, 2.2vw, 23px); }
-.hg-home .hg-verdict p { font-size: 15px; }
-.hg-home .hg-ctaband { margin-top: 40px; padding: 20px 0; }
-.hg-home footer { padding: 22px 0 34px; }
-.hg-home .hg-footbrand { margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; color: #ffffff; }
-.hg-home .hg-footlinks { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
-.hg-home .hg-footlinks a {
-  display: inline-flex; align-items: center; min-height: 46px; padding: 9px 16px;
-  border: 2px solid rgba(255, 255, 255, .5); border-radius: 10px;
-  color: #ffffff; font-weight: 700; font-size: 15.5px; text-decoration: none;
-  background: rgba(22, 18, 14, .55);
-}
-.hg-home .hg-footlinks a:hover { border-color: #ffffff; background: rgba(22, 18, 14, .85); }
-@media (max-width: 900px) {
-  .hg-home .hg-verdicts { grid-template-columns: 1fr; gap: 12px; }
-}
-@media (max-width: 640px) {
-  .hg-home .hg-hero { padding-top: 14px; }
-  .hg-home .hg-sec { padding-top: 28px; }
-  .hg-home .hg-teaser p { flex-basis: 100%; }
-  .hg-home .hg-teaser a { white-space: normal; }
-}
+/* VIN lookup (2026-12-23) */
+.home-garage .vinbox { margin: 18px 0; }
+.home-garage .vin-privacy { font-size: 13px; color: #fff; opacity: .92; margin: 8px 2px 0; }
+.home-garage .vin-result { background: #f3e9d2; color: #201b14; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 15.5px; line-height: 1.45; }
+.home-garage .vin-result p { margin: 0 0 8px; }
+.home-garage .vin-err { color: #8c1d1d; font-weight: 700; }
+.home-garage .vin-warn { color: #5a4a32; }
+.home-garage .vin-cands { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
