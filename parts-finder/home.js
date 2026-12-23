@@ -420,47 +420,47 @@
      A Civic-family car needs its parts, brakes and body files, so all three are listed. */
   var GROUPS = {
     civic: { label: "Civic / Integra", page: "civic-integra-parts.html", files: [
-      ["parts-data.js?v=20261223g", "HONDA_CIVIC_INTEGRA_PARTS"],
-      ["brakes-data.js?v=20261223g", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261223g", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["parts-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_PARTS"],
+      ["brakes-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
-    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223g", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223g", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
-    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223g", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
-    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223g", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
-    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223g", "HONDA_FIT_JAZZ_PARTS"]] },
-    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223g", "HONDA_S2000_NSX_PARTS"]] },
-    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223g", "HONDA_KEI_PARTS"]] },
-    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223g", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223g", "TOYOTA_CARS_PARTS_2"]] },
-    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223g", "TOYOTA_SUVS_PARTS"]] },
-    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223g", "TOYOTA_TRUCKS_VANS_PARTS"]] },
-    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223g", "LEXUS_PARTS"]] },
-    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223g", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223g", "VW_PARTS_2"]] },
-    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223g", "AUDI_PARTS"]] },
-    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223g", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223g", "SKODA_SEAT_CUPRA_PARTS_2"]] },
-    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223g", "PORSCHE_PARTS"]] },
-    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223g", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223g", "HYUNDAI_PARTS_2"]] },
-    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223g", "GENESIS_PARTS"]] },
-    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223g", "BYD_SAIC_GEELY_PARTS"]] },
-    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261223g", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261223g", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261223g", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261223g", "CHEVROLET_PARTS_4"]] },
-    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261223g", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261223g", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261223g", "BUICK_GMC_CADILLAC_PARTS_3"]] },
-    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261223g", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261223g", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
-    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261223g", "NISSAN_PARTS"]] },
-    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261223g", "INFINITI_PARTS"]] },
-    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261223g", "MAZDA_PARTS"]] },
-    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261223g", "SUBARU_PARTS"]] },
-    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261223g", "MITSUBISHI_PARTS"]] },
-    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261223g", "JEEP_RAM_PARTS"]] },
-    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261223g", "DODGE_CHRYSLER_PARTS"]] },
-    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261223g", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
-    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261223g", "FIAT_ALFA_MASERATI_PARTS"]] },
-    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261223g", "OPEL_VAUXHALL_PARTS"]] },
-    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261223g", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261223g", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261223g", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261223g", "FORD_PARTS_4"]] },
-    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261223g", "LINCOLN_PARTS"]] },
-    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261223g", "MERCURY_PARTS"]] },
-    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223g", "SUZUKI_PARTS"]] },
-    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223g", "RENAULT_PARTS"]] },
-    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223g", "DACIA_PARTS"]] },
-    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223g", "VOLVO_PARTS"]] }
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
+    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223h", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
+    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223h", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223h", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223h", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223h", "HONDA_KEI_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223h", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223h", "TOYOTA_CARS_PARTS_2"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223h", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223h", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223h", "LEXUS_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223h", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223h", "VW_PARTS_2"]] },
+    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223h", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS_2"]] },
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223h", "PORSCHE_PARTS"]] },
+    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223h", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223h", "HYUNDAI_PARTS_2"]] },
+    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223h", "GENESIS_PARTS"]] },
+    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223h", "BYD_SAIC_GEELY_PARTS"]] },
+    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261223h", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261223h", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261223h", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261223h", "CHEVROLET_PARTS_4"]] },
+    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_3"]] },
+    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
+    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261223h", "NISSAN_PARTS"]] },
+    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261223h", "INFINITI_PARTS"]] },
+    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261223h", "MAZDA_PARTS"]] },
+    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261223h", "SUBARU_PARTS"]] },
+    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261223h", "MITSUBISHI_PARTS"]] },
+    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261223h", "JEEP_RAM_PARTS"]] },
+    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261223h", "DODGE_CHRYSLER_PARTS"]] },
+    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261223h", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
+    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261223h", "FIAT_ALFA_MASERATI_PARTS"]] },
+    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261223h", "OPEL_VAUXHALL_PARTS"]] },
+    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261223h", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261223h", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261223h", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261223h", "FORD_PARTS_4"]] },
+    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261223h", "LINCOLN_PARTS"]] },
+    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261223h", "MERCURY_PARTS"]] },
+    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223h", "SUZUKI_PARTS"]] },
+    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223h", "RENAULT_PARTS"]] },
+    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223h", "DACIA_PARTS"]] },
+    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223h", "VOLVO_PARTS"]] }
   };
 
   var MAIN_CATS = [
@@ -470,7 +470,7 @@
     { id: "Engine", label: "Engine", icon: '<path d="M12 12V7h6v5M7 12h20v12H7zM12 18h10M7 18H4M27 15h3"/>' }
   ];
 
-  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust" };
+  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust", Lighting: "lighting", Audio: "audio" };
 
   /* Every make with cars in the data, plus the ones still to come.
      A make is live in the picker as soon as its vehicle file is loaded; the
@@ -1010,6 +1010,7 @@
     groupWaiters[group] = [cb];
 
     var files = GROUPS[group].files.slice();
+    files.push(["lighting-audio-data.js?v=20261223h", "LIGHTING_AUDIO_PARTS"]);
     var entries = [];
 
     function done(err) {
@@ -1216,6 +1217,8 @@
   CAT_LABEL.Electrical = "Electrical";
   CAT_LABEL.Cooling = "Cooling";
   CAT_LABEL.Exhaust = "Exhaust";
+  CAT_LABEL.Lighting = "Lighting";
+  CAT_LABEL.Audio = "Audio";
 
   function uniq(list) {
     var seen = {}, out = [];
