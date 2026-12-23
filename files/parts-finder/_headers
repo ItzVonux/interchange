@@ -1,0 +1,11 @@
+/*
+  Cache-Control: public, max-age=300, stale-if-error=86400
+
+/*.html
+  Cache-Control: public, max-age=300, stale-if-error=86400
+
+/cars/*
+  Cache-Control: public, max-age=300, stale-if-error=86400
+
+/site-stats.js
+  Cache-Control: public, max-age=300, stale-if-error=86400
