@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /owner-reports.html
+Disallow: /api/
+Sitemap: https://interchangegarage.com/sitemap.xml
