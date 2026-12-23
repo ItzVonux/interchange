@@ -1,2 +1,13 @@
+# Internal / non-site files must never publish as static assets.
+# NOTE: no *.txt blanket rule — robots.txt must stay public.
+# No *.xml rule — sitemap.xml must stay public.
 *.md
+*.json
+*.sql
+*.zip
+*.map
+.env*
+FREEBUFF*
+tools/
+archive/
 .assetsignore
