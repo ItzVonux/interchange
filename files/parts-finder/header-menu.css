@@ -86,7 +86,7 @@
   display: block;
   font-family: var(--hm-cond);
   font-weight: 700;
-  font-size: 30px;
+  font-size: 24px;
   letter-spacing: .09em;
   line-height: 1;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
   margin-top: 2px;
 }
 @media (max-width: 430px) {
-  .hm-logo .hm-word { font-size: 25px; }
+  .hm-logo .hm-word { font-size: 19px; }
   .hm-logo .hm-nut { width: 29px; height: 29px; }
   .hm-logo .hm-tag { display: none; }
 }
@@ -482,3 +482,10 @@ details.hm-disc-strip summary::-webkit-details-marker { display: none; }
 details.hm-disc-strip summary::after { content: " ▾"; }
 details.hm-disc-strip[open] summary::after { content: " ▴"; }
 details.hm-disc-strip p { margin-top: 8px; }
+
+/* Grouped footer make links (all pages load this sheet) */
+.foot-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin: 16px 0; font-size: 13.5px; line-height: 1.5; text-align: left; }
+.foot-group-h { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; opacity: .85; }
+.foot-group ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.foot-group li { margin: 2px 0; }
+.foot-group a { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding: 3px 0; }

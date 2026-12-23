@@ -1,4 +1,4 @@
-/* Interchange — sticky header + slide-in menu.
+/* Interchange Garage — sticky header + slide-in menu.
    One copy of the markup for every page: this script puts it at the top of
    <body> so the header cannot drift between the finder and the family pages. */
 (function () {
@@ -6,12 +6,18 @@
   if (document.querySelector(".hm-header")) return;
 
   var PAGE = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  /* Car pages live under /cars/ — nav links are root-relative to the site root. */
+  var BASE = /\/cars\/[^/]*$/.test(location.pathname) ? "../" : "";
   var STATS = window.INTERCHANGE_STATS || null;
 
   var NAV = [
     {
       href: "finder.html", label: "Parts Finder", sub: "Pick your car, pick the part",
       icon: '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>'
+    },
+    {
+      href: "cars/index.html", label: "Cars A–Z", sub: "Parts pages by make and model",
+      icon: '<path d="M4 16l1.6-5A2 2 0 0 1 7.5 9.5h9A2 2 0 0 1 18.4 11L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5M8.5 20h7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'
     },
     {
       href: "browse-categories.html", label: "Browse Categories", sub: "Brakes, wheels, suspension &amp; more",
@@ -48,10 +54,10 @@
   /* Three groups: finding parts, exploring, and the pages that keep your own
      notes (garage, pull list) plus the one for telling me what is wrong. */
   var navHTML = '<div class="hm-nav-label">Find parts</div>' +
-      NAV.slice(0, 1).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Explore</div>' + NAV.slice(1, 4).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(4, 6).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Help</div>' + NAV.slice(6).map(itemHTML).join("");
+      NAV.slice(0, 2).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Explore</div>' + NAV.slice(2, 5).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(5, 7).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(7).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -64,8 +70,8 @@
   }
 
   function itemHTML(item) {
-    var active = item.href === PAGE ? " hm-active" : "";
-    return '<a class="hm-nav-item' + active + '" href="' + item.href + '"' +
+    var active = (item.href === PAGE || (BASE && item.href === "cars/index.html" && PAGE === "index.html")) ? " hm-active" : "";
+    return '<a class="hm-nav-item' + active + '" href="' + BASE + item.href + '"' +
       (active ? ' aria-current="page"' : "") + ">" +
       '<span class="hm-nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       item.icon + "</svg></span>" +
@@ -81,16 +87,16 @@
             '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
         "</button>" +
       "</div>" +
-      '<a class="hm-logo" href="index.html" aria-label="Interchange — home">' +
+      '<a class="hm-logo" href="' + BASE + 'index.html" aria-label="Interchange Garage — home">' +
         '<svg class="hm-nut" viewBox="0 0 48 48" aria-hidden="true">' +
           '<path d="M24 3 41 13.5v21L24 45 7 34.5v-21Z" fill="#ff7a1a"/>' +
           '<circle cx="24" cy="24" r="8.5" fill="#101114"/>' +
         "</svg>" +
-        '<span><span class="hm-word">Inter<em>change</em></span><span class="hm-tag">Bolt-on parts finder</span></span>' +
+        '<span><span class="hm-word">Interchange <em>Garage</em></span><span class="hm-tag">Bolt-on parts finder</span></span>' +
       "</a>" +
       '<div class="hm-right">' +
         '<a class="hm-donate" href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Chip in</a>' +
-        '<a class="hm-icon" href="finder.html" aria-label="Go to the parts finder">' +
+        '<a class="hm-icon" href="' + BASE + 'finder.html" aria-label="Go to the parts finder">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
             '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +
         "</a>" +
@@ -100,7 +106,7 @@
   var foot = STATS
     ? "<strong>" + fmt(STATS.entries) + "</strong> parts entries · <strong>" + fmt(STATS.verified) +
       "</strong> verified bolt-ons · <strong>" + fmt(STATS.vehicles) + "</strong> vehicles"
-    : "<strong>13,887</strong> parts entries · <strong>7,005</strong> verified bolt-ons · <strong>2,440</strong> vehicles";
+    : "<strong>—</strong> parts entries · <strong>—</strong> verified bolt-ons · <strong>—</strong> vehicles";
 
   /* Page footer make count: from the generated stats, never a typed number. */
   var footMakes = document.getElementById("footMakes");
@@ -177,13 +183,13 @@
         '<p class="hm-disc-kicker">Before you use this site</p>' +
         '<h2 class="hm-disc-title" id="hmDiscTitle">DISCLAIMER — USE AT YOUR OWN RISK</h2>' +
         '<div class="hm-disc-text">' +
-          "<p>Interchange Parts Finder lists parts that bolt on directly based on public factory specs, parts catalogues and owner sources. A part being listed as a direct bolt-on fit does not guarantee it will fit your exact car, be in safe or usable condition, or perform safely. Donor parts come from different makes, models, years and trims, and can differ in condition, wear, recalls, options and small variations not shown in published specs.</p>" +
+          "<p>Interchange Garage lists parts that bolt on directly based on public factory specs, parts catalogues and owner sources. A part being listed as a direct bolt-on fit does not guarantee it will fit your exact car, be in safe or usable condition, or perform safely. Donor parts come from different makes, models, years and trims, and can differ in condition, wear, recalls, options and small variations not shown in published specs.</p>" +
           "<p>Always verify fitment yourself before buying or fitting a part — check the VIN, the OEM part number and the measurements — and have the work done or checked by a qualified mechanic if you are not sure.</p>" +
           "<p>The site and its owner provide this information as-is, with no warranty of any kind, and are not liable for any damage, injury, death or loss arising from the use of this site, its information, or any part found through it. By using this site you accept these terms.</p>" +
         "</div>" +
         '<div class="hm-disc-actions">' +
           '<button class="hm-disc-agree" id="hmDiscAgree" type="button">I agree</button>' +
-          '<a class="hm-disc-link" href="disclaimer.html">Open the disclaimer page</a>' +
+          '<a class="hm-disc-link" href="' + BASE + 'disclaimer.html">Open the disclaimer page</a>' +
         "</div>" +
       "</div>";
 
