@@ -89,6 +89,7 @@
         '<span><span class="hm-word">Inter<em>change</em></span><span class="hm-tag">Bolt-on parts finder</span></span>' +
       "</a>" +
       '<div class="hm-right">' +
+        '<a class="hm-donate" href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Chip in</a>' +
         '<a class="hm-icon" href="finder.html" aria-label="Go to the parts finder">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
             '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +

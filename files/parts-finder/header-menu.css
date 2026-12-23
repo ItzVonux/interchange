@@ -463,3 +463,22 @@ a.hm-fav:focus-visible { box-shadow: 0 0 0 3px rgba(255, 122, 26, .4); }
 .hm-disc-agree:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .hm-disc-link { color: var(--hm-muted); font-size: 14px; }
 .hm-disc-link:hover { color: var(--hm-ink); }
+
+/* Donate button in header */
+.hm-donate {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #b3261e; color: #fff; font-family: var(--hm-sans);
+  font-weight: 700; font-size: 13.5px; text-decoration: none;
+  padding: 8px 13px; border-radius: 999px; white-space: nowrap;
+  margin-right: 6px;
+}
+.hm-donate:hover { background: #d0342c; }
+/* Disclaimer dropdown */
+details.hm-disc-strip summary {
+  cursor: pointer; max-width: 1180px; margin: 0 auto; font-weight: 600;
+  list-style: none;
+}
+details.hm-disc-strip summary::-webkit-details-marker { display: none; }
+details.hm-disc-strip summary::after { content: " ▾"; }
+details.hm-disc-strip[open] summary::after { content: " ▴"; }
+details.hm-disc-strip p { margin-top: 8px; }
