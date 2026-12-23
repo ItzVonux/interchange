@@ -1555,7 +1555,18 @@
     })[0];
     if (primary && primary.notes) {
       tip.hidden = false;
-      tip.innerHTML = "<b>Yard tip — " + esc(years(v) + " " + v.make + " " + v.model) + ":</b> " + esc(primary.notes);
+      /* Tip-friendly: lead with the first useful sentence or two, keep the
+         full research notes one tap away instead of a wall of text. */
+      var noteText = String(primary.notes).trim();
+      var sentences = noteText.match(/[^.!?]+[.!?]+/g) || [noteText];
+      var short = "";
+      for (var si = 0; si < sentences.length && short.length < 200; si++) {
+        short += sentences[si].trim() + " ";
+      }
+      short = short.trim();
+      var rest = noteText.slice(short.length).trim();
+      tip.innerHTML = "<b>Yard tip — " + esc(years(v) + " " + v.make + " " + v.model) + ":</b> " + esc(short) +
+        (rest ? ' <details class="tipmore"><summary>full notes</summary><p>' + esc(rest) + "</p></details>" : "");
     }
 
     /* pull guide: the entry behind the yard tip, or the first entry that
