@@ -73,8 +73,99 @@
       "&cat=" + encodeURIComponent(p.category || "");
   }
 
+  /* ---------- pull guide ----------
+     Only ever rendered from a `pull` object in the data. Nothing here is
+     guessed: a part without one gets no section at all. */
+  function lbFtOf(note) {
+    var m = String(note || "").match(/(\d+(?:\.\d+)?)\s*(?:lb-?ft|ft-?lbs?|ftlbs?)\b/i);
+    return m ? m[1] : "";
+  }
+
+  /* The row note carries the lb-ft figure plus any caveat behind it; the
+     caveat stays visible rather than being thrown away. */
+  function noteRest(note) {
+    var s = String(note || "");
+    if (!lbFtOf(s)) return s.trim();
+    s = s.replace(/(\d+(?:\.\d+)?)\s*(?:lb-?ft|ft-?lbs?|ftlbs?)\b/i, "");
+    s = s.replace(/^[\s;,./\\\u2014\u2013-]+/, "").replace(/\s{2,}/g, " ");
+    return s.trim();
+  }
+
+  function torqueHTML(rows) {
+    var items = (rows || []).map(function (r) {
+      if (!r) return "";
+      var val = [];
+      if (r.nm != null && r.nm !== "") val.push(esc(r.nm) + " Nm");
+      var lbs = lbFtOf(r.note);
+      if (lbs) val.push(lbs + " lb-ft");
+      var rest = noteRest(r.note);
+
+      var line = "<b>" + esc(r.fastener || "Fastener") + "</b>";
+      if (val.length) line += " \u2014 " + val.join(" / ");
+      if (rest) line += (/^\(/.test(rest) ? " " : " \u00b7 ") + esc(rest);
+      if (r.uncertain) line += ' <span class="tag grey">Check first</span>';
+      return "<li>" + line + "</li>";
+    }).filter(Boolean).join("");
+
+    return items ? '<ul class="pg-torque">' + items + "</ul>" : "";
+  }
+
+  function pullHTML(p) {
+    var g = p && p.pull;
+    if (!g || typeof g !== "object") return "";
+
+    var sockets = (g.socketsMm || []).filter(function (s) { return s != null && s !== ""; });
+    var sae = (g.socketsIn || []).filter(function (s) { return s != null && s !== ""; });
+    var tools = (g.tools || []).filter(Boolean);
+    var rows = g.torqueNm || [];
+    var t = g.timeMin;
+
+    if (!sockets.length && !sae.length && !tools.length && !rows.length && !t &&
+        g.difficulty == null && !g.notes) return "";
+
+    var out = '<div class="pullguide">' +
+      '<p class="pg-title"><b>Pull guide</b>' +
+      (g.uncertain ? ' <span class="tag grey">Check first</span>' : "") + "</p>";
+
+    if (sockets.length) {
+      var plain = sockets.every(function (s) { return /^\d+(\.\d+)?$/.test(String(s)); });
+      out += '<p class="pg-row"><b>Sockets:</b> ' +
+        esc(sockets.map(function (s) { return String(s); }).join(", ")) + (plain ? " mm" : "") + "</p>";
+    }
+    if (sae.length) {
+      out += '<p class="pg-row"><b>SAE sockets:</b> ' +
+        esc(sae.map(function (s) { return String(s); }).join(", ")) + " in</p>";
+    }
+    if (tools.length) out += '<p class="pg-row"><b>Tools:</b> ' + esc(tools.join(", ")) + "</p>";
+    if (rows.length) out += torqueHTML(rows);
+
+    var time = "";
+    if (t && typeof t === "object") {
+      if (t.min != null && t.max != null && String(t.min) !== String(t.max)) time = t.min + "\u2013" + t.max + " min";
+      else if (t.min != null) time = t.min + " min";
+      else if (t.max != null) time = t.max + " min";
+    } else if (t) {
+      time = String(t);
+    }
+    if (time) out += '<p class="pg-row"><b>Time:</b> ' + esc(time) + "</p>";
+    if (g.difficulty != null && g.difficulty !== "") {
+      out += '<p class="pg-row"><b>Difficulty:</b> ' + esc(g.difficulty) + " / 5</p>";
+    }
+    if (g.notes) out += '<p class="pg-note">' + esc(g.notes) + "</p>";
+
+    return out + "</div>";
+  }
+
   function reportLink(p) {
     return '<p class="panel-row"><a href="' + esc(reportHref(p)) + '">Wrong info? Tell the site owner →</a></p>';
+  }
+
+  /* The heading follows the entry, not its "Check first" tag: a conversion is
+     never a direct fit, so it gets its own wording. */
+  function donorHeading(p) {
+    if (p.boltOn === false) return "Conversion donors — not a direct fit";
+    if (p.uncertain) return "Candidate donors — not confirmed";
+    return "Also bolts into";
   }
 
   function panelHTML(p) {
@@ -90,10 +181,12 @@
         p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
-      out += '<p class="panel-row"><b>' + (p.uncertain ? "Candidate donors — not confirmed" : "Also bolts into") + '</b></p><ul class="panel-list">' +
+      out += '<p class="panel-row"><b>' + donorHeading(p) + '</b></p><ul class="panel-list">' +
         p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += '<p class="panel-row">' + esc(p.notes) + "</p>";
+
+    out += pullHTML(p);
 
     return out + reportLink(p) + '<div class="panel-legend"><p>Confirm by VIN or OEM part number before buying.</p></div>';
   }
@@ -107,9 +200,10 @@
       out += "<p><b>Fits:</b></p><ul>" + p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
-      out += "<p><b>" + (p.uncertain ? "Candidate donors — not confirmed:" : "Also bolts into:") + "</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+      out += "<p><b>" + donorHeading(p) + ":</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += "<p>" + esc(p.notes) + "</p>";
+    out += pullHTML(p);
     out += '<p><a href="' + esc(reportHref(p)) + '">Wrong info? Tell the site owner →</a></p>';
     return out + "</div>";
   }

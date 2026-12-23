@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Find parts — Interchange</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050709'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23b3261e' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23b3261e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Bolt-on parts interchange for every make and model: pick your car, pick the part, and see every other car you can pull that exact part from. 55 makes and 2,440 cars from 1970 onwards, with unverified fits kept apart from confirmed bolt-ons." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="garage.css" />
+<link rel="stylesheet" href="header-menu.css" />
+<link rel="stylesheet" href="assets/concrete-bg.css" />
+<link rel="stylesheet" href="home-garage.css" />
+</head>
+<body class="home-garage hg-finder">
+
+<div class="hm-disc-strip" role="note">
+  <p>Use at your own risk. Parts listed here bolt on based on public specs, but that does not mean they are safe on your car. Parts come from different makes, models and years, and condition, wear and trim differences vary. Always check the fit yourself — by VIN, part number and measurements — and have a qualified mechanic check it if you are not sure. We are not responsible for any damage, injury or loss from using these parts or this information. <a href="disclaimer.html">Read the full disclaimer.</a></p>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b id="statCars">2,440</b> cars in the main list</span><span class="dot">•</span>
+    <span><b id="statParts">13,887</b> parts entries</span><span class="dot">•</span>
+    <span><b id="statVerified">7,005</b> verified bolt-ons</span><span class="dot">•</span>
+    <span><b id="statMakes">55</b> makes in the picker · all <b id="statMakesParts">55</b> with parts lists</span>
+    <span class="tag">junkyard reference</span>
+  </div>
+</div>
+
+<header class="hg-fhead">
+  <div class="wrap">
+    <p class="hg-kicker">The finder · three steps on the workbench</p>
+    <h1>Find the part for your car.</h1>
+    <p class="hg-lede">Start with the car in your driveway, then the part you need. Step 3 lists every other car you can pull that exact part from, and adds a pull guide for the yard.</p>
+    <p class="hg-searchnote">Search a car, a part, a chassis code or a part number in the notepad — or work down through the three steps.</p>
+    <div class="modetabs" role="tablist" aria-label="How to search">
+      <a class="modetab" id="tabFind" href="finder.html" role="tab" aria-selected="true">Find parts for my car</a>
+      <a class="modetab" id="tabReverse" href="finder.html?mode=reverse" role="tab" aria-selected="false">Reverse lookup — I have the part</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="finder" id="finder">
+    <div class="bay">
+
+      <div class="hg-notepad">
+        <label class="hg-padlabel" for="searchInput">Search the yard list…</label>
+        <form class="hg-padrow" id="searchForm">
+          <div class="hg-padfield">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="searchInput" type="search" placeholder="Try &quot;1999 Civic Si brakes&quot;, a part code, or a part number like &quot;33980&quot;." autocomplete="off" aria-label="Search by car, chassis code, part code or part number" />
+          </div>
+          <button type="submit">Search</button>
+        </form>
+        <div class="quick">
+          <span>Popular pulls:</span>
+          <button class="chipbtn" type="button" data-jump="ek-brakes">Integra brakes → EK Civic</button>
+          <button class="chipbtn" type="button" data-jump="fj-pads">FJ Cruiser brake pads</button>
+          <button class="chipbtn" type="button" data-jump="supra-wheels">GR Supra wheels</button>
+          <button class="chipbtn" type="button" data-jump="golf-wheels">Golf Mk7 alloy wheels</button>
+        </div>
+      </div>
+
+      <div class="step" id="step1">
+        <div class="stephead">
+          <div class="stepnum">1</div>
+          <h2>Your car</h2>
+          <div class="sub">The car you're working on —<br />not the donor.</div>
+        </div>
+        <input class="makefilter" id="makeFilter" type="search" placeholder="Filter makes — try “Ford” or “Toyota”…" autocomplete="off" aria-label="Filter makes" />
+        <div class="makegrid" id="makeGrid" role="group" aria-label="Make"></div>
+        <button type="button" class="seemore" id="makeMore" aria-expanded="false"></button>
+        <div class="selrow">
+          <div>
+            <label for="modelSel">Model</label>
+            <select id="modelSel"></select>
+          </div>
+          <div>
+            <label for="genSel">Years / generation</label>
+            <select id="genSel"></select>
+          </div>
+        </div>
+        <div class="plate" id="plate" aria-live="polite">
+          <div class="ptitle"><span>Spec plate — <b id="plateCar"></b></span><span id="plateTag">Check before you buy</span></div>
+          <div class="specgrid" id="specGrid"></div>
+        </div>
+        <div class="savecar">
+          <button type="button" class="widebtn" id="saveGarage">Save to my Garage</button>
+          <span class="savenote" id="saveNote"></span>
+        </div>
+      </div>
+
+      <div class="step" id="step2">
+        <div class="stephead">
+          <div class="stepnum">2</div>
+          <h2>The part you need</h2>
+          <div class="sub">Tap a system,<br />then the exact part.</div>
+        </div>
+        <div id="findBox">
+          <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
+          <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
+          <p class="partnote" id="partNote" hidden></p>
+          <p class="loadnote" id="loadNote" hidden></p>
+        </div>
+
+        <div class="revbox" id="revBox" hidden>
+          <div class="catgrid" id="revCats" role="group" aria-label="Part system"></div>
+          <input class="revfilter" id="revFilter" type="search" placeholder="Filter part names — “brake pads”, “rotor”…" autocomplete="off" aria-label="Filter part names" />
+          <div class="partrow" id="revParts" role="group" aria-label="Part"></div>
+          <p class="loadnote" id="revNote" hidden></p>
+        </div>
+      </div>
+
+      <div class="step" id="step3">
+        <div class="stephead">
+          <div class="stepnum">3</div>
+          <h2>What fits</h2>
+          <div class="sub">Verified = bolt-on as-is.<br />Check first = compare the spec<br />on the card before you buy.</div>
+        </div>
+        <div class="reshead">
+          <span class="rescount" id="resCount"></span>
+          <label class="toggle">
+            <input type="checkbox" id="verifiedOnly" aria-label="Verified bolt-ons only" />
+            Verified bolt-ons only
+          </label>
+        </div>
+        <div class="resultbar" id="resultBar" hidden></div>
+        <div id="donorList"></div>
+        <p class="partnums" id="partNumbers" hidden></p>
+        <div class="yardtip" id="yardTip" hidden></div>
+        <div id="findGuide" hidden></div>
+        <div class="wyt" id="wytSection" hidden></div>
+        <div class="swapwrap" id="swapWrap" hidden>
+          <h3>Swaps &amp; conversions — not bolt-on</h3>
+          <p class="swaplead">These do not bolt straight on. They are listed so you know the difference.</p>
+          <div id="swapList"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="block pnblock" id="pnBlock" hidden aria-live="polite">
+    <div class="blockhead">
+      <h2 id="pnHead">Part number results</h2>
+      <button type="button" class="linkbtn" id="pnClear">Clear</button>
+    </div>
+    <div id="pnList"></div>
+  </section>
+
+  <section class="block" aria-labelledby="legendH">
+    <div class="blockhead"><h2 id="legendH">How to read a result</h2><p>Three labels. No fine print.</p></div>
+    <div class="legend">
+      <div class="legcard">
+        <span class="badge v">✓ Verified bolt-on</span>
+        <h3>Take it, bolt it on</h3>
+        <p>Confirmed by two or more independent sources — parts catalogues, factory specs, owner forums. Same part, same mounting, same place on the car.</p>
+      </div>
+      <div class="legcard">
+        <span class="badge c">Check first</span>
+        <h3>Likely fit — verify the spec</h3>
+        <p>Looks right on paper but not fully proven. The card shows the exact spec to compare — rotor diameter, bolt pattern, bore — before you hand over cash.</p>
+      </div>
+      <div class="legcard">
+        <span class="badge s">Swap — not bolt-on</span>
+        <h3>Different job entirely</h3>
+        <p>Engine swaps and conversions live in their own section with mounts, wiring and ECU notes. They never show up mixed into bolt-on results.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Interchange</b> — bolt-on parts interchange, 1970–2026. Live: <b id="footMakes">55</b> makes, from Honda and Toyota to Ford, GM, Stellantis, the VW Group, Hyundai–Kia, Nissan, Mazda, Subaru, Mitsubishi, Suzuki, Renault, Dacia, Volvo and the Chinese brands.</span>
+    <span class="fam">Full lists: <a href="civic-integra-parts.html">Civic / Integra engines</a> · <a href="civic-integra-brakes.html">Civic / Integra brakes</a> · <a href="civic-integra-body.html">Civic / Integra body</a> · <a href="accord-tsx-tl.html">Accord / TSX / TL</a> · <a href="pilot-mdx-odyssey.html">Pilot / MDX / Odyssey</a> · <a href="crv-hrv-element.html">CR-V / HR-V / Element</a> · <a href="fit-jazz.html">Fit / Jazz</a> · <a href="s2000-nsx.html">S2000 / NSX</a> · <a href="kei.html">Kei cars</a> · <a href="toyota-cars.html">Toyota cars</a> · <a href="toyota-suvs.html">Toyota SUVs</a> · <a href="toyota-trucks-vans.html">Toyota trucks &amp; vans</a> · <a href="lexus.html">Lexus</a> · <a href="vw-parts.html">Volkswagen</a> · <a href="audi-parts.html">Audi</a> · <a href="skoda-seat-cupra-parts.html">Škoda / SEAT / Cupra</a> · <a href="porsche-parts.html">Porsche</a> · <a href="hyundai-parts.html">Hyundai / Kia</a> · <a href="genesis-parts.html">Genesis</a> · <a href="chevrolet-parts.html">Chevrolet</a> · <a href="buick-gmc-cadillac-parts.html">Buick / GMC / Cadillac</a> · <a href="pontiac-saturn-oldsmobile-parts.html">Pontiac / Saturn / Oldsmobile</a> · <a href="nissan-parts.html">Nissan</a> · <a href="infiniti-parts.html">Infiniti</a> · <a href="mazda-parts.html">Mazda</a> · <a href="subaru-parts.html">Subaru</a> · <a href="mitsubishi-parts.html">Mitsubishi</a> · <a href="jeep-ram-parts.html">Jeep / Ram</a> · <a href="dodge-chrysler-parts.html">Dodge / Chrysler</a> · <a href="peugeot-citroen-ds-lancia-parts.html">Peugeot / Citroën / DS / Lancia</a> · <a href="fiat-alfa-maserati-parts.html">Fiat / Alfa Romeo / Maserati</a> · <a href="opel-vauxhall-parts.html">Opel / Vauxhall</a> · <a href="ford-parts.html">Ford</a> · <a href="lincoln-parts.html">Lincoln</a> · <a href="mercury-parts.html">Mercury</a> · <a href="byd-saic-geely-parts.html">BYD / MG / Roewe / Geely / Lynk &amp; Co</a> · <a href="suzuki-parts.html">Suzuki</a> · <a href="renault-parts.html">Renault</a> · <a href="dacia-parts.html">Dacia</a> · <a href="volvo-parts.html">Volvo</a></span>
+    <p class="fine"><strong>Read this before you buy.</strong> Factory fitment and donor lists are a starting point, not a guarantee. Generation, market, trim and mid-year changes break “fits” claims — a US Accord is not a Euro/JDM Accord, and a 5×120 wheel never bolts onto a 5×114.3 car. Most entries are marked unverified: confirm by VIN or OEM part number. Conversions are never direct fits. <a href="disclaimer.html">Read the full disclaimer.</a></p>
+  </div>
+</footer>
+
+<div class="stickybar" id="stickyBar">
+  <div class="row">
+    <div>
+      <div class="car" id="stickyCar">—</div>
+      <div class="cnt" id="stickyCount"></div>
+    </div>
+    <button class="go" id="stickyGo" type="button">See what fits ↓</button>
+  </div>
+</div>
+
+<noscript><p style="padding:20px">This finder needs JavaScript. The full parts lists are still readable: <a href="civic-integra-parts.html">Civic / Integra</a>, <a href="accord-tsx-tl.html">Accord</a>, <a href="toyota-suvs.html">Toyota SUVs</a>, <a href="lexus.html">Lexus</a>.</p></noscript>
+
+<script src="data.js?v=20261222c"></script>
+<script src="toyota-vehicles-data.js?v=20261222c"></script>
+<script src="vw-vehicles-data.js?v=20261222c"></script>
+<script src="hyundai-vehicles-data.js?v=20261222c"></script>
+<script src="gm-vehicles-data.js?v=20261222c"></script>
+<script src="stellantis-vehicles-data.js?v=20261222c"></script>
+<script src="ford-vehicles-data.js?v=20261222c"></script>
+<script src="byd-saic-geely-vehicles-data.js?v=20261222c"></script>
+<script src="pontiac-vehicles-data.js?v=20261222c"></script>
+<script src="saturn-vehicles-data.js?v=20261222c"></script>
+<script src="mercury-vehicles-data.js?v=20261222c"></script>
+<script src="oldsmobile-vehicles-data.js?v=20261222c"></script>
+<script src="vauxhall-vehicles-data.js?v=20261222c"></script>
+<script src="nissan-vehicles-data.js?v=20261222c"></script>
+<script src="infiniti-vehicles-data.js?v=20261222c"></script>
+<script src="mazda-vehicles-data.js?v=20261222c"></script>
+<script src="subaru-vehicles-data.js?v=20261222c"></script>
+<script src="mitsubishi-vehicles-data.js?v=20261222c"></script>
+<script src="suzuki-vehicles-data.js?v=20261222c"></script>
+<script src="renault-vehicles-data.js?v=20261222c"></script>
+<script src="dacia-vehicles-data.js?v=20261222c"></script>
+<script src="volvo-vehicles-data.js?v=20261222c"></script>
+<script src="site-store.js?v=20261209g"></script>
+<script src="vehicle-groups.js?v=20261223a"></script>
+<script src="oem-part-number-xref-1.js?v=20261222c"></script>
+<script src="oem-part-number-xref-2.js?v=20261222c"></script>
+<script src="while-youre-there.js?v=20261222c"></script>
+<script src="home.js?v=20261223a"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script>
+  /* Keep the stat strip on the numbers generated from the data. */
+  (function () {
+    var s = window.INTERCHANGE_STATS;
+    if (!s) return;
+    var f = function (n) { return Number(n).toLocaleString("en-US"); };
+    var p = document.getElementById("statParts");
+    var v = document.getElementById("statVerified");
+    var m = document.getElementById("statMakes");
+    var mp = document.getElementById("statMakesParts");
+    if (p) p.textContent = f(s.entries);
+    if (v) v.textContent = f(s.verified);
+    if (m && s.makes) m.textContent = f(s.makes);
+    if (mp && s.makesWithParts) mp.textContent = f(s.makesWithParts);
+  })();
+</script>
+<script src="header-menu.js?v=20261222d"></script>
+
+</body>
+</html>

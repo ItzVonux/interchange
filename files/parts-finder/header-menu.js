@@ -10,7 +10,7 @@
 
   var NAV = [
     {
-      href: "index.html", label: "Parts Finder", sub: "Pick your car, pick the part",
+      href: "finder.html", label: "Parts Finder", sub: "Pick your car, pick the part",
       icon: '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>'
     },
     {
@@ -36,6 +36,10 @@
     {
       href: "report-problem.html", label: "Report a problem", sub: "Wrong info or a broken page",
       icon: '<path d="M12 4.5 21 20H3z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="17.6" r=".9" fill="currentColor" stroke="none"/>'
+    },
+    {
+      href: "disclaimer.html", label: "Disclaimer", sub: "Use at your own risk",
+      icon: '<path d="M12 3.5 20 6.5v6c0 4.4-3.2 7.4-8 9-4.8-1.6-8-4.6-8-9v-6Z"/><path d="M12 8.5v4.5"/><circle cx="12" cy="15.8" r=".9" fill="currentColor" stroke="none"/>'
     }
   ];
 
@@ -77,7 +81,7 @@
             '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
         "</button>" +
       "</div>" +
-      '<a class="hm-logo" href="index.html" aria-label="Interchange — back to the parts finder">' +
+      '<a class="hm-logo" href="index.html" aria-label="Interchange — home">' +
         '<svg class="hm-nut" viewBox="0 0 48 48" aria-hidden="true">' +
           '<path d="M24 3 41 13.5v21L24 45 7 34.5v-21Z" fill="#ff7a1a"/>' +
           '<circle cx="24" cy="24" r="8.5" fill="#101114"/>' +
@@ -85,7 +89,7 @@
         '<span><span class="hm-word">Inter<em>change</em></span><span class="hm-tag">Bolt-on parts finder</span></span>' +
       "</a>" +
       '<div class="hm-right">' +
-        '<a class="hm-icon" href="index.html" aria-label="Go to the parts finder">' +
+        '<a class="hm-icon" href="finder.html" aria-label="Go to the parts finder">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
             '<circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>' +
         "</a>" +
@@ -95,7 +99,11 @@
   var foot = STATS
     ? "<strong>" + fmt(STATS.entries) + "</strong> parts entries · <strong>" + fmt(STATS.verified) +
       "</strong> verified bolt-ons · <strong>" + fmt(STATS.vehicles) + "</strong> vehicles"
-    : "<strong>19,537</strong> parts entries · <strong>5,631</strong> verified bolt-ons · <strong>1,526</strong> vehicles";
+    : "<strong>13,887</strong> parts entries · <strong>7,005</strong> verified bolt-ons · <strong>2,440</strong> vehicles";
+
+  /* Page footer make count: from the generated stats, never a typed number. */
+  var footMakes = document.getElementById("footMakes");
+  if (footMakes && STATS && STATS.makes) footMakes.textContent = fmt(STATS.makes);
 
   var drawerHTML =
     '<div class="hm-scrim" id="hmScrim"></div>' +
@@ -141,4 +149,52 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && drawer.classList.contains("hm-open")) close();
   });
+
+  /* ============ DISCLAIMER GATE ============
+     Shown once per browser: the full text has to be accepted before the site
+     is usable. The answer is kept in localStorage, so it never asks again.
+     The disclaimer page itself is exempt — the text is already on it. */
+  var DISC_KEY = "ix.disclaimer.agreed.v1";
+
+  function alreadyAgreed() {
+    try { return localStorage.getItem(DISC_KEY) === "1"; } catch (e) { return false; }
+  }
+
+  function rememberAgreement() {
+    try { localStorage.setItem(DISC_KEY, "1"); } catch (e) { /* private mode */ }
+  }
+
+  if (PAGE !== "disclaimer.html" && !alreadyAgreed()) {
+    var modal = document.createElement("div");
+    modal.className = "hm-disc-modal";
+    modal.id = "hmDiscModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "hmDiscTitle");
+    modal.innerHTML =
+      '<div class="hm-disc-dialog">' +
+        '<p class="hm-disc-kicker">Before you use this site</p>' +
+        '<h2 class="hm-disc-title" id="hmDiscTitle">DISCLAIMER — USE AT YOUR OWN RISK</h2>' +
+        '<div class="hm-disc-text">' +
+          "<p>Interchange Parts Finder lists parts that bolt on directly based on public factory specs, parts catalogues and owner sources. A part being listed as a direct bolt-on fit does not guarantee it will fit your exact car, be in safe or usable condition, or perform safely. Donor parts come from different makes, models, years and trims, and can differ in condition, wear, recalls, options and small variations not shown in published specs.</p>" +
+          "<p>Always verify fitment yourself before buying or fitting a part — check the VIN, the OEM part number and the measurements — and have the work done or checked by a qualified mechanic if you are not sure.</p>" +
+          "<p>The site and its owner provide this information as-is, with no warranty of any kind, and are not liable for any damage, injury, death or loss arising from the use of this site, its information, or any part found through it. By using this site you accept these terms.</p>" +
+        "</div>" +
+        '<div class="hm-disc-actions">' +
+          '<button class="hm-disc-agree" id="hmDiscAgree" type="button">I agree</button>' +
+          '<a class="hm-disc-link" href="disclaimer.html">Open the disclaimer page</a>' +
+        "</div>" +
+      "</div>";
+
+    document.body.appendChild(modal);
+    document.body.classList.add("hm-locked");
+
+    var agreeBtn = modal.querySelector("#hmDiscAgree");
+    agreeBtn.focus();
+    agreeBtn.addEventListener("click", function () {
+      rememberAgreement();
+      if (modal.parentNode) modal.parentNode.removeChild(modal);
+      document.body.classList.remove("hm-locked");
+    });
+  }
 })();

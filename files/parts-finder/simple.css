@@ -3,8 +3,8 @@
   --panel: #101215;
   --line: #23282e;
   --text: #e7eaee;
-  --dim: #8b949e;
-  --faint: #626c78;
+  --dim: #e7eaee;
+  --faint: #e7eaee;
   --amber: #ff7a18;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -162,7 +162,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 16px;
   padding: 13px 0;
 }
-#q::placeholder { color: #5b6572; }
+#q::placeholder { color: #e7eaee; }
 
 /* ---------- lists ---------- */
 .lede {
@@ -324,6 +324,38 @@ a { color: inherit; text-decoration: none; }
 .panel-legend { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
 .panel-legend p { margin: 0 0 8px; font-size: 13px; color: var(--faint); }
 .panel-legend .tag { margin-right: 6px; }
+
+/* ---------- pull guide (only when the entry has a pull object) ---------- */
+.pullguide {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 12px;
+  padding-top: 12px;
+}
+.pullguide .pg-title {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.pullguide .pg-title b { color: var(--text); font-weight: 600; }
+.pullguide .pg-row { margin: 0 0 6px; font-size: 14px; color: var(--dim); }
+.pullguide .pg-row b { color: var(--text); font-weight: 600; }
+.pullguide .pg-torque {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+.pullguide .pg-torque li { margin-bottom: 5px; }
+.pullguide .pg-torque li b { color: var(--text); font-weight: 600; }
+.pullguide .pg-torque .tag { margin-left: 4px; }
+.pullguide .pg-note {
+  margin: 9px 0 0;
+  font-size: 13.5px;
+  color: var(--faint);
+}
 
 .foot p { margin: 0 0 8px; }
 

@@ -16,13 +16,14 @@
          font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .rp-form { display: grid; gap: 18px; max-width: 620px; margin: 26px 0 10px; }
   .rp-form label { display: grid; gap: 7px; font-weight: 600; font-size: 15px; }
-  .rp-form .hint { font-weight: 400; color: #9aa1ad; font-size: 13.5px; }
+  .rp-form .hint { font-weight: 400; color: #f3f1ec; font-size: 13.5px; }
   .rp-form select, .rp-form input, .rp-form textarea {
     width: 100%; box-sizing: border-box; padding: 12px 13px; border-radius: 10px;
     border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec;
     font: inherit; font-size: 16px; min-height: 48px;
   }
   .rp-form textarea { min-height: 130px; resize: vertical; }
+  .rp-form input::placeholder, .rp-form textarea::placeholder { color: #f3f1ec; opacity: 1; }
   .rp-form select:focus, .rp-form input:focus, .rp-form textarea:focus {
     outline: none; border-color: #ff7a1a;
   }
@@ -35,7 +36,7 @@
   .rp-status { margin: 0; font-size: 15px; line-height: 1.5; }
   .rp-status.ok { color: #7ee08a; }
   .rp-status.bad { color: #ff9b8a; }
-  .rp-note { color: #9aa1ad; font-size: 13.5px; line-height: 1.55; margin: 0; }
+  .rp-note { color: #f3f1ec; font-size: 13.5px; line-height: 1.55; margin: 0; }
 </style>
 </head>
 <body>
@@ -80,12 +81,13 @@
   </form>
 
   <footer class="hm-page-foot">
-    <p><a href="index.html">Back to the finder</a> · <a href="site-roadmap.html">Site roadmap</a></p>
+    <p><a href="finder.html">Back to the finder</a> · <a href="site-roadmap.html">Site roadmap</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-store.js"></script>
-<script src="header-menu.js"></script>
+<script src="site-store.js?v=20261209g"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
@@ -149,5 +151,6 @@
   });
 })();
 </script>
+
 </body>
 </html>

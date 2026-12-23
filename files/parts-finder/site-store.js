@@ -66,15 +66,15 @@ window.IXStore = (function () {
       years: car.years || "",
       savedAt: Date.now()
     });
-    write(GARAGE_KEY, list);
+    if (!write(GARAGE_KEY, list)) return { ok: false, error: "storage", list: garage() };
     return { ok: true, already: false, list: list };
   }
 
   function removeFromGarage(car) {
     var id = carId(car);
     var list = garage().filter(function (c) { return carId(c) !== id; });
-    write(GARAGE_KEY, list);
-    return list;
+    if (!write(GARAGE_KEY, list)) return { ok: false, error: "storage", list: garage() };
+    return { ok: true, list: list };
   }
 
   /* ---------- pull list ---------- */
@@ -104,20 +104,20 @@ window.IXStore = (function () {
       donors: item.donors || [],
       addedAt: Date.now()
     });
-    write(PULL_KEY, list);
+    if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
     return { ok: true, already: false, list: list };
   }
 
   function removeFromPull(item) {
     var id = pullId(item);
     var list = pull().filter(function (c) { return pullId(c) !== id; });
-    write(PULL_KEY, list);
-    return list;
+    if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
+    return { ok: true, list: list };
   }
 
   function clearPull() {
-    write(PULL_KEY, []);
-    return [];
+    if (!write(PULL_KEY, [])) return { ok: false, error: "storage", list: pull() };
+    return { ok: true, list: [] };
   }
 
   /* ---------- the site's own database ---------- */
@@ -156,7 +156,7 @@ window.IXStore = (function () {
     carId: carId,
     carTitle: carTitle,
     carLink: function (car) {
-      return "index.html?car=" + encodeURIComponent([car.make, car.model, car.genIdx || 0].join("|"));
+      return "finder.html?car=" + encodeURIComponent([car.make, car.model, car.genIdx || 0].join("|"));
     },
     garage: garage,
     inGarage: inGarage,

@@ -21,7 +21,7 @@
   }
   .gmain { flex: 1 1 240px; min-width: 0; }
   .gmain h3 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
-  .gmain p { margin: 0; color: #9aa1ad; font-size: 14px; }
+  .gmain p { margin: 0; color: #f3f1ec; font-size: 14px; }
   .gopen, .grm {
     min-height: 44px; display: inline-flex; align-items: center; padding: 10px 16px;
     border-radius: 10px; border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec;
@@ -30,7 +30,7 @@
   .gopen { border-color: #ff7a1a; color: #ff9a4d; }
   .grm:hover, .gopen:hover { border-color: #ff7a1a; }
   .gempty { margin-top: 26px; padding: 20px; border: 1px dashed #2e323b; border-radius: 12px;
-            color: #9aa1ad; font-size: 15.5px; line-height: 1.6; }
+            color: #f3f1ec; font-size: 15.5px; line-height: 1.6; }
   .gempty a { color: #ff9a4d; }
 </style>
 </head>
@@ -44,16 +44,17 @@
 
   <div class="glist" id="glist"></div>
   <div class="gempty" id="gempty" hidden>
-    Nothing saved yet. Open the finder, pick your car in step 1 and tap <strong>Save to my Garage</strong> — <a href="index.html">start with your car</a>.
+    Nothing saved yet. Open the finder, pick your car in step 1 and tap <strong>Save to my Garage</strong> — <a href="finder.html">start with your car</a>.
   </div>
 
   <footer class="hm-page-foot">
-    <p>Saved on this device only. <a href="index.html">Back to the finder</a> · <a href="pull-list.html">Pull list</a></p>
+    <p>Saved on this device only. <a href="finder.html">Back to the finder</a> · <a href="pull-list.html">Pull list</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-store.js"></script>
-<script src="header-menu.js"></script>
+<script src="site-store.js?v=20261209g"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
@@ -84,12 +85,16 @@
     var btn = e.target.closest("button[data-i]");
     if (!btn) return;
     var car = window.IXStore.garage()[Number(btn.getAttribute("data-i"))];
-    if (car) window.IXStore.removeFromGarage(car);
+    if (car) {
+      var res = window.IXStore.removeFromGarage(car);
+      if (!res.ok) alert("That did not save — this browser's storage is full or blocked.");
+    }
     draw();
   });
 
   draw();
 })();
 </script>
+
 </body>
 </html>

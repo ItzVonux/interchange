@@ -31,18 +31,18 @@
   .pbody { flex: 1 1 auto; min-width: 0; }
   .pbody h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
   .pbody .pcar { margin: 0 0 6px; color: #ff9a4d; font-size: 14.5px; font-weight: 600; }
-  .pbody .pdonors { margin: 0; color: #9aa1ad; font-size: 14px; line-height: 1.5; }
-  .pbody .pcode { margin: 6px 0 0; color: #6f7681; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+  .pbody .pdonors { margin: 0; color: #f3f1ec; font-size: 14px; line-height: 1.5; }
+  .pbody .pcode { margin: 6px 0 0; color: #f3f1ec; font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
   .prm {
     flex: 0 0 auto; min-height: 40px; padding: 8px 12px; border-radius: 9px;
-    border: 1px solid #2e323b; background: #1b1e24; color: #c9ced7;
+    border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec;
     font: inherit; font-size: 14px; cursor: pointer;
   }
   .prm:hover { border-color: #ff7a1a; color: #ff9a4d; }
   .pempty { margin-top: 26px; padding: 20px; border: 1px dashed #2e323b; border-radius: 12px;
-            color: #9aa1ad; font-size: 15.5px; line-height: 1.6; }
+            color: #f3f1ec; font-size: 15.5px; line-height: 1.6; }
   .pempty a { color: #ff9a4d; }
-  .phint { color: #9aa1ad; font-size: 13.5px; margin: 14px 0 0; line-height: 1.55; }
+  .phint { color: #f3f1ec; font-size: 13.5px; margin: 14px 0 0; line-height: 1.55; }
   @media print {
     body { background: #fff; color: #000; }
     .hm-header, .hm-drawer, .hm-scrim, .plbar, .prm, .hm-page-foot, .phint { display: none !important; }
@@ -72,17 +72,18 @@
 
   <div class="plist" id="plist"></div>
   <div class="pempty" id="pempty" hidden>
-    Your pull list is empty. Open the finder, pick a car and a part, then tap <strong>Add to pull list</strong> — <a href="index.html">start here</a>.
+    Your pull list is empty. Open the finder, pick a car and a part, then tap <strong>Add to pull list</strong> — <a href="finder.html">start here</a>.
   </div>
   <p class="phint">Ticks you make here are only for this visit; the parts themselves stay on your list until you remove them or clear it.</p>
 
   <footer class="hm-page-foot">
-    <p>Saved on this device only. <a href="index.html">Back to the finder</a> · <a href="my-garage.html">My Garage</a></p>
+    <p>Saved on this device only. <a href="finder.html">Back to the finder</a> · <a href="my-garage.html">My Garage</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-store.js"></script>
-<script src="header-menu.js"></script>
+<script src="site-store.js?v=20261209g"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
@@ -122,14 +123,16 @@
     var btn = e.target.closest("button[data-i]");
     if (!btn) return;
     var it = window.IXStore.pull()[Number(btn.getAttribute("data-i"))];
-    if (it) window.IXStore.removeFromPull(it);
+    if (it) {
+      var res = window.IXStore.removeFromPull(it);
+      if (!res.ok) alert("That did not save — this browser's storage is full or blocked.");
+    }
     draw();
   });
 
   document.getElementById("clearBtn").addEventListener("click", function () {
-    if (!window.IXStore.pull().length) return;
-    if (!confirm("Clear every item from the pull list?")) return;
-    window.IXStore.clearPull();
+    var cleared = window.IXStore.clearPull();
+    if (!cleared.ok) alert("That did not save — this browser's storage is full or blocked.");
     draw();
   });
 
@@ -140,5 +143,6 @@
   draw();
 })();
 </script>
+
 </body>
 </html>

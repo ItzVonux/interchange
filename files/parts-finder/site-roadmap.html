@@ -28,12 +28,12 @@
   <div class="hm-road" id="road"></div>
 
   <footer class="hm-page-foot">
-    <p>Counts are read from the parts data, not typed in. <a href="index.html">Back to the finder</a></p>
+    <p>Counts are read from the parts data, not typed in. <a href="finder.html">Back to the finder</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-stats.js"></script>
-<script src="header-menu.js"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
@@ -46,16 +46,28 @@
     '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>';
 
   var ROAD = [
-    { state: "done", label: "Completed", title: "Completed so far",
-      text: fmt(S.vehicles) + " vehicles across every in-scope make; " + fmt(S.entries) + " parts entries, " + fmt(S.verified) + " verified bolt-ons; cross-make donors wired in (Vibe ↔ Matrix, Prizm ↔ Corolla, 86 ↔ BRZ, Supra ↔ Z4, Escape ↔ Tribute); " + fmt(S.swaps) + " swaps and conversions kept in their own block, never listed as donors; and the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
+    { state: "done", label: "Completed", title: "Completed",
+      text: fmt(S.vehicles) + " vehicles across all " + fmt(S.makes) + " makes in the picker, " + fmt(S.entries) + " parts entries and " + fmt(S.verified) + " verified bolt-ons — with cross-make donors, " + fmt(S.swaps) + " swaps kept in their own block, the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
     { state: "now", label: "In progress", title: "Verifying the remaining entries",
       text: fmt(S.uncertain) + " entries are still marked Check first. Safety-critical parts went first — brakes, wheels and hubs, suspension — and the rest are being worked through make by make." },
     { state: "next", label: "Up next", title: "More verification, make by make",
       text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." },
-    { state: "next", label: "Up next", title: "Older cars — vehicles from before 1990",
-      text: "The site currently starts at 1990. Older cars will be added to the picker and parts lists at a later date." },
+    { state: "done", label: "Completed", title: "Older cars — vehicles from 1970–1989",
+      text: "Done — every make in scope now runs from 1970 to 2026, with the 1970–1989 cars added make by make (BYD, SAIC and Geely start in the 1990s). Pre-90s parts are mostly marked Check first while they are verified." },
     { state: "next", label: "Up next", title: "Engine swaps on the site",
-      text: "A swaps section will be added to the site at a later date, listing engine swaps with their mounts, wiring and ECU notes. Swaps stay in their own section, separate from bolt-on results — exactly as they are kept apart now." }
+      text: "A swaps section will be added to the site at a later date, listing engine swaps with their mounts, wiring and ECU notes. Swaps stay in their own section, separate from bolt-on results — exactly as they are kept apart now." },
+    { state: "next", label: "Up next", title: "Pull guides — tools, socket sizes and job time",
+      text: "Tools, socket sizes, torque specs and job time for each part, so you know what to bring to the junkyard." },
+    { state: "done", label: "Completed", title: "OEM part-number cross-reference",
+      text: "Done — type a real OEM, aftermarket or pad-shape number into the search box (like 33980 or 45251-SR3-A00) and see the part entry, its badge and every car it fits. Part views list the numbers that map to them." },
+    { state: "done", label: "Completed", title: "“While you’re there” parts",
+      text: "Done — every part view shows a “While you’re there” list of extra bits worth grabbing on the same yard trip, with the note from the data." },
+    { state: "next", label: "Up next", title: "VIN lookup",
+      text: "Type a VIN to nail the exact trim, so variant-specific parts — 5-lug vs 4-lug and the like — are dead-on." },
+    { state: "next", label: "Up next", title: "Junkyards near you",
+      text: "Find yards nearby that might have the donor car." },
+    { state: "next", label: "Up next", title: "Known issues per part",
+      text: "Common failures and owner tips for each part — “fails around 120k”, “check the connector, they corrode”." }
   ];
 
   var ICON = {
@@ -72,5 +84,6 @@
   }).join("");
 })();
 </script>
+
 </body>
 </html>

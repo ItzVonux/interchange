@@ -20,6 +20,7 @@
     border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec; font: inherit; font-size: 16px; min-height: 48px;
   }
   .ob input:focus { outline: none; border-color: #ff7a1a; }
+  .ob input::placeholder { color: #f3f1ec; opacity: 1; }
   .ob button, .otools button {
     min-height: 48px; padding: 11px 20px; border-radius: 10px; border: 1px solid #ff7a1a;
     background: #ff7a1a; color: #14100a; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer;
@@ -27,18 +28,18 @@
   .otools { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 16px; align-items: center; }
   .otools button { background: #1b1e24; color: #f3f1ec; border-color: #2e323b; }
   .otools button:hover { border-color: #ff7a1a; color: #ff9a4d; }
-  .otools .count { color: #9aa1ad; font-size: 14px; margin-left: auto; }
+  .otools .count { color: #f3f1ec; font-size: 14px; margin-left: auto; }
   .rlist { display: grid; gap: 12px; }
   .rcard { padding: 16px 18px; border: 1px solid #2e323b; border-radius: 12px; background: #171a20; }
   .rhead { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 8px; }
   .rtopic { font-weight: 700; font-size: 16px; color: #ff9a4d; }
-  .rwhen { color: #6f7681; font-size: 13px; font-family: "JetBrains Mono", monospace; }
-  .rrow { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: #c9ced7; }
+  .rwhen { color: #f3f1ec; font-size: 13px; font-family: "JetBrains Mono", monospace; }
+  .rrow { margin: 0 0 6px; font-size: 14.5px; line-height: 1.5; color: #f3f1ec; }
   .rrow b { color: #f3f1ec; }
   .rbody { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; white-space: pre-wrap; }
   .rdel {
     margin-top: 12px; min-height: 36px; padding: 6px 12px; border-radius: 8px;
-    border: 1px dashed #2e323b; background: transparent; color: #9aa1ad;
+    border: 1px dashed #2e323b; background: transparent; color: #f3f1ec;
     font: inherit; font-size: 13px; cursor: pointer;
   }
   .rdel:hover { border-color: #e06a5f; color: #ff9b8a; }
@@ -84,11 +85,12 @@
   </section>
 
   <footer class="hm-page-foot">
-    <p><a href="index.html">Back to the finder</a></p>
+    <p><a href="finder.html">Back to the finder</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="header-menu.js"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
@@ -241,5 +243,6 @@
   boot();
 })();
 </script>
+
 </body>
 </html>

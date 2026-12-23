@@ -1,11 +1,11 @@
 # interchange
 
-Parts interchange reference for every make and model: Honda, Acura, Toyota and Lexus from 1990 onwards.
+Bolt-on car parts interchange reference: pick your car, pick the part, see every other car you can pull that exact part from and bolt straight on. 55 makes, 2,440 cars, 1970 onwards. Direct bolt-on only; swaps and conversions are kept separate and never shown as direct fits.
 
-Live site: https://interchange-7rdudh.freebuff.site
+Live site: https://interchangegarage.com
 
-- `files/parts-finder/` — the whole static site (14 pages: all models, then one parts list per family).
-- `deploy/` — Cloudflare Worker that serves the site as static assets.
+- `files/parts-finder/` — the whole static site (finder, per-family parts lists, data).
+- `wrangler.jsonc` — Cloudflare Workers static-assets config; deploys `files/parts-finder/` as the `interchangegarage` worker.
+- `deploy/` — earlier Cloudflare Worker setup.
 
-Data is plain JavaScript arrays in the `*-data.js` files. Entries marked `uncertain` are unverified and must not be
-shown as confirmed fits; `boltOn: false` entries are conversions, never direct fits; makes are never mixed.
+Data is plain JavaScript arrays in the `*-data.js` files. Entries marked `uncertain` are unverified and must not be shown as confirmed fits; `boltOn: false` entries are conversions, never direct fits; makes are never mixed.

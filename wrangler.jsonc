@@ -1,0 +1,8 @@
+{
+  "name": "interchangegarage",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./files/parts-finder",
+    "html_handling": "auto-trailing-slash"
+  }
+}
