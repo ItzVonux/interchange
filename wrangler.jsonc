@@ -1,8 +1,19 @@
 {
   "name": "interchangegarage",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-23",
   "assets": {
     "directory": "./files/parts-finder",
-    "html_handling": "auto-trailing-slash"
-  }
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "interchange-db",
+      "database_id": "2b47f795-f9ba-4a6c-b15f-ed9000341c21",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
