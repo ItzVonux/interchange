@@ -4,85 +4,70 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Interchange Garage — site roadmap</title>
+<title>Interchange — site roadmap</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
-<meta name="description" content="Where Interchange Garage stands: what is done, what is in progress and what comes next, with counts read from the live parts data." />
+<meta name="description" content="Where Interchange stands: what is done, what is in progress and what comes next, with counts read from the live parts data." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="header-menu.css?v=20261223d" />
+<link rel="stylesheet" href="header-menu.css" />
 <style>
   body { margin: 0; background: #101114; color: #f3f1ec;
          font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 </style>
-<link rel="canonical" href="https://interchangegarage.com/site-roadmap.html" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Interchange Garage" />
-<meta property="og:title" content="Interchange Garage — site roadmap" />
-<meta property="og:description" content="Where Interchange Garage stands: what is done, what is in progress and what comes next, with counts read from the live parts data." />
-<meta property="og:url" content="https://interchangegarage.com/site-roadmap.html" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" />
-<meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
-<meta name="twitter:title" content="Interchange Garage — site roadmap" />
-<meta name="twitter:description" content="Where Interchange Garage stands: what is done, what is in progress and what comes next, with counts read from the live parts data." />
 </head>
 <body>
 
 <main class="hm-page">
   <div class="hm-page-head">
     <h1>Site <em>roadmap</em></h1>
-    <p>Where Interchange Garage stands and where it&rsquo;s headed. The goal is 1970-to-now coverage across the makes in scope — depth varies by make, pure EVs are excluded for now, and only direct bolt-ons count as fits.</p>
+    <p>Where Interchange stands and where it&rsquo;s headed — every make, every part, direct bolt-on only.</p>
   </div>
 
-  <div class="hm-stats" id="stats"><div class="hm-stat"><div class="num">—</div><div class="lbl">Vehicles</div></div><div class="hm-stat"><div class="num">—</div><div class="lbl">Parts entries</div></div><div class="hm-stat"><div class="num">—</div><div class="lbl">Verified bolt-ons</div></div><div class="hm-stat"><div class="num">—</div><div class="lbl">CHECK FIRST</div></div><div class="hm-stat"><div class="num">—</div><div class="lbl">Swaps (separate)</div></div></div>
-  <div class="hm-road" id="road"><p>Live now: the parts finder with verified and CHECK FIRST labels, engine swaps in their own section, pull guides where recorded, fit confirmations, OEM part-number search, “while you’re there” lists, My Garage and the pull list. In progress: verifying the remaining CHECK FIRST entries make by make, safety-critical parts first. Up next: VIN lookup, junkyards near you, and known issues per part.</p></div>
+  <div class="hm-stats" id="stats"></div>
+  <div class="hm-road" id="road"></div>
 
   <footer class="hm-page-foot">
-    <p>Counts load from the parts data — dashes mean they didn’t load, not zero. <a href="finder.html">Back to the finder</a> · <a href="disclaimer.html">Disclaimer</a></p>
+    <p>Counts are read from the parts data, not typed in. <a href="finder.html">Back to the finder</a> · <a href="disclaimer.html">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-stats.js?v=20261223d"></script>
-<script src="header-menu.js?v=20261223d"></script>
+<script src="site-stats.js?v=20261222d"></script>
+<script src="header-menu.js?v=20261222d"></script>
 <script>
 (function () {
   "use strict";
-  var S = window.INTERCHANGE_STATS || {};
-  var HAS_STATS = !!window.INTERCHANGE_STATS;
-  function fmt(n) { return HAS_STATS ? Number(n || 0).toLocaleString("en-US") : "—"; }
+  var S = window.INTERCHANGE_STATS || { vehicles: 0, entries: 0, verified: 0, uncertain: 0, swaps: 0 };
+  function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
   document.getElementById("stats").innerHTML =
     '<div class="hm-stat"><div class="num">' + fmt(S.vehicles) + '</div><div class="lbl">Vehicles</div></div>' +
     '<div class="hm-stat"><div class="num">' + fmt(S.entries) + '</div><div class="lbl">Parts entries</div></div>' +
-    '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>' +
-    '<div class="hm-stat"><div class="num">' + fmt(S.uncertain) + '</div><div class="lbl">CHECK FIRST</div></div>' +
-    '<div class="hm-stat"><div class="num">' + fmt(S.swaps) + '</div><div class="lbl">Swaps (separate)</div></div>';
+    '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>';
 
   var ROAD = [
     { state: "done", label: "Completed", title: "Completed",
-      text: fmt(S.vehicles) + " vehicles across all " + fmt(S.makes) + " makes in the picker, " + fmt(S.entries) + " parts entries and " + fmt(S.verified) + " verified bolt-ons — with cross-make donors, " + fmt(S.swaps) + " swaps kept in their own block, pull guides where recorded, fit confirmations (“This fit my car” — a community note, not verification), “while you’re there” lists, the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
+      text: fmt(S.vehicles) + " vehicles across all " + fmt(S.makes) + " makes in the picker, " + fmt(S.entries) + " parts entries and " + fmt(S.verified) + " verified bolt-ons — with cross-make donors, " + fmt(S.swaps) + " swaps kept in their own block, the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
     { state: "now", label: "In progress", title: "Verifying the remaining entries",
       text: fmt(S.uncertain) + " entries are still marked Check first. Safety-critical parts went first — brakes, wheels and hubs, suspension — and the rest are being worked through make by make." },
+    { state: "next", label: "Up next", title: "More verification, make by make",
+      text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." },
     { state: "done", label: "Completed", title: "Older cars — vehicles from 1970–1989",
-      text: "Done — 1970–1989 cars have been added make by make toward the 1970-to-now goal. Coverage still varies: BYD, SAIC and Geely start in the 1990s and some makes start later than 1970 — each list says where it begins. Pre-90s parts are mostly marked CHECK FIRST while they are verified." },
-    { state: "done", label: "Completed", title: "Engine swaps — live, kept separate",
-      text: "Live — swaps and conversions are listed with their mounts, wiring and ECU notes, in their own section, separate from bolt-on results. They never show up as bolt-on fits." },
-    { state: "done", label: "Completed", title: "Pull guides — live where recorded",
-      text: "Live — where a pull guide is recorded, the finder shows tools, socket sizes, torque specs and job time so you know what to bring to the junkyard. Not every part has one yet; no guide is shown rather than a guessed one." },
-    { state: "done", label: "Completed", title: "Fit confirmations — live",
-      text: "Live — “This fit my car” lets someone who actually fitted a part say so. A confirmation is a community note only: it does not turn a CHECK FIRST entry into a verified one." },
+      text: "Done — every make in scope now runs from 1970 to 2026, with the 1970–1989 cars added make by make (BYD, SAIC and Geely start in the 1990s). Pre-90s parts are mostly marked Check first while they are verified." },
+    { state: "next", label: "Up next", title: "Engine swaps on the site",
+      text: "A swaps section will be added to the site at a later date, listing engine swaps with their mounts, wiring and ECU notes. Swaps stay in their own section, separate from bolt-on results — exactly as they are kept apart now." },
+    { state: "next", label: "Up next", title: "Pull guides — tools, socket sizes and job time",
+      text: "Tools, socket sizes, torque specs and job time for each part, so you know what to bring to the junkyard." },
     { state: "done", label: "Completed", title: "OEM part-number cross-reference",
       text: "Done — type a real OEM, aftermarket or pad-shape number into the search box (like 33980 or 45251-SR3-A00) and see the part entry, its badge and every car it fits. Part views list the numbers that map to them." },
     { state: "done", label: "Completed", title: "“While you’re there” parts",
       text: "Done — every part view shows a “While you’re there” list of extra bits worth grabbing on the same yard trip, with the note from the data." },
-    { state: "next", label: "Up next", title: "VIN lookup",
-      text: "Type a VIN to nail the exact trim, so variant-specific parts — 5-lug vs 4-lug and the like — are dead-on." },
+    { state: "done", label: "Completed", title: "VIN lookup",
+      text: "Done — decode a VIN in the finder to get make, country and model year, then pick your exact car from the matches. Decoded in your browser only: the VIN is not saved and not sent anywhere." },
     { state: "next", label: "Up next", title: "Junkyards near you",
       text: "Find yards nearby that might have the donor car." },
-    { state: "next", label: "Up next", title: "Known issues per part",
-      text: "Common failures and owner tips for each part — “fails around 120k”, “check the connector, they corrode”." }
+    { state: "done", label: "Completed", title: "Known issues per part",
+      text: "Done — part views show sourced common failures for that part on your make: what fails, what to grab instead, and how to check it in the yard. Guidance only, never a fitment claim." }
   ];
 
   var ICON = {
