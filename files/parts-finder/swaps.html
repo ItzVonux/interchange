@@ -54,6 +54,40 @@
 .pg details{margin:10px 0}.pg summary{cursor:pointer;font-weight:700}
 .pg footer{margin-top:44px;border-top:1px solid rgba(255,255,255,.3);padding-top:16px;font-size:15px}
 .pg .cols{columns:2;column-gap:36px}@media(max-width:640px){.pg .cols{columns:1}.pg th,.pg td{padding:7px 6px;font-size:15px}}
+
+/* swaps redesign 2026-12-23: readability only */
+.pg{max-width:880px;padding:22px 14px 72px}
+.pg p,.pg li{font-size:18px;line-height:1.65}
+.pg .lede{font-size:20px}
+.pg .card{padding:20px 18px;margin:14px 0;border-radius:16px}
+.swap-toolbar{position:sticky;top:0;z-index:20;background:rgba(12,10,8,.96);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:14px;margin:20px 0;backdrop-filter:blur(6px)}
+.swap-toolbar .row{display:flex;flex-wrap:wrap;gap:10px}
+.swap-toolbar input[type=search]{flex:2 1 220px;min-width:0;box-sizing:border-box;min-height:52px;font-size:18px}
+.swap-toolbar select{flex:1 1 170px;min-width:0;box-sizing:border-box;min-height:52px;font-size:18px}
+.swap-toolbar button{flex:1 1 140px;min-width:0;min-height:52px;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:#241d16;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.swap-toolbar button:active,.swap-toolbar button:focus-visible{border-color:#22d3ee;outline:2px solid #22d3ee}
+#swapCount{margin:10px 2px 0;font-weight:700}
+.swapcard{scroll-margin-top:150px}
+.swapcard h2{font-size:clamp(28px,6vw,38px);line-height:1.08;margin:8px 0 10px}
+.swap-headline{display:grid;gap:6px;margin:10px 0 4px;font-size:18px}
+.swap-headline b{color:#ffd9d4}
+.swapcard details.swap-details{margin-top:14px;border-top:1px solid rgba(255,255,255,.25);padding-top:6px}
+.swapcard summary.swap-toggle{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:19px;font-weight:800;padding:10px 4px}
+.swapcard summary.swap-toggle::-webkit-details-marker{display:none}
+.swapcard summary.swap-toggle::after{content:"+";font-size:30px;line-height:1;flex:none}
+.swapcard details[open ]>summary.swap-toggle::after{content:"\2212"}
+.swapcard summary.swap-toggle:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.swap-body{padding-top:4px}
+.swap-body h3{font-size:26px;margin:28px 0 8px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:6px}
+.swap-body li{margin:0 0 14px}
+.swap-body table{margin:16px 0}
+details.intro-fold>summary{cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:28px;text-transform:uppercase;min-height:52px;display:flex;align-items:center}
+@media(max-width:640px){
+ .pg{padding:16px 10px 64px}.pg .card{padding:16px 14px}
+ .swap-body table,.swap-body tbody,.swap-body tr,.swap-body th,.swap-body td{display:block;width:100%;box-sizing:border-box}
+ .swap-body tr{margin:0 0 12px}.swap-body th{border-bottom:0}
+ .swap-toolbar{top:0}
+}
 </style>
 </head>
 <body class="home-garage">
@@ -69,17 +103,15 @@
 <span class="stat"><b>13</b>with labelled cost estimates</span>
 <span class="stat"><b>13</b>no verified total</span>
 </div>
-<section class="card warn">
-<h2>Partial list — Hemi and VR6 coming</h2>
+<section class="card warn"><details class="intro-fold"><summary>Partial list — Hemi and VR6 coming</summary>
 <p>This is a partial list, not every popular swap. Two headline families have no entry yet and are <b>coming</b>, not guessed: <b>Gen III Hemi</b> (5.7/6.1/6.4 into Jeep TJ/JK and Mopar muscle) and <b>VR6</b> (12v/24v/R32 into Mk1/Mk2 Golf/Jetta). Also not covered yet: Subaru EJ into VW Vanagon, Mitsubishi 4G63, LS into FD RX-7, VW 1.8T/TDI, Mercedes OM606, BMW M50/S54 into E30, small/big-block Chevy classics, Cummins 6BT into Ford, and Duramax. Until those land, read this as 26 documented swaps — not the whole world.</p>
-</section>
+</details></section>
 <section class="card warn">
 <h2>Safety &amp; legality — read before you buy anything</h2>
 <p>An engine swap is not a bolt-on part. It changes the car's power, weight, braking needs, fuel system and emissions equipment. Budget for brake, suspension, tyre, cooling and fuel-system upgrades to match the new power — stock brakes and springs are not enough for most swaps here. Emissions, inspection and registration rules for engine changes vary by state and country, and many swap kits are sold for off-road use only; an engine without certification for your market, or an industrial engine, may not be registrable where you live. This site is general information, not legal advice and not a substitute for your local inspection/registration authority or a qualified mechanic. Check the rules that apply to your car before buying a donor.</p>
 <p>Fuel work is fire-risk work: rated hose and fittings, correct pressure, leak check, no rubber hose on high-pressure EFI. Weld quality and corrosion protection on cut structure are safety items, not cosmetics. And buy a complete, running donor where you can — compression/leak-down test before money changes hands.</p>
 </section>
-<section class="card">
-<h2>How to read a swap card</h2>
+<section class="card"><details class="intro-fold"><summary>How to read a swap card</summary>
 <ul>
 <li><b>Difficulty</b> uses one 4-step scale: 1 Weekend (experienced, kit/OEM mounts) · 2 Moderate (kit-supported, wiring/fuel work) · 3 Major (fabrication or major systems work) · 4 Major fabrication / one-off. Where it differs by recipient or route, the label says so.</li>
 <li><b>Cost</b> is a labelled parts-only estimate with its basis and scope — split by donor or recipient where one range would lump unlike builds — or blank where no total is verified. Labour is extra unless the basis says otherwise. Re-price kits before ordering; listings move.</li>
@@ -88,23 +120,30 @@
 <li><b>Safety flags</b> are per swap. Silence never means “stock brakes are fine” — the general caveat above applies to every card.</li>
 <li>Some recipients already had the engine from the factory (2JZ in an A80 Supra, 1JZ in a JZX90/100, 3S-GTE in a GT-Four). Those are conversions/upgrades, and the cards label them that way.</li>
 </ul>
-<label for="swapFilter">Filter swaps</label>
-<input type="search" id="swapFilter" placeholder="Try “Miata”, “K24”, “Jeep”…" aria-label="Filter swaps" />
-<label for="swapDiff">Difficulty</label>
-<select id="swapDiff">
+
+</details></section>
+<div class="swap-toolbar" role="search" aria-label="Filter engine swaps">
+<div class="row"><input type="search" id="swapFilter" placeholder="Try “Miata”, “K24”, “Jeep”…" aria-label="Filter swaps" /><select id="swapDiff">
 <option value="">All difficulties</option>
 <option value="1">1 · Weekend</option>
 <option value="2">2 · Moderate</option>
 <option value="3">3 · Major</option>
 <option value="4">4 · Major fabrication</option>
-</select>
+</select></div>
+<div class="row" style="margin-top:10px"><button type="button" id="swapExpandAll">Expand all</button><button type="button" id="swapCollapseAll">Collapse all</button></div>
 <p id="swapCount" aria-live="polite"></p>
-</section>
+</div>
 <section>
-<h2>All 26 swaps</h2>
-<ul class="cols"><li><a href="#k20-k24-civic-eg-ek-integra-dc2">K20/K24 into Civic EG/EK / Integra DC2</a> — difficulty 2/4</li><li><a href="#k20-k24-s2000-ap1-ap2">K20/K24 into S2000 AP1/AP2</a> — difficulty 2/4</li><li><a href="#b16-b18-civic-eg-ek-integra-dc2">B16/B18 into Civic EG/EK / Integra DC2</a> — difficulty 2/4</li><li><a href="#j32-j35-civic-eg-ek-accord">J32/J35 V6 into Civic EG/EK / Accord</a> — difficulty 3/4</li><li><a href="#h22a-civic-eg-ek-accord">H22A into Civic EG/EK / Accord</a> — difficulty 3/4</li><li><a href="#h2b-h22a-b-series-gearbox">H22A on B-series gearbox (H2B)</a> — difficulty 3/4</li><li><a href="#f20c-f22c-civic-integra-f2k">F20C/F22C into Civic/Integra (F2K) - rarely done</a> — difficulty 4/4</li><li><a href="#2jz-gte-supra-a70-is300-sc300">2JZ-GTE into Supra A70 / IS300 / SC300</a> — difficulty 3/4</li><li><a href="#1jz-gte-a70-is300-gs300-soarer">1JZ-GTE into Supra A70 / IS300 / GS300 / Soarer (non-turbo)</a> — difficulty 3/4</li><li><a href="#1uz-fe-hilux-landcruiser-ae86">1UZ-FE V8 into Hilux / Land Cruiser / AE86</a> — difficulty 3/4</li><li><a href="#2gr-fe-mr2-spyder-zzw30">2GR-FE V6 into MR2 Spyder ZZW30</a> — difficulty 3/4</li><li><a href="#k24a-mr2-spyder-zzw30">K24A into MR2 Spyder ZZW30 (cross-make)</a> — difficulty 3/4</li><li><a href="#3s-gte-mr2-sw20-celica-ae86">3S-GTE into MR2 SW20 / Celica / AE86</a> — difficulty 4/4</li><li><a href="#ls-v8-miata-na-nb">LS V8 into Miata NA/NB</a> — difficulty 3/4</li><li><a href="#13b-rotary-miata-na-nb">13B rotary into Miata NA/NB</a> — difficulty 4/4</li><li><a href="#sr20det-240sx-s13-s14">SR20DET into 240SX S13/S14</a> — difficulty 2/4</li><li><a href="#rb25det-rb26dett-240sx-s13-s14">RB25DET/RB26DETT into 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#ls-v8-240sx-s13-s14">LS V8 into 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#k-series-miata-na-nb-kmiata">K-series into Miata NA/NB (KMiata)</a> — difficulty 2/4</li><li><a href="#j-series-v6-miata-na-nb">J-series V6 into Miata NA/NB (MiniTec JV6)</a> — difficulty 3/4</li><li><a href="#ls-v8-bmw-e36-e46">LS V8 into BMW E36/E46</a> — difficulty 3/4</li><li><a href="#coyote-fox-body-mustang">Coyote 5.0 into Fox-body Mustang</a> — difficulty 3/4</li><li><a href="#barra-turbo-patrol-landcruiser">Barra turbo into Patrol / Land Cruiser</a> — difficulty 3/4</li><li><a href="#ls-v8-jeep-wrangler-tj-jk">LS V8 into Jeep Wrangler TJ/JK</a> — difficulty 4/4</li><li><a href="#2jz-gte-240sx-s13-s14">2JZ-GTE into Nissan 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#cummins-4bt-jeep-wrangler-tj">Cummins 4BT diesel into Jeep Wrangler TJ</a> — difficulty 3/4</li></ul>
+<h2>All 26 swaps</h2><details class="intro-fold"><summary>Jump to a swap</summary><ul class="cols"><li><a href="#k20-k24-civic-eg-ek-integra-dc2">K20/K24 into Civic EG/EK / Integra DC2</a> — difficulty 2/4</li><li><a href="#k20-k24-s2000-ap1-ap2">K20/K24 into S2000 AP1/AP2</a> — difficulty 2/4</li><li><a href="#b16-b18-civic-eg-ek-integra-dc2">B16/B18 into Civic EG/EK / Integra DC2</a> — difficulty 2/4</li><li><a href="#j32-j35-civic-eg-ek-accord">J32/J35 V6 into Civic EG/EK / Accord</a> — difficulty 3/4</li><li><a href="#h22a-civic-eg-ek-accord">H22A into Civic EG/EK / Accord</a> — difficulty 3/4</li><li><a href="#h2b-h22a-b-series-gearbox">H22A on B-series gearbox (H2B)</a> — difficulty 3/4</li><li><a href="#f20c-f22c-civic-integra-f2k">F20C/F22C into Civic/Integra (F2K) - rarely done</a> — difficulty 4/4</li><li><a href="#2jz-gte-supra-a70-is300-sc300">2JZ-GTE into Supra A70 / IS300 / SC300</a> — difficulty 3/4</li><li><a href="#1jz-gte-a70-is300-gs300-soarer">1JZ-GTE into Supra A70 / IS300 / GS300 / Soarer (non-turbo)</a> — difficulty 3/4</li><li><a href="#1uz-fe-hilux-landcruiser-ae86">1UZ-FE V8 into Hilux / Land Cruiser / AE86</a> — difficulty 3/4</li><li><a href="#2gr-fe-mr2-spyder-zzw30">2GR-FE V6 into MR2 Spyder ZZW30</a> — difficulty 3/4</li><li><a href="#k24a-mr2-spyder-zzw30">K24A into MR2 Spyder ZZW30 (cross-make)</a> — difficulty 3/4</li><li><a href="#3s-gte-mr2-sw20-celica-ae86">3S-GTE into MR2 SW20 / Celica / AE86</a> — difficulty 4/4</li><li><a href="#ls-v8-miata-na-nb">LS V8 into Miata NA/NB</a> — difficulty 3/4</li><li><a href="#13b-rotary-miata-na-nb">13B rotary into Miata NA/NB</a> — difficulty 4/4</li><li><a href="#sr20det-240sx-s13-s14">SR20DET into 240SX S13/S14</a> — difficulty 2/4</li><li><a href="#rb25det-rb26dett-240sx-s13-s14">RB25DET/RB26DETT into 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#ls-v8-240sx-s13-s14">LS V8 into 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#k-series-miata-na-nb-kmiata">K-series into Miata NA/NB (KMiata)</a> — difficulty 2/4</li><li><a href="#j-series-v6-miata-na-nb">J-series V6 into Miata NA/NB (MiniTec JV6)</a> — difficulty 3/4</li><li><a href="#ls-v8-bmw-e36-e46">LS V8 into BMW E36/E46</a> — difficulty 3/4</li><li><a href="#coyote-fox-body-mustang">Coyote 5.0 into Fox-body Mustang</a> — difficulty 3/4</li><li><a href="#barra-turbo-patrol-landcruiser">Barra turbo into Patrol / Land Cruiser</a> — difficulty 3/4</li><li><a href="#ls-v8-jeep-wrangler-tj-jk">LS V8 into Jeep Wrangler TJ/JK</a> — difficulty 4/4</li><li><a href="#2jz-gte-240sx-s13-s14">2JZ-GTE into Nissan 240SX S13/S14</a> — difficulty 3/4</li><li><a href="#cummins-4bt-jeep-wrangler-tj">Cummins 4BT diesel into Jeep Wrangler TJ</a> — difficulty 3/4</li></ul></details>
 </section>
-<article class="card swapcard" id="k20-k24-civic-eg-ek-integra-dc2" data-difficulty="2">
+<article class="card swapcard" id="k20-k24-civic-eg-ek-integra-dc2" data-difficulty="2"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 2/4 · Moderate</span></p><h2>K20/K24 into Civic EG/EK / Integra DC2</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95, Civic EK 1996-2000, Integra DC2 1994-2001, del Sol</div>
+<div><b>Donor:</b> K20A2 (RSX Type S/EP3 Type R, 200 hp), K20Z3 (2006-11 Civic Si, ~197 hp, drive-by-wire, LSD 6-speed), K24A2 (2004-08 TSX, 200-205 hp), K24A1/A4 (CR-V/Accord,…</div>
+<p><b>Difficulty:</b> Moderate — kit-supported; wiring/fuel work.</p><p><b>Cost:</b> $4,450–$10,750 — NA parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 2/4 · Moderate</span></p>
 <h2>K20/K24 into Civic EG/EK / Integra DC2</h2>
@@ -122,8 +161,15 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost range is a labelled estimate from one build-estimate source, not a verified price.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://k-tuned.com/collections/engine-mounts/products/hasport-ek-k-swap-mounts-96-00-civic" target="_blank" rel="noopener">K-Tuned Hasport EK mounts</a></li><li><a href="https://www.maperformance.com/products/hasport-k-swap-mounts-using-eg-dc2-subframe-1996-2000-honda-civic-ekk2-ekk4-ekk5?variant=42609463361606&amp;utm_medium=feed&amp;utm_campaign=meta_catalog&amp;utm_content=product_card" target="_blank" rel="noopener">MAPerformance Hasport EKK2/EKK4/EKK5</a></li><li><a href="https://gainsecu.com/learn/swaps/k-swap-honda-civic-eg" target="_blank" rel="noopener">GAINS K-swap EG guide</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="k20-k24-s2000-ap1-ap2" data-difficulty="2">
+</div></details></article>
+<article class="card swapcard" id="k20-k24-s2000-ap1-ap2" data-difficulty="2"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 2/4 · Moderate</span></p><h2>K20/K24 into S2000 AP1/AP2</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Honda S2000 AP1 2000-03 / AP2 2004-09</div>
+<div><b>Donor:</b> K24A2 (TSX) or JDM high-compression K24A RBB are the kit design engines; other K20/K24 variants only where the mount/adapter maker lists them</div>
+<p><b>Difficulty:</b> Moderate — kit-supported; adapter-plate conversion.</p><p><b>Cost:</b> $6,000–$10,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 2/4 · Moderate</span></p>
 <h2>K20/K24 into S2000 AP1/AP2</h2>
@@ -141,8 +187,15 @@
 <h3>Demoted / unverified</h3><ul><li>Turbo cooling adequacy unverified.</li><li>Total is a labelled estimate.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.shopasmotorsports.com/asm-s2000-k24-level-3-swap-package-2" target="_blank" rel="noopener">ASM S2000 K24 package</a></li><li><a href="https://www.hybrid-racing.com/products/innovative-mounts-k-series-swap-motor-mounts-00-09-s2000?variant=46288581623842" target="_blank" rel="noopener">Hybrid Racing Innovative 90757/90758</a></li><li><a href="https://www.motortrend.com/how-to/htup-1010-k24-into-s2000-chassis-swap" target="_blank" rel="noopener">MotorTrend K24 into S2000</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="b16-b18-civic-eg-ek-integra-dc2" data-difficulty="2">
+</div></details></article>
+<article class="card swapcard" id="b16-b18-civic-eg-ek-integra-dc2" data-difficulty="2"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 2/4 · Weekend to Moderate</span></p><h2>B16/B18 into Civic EG/EK / Integra DC2</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95, Civic EK 1996-2000, Integra DC2 1994-2001. B18C1/C5 are native to DC2, so into a DC2 this is an upgrade, not a cross-family swap.</div>
+<div><b>Donor:</b> B16A/B16A2 (160 hp), B16B (185 hp, JDM), B18B1 (142 hp), B18C1 (170 hp), B18C5 (195 hp), B17A1 (160 hp, rare); B20B is the B20/VTEC hybrid base</div>
+<p><b>Difficulty:</b> Weekend to Moderate — experienced, OEM brackets; wiring additions on non-VTEC cars.</p><p><b>Cost:</b> $3,630–$8,220 — B16 parts-only estimate, not a quote — B18/B18C5 not included.</p>
+<div><b>Brackets &amp; fab:</b> 11 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 2/4 · Weekend to Moderate</span></p>
 <h2>B16/B18 into Civic EG/EK / Integra DC2</h2>
@@ -160,8 +213,15 @@
 <h3>Demoted / unverified</h3><ul><li>B18C5 price unverified - no figure published.</li><li>Total is a labelled estimate.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.hondacivicforum.com/forum/eg-swaps-36/eg-b-series-swap-how-17699/" target="_blank" rel="noopener">HondaCivicForum EG B-series how-to</a></li><li><a href="https://honda-tech.com/forums/honda-civic-del-sol-1992-2000-1/b16-eg-items-needed-1203076/" target="_blank" rel="noopener">Honda-Tech B16 EG parts list</a></li><li><a href="https://unclepaulracing.com/blogs/blog/eg-civic-b16-swap-step-by-step-guide" target="_blank" rel="noopener">Uncle Paul Racing EG B16A2/A3 manual</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="j32-j35-civic-eg-ek-accord" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="j32-j35-civic-eg-ek-accord" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>J32/J35 V6 into Civic EG/EK / Accord</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95, Civic EK 1996-2000, Integra DC2 1994-2001; 4-cylinder Accord is the same swap in a bigger bay. V6 Accord mount/ECU interchange is unverified.</div>
+<div><b>Donor:</b> J32A2 (260 hp, CL/TL Type S), J35A4 (240 hp, Odyssey/Pilot, plentiful), J32A1 (225 hp); avoid early distributor and later drive-by-wire/VCM variants unless full donor…</div>
+<p><b>Difficulty:</b> Major — frame-rail bracket removal, hood clearance, harness merge.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 12 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>J32/J35 V6 into Civic EG/EK / Accord</h2>
@@ -179,8 +239,15 @@
 <h3>Demoted / unverified</h3><ul><li>Fuel-system specifics unverified - field left blank.</li><li>V6 Accord factory-mount claim unverified.</li><li>Total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.hybrid-racing.com/collections/civic-1992-1995/products/hasport-performance-j-series-mount-kit-for-92-95-civic-94-97-del-sol-94-01-integra" target="_blank" rel="noopener">Hybrid Racing Hasport EGJ1/EGJ2</a></li><li><a href="https://www.andysautosport.com/additional_product_info/egj2.pdf" target="_blank" rel="noopener">Hasport EGJ2 instructions (PDF)</a></li><li><a href="https://acuranews.com/en-US/releases/acura-vtec-technology" target="_blank" rel="noopener">Acura News J32A2 260 hp</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="h22a-civic-eg-ek-accord" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="h22a-civic-eg-ek-accord" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>H22A into Civic EG/EK / Accord</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95, Civic EK 1996-2000, Integra DC2, Accord CB/CD/CF (near-native, F/H mounting pattern shared); Prelude is native, variant upgrade only</div>
+<div><b>Donor:</b> H22A JDM red/black top (~197-200 hp), Type S/Euro R (220 PS/hp), H22A1 (190 hp), H22A4 (~197-200 hp); FRM liners and timing belt on all</div>
+<p><b>Difficulty:</b> Major — mandatory bracket/rail cutting; heavy nose.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 11 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>H22A into Civic EG/EK / Accord</h2>
@@ -198,8 +265,15 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.hybrid-racing.com/products/hasport-performance-f-h-series-engine-mount-swap-kit-for-92-95-civic-94-97-del-sol-94-01-integra" target="_blank" rel="noopener">Hybrid Racing Hasport EGH3</a></li><li><a href="https://civic-eg.com/forum/viewtopic.php?p=331965&amp;sid=7505f1132461cc05bc65f33569869bb4" target="_blank" rel="noopener">Civic-EG H22 swap info</a></li><li><a href="https://honda-tech.com/forums/honda-civic-del-sol-1992-2000-1/%2A-%2A-eg-help-engine-swap%2A-%2A-%2A-%2A-2489152/" target="_blank" rel="noopener">Honda-Tech H22 EG swap info</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="h2b-h22a-b-series-gearbox" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="h2b-h22a-b-series-gearbox" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>H22A on B-series gearbox (H2B)</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95, Civic EK 1996-2000, Integra DC2 1994-2001</div>
+<div><b>Donor:</b> Same H22A donors as swap 5; Prelude SH/Type S motors need major modification/welding per PLM fitment note</div>
+<p><b>Difficulty:</b> Major — adapter conversion on top of the H22 job.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 10 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>H22A on B-series gearbox (H2B)</h2>
@@ -217,8 +291,15 @@
 <h3>Demoted / unverified</h3><ul><li>Guide section was a stub inheriting swap 5; fields above are completed from swap 5 plus kit listings, not from a standalone guide section.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.vividracing.com/store/performance-engine/656623/private-label-mfg-h2b-swap-kit-for-honda-civic-eg-1992-1995-acura-integra-dc2-1994-2001" target="_blank" rel="noopener">Vivid Racing PLM H2B EG/DC2</a></li><li><a href="https://frsport.com/products/mm-plm-private-label-mfg-h2b-swap-kit?variant=40999901757592" target="_blank" rel="noopener">FR Sport PLM H2B (sold-out $435 listing)</a></li><li><a href="https://honda-tech.com/forums/honda-civic-del-sol-1992-2000-1/what-do-i-need-h-swap-2497608/" target="_blank" rel="noopener">Honda-Tech H2B discussion</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="f20c-f22c-civic-integra-f2k" data-difficulty="4">
+</div></details></article>
+<article class="card swapcard" id="f20c-f22c-civic-integra-f2k" data-difficulty="4"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 4/4 · Major fabrication</span></p><h2>F20C/F22C into Civic/Integra (F2K) - rarely done</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Civic EG 1992-95 / Integra 1994-2001 via InlinePRO F2K kit; full RWD conversion is a one-off fabrication project</div>
+<div><b>Donor:</b> F20C (240 hp USDM, 9,000 rpm, AP1) / F22C1 (237-240 hp, AP2); longitudinal RWD engine, opposite rotation to FWD Honda engines, never fitted to another production Honda</div>
+<p><b>Difficulty:</b> Major fabrication — one-off; complete-kit availability unverified.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 12 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 4/4 · Major fabrication</span></p>
 <h2>F20C/F22C into Civic/Integra (F2K) - rarely done</h2>
@@ -236,8 +317,15 @@
 <h3>Demoted / unverified</h3><ul><li>Fuel and cooling specifics not in guide - fields left blank.</li><li>Total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.motortrend.com/how-to/htup-1109-f-series-swaps-just-got-a-whole-lot-easier" target="_blank" rel="noopener">MotorTrend InlinePRO F2K</a></li><li><a href="https://inlinepro.com/products/inlinepro-f2k-flywheel" target="_blank" rel="noopener">InlinePRO F2K flywheel listing</a></li><li><a href="https://www.motortrend.com/reviews/1406-1992-honda-civic" target="_blank" rel="noopener">MotorTrend F20C Civic build</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="2jz-gte-supra-a70-is300-sc300" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="2jz-gte-supra-a70-is300-sc300" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Moderate to Major</span></p><h2>2JZ-GTE into Supra A70 / IS300 / SC300</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Supra A70 1986.5-92, Lexus IS300 2001-05, Lexus SC300 1992-2000. Supra A80 already had 2JZ-GTE factory: GE-to-GTE there is a conversion/replacement, not a new-family…</div>
+<div><b>Donor:</b> 2JZ-GTE 3.0L twin-turbo, 276 hp JDM / 320 hp US Supra, VVT-i from 1997; Aristo JZS147/JZS161 is the common donor. 2JZ-GE is not a GTE donor.</div>
+<p><b>Difficulty:</b> Moderate to Major — kit/hardware-supported; wiring, fuel, cooling, sump work.</p><p><b>Cost:</b> $6,500+ — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Moderate to Major</span></p>
 <h2>2JZ-GTE into Supra A70 / IS300 / SC300</h2>
@@ -255,8 +343,15 @@
 <h3>Demoted / unverified</h3><ul><li>Single-shop &#x27;well under $10,000&#x27; claim in guide is not published as a general figure.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.supramania.com/threads/your-1jz-gte-and-2jz-gte-swap-guide-for-dummies.153102/" target="_blank" rel="noopener">Supramania 1JZ/2JZ swap guide</a></li><li><a href="https://gainsecu.com/learn/swaps/2jz-swap-toyota-supra-mk3" target="_blank" rel="noopener">GAINS MK3 Supra 2JZ swap</a></li><li><a href="https://gainsecu.com/learn/swaps/2jz-swap-lexus-is300" target="_blank" rel="noopener">GAINS IS300 2JZ-GTE swap</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="1jz-gte-a70-is300-gs300-soarer" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="1jz-gte-a70-is300-gs300-soarer" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 3/4 · Moderate to Major</span></p><h2>1JZ-GTE into Supra A70 / IS300 / GS300 / Soarer (non-turbo)</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Supra A70, Lexus IS300/GS300, Soarer NA cars are the cross-family swaps. JZX90/JZX100 already had 1JZ-GTE factory: there it is a conversion/upgrade/replacement.</div>
+<div><b>Donor:</b> 1JZ-GTE 2.5L, ~276-280 hp JDM rated; non-VVT-i twin-turbo 1990-96, VVT-i single CT15B from 1996. Donors: JZX81/90/100/110, Soarer JZZ30, Supra JZA70.</div>
+<p><b>Difficulty:</b> Moderate to Major — same JZ hardware/wiring job as the 2JZ swap.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 3/4 · Moderate to Major</span></p>
 <h2>1JZ-GTE into Supra A70 / IS300 / GS300 / Soarer (non-turbo)</h2>
@@ -274,8 +369,15 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://jdmseattle.com/products/jdm-1jz-gte-vvti-turbo-motor-w-automatic-transmission-lexus-is300-gs300-toyota-chaser-mark-ii-soarer-1jz-engine-swap?_pos=30&amp;_sid=106fb068d&amp;_ss=r" target="_blank" rel="noopener">JDM Seattle 1JZ-GTE VVT-i package</a></li><li><a href="https://nightrungarage.com/blogs/nightrun-garage-blog/why-nightrun-garage-loves-the-1jzgte-vvt-i" target="_blank" rel="noopener">Nightrun Garage 1JZ-GTE VVT-i</a></li><li><a href="https://www.supramania.com/threads/your-1jz-gte-and-2jz-gte-swap-guide-for-dummies.153102/" target="_blank" rel="noopener">Supramania 1JZ/2JZ swap guide</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="1uz-fe-hilux-landcruiser-ae86" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="1uz-fe-hilux-landcruiser-ae86" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>1UZ-FE V8 into Hilux / Land Cruiser / AE86</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Hilux/Pickup 2WD 1994-2004 and earlier pickups, 4Runner/Hilux Surf, Land Cruiser 80 (and FJ40/45 custom), Corolla AE86, plus other RWD Toyotas documented in guide</div>
+<div><b>Donor:</b> 1UZ-FE 4.0L aluminium V8, 256-261 hp early non-VVT-i, 290-300 hp VVT-i; LS400/Celsior, SC400/Soarer, GS400, Crown donors. LS400 is a donor, not a recipient.</div>
+<p><b>Difficulty:</b> Major — Moderate with kit for 2WD Hilux; AE86/Land Cruiser are major work.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 16 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>1UZ-FE V8 into Hilux / Land Cruiser / AE86</h2>
@@ -293,8 +395,15 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost and W58 rating demoted.</li><li>Sump part numbers and fuel pump size unverified.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://ecushootout.com/swaps/1uz-swap/" target="_blank" rel="noopener">ECU Shootout 1UZ swap</a></li><li><a href="https://lextreme.com/the-toyota-1uzfe-lexus-v8/" target="_blank" rel="noopener">Lextreme 1UZ-FE guide</a></li><li><a href="https://www.supramania.com/threads/1uz-swap-basic-obstacles-and-overview.173249/" target="_blank" rel="noopener">Supramania 1UZ swap overview</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="2gr-fe-mr2-spyder-zzw30" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="2gr-fe-mr2-spyder-zzw30" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>2GR-FE V6 into MR2 Spyder ZZW30</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Toyota MR2 Spyder / MR-S ZZW30 2000-05 US (to 2007 other markets), factory 1ZZ-FE</div>
+<div><b>Donor:</b> 2GR-FE 3.5L transverse V6, 268-280 hp by application; Avalon/Camry/RAV4/Highlander/Sienna/Venza, ES350/RX350. Not 2GR-FSE/FXE/FKS. RAV4 harness and 2010+ donors…</div>
+<p><b>Difficulty:</b> Major — firewall/access-panel cutting, DBW, returnless fuel conversion; kit in restructure.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>2GR-FE V6 into MR2 Spyder ZZW30</h2>
@@ -312,8 +421,15 @@
 <h3>Demoted / unverified</h3><ul><li>Cost is vendor arithmetic, labelled estimate, with kit-availability warning.</li><li>Demoted from verified-core (check 6): sources were the vendor&#x27;s own shopping list plus one forum thread, and the EB60 route is in restructure/out of stock. Independent sources also report firewall/parcel-tray/access-panel cutting the entry did not mention.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://shop.frankensteinmotorworks.com/2ar-mkiii-shopping-list" target="_blank" rel="noopener">Frankenstein Motorworks ZZW30 shopping list</a></li><li><a href="https://www.mr2roc.org/index.php?topic=69733.0" target="_blank" rel="noopener">MR2 ROC 2GR EB60 build thread</a></li><li><a href="https://atsracing.net/blogs/builds-guides/mr2-spyder-2zr-swap-info" target="_blank" rel="noopener">ATS Racing MR2 Spyder swap info</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="k24a-mr2-spyder-zzw30" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="k24a-mr2-spyder-zzw30" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>K24A into MR2 Spyder ZZW30 (cross-make)</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Toyota MR2 Spyder ZZW30 2000-05 US; SMT cars must convert to manual</div>
+<div><b>Donor:</b> Honda K24A2 (TSX, 200-205 hp) easiest per Mitch&#x27;s Auto Parts; avoid K20Z3. JDM K24A needs USDM water-pump housing/pump/tensioner.</div>
+<p><b>Difficulty:</b> Major — kit-supported mounts, but full harness/ECU/throttle conversion.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 17 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>K24A into MR2 Spyder ZZW30 (cross-make)</h2>
@@ -331,8 +447,15 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost and fuel pump size demoted.</li><li>Subframe-twist claim flagged contested.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="http://www.MitchsAutoParts.com/pages/how-to-swap-a-k20a2-into-a-mr2-spyder-zzw30" target="_blank" rel="noopener">Mitch&#x27;s Auto Parts ZZW30 K-swap how-to</a></li><li><a href="https://www.kseriesparts.com/INN-90551.html?ksp_variant=3331" target="_blank" rel="noopener">K Series Parts Innovative 90551</a></li><li><a href="https://gainsecu.com/learn/swaps/k-swap-toyota-mr2" target="_blank" rel="noopener">GAINS MR2 K swap</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="3s-gte-mr2-sw20-celica-ae86" data-difficulty="4">
+</div></details></article>
+<article class="card swapcard" id="3s-gte-mr2-sw20-celica-ae86" data-difficulty="4"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 4/4 · Weekend to Moderate (Celica) · Major (SW20) · Major fabrication (AE86)</span></p><h2>3S-GTE into MR2 SW20 / Celica / AE86</h2>
+<div class="swap-headline">
+<div><b>Into:</b> MR2 SW20 NA-to-turbo and Caldina-into-SW20; NA Celica ST202/203/204 (AT200 needs more); Corolla AE86/KE70 is major fabrication. Factory Turbo SW20/GT-Four already had…</div>
+<div><b>Donor:</b> 3S-GTE 2.0L turbo by generation: Gen1 185-190 hp, Gen2 200 US/225 PS JDM, Gen3 242-245 hp, Gen4 Caldina 255-260 hp, Gen5 Caldina 256-260 hp drive-by-wire. Sources…</div>
+<p><b>Difficulty:</b> Weekend to Moderate (Celica) · Major (SW20) · Major fabrication (AE86) — graded per recipient.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 17 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 4/4 · Weekend to Moderate (Celica) · Major (SW20) · Major fabrication (AE86)</span></p>
 <h2>3S-GTE into MR2 SW20 / Celica / AE86</h2>
@@ -350,8 +473,15 @@
 <h3>Demoted / unverified</h3><ul><li>AE86 gearbox solution unverified.</li><li>Total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://allstarjdm.com/products/toyota-caldina-4th-gen-jdm-3sgte-2-0l-4cyl-turbo-engine-st246-mr2-celica?_pos=23&amp;_sid=00312d497&amp;_ss=r" target="_blank" rel="noopener">All Star JDM Caldina 3S-GTE swap notes</a></li><li><a href="http://gtfour.supras.org.nz/3S-GTE%20Upgrade.htm" target="_blank" rel="noopener">GT-Four 3S-GTE fitment to NA Celica</a></li><li><a href="https://jspecauto.com/product/low-mileage-jdm-toyota-caldina-st215w-3s-gte-gen-4-engine-harness-ecu/" target="_blank" rel="noopener">J-Spec Auto Gen4 3S-GTE</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="ls-v8-miata-na-nb" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="ls-v8-miata-na-nb" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>LS V8 into Miata NA/NB</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Mazda MX-5 Miata NA 1990-97 / NB 1998-2005. NA/NB kit is not proof of NC/ND fitment.</div>
+<div><b>Donor:</b> LS1 5.7L 345-350 hp, LS3 6.2L 430 hp, LS2 6.0L 400 hp; truck iron 5.3/6.0 fitment must be verified per kit. Reluctor generation (24x vs 58x) must match ECU/harness.</div>
+<p><b>Difficulty:</b> Major — kit-supported; subframe, tunnel and diff work.</p><p><b>Cost:</b> $12,000–$24,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>LS V8 into Miata NA/NB</h2>
@@ -369,8 +499,15 @@
 <h3>Demoted / unverified</h3><ul><li>Truck-engine kit fitment and exact brake spec unverified.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://v8roadsters.com/home-3-2-2-3/" target="_blank" rel="noopener">V8 Roadsters NA/NB LSx package</a></li><li><a href="https://kpower.industries/collections/differentials-lsd/products/getrag-differential-upgrade-by-v8-roadsters" target="_blank" rel="noopener">KPower V8 Roadsters Getrag package</a></li><li><a href="https://www.autoevolution.com/news/how-much-does-it-actually-cost-to-ls-swap-the-mazda-mx-5-miata-144580.html?upnext" target="_blank" rel="noopener">AutoEvolution LS Miata cost build</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="13b-rotary-miata-na-nb" data-difficulty="4">
+</div></details></article>
+<article class="card swapcard" id="13b-rotary-miata-na-nb" data-difficulty="4"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 4/4 · Major fabrication</span></p><h2>13B rotary into Miata NA/NB</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Primarily NA Miata 1990-97; NB fitment less documented, verify per build</div>
+<div><b>Donor:</b> 13B-REW twin-turbo 255 hp US / ~276 hp JDM, 13B-T Turbo II, 13B-MSP Renesis; exact 13B-T stock hp unverified in guide</div>
+<p><b>Difficulty:</b> Major fabrication — fabrication always involved; kit availability unverified.</p><p><b>Cost:</b> split by donor — parts-only estimates, not quotes.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 4/4 · Major fabrication</span></p>
 <h2>13B rotary into Miata NA/NB</h2>
@@ -388,8 +525,15 @@
 <h3>Demoted / unverified</h3><ul><li>Kit availability/price, NB fitment, 13B-T hp, Miata-gearbox route and diff threshold all unverified.</li><li>Total is a labelled estimate.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://lucky7racing.net/blogs/news/7187808-rotary-miata-13b-mount-kit-in-development" target="_blank" rel="noopener">Lucky 7 Racing 13B mount kit development</a></li><li><a href="https://www.motortrend.com/reviews/0103-turp-1990-mazda-miata-13b-turbo" target="_blank" rel="noopener">MotorTrend 13B Miata</a></li><li><a href="https://grassrootsmotorsports.com/forum/grm/rotary-swap-miata-not-the-cj-wilson-car/99613/page2/" target="_blank" rel="noopener">Grassroots Motorsports rotary Miata thread</a></li><li><a href="https://rotary-miata.com/" target="_blank" rel="noopener">Rotary Miata build notes</a></li><li><a href="https://worthdriving.com/is-a-rotary-swap-on-a-miata-even-worth-it/" target="_blank" rel="noopener">Worth Driving rotary Miata cost estimate</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="sr20det-240sx-s13-s14" data-difficulty="2">
+</div></details></article>
+<article class="card swapcard" id="sr20det-240sx-s13-s14" data-difficulty="2"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 2/4 · Moderate</span></p><h2>SR20DET into 240SX S13/S14</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Nissan 240SX S13 1989-94 / S14 1995-98</div>
+<div><b>Donor:</b> SR20DET 2.0L turbo, 205-250 hp by variant: S13 red/black top T25, S14 notch-top VTC T28, S15 ball-bearing GT28R 6-speed (hardest, diff speed sensor). All JDM imports; US…</div>
+<p><b>Difficulty:</b> Moderate — weekend for an experienced crew; harness/fuel/cooling still required.</p><p><b>Cost:</b> $5,000–$9,000 — DIY parts-only estimate, not a quote — labour extra.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 2/4 · Moderate</span></p>
 <h2>SR20DET into 240SX S13/S14</h2>
@@ -407,8 +551,15 @@
 <h3>Demoted / unverified</h3><ul><li>2001-era $5,000 all-in figure must not be quoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://frsport.com/products/wiring-specialties-wrs-pros14sr20-s13-s14-sr20det-wiring-harness-s13-240sx-pro-series?variant=39906090811544" target="_blank" rel="noopener">FR Sport Wiring Specialties SR20DET harness</a></li><li><a href="https://boost-command.com/guides/sr20det-swap-240sx" target="_blank" rel="noopener">Boost Command SR20DET swap walkthrough</a></li><li><a href="https://nashvilleperformance.com/how-to-achieve-350-whp-with-an-sr20det-swap-cost-breakdown-performance-tips/" target="_blank" rel="noopener">Nashville Performance SR20DET cost breakdown</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="rb25det-rb26dett-240sx-s13-s14" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="rb25det-rb26dett-240sx-s13-s14" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>RB25DET/RB26DETT into 240SX S13/S14</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Nissan 240SX S13 1989-94 / S14 1995-98. In a Skyline the RB is factory, no swap involved.</div>
+<div><b>Donor:</b> RB25DET 2.5L ~245-250 hp R33, 280 PS NEO R34; RB26DETT 2.6L twin-turbo rated 280 PS, GT-R only. RWD versions only for this swap.</div>
+<p><b>Difficulty:</b> Major — RB26 is the hardest variant.</p><p><b>Cost:</b> split by engine — parts-only estimates, not quotes.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>RB25DET/RB26DETT into 240SX S13/S14</h2>
@@ -426,8 +577,15 @@
 <h3>Demoted / unverified</h3><ul><li>Firewall question disputed, not settled.</li><li>Diff threshold and exact harness price unverified.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://ecushootout.com/swaps/rb-swap/" target="_blank" rel="noopener">ECU Shootout RB swap</a></li><li><a href="https://gainsecu.com/learn/swaps/rb25-swap-nissan-240sx-s13" target="_blank" rel="noopener">GAINS RB25 S13 swap</a></li><li><a href="https://forums.nicoclub.com/rb26dett-s13-swap-questions-t588789.html" target="_blank" rel="noopener">NICO Club RB26 S13 swap</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="ls-v8-240sx-s13-s14" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="ls-v8-240sx-s13-s14" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>LS V8 into 240SX S13/S14</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Nissan 240SX S13 1989-94 / S14 1995-98, LHD kits; verify RHD separately</div>
+<div><b>Donor:</b> LS1 5.7L 345 hp classic pick, LS2 400 hp, LS3 430 hp; truck iron fitment verify per kit</div>
+<p><b>Difficulty:</b> Major — kit-supported; firewall/tunnel clearancing.</p><p><b>Cost:</b> $8,000–$15,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>LS V8 into 240SX S13/S14</h2>
@@ -445,8 +603,15 @@
 <h3>Demoted / unverified</h3><ul><li>Standard diff choice and truck-engine fitment unverified.</li><li>Total is an assembled estimate.</li><li>Demoted from verified-core (check 6): the two sources were Sikky and a Summit listing of the same Sikky kit — vendor + vendor is not two independent sources. Core kit facts stand; independence does not.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.sikky.com/product/240sx-s13-lsx-complete-mount-kit/" target="_blank" rel="noopener">Sikky Stage 2 S13 LS package</a></li><li><a href="https://www.summitracing.com/part/sikky-manufacturing/08-0129/7417791?seid=srese4&amp;utm_source=facebook&amp;utm_medium=cpc&amp;utm_campaign=fb_dynamic_remarketing&amp;utm_content=sikky-manufacturing" target="_blank" rel="noopener">Summit Sikky S14 LS kit</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="k-series-miata-na-nb-kmiata" data-difficulty="2">
+</div></details></article>
+<article class="card swapcard" id="k-series-miata-na-nb-kmiata" data-difficulty="2"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 2/4 · Moderate</span></p><h2>K-series into Miata NA/NB (KMiata)</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Mazda MX-5 Miata NA 1990-97 / NB 1998-2005. K24 will not fit under a factory NA hood without modification.</div>
+<div><b>Donor:</b> K24A2 TSX 205 hp is the kit design engine; JDM K24A RBB, K24A3, K24Z3 (different kit) and listed K20 variants. KPower mount kit does NOT fit K20A2, K20Z1 or K24A1…</div>
+<p><b>Difficulty:</b> Moderate — kit-supported; firewall hole on NA, tune mandatory.</p><p><b>Cost:</b> $11,000–$14,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 15 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 2/4 · Moderate</span></p>
 <h2>K-series into Miata NA/NB (KMiata)</h2>
@@ -464,8 +629,15 @@
 <h3>Demoted / unverified</h3><ul><li>Fuel and cooling specifics unverified in guide - fields left blank rather than stated as fact.</li><li>500 hp stock-internals claim is forum/secondary, not published as a limit.</li><li>Demoted from verified-core-with-correction (check 6): both sources are KPower pages. Donor exclusions and hood clearance were corroborated in the check-6 spot check, but two independent sources are not met, so the label drops until an independent source is added.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://kpower.industries/products/ultimate-k24-miata-swap-conversion-package" target="_blank" rel="noopener">KPower Ultimate K24A2 package</a></li><li><a href="https://kpower.industries/products/kmiata-electronics-package-for-haltech-elite-1500" target="_blank" rel="noopener">KPower electronics package</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="j-series-v6-miata-na-nb" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="j-series-v6-miata-na-nb" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>J-series V6 into Miata NA/NB (MiniTec JV6)</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Mazda MX-5 Miata NA/NB 1990-2005</div>
+<div><b>Donor:</b> J32A2 3.2L 260 hp verified (Acura), J35A4 3.5L ~240 hp; kit designed around these. Other J variants unconfirmed. Later J35 up to ~305 hp claims must be verified per…</div>
+<p><b>Difficulty:</b> Major — kit production unverified — without a buyable kit this is fabrication.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>J-series V6 into Miata NA/NB (MiniTec JV6)</h2>
@@ -483,8 +655,15 @@
 <h3>Demoted / unverified</h3><ul><li>Current kit production, price and lead time unverified.</li><li>Fuel specifics and total cost demoted.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://grassrootsmotorsports.com/project-cars/1996-mazda-miata/project-endurance-miata-trading-turbo-v6-do-we-ins/" target="_blank" rel="noopener">Grassroots Motorsports MiniTec JV6</a></li><li><a href="https://www.motortrend.com/reviews/1902-2000-mazda-miata-v6-the-mionda" target="_blank" rel="noopener">MotorTrend J35 Miata</a></li><li><a href="https://acuranews.com/en-US/releases/acura-vtec-technology" target="_blank" rel="noopener">Acura News J32A2 260 hp</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="ls-v8-bmw-e36-e46" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="ls-v8-bmw-e36-e46" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>LS V8 into BMW E36/E46</h2>
+<div class="swap-headline">
+<div><b>Into:</b> BMW 3 Series E36 1991-99 / E46 1999-2006 including M3; Sikky kits LHD only, RHD unverified/reported not to fit</div>
+<div><b>Donor:</b> LS1 5.7L 305-350 hp, LS3 6.2L 426-436 hp, iron truck 5.3L budget alternative; 24x vs 58x reluctor must match harness/ECU</div>
+<p><b>Difficulty:</b> Major — kit-supported; subframe reinforcement, brake-line work.</p><p><b>Cost:</b> $6,500–$16,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>LS V8 into BMW E36/E46</h2>
@@ -502,8 +681,15 @@
 <h3>Demoted / unverified</h3><ul><li>RHD fitment unverified.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://lsswapbible.com/swap/bmw-3-series-e46-1997/" target="_blank" rel="noopener">LS Swap Bible E46</a></li><li><a href="https://www.trackratmotorsport.com/product/bmw-e36-ls-v8-swap-kit-sikky-stage-1-copy/?add-to-cart=2306" target="_blank" rel="noopener">Track Rat Sikky E36 Stage 1</a></li><li><a href="https://gainsecu.com/learn/swaps/ls-swap-bmw-e36" target="_blank" rel="noopener">GAINS LS swap BMW E36</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="coyote-fox-body-mustang" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="coyote-fox-body-mustang" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>Coyote 5.0 into Fox-body Mustang</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Ford Mustang Fox-body 1979-93 (some kits listed 1984-93 / to 1995 SN95 overlap - verify exact years per kit)</div>
+<div><b>Donor:</b> Coyote 5.0 DOHC: Gen1 412-420 hp, Gen2 435 hp, Gen3 460 hp, Gen4 480 hp; F-150 versions are torque-tuned and not GT equivalents</div>
+<p><b>Difficulty:</b> Major — K-member, brake conversion, return fuel system.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core, corrected</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>Coyote 5.0 into Fox-body Mustang</h2>
@@ -521,8 +707,15 @@
 <h3>Demoted / unverified</h3><ul><li>Rear-axle detail unverified in guide.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.holley.com/products/engine_swap_parts/coyote_swap_systems/mounts_and_crossmembers/engine_mounting_brackets/parts/VK090228" target="_blank" rel="noopener">Holley Hooker BlackHeart VK090228 stock K-member</a></li><li><a href="https://www.ford.com/product/2024-gen-4-coyote-control-pack-automatic-trans-p4000215517" target="_blank" rel="noopener">Ford Gen4 Coyote Control Pack</a></li><li><a href="https://www.motortrend.com/how-to/mmfp-1205-coyote-crate-engines" target="_blank" rel="noopener">MotorTrend Coyote crate Fox build</a></li><li><a href="https://www.holley.com/blog/post/how_to_install_a_holley_terminator_x_efi_system_on_a_coyote-swapped_fox_body_mustang/" target="_blank" rel="noopener">Holley Terminator X on a Coyote Fox</a></li><li><a href="https://www.americanmuscle.com/coyote-fox-swap-guide.html" target="_blank" rel="noopener">American Muscle Coyote Fox swap guide</a></li><li><a href="https://www.cjponyparts.com/resources/fox-body-coyote-swap" target="_blank" rel="noopener">CJ Pony Parts Fox-body Coyote swap</a></li><li><a href="https://www.holley.com/blog/post/swapping_a_coyote_engine_into_your_older_mustang_has_never_been_easier/" target="_blank" rel="noopener">Holley Coyote into older Mustang (pan notes)</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="barra-turbo-patrol-landcruiser" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="barra-turbo-patrol-landcruiser" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>Barra turbo into Patrol / Land Cruiser</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Nissan Patrol GQ/Y60 and GU/Y61, Toyota Land Cruiser 40/45, 70, 80, 105; Falcon-to-Falcon also done</div>
+<div><b>Donor:</b> Ford Barra 4.0L inline-6, NA 182-195 kW, turbo 240-325 kW by model; Falcon BA-FG X and Territory donors, Australia-built 2002-16</div>
+<p><b>Difficulty:</b> Major — kit-supported in Australia; fuel conversion, CAN integration.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 15 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>Barra turbo into Patrol / Land Cruiser</h2>
@@ -540,8 +733,15 @@
 <h3>Demoted / unverified</h3><ul><li>Popularity ranking, kit currency and USD total unverified.</li><li>Demoted from verified-core (check 6): aggregator + vendor sourcing. Kit/ADR core held up in the spot check; independence does not meet the two-source bar.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://ecushootout.com/swaps/barra-swap/?cat=loom-ecu" target="_blank" rel="noopener">ECU Shootout Barra swap</a></li><li><a href="https://barratheworld.com/products/marks4wd-barra-patrol-6hp26-zf6-transfer-case-adapter-bolt-in-engine-mount-conversion-kit" target="_blank" rel="noopener">Marks4WD Barra Patrol kit via BarraTheWorld</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="ls-v8-jeep-wrangler-tj-jk" data-difficulty="4">
+</div></details></article>
+<article class="card swapcard" id="ls-v8-jeep-wrangler-tj-jk" data-difficulty="4"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 4/4 · Moderate to Major with kit · Major fabrication as junkyard DIY</span></p><h2>LS V8 into Jeep Wrangler TJ/JK</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Jeep Wrangler TJ 1997-2006 including LJ, JK/JKU 2007-18</div>
+<div><b>Donor:</b> LS1, LS3 and truck 5.3L; guide reports GM LS3 crate supply has ended and Bruiser now sells LX3 6.6L LT-based crate - single-source, verify before budgeting</div>
+<p><b>Difficulty:</b> Moderate to Major with kit · Major fabrication as junkyard DIY — graded per route.</p><p><b>Cost:</b> split by recipient — JK kit estimate only; no verified TJ total.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 4/4 · Moderate to Major with kit · Major fabrication as junkyard DIY</span></p>
 <h2>LS V8 into Jeep Wrangler TJ/JK</h2>
@@ -559,8 +759,15 @@
 <h3>Demoted / unverified</h3><ul><li>Fuel detail and junkyard DIY total unverified.</li><li>LS3 crate discontinuation is single-source in guide.</li><li>Demoted from verified-core (check 6): MotorTrend feature plus aggregator sourcing, and the kit/cost picture was stale (see corrections).</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.motortrend.com/features/jeep-wrangler-jk-ls-engine-v8-swap" target="_blank" rel="noopener">MotorTrend JK LS swap</a></li><li><a href="https://nashvilleperformance.com/article/comparing-ls-swap-kits-cost-power-and-ease-of-installation-for-wrangler/" target="_blank" rel="noopener">Nashville Performance Wrangler LS kits</a></li><li><a href="https://bruiserconversions.com/blogs/news/8-speed-conversion-guide-why-jeep-owners-are-upgrading-their-transmissions" target="_blank" rel="noopener">Bruiser Conversions 8-speed conversion guide</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="2jz-gte-240sx-s13-s14" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="2jz-gte-240sx-s13-s14" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>2JZ-GTE into Nissan 240SX S13/S14</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Nissan 240SX/Silvia/180SX S13 1989-94 / S14 1995-98, some kits cover S15</div>
+<div><b>Donor:</b> 2JZ-GTE 3.0L twin-turbo, 276 hp JDM / 320 hp USDM, VVT-i from 1997; Aristo and Supra donors, non-VVT-i simpler</div>
+<p><b>Difficulty:</b> Major — kit-supported; firewall notch, big fuel system.</p><p><b>Cost:</b> $7,000–$20,000 — parts-only estimate, not a quote.</p>
+<div><b>Brackets &amp; fab:</b> 13 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge v">Verified core</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>2JZ-GTE into Nissan 240SX S13/S14</h2>
@@ -578,8 +785,15 @@
 <h3>Demoted / unverified</h3><ul><li>600-800 hp stock-bottom-end figure is tuner consensus, not a Toyota rating.</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.aceupmotorsports.com/isr-performance-jz-swap-mounts-for-nissan-240sx-s13-14/" target="_blank" rel="noopener">Ace Up ISR JZ mounts</a></li><li><a href="https://www.180sx.club/2jz-swap/" target="_blank" rel="noopener">180sx.club 2JZ swap cost/kits</a></li><li><a href="https://ecushootout.com/swaps/2jz-swap/?cat=driveline" target="_blank" rel="noopener">ECU Shootout 1JZ/2JZ swap</a></li></ul>
 </details>
-</article>
-<article class="card swapcard" id="cummins-4bt-jeep-wrangler-tj" data-difficulty="3">
+</div></details></article>
+<article class="card swapcard" id="cummins-4bt-jeep-wrangler-tj" data-difficulty="3"><p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
+<span class="badge c">Difficulty 3/4 · Major</span></p><h2>Cummins 4BT diesel into Jeep Wrangler TJ</h2>
+<div class="swap-headline">
+<div><b>Into:</b> Jeep Wrangler TJ 1997-2006 primary, also CJ/YJ/XJ; Land Cruiser 70/FJ40/FJ60 secondary in guide notes</div>
+<div><b>Donor:</b> Cummins 4BT 3.9L turbodiesel, 105-130 hp common ratings, 16-valve to 170 hp; step-van/bus/industrial donors, P7100 pump most desirable. 6BT 5.9L is too long/heavy for a…</div>
+<p><b>Difficulty:</b> Major — welded mounts, diesel conversion, axle/spring upgrades.</p><p><b>Cost:</b> No verified total — none is published here rather than guessing one.</p>
+<div><b>Brackets &amp; fab:</b> 14 items listed — tap below before you buy anything.</div>
+</div><details class="swap-details"><summary class="swap-toggle">Full details — brackets &amp; fab, mounts, safety, sources</summary><div class="swap-body">
 <p><span class="badge s">Swap — not bolt-on</span> <span class="badge p">Partially verified — CHECK FIRST</span>
 <span class="badge c">Difficulty 3/4 · Major</span></p>
 <h2>Cummins 4BT diesel into Jeep Wrangler TJ</h2>
@@ -597,14 +811,14 @@
 <h3>Demoted / unverified</h3><ul><li>Total cost and engine price demoted.</li><li>6BT into TJ actively discouraged.</li><li>Demoted from verified-core (check 6): MotorTrend feature plus a low-authority engine-seller blog. Recipient list trimmed to what sources support (below).</li></ul>
 <h3>Sources</h3><ul class="src"><li><a href="https://www.motortrend.com/how-to/154-1006-1998-jeep-wrangler-tj" target="_blank" rel="noopener">MotorTrend 4BT TJ build</a></li><li><a href="https://remanedieselngines.com/blog/cummins-4bt-engine-specs-swap-guide" target="_blank" rel="noopener">Cummins 4BT specs/swap guide</a></li><li><a href="https://www.motortrend.com/how-to/4bt-cummins-engine-specs" target="_blank" rel="noopener">MotorTrend 4BT Cummins engine specs</a></li></ul>
 </details>
-</article>
+</div></details></article>
 <footer>
 <p><b>Interchange Garage</b> — bolt-on parts interchange, built in a home garage. Goal: 1970 to now; coverage varies by make, pure EVs excluded for now.</p>
 <p><a href="finder.html">Parts finder</a> · <a href="bulbs.html">Bulb lookup</a> · <a href="cars/index.html">Cars A–Z</a> · <a href="site-roadmap.html">Roadmap</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Chip in for the garage</a></p>
 <p><strong>Read this before you buy.</strong> Factory fitment and donor lists are a starting point, not a guarantee. Generation, market, trim and mid-year changes break “fits” claims. Confirm by VIN or OEM part number. Conversions are never direct fits. <a href="disclaimer.html">Read the full disclaimer.</a></p>
 </footer>
 </main>
-<script src="swaps-data.js?v=20261223q"></script>
+<script src="swaps-data.js?v=20261223r"></script>
 <script>
 (function () {
   "use strict";
@@ -624,6 +838,12 @@
   q.addEventListener("input", apply);
   d.addEventListener("change", apply);
   apply();
+  var ea=document.getElementById("swapExpandAll"), ca=document.getElementById("swapCollapseAll");
+  function setAll(open){cards.forEach(function(c){var d=c.querySelector("details.swap-details");if(d)d.open=open;});}
+  if(ea)ea.addEventListener("click",function(){setAll(true);});
+  if(ca)ca.addEventListener("click",function(){setAll(false);});
+  function openHash(){if(!location.hash)return;var el=document.getElementById(location.hash.slice(1));if(el&&el.classList.contains("swapcard")){var d=el.querySelector("details.swap-details");if(d)d.open=true;}}
+  window.addEventListener("hashchange",openHash); openHash();
 })();
 </script>
 <script src="header-menu.js?v=20261223p"></script>
