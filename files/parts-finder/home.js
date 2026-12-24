@@ -115,6 +115,8 @@
     "N-WGN": "kei.html",
     "Today": "kei.html",
     "S-MX": "kei.html",
+    "N600": "kei.html",
+    "Z600": "kei.html",
 
     /* Toyota */
     "86": "toyota-cars.html",
@@ -136,6 +138,7 @@
     "Chaser": "toyota-cars.html",
     "Copen": "toyota-cars.html",
     "Corolla": "toyota-cars.html",
+    "Cressida": "toyota-cars.html",
     "Corona": "toyota-cars.html",
     "Cresta": "toyota-cars.html",
     "Crown": "toyota-cars.html",
@@ -190,6 +193,8 @@
     "Grand Highlander": "toyota-suvs.html",
     "Harrier / Venza": "toyota-suvs.html",
     "Highlander / Kluger": "toyota-suvs.html",
+    "Land Cruiser 40": "toyota-suvs.html",
+    "Land Cruiser 60": "toyota-suvs.html",
     "Land Cruiser 100": "toyota-suvs.html",
     "Land Cruiser 200": "toyota-suvs.html",
     "Land Cruiser 300": "toyota-suvs.html",
@@ -218,6 +223,7 @@
     "Isis": "toyota-trucks-vans.html",
     "Kijang": "toyota-trucks-vans.html",
     "LiteAce / TownAce": "toyota-trucks-vans.html",
+    "Van": "toyota-trucks-vans.html",
     "Noah / Voxy / Esquire": "toyota-trucks-vans.html",
     "Pixis Truck": "toyota-trucks-vans.html",
     "Pixis Van": "toyota-trucks-vans.html",
@@ -460,7 +466,12 @@
     suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223h", "SUZUKI_PARTS"]] },
     renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223h", "RENAULT_PARTS"]] },
     dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223h", "DACIA_PARTS"]] },
-    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223h", "VOLVO_PARTS"]] }
+    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223h", "VOLVO_PARTS"]] },
+    /* Reverse lookup / part-number search only: Lighting and Audio entries
+       live in lighting-audio-data.js, which loadGroup appends to every
+       group, so this group loads that file alone and each entry is found
+       exactly once. No car maps to it as its own group. */
+    lighting: { label: "Lighting / Audio", page: "finder.html", files: [] }
   };
 
   var MAIN_CATS = [
@@ -611,11 +622,57 @@
 
   function hasWord(haystack, word) {
     if (!word) return false;
-    return new RegExp("\\b" + escapeRe(String(word).toLowerCase()) + "\\b").test(haystack);
+    /* Not \b...\b: an alias ending in punctuation ("blazer (full-size)",
+       "up!", "swift+") has no word boundary after its last character, so
+       \b never matched the exact strings in the data and those cars showed
+       zero entries. Alphanumeric lookarounds are the boundary that matters. */
+    return new RegExp("(?<![a-z0-9])" + escapeRe(String(word).toLowerCase()) + "(?![a-z0-9])").test(haystack);
   }
 
   function modelAliases(model) {
-    return String(model || "").toLowerCase().split(/\s*\/\s*/).filter(function (a) { return a.length > 0; });
+    var aliases = String(model || "").toLowerCase().split(/\s*\/\s*/).filter(function (a) { return a.length > 0; });
+    /* The two Odyssey rows are region splits of one nameplate and the data
+       names them "Honda Odyssey <gen> <chassis> <years> (North America)" /
+       "(Japan)", never "Odyssey North America". The bare alias lets those
+       strings reach the picker rows; odysseyRegionOk below keeps a North
+       America string off the International car and vice versa, because the
+       two are different platforms from the 2nd generation on. */
+    if (aliases.indexOf("odyssey north america") >= 0 || aliases.indexOf("odyssey international") >= 0) {
+      aliases.push("odyssey");
+    }
+    /* Same shape, one model: the data names the 4th-gen van "Ford E-Series
+       E-150 4th gen ...", never "E-Series (E-150 / E-250 / E-350)". The bare
+       alias is safe here because the generation-label veto and year ranges
+       keep 4th-gen strings off the 2nd/3rd-gen Econoline rows and vice versa
+       (simulated: gains only on the 4th-gen row, no losses). Not done for
+       Blazer (full-size) / Swift+ / WR-V (Japan), where the bare name is a
+       different car. */
+    if (aliases.indexOf("e-series (e-150") >= 0 || aliases.indexOf("e-series (econoline)") >= 0) {
+      aliases.push("e-series");
+    }
+    return aliases;
+  }
+
+  /* Region guard for the Odyssey alias above. A string counts for the
+     North America car only when it says North America or carries an RL
+     chassis code (or the shared RA1-RA5 1st-gen code with North America
+     stated); for the International car only when it says Japan /
+     International or carries an RA6-RA9 / RB / RC chassis code, and never
+     when it says North America. Anything else is not claimed for either. */
+  function odysseyRegionOk(str, v) {
+    if (v.model !== "Odyssey North America" && v.model !== "Odyssey International") return true;
+    var s = " " + String(str).toLowerCase() + " ";
+    if (v.model === "Odyssey North America") {
+      return s.indexOf("north america") >= 0 || hasWord(s, "rl1") || hasWord(s, "rl3") ||
+        hasWord(s, "rl4") || hasWord(s, "rl5") || hasWord(s, "rl6") ||
+        s.indexOf("rl3/rl4") >= 0;
+    }
+    if (s.indexOf("north america") >= 0) return false;
+    return s.indexOf("(japan)") >= 0 || s.indexOf("international") >= 0 ||
+      /(?<![a-z0-9])ra[6-9](?![a-z0-9])/.test(s) || s.indexOf("ra6-ra9") >= 0 ||
+      /(?<![a-z0-9])rb[1-4](?![a-z0-9])/.test(s) || s.indexOf("rb1/rb2") >= 0 ||
+      s.indexOf("rb3/rb4") >= 0 || /(?<![a-z0-9])rc[124](?![a-z0-9])/.test(s) ||
+      s.indexOf("rc1/rc2/rc4") >= 0;
   }
 
   /* ---------- sibling-generation veto (phase 2, 2026-12-23) ----------
@@ -680,7 +737,7 @@
       var at = s.indexOf(" " + mk + " ");
       while (at >= 0) {
         var afterStart = at + mk.length + 2;
-        var after = s.slice(afterStart).split(" ").slice(0, 5).join(" ");
+        var after = " " + s.slice(afterStart).split(" ").slice(0, 5).join(" ") + " ";
         MODEL_ALIASES_BY_MAKE[make].forEach(function (entry) {
           var alias = entry.alias;
           var hit = alias.length >= 2 ? hasWord(after, alias) : after.indexOf(" " + alias + " ") >= 0;
@@ -806,13 +863,16 @@
     var at = s.indexOf(" " + mk + " ");
     if (at < 0) return false;
 
-    var after = s.slice(at + mk.length + 2).split(" ").slice(0, 5).join(" ");
+    /* Padded: a one-character model ("Renault 4", "Nissan Z") is the first
+       word after the make and needs a space on both sides to match. */
+    var after = " " + s.slice(at + mk.length + 2).split(" ").slice(0, 5).join(" ") + " ";
     /* Model aliases match whole words: a two-letter alias such as "IS" must
        not answer for "Eclipse" or any other word that contains it. */
     var hit = modelAliases(v.model).some(function (a) {
       return a.length >= 2 ? hasWord(after, a) : after.indexOf(" " + a + " ") >= 0;
     });
     if (!hit) return false;
+    if (!odysseyRegionOk(str, v)) return false;
 
     /* Years decide first. When the string states a year range, that range must
        overlap the picked car's years, whatever the generation or code says. */
@@ -1980,7 +2040,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js?v=20261223p";
+    s.src = "parts-index.js?v=20261223r";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
