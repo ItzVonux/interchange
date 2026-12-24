@@ -1953,6 +1953,15 @@
     var key = partKeyOf(part);
     var alreadyPulled = store && store.inPull({ make: v.make, model: v.model, genIdx: state.genIdx, cat: state.cat, part: part.name });
 
+    /* Junkyards entry: donor car names only ride in the URL — never a ZIP
+       or location (the junkyards page is pure no-save; you enter ZIP there). */
+    var jyDonors = donorCardsFor(part).slice(0, 12).map(function (c) {
+      return c.name.slice(0, 100) + (c.status === "v" ? "~v" : "~c");
+    });
+    var jyHref = "junkyards.html?part=" + encodeURIComponent(part.name.slice(0, 120)) +
+      "&car=" + encodeURIComponent((years(v) + " " + v.make + " " + v.model).slice(0, 120)) +
+      (jyDonors.length ? "&donors=" + encodeURIComponent(jyDonors.join("|")) : "");
+
     bar.hidden = false;
     bar.innerHTML =
       '<button type="button" class="act go" id="fitBtn">This fit my car</button>' +
@@ -1960,6 +1969,7 @@
       '<button type="button" class="act' + (alreadyPulled ? " done" : "") + '" id="pullBtn">' +
         (alreadyPulled ? "On your pull list ✓" : "Add to pull list") + "</button>" +
       '<a class="act ghost" href="pull-list.html">Pull list ›</a>' +
+      '<a class="act go" href="' + esc(jyHref) + '">Find this part near you ›</a>' +
       '<a class="act ghost" id="wrongInfo" href="' + esc(wrongInfoHref(v, part)) + '">Wrong info?</a>';
 
     var fitBtn = $("fitBtn"), fitCount = $("fitCount"), pullBtn = $("pullBtn");

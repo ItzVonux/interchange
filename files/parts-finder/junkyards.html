@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Junkyards near you — 968 yards, ZIP not saved | Interchange Garage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050709'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23b3261e' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23b3261e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="description" content="Find junkyards near you from a built-in list of 968 chain and independent yards, checked December 2026. Enter a ZIP or tap location — it is not saved and not stored. Straight-line distance, closest first, call ahead." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="garage.css?v=20261223d" />
+<link rel="stylesheet" href="header-menu.css?v=20261223d" />
+<link rel="stylesheet" href="assets/concrete-bg.css?v=20261223d" />
+<link rel="stylesheet" href="home-garage.css?v=20261223n" />
+<link rel="canonical" href="https://interchangegarage.com/junkyards.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Interchange Garage" />
+<meta property="og:title" content="Junkyards near you — Interchange Garage" />
+<meta property="og:description" content="968 chain and independent yards, checked December 2026. ZIP or location is not saved and not stored. Closest first, straight-line distance, call ahead." />
+<meta property="og:url" content="https://interchangegarage.com/junkyards.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" />
+<meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
+<style>
+  .jy{
+    --bg:#16171a; --panel:#212328; --panel-2:#26292f; --panel-3:#1c1e22;
+    --line:#3a3e46; --line-soft:#2e323a; --text:#ffffff; --muted:#c9ccd3;
+    --faint:#9aa0ab; --red:#c1271b; --red-dark:#9c1e14; --red-bright:#e23a2a;
+    --cyan:#2dd4ee; --amber:#f5b942; --green:#4ade80; --radius:14px;
+  }
+  .jy, .jy *{box-sizing:border-box}
+  .jy{-webkit-text-size-adjust:100%}
+  .jy{
+    margin:0;color:var(--text);
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;line-height:1.45;
+    background:transparent;
+    
+  }
+  .jy .jy-wrap{max-width:1020px;margin:0 auto;padding:20px 16px 48px}
+  .jy h1, .jy h2, .jy h3{font-family:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;letter-spacing:.02em;margin:0}
+  .jy a{color:#fff}
+  .jy button{font:inherit;cursor:pointer}
+  .jy :focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+  .jy .proto-chip{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#ffd9d4;background:rgba(193,39,27,.22);border:1px solid rgba(226,58,42,.55);
+    padding:4px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .jy h1{font-size:clamp(38px,7vw,56px);line-height:.98;text-transform:uppercase;font-weight:700}
+  .jy h1 .thin{color:var(--muted)}
+  .jy .lede{font-size:19px;color:var(--muted);max-width:660px;margin:12px 0 0}
+  .jy .lede strong{color:#fff}
+  .jy .panel{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;
+    box-shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  .jy .panel h2{font-size:26px;text-transform:uppercase;margin-bottom:6px}
+  .jy .panel .sub{color:var(--muted);margin:0 0 14px}
+
+  .jy .search-panel{margin-top:22px}
+  .jy .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .jy .zip-field{flex:1 1 180px}
+  .jy .zip-field label{display:block;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .jy .zip-input{
+    width:100%;min-height:56px;font-size:24px;font-weight:700;letter-spacing:.18em;text-align:center;
+    color:#fff;background:#121317;border:2px solid var(--line);border-radius:10px;padding:8px 10px;
+  }
+  .jy .zip-input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(45,212,238,.25)}
+  .jy .btn-find{
+    flex:1 1 200px;align-self:flex-end;min-height:56px;border:0;border-radius:10px;
+    background:linear-gradient(180deg,var(--red-bright),var(--red) 55%,var(--red-dark));
+    color:#fff;font-family:"Barlow Semi Condensed",sans-serif;font-size:26px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;
+    box-shadow:0 6px 0 #6d130c, 0 14px 24px rgba(0,0,0,.45);
+  }
+  .jy .btn-find:active{transform:translateY(3px);box-shadow:0 3px 0 #6d130c}
+  .jy .search-alt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .jy .btn-ghost{
+    min-height:48px;padding:10px 16px;border-radius:10px;background:transparent;color:#fff;
+    border:2px solid var(--line);font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .jy .btn-ghost:active{border-color:var(--cyan)}
+  .jy .radius-group{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .jy .radius-group .rlabel{color:var(--muted);font-weight:600;font-size:15px;margin-right:2px}
+  .jy .pill{
+    min-height:44px;min-width:56px;padding:8px 12px;border-radius:999px;background:#121317;color:var(--muted);
+    border:2px solid var(--line);font-weight:700;font-size:16px;
+  }
+  .jy .pill[aria-pressed="true"]{color:#062a30;background:var(--cyan);border-color:var(--cyan)}
+  .jy .nosave{
+    display:flex;gap:10px;margin-top:16px;padding:12px 14px;border-radius:10px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:16px;color:#e8eaee;
+  }
+  .jy .nosave svg{flex:0 0 auto;margin-top:2px}
+  .jy .nosave strong{color:#fff}
+  .jy .fineprint{color:var(--faint);font-size:14.5px;margin:12px 0 0}
+
+  .jy .layout{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px;align-items:start}
+  .jy .results-col{order:1;min-width:0}
+  .jy .donor-panel{order:2}
+  @media (min-width:900px){
+    .jy .layout{grid-template-columns:minmax(0,1fr) 340px}
+    .jy .donor-panel{position:sticky;top:16px}
+  }
+  .jy .donor-row{background:var(--panel-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;margin-top:10px}
+  .jy .donor-row .part{font-weight:700;font-size:17px}
+  .jy .donor-row .donors{color:var(--muted);margin:2px 0 10px}
+  .jy .donor-row .donors b{color:#fff;font-weight:600}
+  .jy .copy-line{display:flex;gap:8px}
+  .jy .copy-text{
+    flex:1;min-width:0;background:#121317;border:1px dashed var(--line);border-radius:8px;
+    padding:10px 12px;font-size:15.5px;font-weight:600;overflow-wrap:anywhere;display:flex;align-items:center;
+  }
+  .jy .btn-copy{
+    flex:0 0 auto;min-height:48px;padding:10px 16px;border-radius:8px;border:2px solid var(--line);
+    background:var(--panel-2);color:#fff;font-weight:700;font-size:16px;
+  }
+  .jy .btn-copy.copied{border-color:var(--green);color:var(--green)}
+  .jy .custom-donor{margin-top:16px}
+  .jy .custom-donor label{display:block;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .jy .custom-donor input{
+    width:100%;min-height:52px;font-size:17px;color:#fff;background:#121317;
+    border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;
+  }
+  .jy .custom-donor input:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(45,212,238,.25)}
+
+  /* status line: never blocks the list */
+  .jy .statusline{
+    display:none;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:12px 16px;border-radius:var(--radius);margin-bottom:12px;
+    background:var(--panel);border:1px solid var(--line-soft);font-size:16px;color:var(--muted);
+  }
+  .jy .statusline.show{display:flex}
+  .jy .statusline.warn{border-color:rgba(245,185,66,.55);background:linear-gradient(180deg,#2a2417,#211d13);color:#f3e3bd}
+  .jy .statusline .btn-ghost{min-height:44px;padding:8px 14px;font-size:15px}
+  .jy .spinner{
+    flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+    border:3px solid var(--line);border-top-color:#fff;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.jy .spinner{animation:none}.jy .chev{transition:none}}
+
+  .jy .results-head{display:none;margin:4px 0 12px}
+  .jy .results-head.show{display:block}
+  .jy .results-head h2{font-size:30px;text-transform:uppercase}
+  .jy .results-head p{color:var(--muted);margin:4px 0 0}
+  .jy .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .jy .filter-chip{
+    min-height:44px;padding:8px 14px;border-radius:999px;background:#121317;color:var(--muted);
+    border:2px solid var(--line);font-weight:600;font-size:15.5px;
+  }
+  .jy .filter-chip[aria-pressed="true"]{color:#062a30;background:var(--cyan);border-color:var(--cyan)}
+  .jy .map-toggle{margin-left:auto}
+  .jy .map-wrap{display:none;margin:0 0 14px;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:var(--panel-3)}
+  .jy .map-wrap.show{display:block}
+  .jy .map-wrap iframe{display:block;width:100%;height:340px;border:0}
+  .jy .map-note{padding:10px 14px;color:var(--faint);font-size:14.5px}
+
+  .jy .yard{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;
+  }
+  .jy .yard-head{
+    width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;color:#fff;
+    padding:16px 18px;min-height:72px;
+  }
+  .jy .yard-main{flex:1;min-width:0}
+  .jy .yard-name{font-family:"Barlow Semi Condensed",sans-serif;font-size:24px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+  .jy .yard-meta{color:var(--muted);font-size:15.5px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .jy .badge{
+    font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .jy .badge.selfserve{color:#0c2b16;background:var(--green);border-color:var(--green)}
+  .jy .badge.salvage{color:#fff;background:#4a4f59;border-color:#5b606b}
+  .jy .badge.scrap{color:#2b1e04;background:var(--amber);border-color:var(--amber)}
+  .jy .badge.source{color:var(--cyan);border-color:rgba(45,212,238,.45)}
+  .jy .yard-dist{text-align:right;flex:0 0 auto}
+  .jy .yard-dist .mi{font-family:"Barlow Semi Condensed",sans-serif;font-size:32px;font-weight:700;line-height:1}
+  .jy .yard-dist .unit{color:var(--faint);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .jy .chev{flex:0 0 auto;color:var(--faint);transition:transform .18s ease}
+  .jy .yard.open .chev{transform:rotate(180deg)}
+  .jy .yard-body{display:none;border-top:1px solid var(--line-soft);padding:16px 18px 18px}
+  .jy .yard.open .yard-body{display:block}
+  .jy .detail{display:flex;gap:10px;padding:7px 0;font-size:16.5px}
+  .jy .detail .k{flex:0 0 92px;color:var(--faint);font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;padding-top:3px}
+  .jy .detail .v{flex:1;min-width:0;overflow-wrap:anywhere}
+  .jy .detail .missing{color:var(--amber)}
+  .jy .yard-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .jy .action-link{
+    display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 16px;border-radius:10px;
+    border:2px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:16px;background:var(--panel-3);
+  }
+  .jy .action-link.primary{background:linear-gradient(180deg,var(--red-bright),var(--red));border-color:var(--red-dark)}
+  .jy .call-note{color:var(--muted);font-size:15px;margin:12px 0 0}
+  .jy .section-note{
+    padding:16px 18px;border-radius:var(--radius);background:var(--panel);
+    border:1px solid var(--line-soft);margin-bottom:12px;
+  }
+  .jy .section-note .big{font-family:"Barlow Semi Condensed",sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .jy .section-note p{margin:6px 0 0;color:var(--muted)}
+  .jy .retry-row{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+  .jy .below{margin-top:18px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:900px){.jy .below{grid-template-columns:1fr 1fr}}
+  .jy .chain-list{display:grid;gap:10px;margin-top:4px}
+  .jy .chain-link{
+    display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 14px;border-radius:10px;
+    background:var(--panel-3);border:1px solid var(--line-soft);color:#fff;text-decoration:none;
+  }
+  .jy .chain-link .cname{font-weight:700;font-size:17.5px}
+  .jy .chain-link .cdesc{color:var(--muted);font-size:15px}
+  .jy .chain-link .arrow{margin-left:auto;color:var(--faint);flex:0 0 auto}
+  .jy .honesty ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+  .jy .honesty li{margin:7px 0}
+  .jy .honesty strong{color:#fff}
+  .jy .jy-foot{margin-top:28px;color:var(--faint);font-size:14.5px;border-top:1px solid var(--line-soft);padding-top:16px}
+  .jy .jy-foot a{color:var(--muted)}
+</style>
+</head>
+<body class="home-garage">
+<details class="hm-disc-strip"><summary>⚠️ Use at your own risk — tap to read the disclaimer</summary><p>Use at your own risk. Parts listed here bolt on based on public specs, but that does not mean they are safe on your car. Parts come from different makes, models and years, and condition, wear and trim differences vary. Always check the fit yourself — by VIN, part number and measurements — and have a qualified mechanic check it if you are not sure. We are not responsible for any damage, injury or loss from using these parts or this information. <a href="disclaimer.html">Read the full disclaimer.</a></p></details>
+<main class="jy"><div class="jy-wrap">
+
+  <p class="fineprint" style="margin:0 0 10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">Interchange Garage · yards</p>
+  <h1>Junkyards <span class="thin">near you</span></h1>
+  <p class="lede">Yards near you show up <strong>instantly</strong> from a built-in list — 113 chain yards plus 855 independent yards, checked December 23, 2026. No live map server in the loop, so there's nothing to flake out. Check the yard's own inventory search for your <strong>donor car</strong> before you drive out — this page never claims a yard has your car or your part.</p>
+
+  <section class="panel search-panel" aria-label="Search by ZIP code">
+    <form id="searchForm">
+      <div class="search-row">
+        <div class="zip-field">
+          <label for="zipInput">Your ZIP code</label>
+          <input class="zip-input" id="zipInput" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="ZIP" autocomplete="postal-code" aria-describedby="zipHint" />
+        </div>
+        <button class="btn-find" id="findBtn" type="submit">Find yards</button>
+      </div>
+      <div class="search-alt">
+        <button class="btn-ghost" id="geoBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          Use my location
+        </button>
+        <div class="radius-group" role="group" aria-label="Search radius">
+          <span class="rlabel">Within</span>
+          <button class="pill" type="button" data-radius="25" aria-pressed="false">25 mi</button>
+          <button class="pill" type="button" data-radius="50" aria-pressed="true">50 mi</button>
+          <button class="pill" type="button" data-radius="75" aria-pressed="false">75 mi</button>
+        </div>
+      </div>
+    </form>
+    <p class="fineprint" id="zipHint">US ZIP codes only for now. Type it here — searching matches it against a table built into this page, so it never leaves your device.</p>
+    <div class="nosave">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <div><strong>Your ZIP and location are not saved and not stored.</strong> No account, no cookie, nothing kept on this device — close the page and it's gone. Your ZIP is matched against a table built into this page, so it isn't sent to a lookup server at all; same no-save deal as the VIN lookup. Only tapping Directions, the map, or a yard/chain link takes you out to Google or that site, with that search.</div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="panel donor-panel" aria-label="Donor car helper">
+      <h2>Donor-car helper</h2>
+      <p class="sub">Yard inventory searches ask for a car, not a part. Copy a donor car below, then paste it into the yard's inventory search.</p>
+
+      <div id="donorFromPart"></div>
+      <div id="donorExamples">
+      <div class="donor-row">
+        <div class="part">Example: Saturn Ion fuel filter</div>
+        <div class="donors">Also look for: <b>Chevrolet Cobalt</b> and <b>Pontiac G5</b> — same Delta platform family.</div>
+        <div class="copy-line">
+          <div class="copy-text">Chevrolet Cobalt</div>
+          <button class="btn-copy" type="button" data-copy="Chevrolet Cobalt">Copy</button>
+        </div>
+        <div class="copy-line" style="margin-top:8px">
+          <div class="copy-text">Pontiac G5</div>
+          <button class="btn-copy" type="button" data-copy="Pontiac G5">Copy</button>
+        </div>
+      </div>
+
+      <div class="donor-row">
+        <div class="part">Example: Honda Civic EK front rotor</div>
+        <div class="donors">Search donor years <b>1996–2000 Honda Civic</b>. Rotor size varies by trim — match your trim before you pull.</div>
+        <div class="copy-line">
+          <div class="copy-text">1996-2000 Honda Civic</div>
+          <button class="btn-copy" type="button" data-copy="1996-2000 Honda Civic">Copy</button>
+        </div>
+      </div>
+
+      </div>
+      <div class="custom-donor">
+        <label for="customDonor">Your donor car</label>
+        <input id="customDonor" type="text" placeholder="e.g. 2008 Chevrolet Cobalt" autocomplete="off" />
+        <button class="btn-copy" id="customCopy" type="button" style="width:100%">Copy my donor car</button>
+      </div>
+
+      <p class="fineprint">Examples only — always confirm the exact year, engine, and trim fit for your car on the parts finder before pulling anything.</p>
+    </aside>
+
+    <div class="results-col">
+      <div class="statusline" id="statusLine" role="status" aria-live="polite"></div>
+
+      <div class="results-head" id="resultsHead">
+        <h2 id="resultsTitle">Yards near you</h2>
+        <p id="resultsSub"></p>
+        <div class="filter-row" role="group" aria-label="Filter yards by type">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All yards</button>
+          <button class="filter-chip" type="button" data-filter="selfserve" aria-pressed="false">Likely self-serve</button>
+          <button class="filter-chip" type="button" data-filter="salvage" aria-pressed="false">Salvage / wrecking</button>
+          <button class="filter-chip" type="button" data-filter="scrap" aria-pressed="false">Scrap — call first</button>
+          <button class="filter-chip map-toggle" type="button" id="mapToggle" aria-pressed="false" aria-expanded="false">Show map</button>
+        </div>
+      </div>
+
+      <div class="map-wrap" id="mapWrap">
+        <iframe id="mapFrame" title="Google Map of salvage yards near your search" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-note">Google's map and Google's pins — handy for a look around, but the list below is the one tied to each yard's inventory search. Directions buttons open Google Maps.</div>
+      </div>
+
+      <div id="yardList"></div>
+    </div>
+  </div>
+
+  <div class="below">
+    <section class="panel" aria-label="Chain locators and inventory search">
+      <h2>Chain locators &amp; inventory</h2>
+      <p class="sub">The big chains run their own yard locators and vehicle inventory searches. These link straight out — paste your donor car in there.</p>
+      <div class="chain-list">
+        <a class="chain-link" href="https://www.pullapart.com/inventory" target="_blank" rel="noopener">
+          <span><span class="cname">Pull-A-Part</span><br><span class="cdesc">Vehicle inventory search by location</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="chain-link" id="chainPickNPull" href="https://www.picknpull.com/" target="_blank" rel="noopener">
+          <span><span class="cname">Pick-n-Pull</span><br><span class="cdesc">Location search + check inventory</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="chain-link" href="https://www.row52.com/About/HowItWorks" target="_blank" rel="noopener">
+          <span><span class="cname">Row52</span><br><span class="cdesc">Vehicle search + alerts for Pick-n-Pull yards</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="chain-link" href="https://www.pyp.com/locations/" target="_blank" rel="noopener">
+          <span><span class="cname">Pick Your Part</span><br><span class="cdesc">Formerly LKQ Pick Your Part — locations + inventory</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="chain-link" href="https://www.upullandpay.com/inventory" target="_blank" rel="noopener">
+          <span><span class="cname">U Pull &amp; Pay</span><br><span class="cdesc">Colorado yards — vehicle inventory search</span></span>
+          <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel honesty" aria-label="Coverage limits">
+      <h2>Straight talk on coverage</h2>
+      <ul>
+        <li><strong>Everything is built in — no live server.</strong> 968 yards total: 113 chain yards checked against the chains' own public locator pages, plus 855 independent yards — a one-time OpenStreetMap snapshot taken December 23, 2026, plus a couple of Ohio yards checked against public listings that the map data missed. The whole list was audited December 23, 2026: wrong pins, duplicates, auctions, impound lots, cash-for-cars buyers, and yards outside the US were removed rather than shipped wrong. Every yard shows its city and state; dead website links and one impossible hours entry were removed rather than guessed at. Searching never waits on a map server, so it can't fail to load.</li>
+        <li>Chain coverage: Pick-n-Pull (44), Pull-A-Part (32), and U Pull &amp; Pay (3) yards, plus 34 Pick Your Part yards (Great Lakes, Mid-Atlantic, and major metros — a partial list, not their whole chain yet). Three permanently closed Pick-n-Pull yards were removed in the December 23, 2026 triple-check of every field, which also filled in the city and state for every yard on the list. Chain-yard hours below are a seasonal snapshot — check the yard page for current hours. Some extra chain-brand yards also appear in the independent snapshot.</li>
+        <li>Independent coverage is <strong>deepest in Ohio and the Great Lakes</strong> — the snapshot includes every mapped yard in OH, IN, IL, MI, WI, PA, NY, MN, IA, MO, KY, WV, and MT, plus the areas around 50+ major metros elsewhere. Outside that it's thin — especially the rural South and West, and most of New England (around Portland, Maine, for example, nothing in the list is within 50 miles). Plenty of small yards aren't mapped at all, and hours/phone are often missing. Call ahead before you drive.</li>
+        <li>The snapshot is a <strong>fixed list from December 23, 2026</strong> — yards open, close, and move. A yard here is <strong>not a promise</strong> it's still open, self-serve, or has your donor car. Scrap yards especially may not sell car parts at all.</li>
+        <li>Distances are <strong>straight-line</strong> (“as the crow flies”) from your ZIP's center. Your drive will be longer. Directions buttons give the real route.</li>
+        <li>Retail parts stores (AutoZone, O'Reilly, Advance, NAPA, Carquest) are filtered out — this is yards, not parts counters. US yards only; Canadian and Mexican yards that slipped into the map snapshot were removed in the audit.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="jy-foot">
+    Chain yard list built from the chains' public locator pages (Pick-n-Pull via Row52, Pull-A-Part, U Pull &amp; Pay, Pick Your Part), checked December 2026. Independent yards: snapshot of <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> data taken December 23, 2026, plus two Ohio yards checked against public listings, baked into this page — call ahead, yards move and hours change. ZIP centers from the US Census Bureau 2024 Gazetteer (ZCTA), also baked in. Nothing about your location is saved by this page.<br /><a href="finder.html">Parts finder</a> · <a href="index.html">Home</a> · <a href="site-roadmap.html">Roadmap</a> · <a href="disclaimer.html">Disclaimer</a>
+  </footer>
+</div></main>
+
+
+<script src="header-menu.js?v=20261224a"></script>
+<script src="junkyards-data.js?v=20261224a"></script>
+<script src="junkyards.js?v=20261224a"></script>
+</body>
+</html>
