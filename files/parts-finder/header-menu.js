@@ -7,7 +7,7 @@
 
   var PAGE = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   /* Car pages live under /cars/ — nav links are root-relative to the site root. */
-  var BASE = /\/cars\/[^/]*$/.test(location.pathname) ? "../" : "";
+  var BASE = /\/(cars|bulbs)\/[^/]*$/.test(location.pathname) ? "../" : "";
   var STATS = window.INTERCHANGE_STATS || null;
 
   var NAV = [
@@ -18,6 +18,10 @@
     {
       href: "cars/index.html", label: "Cars A–Z", sub: "Parts pages by make and model",
       icon: '<path d="M4 16l1.6-5A2 2 0 0 1 7.5 9.5h9A2 2 0 0 1 18.4 11L20 16"/><path d="M3 16h18v4h-2.5M3 20h2.5M8.5 20h7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>'
+    },
+    {
+      href: "bulbs.html", label: "Bulb Lookup", sub: "Headlight and lamp bulb sockets by car",
+      icon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/>'
     },
     {
       href: "browse-categories.html", label: "Browse Categories", sub: "Brakes, wheels, suspension &amp; more",
@@ -54,10 +58,10 @@
   /* Three groups: finding parts, exploring, and the pages that keep your own
      notes (garage, pull list) plus the one for telling me what is wrong. */
   var navHTML = '<div class="hm-nav-label">Find parts</div>' +
-      NAV.slice(0, 2).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Explore</div>' + NAV.slice(2, 5).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(5, 7).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Help</div>' + NAV.slice(7).map(itemHTML).join("");
+      NAV.slice(0, 3).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Explore</div>' + NAV.slice(3, 6).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(6, 8).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(8).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {

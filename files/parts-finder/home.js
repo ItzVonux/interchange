@@ -1980,7 +1980,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js";
+    s.src = "parts-index.js?v=20261223o";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
@@ -2092,7 +2092,7 @@
       return rank(a) - rank(b) || String(a.partCode || "").localeCompare(String(b.partCode || ""));
     });
 
-    list.innerHTML = entries.slice(0, 60).map(function (e) {
+    function pnCard(e) {
       var status = e.boltOn === false ? "s" : (e.uncertain ? "c" : "v");
       var badge = status === "v" ? '<span class="badge v">✓ Verified bolt-on</span>'
         : status === "c" ? '<span class="badge c">Check first</span>'
@@ -2100,8 +2100,8 @@
       var fits = e.fitsVehicles || [];
       var donors = e.donorVehicles || [];
       var fitsLine = fits.length
-        ? '<div class="specs"><span><b>Fits:</b> ' + esc(fits.slice(0, 6).join(" · ")) + (fits.length > 6 ? " …" : "") + "</span></div>"
-        : '<div class="specs"><span>No car is listed as fitting this part.</span></div>';
+        ? '<div class="specs"><span><b>' + (status === "s" ? "Swap listed for:" : "Fits:") + '</b> ' + esc(fits.slice(0, 6).join(" · ")) + (fits.length > 6 ? " …" : "") + "</span></div>"
+        : '<div class="specs"><span>No car is listed for this entry.</span></div>';
       var donorLine = donors.length
         ? '<div class="specs"><span><b>Donor cars:</b> ' + esc(donors.slice(0, 6).join(" · ")) + (donors.length > 6 ? " …" : "") + "</span></div>"
         : "";
@@ -2112,7 +2112,17 @@
           '<p class="note mono">' + esc(e.partCode || "") + "</p>" +
           fitsLine + donorLine + sourcesHTML(e) +
         "</div>" + badge + "</article>";
-    }).join("") +
+    }
+    var shown = entries.slice(0, 60);
+    var boltShown = shown.filter(function (e) { return e.boltOn !== false; });
+    var swapShown = shown.filter(function (e) { return e.boltOn === false; });
+    list.innerHTML =
+      (boltShown.length ? '<h3 class="revhead">Bolt-on entries</h3>' + boltShown.map(pnCard).join("") : "") +
+      (swapShown.length
+        ? '<div class="swapwrap"><h3>Swap — not bolt-on</h3>' +
+          '<p class="swaplead">These entries are swaps/conversions. They do not bolt straight on.</p>' +
+          swapShown.map(pnCard).join("") + "</div>"
+        : "") +
       (entries.length > 60 ? '<p class="partnote">Showing the first 60 of ' + entries.length + ". Type more of the number to narrow it.</p>" : "");
   }
 
@@ -2319,7 +2329,8 @@
 
     list.innerHTML = items.map(function (it, i) {
       var rec = it.rec, m = it.match, e = it.entry;
-      var status = m.status === "verified" ? "verified" : (m.status === "swap" ? "swap" : "check-first");
+      var status = (e && e.boltOn === false) || m.status === "swap" ? "swap"
+        : m.status === "verified" && (!e || e.boltOn !== false) ? "verified" : "check-first";
       var cls = status === "verified" ? " verified" : "";
       var fits = (e && e.fitsVehicles) || [];
       var donors = e ? xrefDonorList(it.group, e) : [];
@@ -2327,7 +2338,7 @@
       var body = "";
       if (e) {
         body =
-          '<div class="xref-cars"><div class="xref-carhead">Cars it fits (' + fits.length + ")</div>" +
+          '<div class="xref-cars"><div class="xref-carhead">' + (status === "swap" ? "Cars this swap is listed for (" : "Cars it fits (") + fits.length + ")</div>" +
             (fits.length
               ? '<ul class="xref-carlist">' + fits.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>"
               : '<p class="xref-none">No car is listed as fitting this entry in the data.</p>') + "</div>" +
@@ -2337,7 +2348,9 @@
               : '<p class="xref-none">No donor cars are listed for this entry in the data.</p>') + "</div>";
         var pg = pullGuideHTML(e);
         if (pg) body += pg;
-        body += '<button type="button" class="xref-open">Open in the finder — donors, pull guide and notes ›</button>';
+        body += '<button type="button" class="xref-open">' + (status === "swap"
+          ? "Open in the finder — swap block, notes and sources ›"
+          : "Open in the finder — donors, pull guide and notes ›") + "</button>";
       } else {
         body = '<p class="xref-none">This entry could not be found in the parts data.</p>';
       }
@@ -2487,6 +2500,14 @@
   /* ---------- reverse lookup: I have this part, what does it fit? ---------- */
   var REV_LIMIT = 80;
 
+  /* Swap entries (boltOn:false) are never bolt-on fitments. Their part names
+     carry a SWAP label by data convention; reverse lookup hides them from the
+     part picker and, if one is reached anyway, badges it as a swap under its
+     own heading — never under bolt-on wording. */
+  function isSwapPartName(name) {
+    return /^SWAP\b/i.test(String(name || "")) || /\((swap|conversion)\)$/i.test(String(name || ""));
+  }
+
   function renderRevCats() {
     var grid = $("revCats");
     if (!grid) return;
@@ -2501,7 +2522,7 @@
     }
 
     grid.innerHTML = order.map(function (id) {
-      var n = Object.keys(all[id] || {}).length;
+      var n = Object.keys(all[id] || {}).filter(function (nm) { return !isSwapPartName(nm); }).length;
       return '<button type="button" class="catbtn" data-rcat="' + esc(id) + '" aria-pressed="' + (REV.cat === id) + '">' +
         '<span class="cl">' + esc(CAT_LABEL[id] || id) + '</span>' +
         '<span class="cn">' + plural(n, "part type", "part types") + "</span></button>";
@@ -2517,7 +2538,7 @@
     }
     var all = ((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {};
     var q = ($("revFilter") && $("revFilter").value ? $("revFilter").value : "").toLowerCase().trim();
-    var names = Object.keys(all).filter(function (n) { return !q || n.toLowerCase().indexOf(q) >= 0; });
+    var names = Object.keys(all).filter(function (n) { return !isSwapPartName(n) && (!q || n.toLowerCase().indexOf(q) >= 0); });
     names.sort();
 
     row.innerHTML = (names.length
@@ -2563,50 +2584,74 @@
 
   function drawRevCars(entries) {
     var count = $("resCount"), list = $("donorList");
-    var cars = [], seen = {};
 
-    entries.forEach(function (e) {
-      var status = (e.boltOn === false || e.uncertain) ? "c" : "v";
-      (e.fitsVehicles || []).forEach(function (f) {
-        for (var i = 0; i < VEHICLES.length; i++) {
-          var v = VEHICLES[i];
-          if (!fitsCar(f, v)) continue;
-          var key = v.make + "|" + v.model + "|" + v._i;
-          if (!seen[key]) {
-            seen[key] = { car: v, donors: [], status: status, part: e.partName };
-            cars.push(seen[key]);
+    /* Partition first: swap entries (boltOn:false) never share a heading or
+       badge with bolt-on fitments. */
+    function collect(listEntries, swapSection) {
+      var cars = [], seen = {};
+      listEntries.forEach(function (e) {
+        var status = swapSection ? "s" : (e.uncertain ? "c" : "v");
+        (e.fitsVehicles || []).forEach(function (f) {
+          for (var i = 0; i < VEHICLES.length; i++) {
+            var v = VEHICLES[i];
+            if (!fitsCar(f, v)) continue;
+            var key = v.make + "|" + v.model + "|" + v._i;
+            if (!seen[key]) {
+              seen[key] = { car: v, donors: [], status: status, part: e.partName };
+              cars.push(seen[key]);
+            }
+            if (status === "c") seen[key].status = "c";
+            (e.donorVehicles || []).forEach(function (d) {
+              var rec = seen[key];
+              if (rec.donors.indexOf(d) < 0 && rec.donors.length < 12) rec.donors.push(d);
+            });
           }
-          if (status === "c") seen[key].status = "c";
-          (e.donorVehicles || []).forEach(function (d) {
-            var rec = seen[key];
-            if (rec.donors.indexOf(d) < 0 && rec.donors.length < 12) rec.donors.push(d);
-          });
-        }
+        });
       });
-    });
+      cars.sort(function (a, b) { return a.car.make.localeCompare(b.car.make) || a.car.model.localeCompare(b.car.model); });
+      return cars;
+    }
+    function carCards(cars, swapSection) {
+      return cars.map(function (c) {
+        var badge = c.status === "v"
+          ? '<span class="badge v">✓ Verified bolt-on</span>'
+          : c.status === "c"
+            ? '<span class="badge c">Check first</span>'
+            : '<span class="badge s">Swap — not bolt-on</span>';
+        var donorLine = c.donors.length
+          ? '<div class="specs"><span><b>' + (swapSection ? "Donor / source cars:" : "Donor cars:") + '</b> ' + esc(c.donors.join(" · ")) + "</span></div>"
+          : '<div class="specs"><span>No donor car is listed in the data.</span></div>';
+        return '<article class="donor' + (c.status === "v" ? " verified" : "") + '">' +
+          '<div class="yr"><span class="y">' + esc(years(c.car)) + '</span><span class="g">' + (swapSection ? "swap" : "fits") + '</span></div>' +
+          '<div class="body"><h3>' + esc(c.car.make + " " + c.car.model) + '</h3>' +
+            '<p class="note">' + esc(c.car.generation) + "</p>" + donorLine +
+          "</div>" + badge + "</article>";
+      }).join("");
+    }
 
-    cars.sort(function (a, b) { return a.car.make.localeCompare(b.car.make) || a.car.model.localeCompare(b.car.model); });
+    var boltCars = collect(entries.filter(function (e) { return e.boltOn !== false; }), false);
+    var swapCars = collect(entries.filter(function (e) { return e.boltOn === false; }), true);
 
-    if (!cars.length) {
+    if (!boltCars.length && !swapCars.length) {
       count.textContent = "no cars listed";
       list.innerHTML = '<div class="empty">The data does not list any car fitting “' + esc(REV.part) + "” yet. That is a gap in the data, not a guess — use <a href=\"report-problem.html?part=" + encodeURIComponent(REV.part) + '\">Report a problem</a> and it gets checked.</div>';
       return;
     }
 
-    count.textContent = plural(cars.length, "car fits", "cars fit") + " “" + REV.part + "”";
-    list.innerHTML = cars.map(function (c) {
-      var badge = c.status === "v"
-        ? '<span class="badge v">✓ Verified bolt-on</span>'
-        : '<span class="badge c">Check first</span>';
-      var donorLine = c.donors.length
-        ? '<div class="specs"><span><b>Donor cars:</b> ' + esc(c.donors.join(" · ")) + "</span></div>"
-        : '<div class="specs"><span>No donor car is listed in the data.</span></div>';
-      return '<article class="donor' + (c.status === "v" ? " verified" : "") + '">' +
-        '<div class="yr"><span class="y">' + esc(years(c.car)) + '</span><span class="g">fits</span></div>' +
-        '<div class="body"><h3>' + esc(c.car.make + " " + c.car.model) + '</h3>' +
-          '<p class="note">' + esc(c.car.generation) + "</p>" + donorLine +
-        "</div>" + badge + "</article>";
-    }).join("");
+    var out = "";
+    if (boltCars.length) {
+      out += '<h3 class="revhead">Every car this part bolts onto</h3>' + carCards(boltCars, false);
+    }
+    if (swapCars.length) {
+      out += '<div class="swapwrap"><h3>Swap — not bolt-on</h3>' +
+        '<p class="swaplead">This is a swap/conversion entry. It does not bolt straight onto the cars below — mounts, wiring or fabrication are part of the job.' + "" + '</p>' +
+        carCards(swapCars, true) + "</div>";
+    }
+    count.textContent = boltCars.length
+      ? plural(boltCars.length, "car fits", "cars fit") + " “" + REV.part + "”" +
+        (swapCars.length ? " · " + plural(swapCars.length, "swap listing", "swap listings") + " below" : "")
+      : "Swap — not bolt-on: " + plural(swapCars.length, "car listed", "cars listed") + " for “" + REV.part + "”";
+    list.innerHTML = out;
   }
 
   function setupReverse() {
@@ -2625,7 +2670,7 @@
     var h3 = $("step3").querySelector("h2");
     if (h3) h3.textContent = "Cars it fits";
     var sub3 = $("step3").querySelector(".sub");
-    if (sub3) sub3.innerHTML = "Every car this part bolts<br />onto — donor cars alongside.<br />No car is guessed.";
+    if (sub3) sub3.innerHTML = "Bolt-on fits first, donor cars alongside.<br />Swaps are listed separately<br />and labelled — never as bolt-on.";
 
     var tabFind = $("tabFind"), tabRev = $("tabReverse");
     if (tabFind) tabFind.setAttribute("aria-selected", "false");
