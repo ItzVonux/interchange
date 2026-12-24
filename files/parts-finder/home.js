@@ -422,22 +422,22 @@
     civic: { label: "Civic / Integra", page: "civic-integra-parts.html", files: [
       ["parts-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_PARTS"],
       ["brakes-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["remaining-data.js?v=20261223p", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
     accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
     pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223h", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
     crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223h", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
-    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223h", "HONDA_FIT_JAZZ_PARTS"]] },
-    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223h", "HONDA_S2000_NSX_PARTS"]] },
-    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223h", "HONDA_KEI_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223p", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223p", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223p", "HONDA_KEI_PARTS"]] },
     "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223h", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223h", "TOYOTA_CARS_PARTS_2"]] },
     "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223h", "TOYOTA_SUVS_PARTS"]] },
     "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223h", "TOYOTA_TRUCKS_VANS_PARTS"]] },
     lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223h", "LEXUS_PARTS"]] },
-    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223h", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223h", "VW_PARTS_2"]] },
-    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223h", "AUDI_PARTS"]] },
-    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS_2"]] },
-    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223h", "PORSCHE_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223h", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223p", "VW_PARTS_2"]] },
+    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223p", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223p", "SKODA_SEAT_CUPRA_PARTS_2"]] },
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223p", "PORSCHE_PARTS"]] },
     hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223h", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223h", "HYUNDAI_PARTS_2"]] },
     genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223h", "GENESIS_PARTS"]] },
     bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223h", "BYD_SAIC_GEELY_PARTS"]] },
@@ -1980,7 +1980,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js?v=20261223o";
+    s.src = "parts-index.js?v=20261223p";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
@@ -2644,7 +2644,7 @@
     }
     if (swapCars.length) {
       out += '<div class="swapwrap"><h3>Swap — not bolt-on</h3>' +
-        '<p class="swaplead">This is a swap/conversion entry. It does not bolt straight onto the cars below — mounts, wiring or fabrication are part of the job.' + "" + '</p>' +
+        '<p class="swaplead">This is a swap/conversion entry. It does not bolt straight onto the cars below — mounts, wiring or fabrication are part of the job.' + " See <a href=\"swaps.html\">Engine swaps</a> for the curated swap section." + '</p>' +
         carCards(swapCars, true) + "</div>";
     }
     count.textContent = boltCars.length
