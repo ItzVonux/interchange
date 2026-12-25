@@ -25,6 +25,37 @@
 <meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
 <meta name="twitter:title" content="Find parts — Interchange Garage" />
 <meta name="twitter:description" content="Interchange Garage: pick your car and the part you need, then see which other cars carry a bolt-on fit. Verified and CHECK FIRST labels, swaps kept separate." />
+<style>
+/* Wave 8 presentation: per-car / per-category / fit counts.
+   Same garage palette and cards as home-garage.css; scoped here so the
+   overlay stays self-contained. Everything wraps — no fixed widths. */
+.home-garage .carcounts{box-sizing:border-box;max-width:100%;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line2,#4c4235);border-left:4px solid var(--hg-amber,#f0b429);border-radius:10px;background:var(--card2,#26211a);color:#f2f4f6;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.home-garage .carcounts[hidden]{display:none}
+.home-garage .carcounts b{font-family:var(--mono,monospace);color:var(--hg-amber-ink,#ffc861)}
+.home-garage .carcounts .ok{color:#cfe39a}
+.home-garage .carcounts .dim{color:#c6d0da}
+.home-garage .catbtn{min-width:0;max-width:100%}
+.home-garage .catbtn .cl,.home-garage .catbtn .cn{overflow-wrap:anywhere}
+.home-garage .catbtn .cn2{display:block;margin-top:1px;font-size:11.5px;font-weight:600;line-height:1.3;color:#c6d0da;overflow-wrap:anywhere}
+.home-garage .catbtn .cn2 .ok{color:#cfe39a}
+.home-garage .catbreakdown{display:flex;flex-wrap:wrap;gap:6px;box-sizing:border-box;max-width:100%;margin:8px 0 12px}
+.home-garage .catbreakdown[hidden]{display:none}
+.home-garage .catbreakdown .cbhead{flex:1 1 100%;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c6d0da;overflow-wrap:anywhere}
+.home-garage .catchip{box-sizing:border-box;max-width:100%;min-height:38px;padding:7px 10px;border:1.5px solid var(--line2,#4c4235);border-radius:999px;background:var(--card2,#26211a);color:#f2f4f6;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.home-garage .catchip b{font-family:var(--mono,monospace);color:var(--hg-amber-ink,#ffc861)}
+.home-garage .catchip .ok{color:#cfe39a}
+.home-garage .catchip[aria-pressed="true"]{border-color:var(--hg-cyan,#1fa7b8);box-shadow:inset 0 0 0 1px var(--hg-cyan,#1fa7b8)}
+.home-garage .rescount{min-width:0;overflow-wrap:anywhere}
+.home-garage .partbtn{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+.home-garage .partbtn .n{white-space:normal}
+.home-garage .fitcount{box-sizing:border-box;max-width:100%;padding:7px 11px;border:1.5px dashed var(--line2,#4c4235);border-radius:999px;color:#f2f4f6;overflow-wrap:anywhere}
+.home-garage .fitcount b{font-family:var(--mono,monospace);color:var(--hg-amber-ink,#ffc861)}
+@media (max-width:480px){
+  .home-garage .catbtn{padding:10px 5px 8px}
+  .home-garage .catbtn .cn{font-size:12px}
+  .home-garage .carcounts{font-size:13.5px}
+}
+</style>
 </head>
 <body class="home-garage hg-finder">
 
@@ -115,6 +146,7 @@
           <div class="ptitle"><span>Spec plate — <b id="plateCar"></b></span><span id="plateTag">Check before you buy</span></div>
           <div class="specgrid" id="specGrid"></div>
         </div>
+        <p class="carcounts" id="carCounts" aria-live="polite" hidden></p>
         <div class="savecar">
           <button type="button" class="widebtn" id="saveGarage">Save to my Garage</button>
           <span class="savenote" id="saveNote"></span>
@@ -155,6 +187,7 @@
             Verified bolt-ons only
           </label>
         </div>
+        <div class="catbreakdown" id="catBreakdown" aria-label="Entries by system for this car" hidden></div>
         <div class="resultbar" id="resultBar" hidden></div>
         <div id="donorList"></div>
         <p class="partnums" id="partNumbers" hidden></p>
@@ -248,13 +281,13 @@
 <script src="volvo-vehicles-data.js?v=20261223d"></script>
 <script src="site-store.js?v=20261223d"></script>
 <script src="vehicle-groups.js?v=20261223r"></script>
-<script src="oem-part-number-xref-1.js?v=20261223d"></script>
-<script src="oem-part-number-xref-2.js?v=20261223d"></script>
-<script src="while-youre-there.js?v=20261223d"></script>
-<script src="known-issues-data.js?v=20261223m"></script>
+<script src="oem-part-number-xref-1.js?v=20261225x"></script>
+<script src="oem-part-number-xref-2.js?v=20261225x"></script>
+<script src="while-youre-there.js?v=20261225x"></script>
+<script src="known-issues-data.js?v=20261225x"></script>
 <script src="vin-data.js?v=20261223r"></script>
-<script src="home.js?v=20261224a"></script>
-<script src="site-stats.js?v=20261223r"></script>
+<script src="home.js?v=20261225x"></script>
+<script src="site-stats.js?v=20261225x"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */
   (function () {

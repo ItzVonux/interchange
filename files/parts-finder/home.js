@@ -426,47 +426,47 @@
      A Civic-family car needs its parts, brakes and body files, so all three are listed. */
   var GROUPS = {
     civic: { label: "Civic / Integra", page: "civic-integra-parts.html", files: [
-      ["parts-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_PARTS"],
-      ["brakes-data.js?v=20261223h", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261223p", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["parts-data.js?v=20261225x", "HONDA_CIVIC_INTEGRA_PARTS"],
+      ["brakes-data.js?v=20261225x", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js?v=20261225x", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
-    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261223h", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
-    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261223h", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
-    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261223h", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
-    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261223p", "HONDA_FIT_JAZZ_PARTS"]] },
-    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261223p", "HONDA_S2000_NSX_PARTS"]] },
-    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261223p", "HONDA_KEI_PARTS"]] },
-    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261223h", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261223h", "TOYOTA_CARS_PARTS_2"]] },
-    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261223h", "TOYOTA_SUVS_PARTS"]] },
-    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261223h", "TOYOTA_TRUCKS_VANS_PARTS"]] },
-    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261223h", "LEXUS_PARTS"]] },
-    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261223h", "VW_PARTS"], ["vw-parts-data-2.js?v=20261223p", "VW_PARTS_2"]] },
-    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261223p", "AUDI_PARTS"]] },
-    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261223h", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261223p", "SKODA_SEAT_CUPRA_PARTS_2"]] },
-    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261223p", "PORSCHE_PARTS"]] },
-    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261223h", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261223h", "HYUNDAI_PARTS_2"]] },
-    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261223h", "GENESIS_PARTS"]] },
-    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261223h", "BYD_SAIC_GEELY_PARTS"]] },
-    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261223h", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261223h", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261223h", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261223h", "CHEVROLET_PARTS_4"]] },
-    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261223h", "BUICK_GMC_CADILLAC_PARTS_3"]] },
-    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261223h", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
-    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261223h", "NISSAN_PARTS"]] },
-    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261223h", "INFINITI_PARTS"]] },
-    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261223h", "MAZDA_PARTS"]] },
-    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261223h", "SUBARU_PARTS"]] },
-    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261223h", "MITSUBISHI_PARTS"]] },
-    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261223h", "JEEP_RAM_PARTS"]] },
-    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261223h", "DODGE_CHRYSLER_PARTS"]] },
-    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261223h", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
-    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261223h", "FIAT_ALFA_MASERATI_PARTS"]] },
-    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261223h", "OPEL_VAUXHALL_PARTS"]] },
-    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261223h", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261223h", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261223h", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261223h", "FORD_PARTS_4"]] },
-    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261223h", "LINCOLN_PARTS"]] },
-    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261223h", "MERCURY_PARTS"]] },
-    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261223h", "SUZUKI_PARTS"]] },
-    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261223h", "RENAULT_PARTS"]] },
-    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261223h", "DACIA_PARTS"]] },
-    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261223h", "VOLVO_PARTS"]] },
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl.html", files: [["accord-data.js?v=20261225x", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261225x", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
+    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey.html", files: [["pilot-data.js?v=20261225x", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
+    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element.html", files: [["crv-data.js?v=20261225x", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz.html", files: [["fit-data.js?v=20261225x", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx.html", files: [["s2000-data.js?v=20261225x", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei.html", files: [["kei-data.js?v=20261225x", "HONDA_KEI_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars.html", files: [["toyota-cars-data.js?v=20261225x", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261225x", "TOYOTA_CARS_PARTS_2"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs.html", files: [["toyota-suvs-data.js?v=20261225x", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans.html", files: [["toyota-trucks-vans-data.js?v=20261225x", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    lexus: { label: "Lexus", page: "lexus.html", files: [["lexus-data.js?v=20261225x", "LEXUS_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts.html", files: [["vw-parts-data.js?v=20261225x", "VW_PARTS"], ["vw-parts-data-2.js?v=20261225x", "VW_PARTS_2"]] },
+    audi: { label: "Audi", page: "audi-parts.html", files: [["audi-parts-data.js?v=20261225x", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts.html", files: [["skoda-seat-cupra-parts-data.js?v=20261225x", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261225x", "SKODA_SEAT_CUPRA_PARTS_2"]] },
+    porsche: { label: "Porsche", page: "porsche-parts.html", files: [["porsche-parts-data.js?v=20261225x", "PORSCHE_PARTS"]] },
+    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts.html", files: [["hyundai-parts-data.js?v=20261225x", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261225x", "HYUNDAI_PARTS_2"]] },
+    genesis: { label: "Genesis", page: "genesis-parts.html", files: [["genesis-parts-data.js?v=20261225x", "GENESIS_PARTS"]] },
+    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts.html", files: [["byd-saic-geely-parts-data.js?v=20261225x", "BYD_SAIC_GEELY_PARTS"]] },
+    chevrolet: { label: "Chevrolet", page: "chevrolet-parts.html", files: [["chevrolet-parts-data.js?v=20261225x", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261225x", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261225x", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261225x", "CHEVROLET_PARTS_4"]] },
+    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts.html", files: [["buick-gmc-cadillac-parts-data.js?v=20261225x", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261225x", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261225x", "BUICK_GMC_CADILLAC_PARTS_3"]] },
+    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts.html", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261225x", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261225x", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
+    nissan: { label: "Nissan", page: "nissan-parts.html", files: [["nissan-parts-data.js?v=20261225x", "NISSAN_PARTS"]] },
+    infiniti: { label: "Infiniti", page: "infiniti-parts.html", files: [["infiniti-parts-data.js?v=20261225x", "INFINITI_PARTS"]] },
+    mazda: { label: "Mazda", page: "mazda-parts.html", files: [["mazda-parts-data.js?v=20261225x", "MAZDA_PARTS"]] },
+    subaru: { label: "Subaru", page: "subaru-parts.html", files: [["subaru-parts-data.js?v=20261225x", "SUBARU_PARTS"]] },
+    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts.html", files: [["mitsubishi-parts-data.js?v=20261225x", "MITSUBISHI_PARTS"]] },
+    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts.html", files: [["jeep-ram-parts-data.js?v=20261225x", "JEEP_RAM_PARTS"]] },
+    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts.html", files: [["dodge-chrysler-parts-data.js?v=20261225x", "DODGE_CHRYSLER_PARTS"]] },
+    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts.html", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261225x", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
+    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts.html", files: [["fiat-alfa-maserati-parts-data.js?v=20261225x", "FIAT_ALFA_MASERATI_PARTS"]] },
+    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts.html", files: [["opel-vauxhall-parts-data.js?v=20261225x", "OPEL_VAUXHALL_PARTS"]] },
+    ford: { label: "Ford", page: "ford-parts.html", files: [["ford-parts-data.js?v=20261225x", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261225x", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261225x", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261225x", "FORD_PARTS_4"]] },
+    lincoln: { label: "Lincoln", page: "lincoln-parts.html", files: [["lincoln-parts-data.js?v=20261225x", "LINCOLN_PARTS"]] },
+    mercury: { label: "Mercury", page: "mercury-parts.html", files: [["mercury-parts-data.js?v=20261225x", "MERCURY_PARTS"]] },
+    suzuki: { label: "Suzuki", page: "suzuki-parts.html", files: [["suzuki-parts-data.js?v=20261225x", "SUZUKI_PARTS"]] },
+    renault: { label: "Renault", page: "renault-parts.html", files: [["renault-parts-data.js?v=20261225x", "RENAULT_PARTS"]] },
+    dacia: { label: "Dacia", page: "dacia-parts.html", files: [["dacia-parts-data.js?v=20261225x", "DACIA_PARTS"]] },
+    volvo: { label: "Volvo", page: "volvo-parts.html", files: [["volvo-parts-data.js?v=20261225x", "VOLVO_PARTS"]] },
     /* Reverse lookup / part-number search only: Lighting and Audio entries
        live in lighting-audio-data.js, which loadGroup appends to every
        group, so this group loads that file alone and each entry is found
@@ -1070,7 +1070,7 @@
     groupWaiters[group] = [cb];
 
     var files = GROUPS[group].files.slice();
-    files.push(["lighting-audio-data.js?v=20261223h", "LIGHTING_AUDIO_PARTS"]);
+    files.push(["lighting-audio-data.js?v=20261225x", "LIGHTING_AUDIO_PARTS"]);
     var entries = [];
 
     function done(err) {
@@ -1533,6 +1533,114 @@
     return { id: id, label: CAT_LABEL[id] || id, icon: EXTRA_ICON };
   });
 
+  /* ---------- Wave 8 presentation counts ----------
+     Depth that exists, shown honestly. Every number below is counted from
+     the same entries the finder itself shows for this car (carEntries():
+     fitsCar + generation/sibling vetoes + vehicle-groups + wheel-PCD
+     filter, deduped), plus a pinned cross-reference entry when one is on
+     screen, so the per-car total, the per-system counts and the part list
+     always add up to the same thing.
+       total      = every entry listed for this car
+       boltOn     = entries with boltOn !== false (the bolt-on results)
+       verified   = bolt-on entries that are not uncertain (two sources)
+       checkFirst = boltOn - verified
+       swaps      = boltOn === false, always counted separately, never
+                    folded into the bolt-on numbers
+     Counts are only shown once every parts file that can hold this car's
+     entries has loaded; while loading (or after a load error) the UI says
+     so instead of printing a partial number as if it were the total. */
+  function carCounts(entriesIn) {
+    var v = currentVehicle();
+    if (!v) return null;
+    var ids = carGroups(v);
+    var state = !ids.length || !groupOf(v) ? "none"
+      : ids.some(function (g) { return GROUP_STATE[g] === "error"; }) ? "error"
+      : ids.every(function (g) { return GROUP_STATE[g] === "ready"; }) ? "ready"
+      : "loading";
+    /* Always counted from what is loaded so category buttons can stay
+       usable on partial data; renderers only print the numbers when
+       state is "ready", never a partial count as if it were the total. */
+    var entries = entriesIn || withPinned(carEntries());
+    var cats = MAIN_CATS.concat(EXTRA_CATS).map(function (ct) {
+      return { id: ct.id, label: ct.label, n: 0, verified: 0, swaps: 0, parts: {} };
+    });
+    var byId = {};
+    cats.forEach(function (c) { byId[c.id] = c; });
+    var out = { state: state, total: entries.length, boltOn: 0, verified: 0,
+                checkFirst: 0, swaps: 0, systems: 0, systemsTotal: cats.length, cats: cats };
+    entries.forEach(function (e) {
+      var c = byId[e.category];
+      if (!c) {
+        /* A category outside the known twelve still counts, so the
+           per-system numbers always sum to the per-car total. */
+        c = { id: e.category, label: CAT_LABEL[e.category] || e.category || "Other",
+              n: 0, verified: 0, swaps: 0, parts: {} };
+        byId[e.category] = c;
+        cats.push(c);
+        out.systemsTotal = cats.length;
+      }
+      if (e.boltOn === false) { out.swaps += 1; c.swaps += 1; return; }
+      out.boltOn += 1;
+      c.n += 1;
+      c.parts[e.partName] = 1;
+      if (!e.uncertain && e.boltOn) { out.verified += 1; c.verified += 1; }
+    });
+    out.checkFirst = out.boltOn - out.verified;
+    cats.forEach(function (c) {
+      c.partCount = Object.keys(c.parts).length;
+      delete c.parts;
+      if (c.n > 0) out.systems += 1;
+    });
+    return out;
+  }
+
+  /* Per-car strip under the spec plate (step 1) and the per-system
+     breakdown at the top of the results (step 3). Both read carCounts(),
+     so they can never disagree with the category buttons in step 2. */
+  function renderCarCounts() {
+    var strip = $("carCounts"), box = $("catBreakdown");
+    if (!strip && !box) return;
+    var v = currentVehicle();
+    if (MODE === "reverse" || !v || !groupOf(v)) {
+      if (strip) { strip.hidden = true; strip.innerHTML = ""; }
+      if (box) { box.hidden = true; box.innerHTML = ""; }
+      return;
+    }
+    var cc = carCounts();
+    if (strip) {
+      strip.hidden = false;
+      if (cc.state === "loading") {
+        strip.innerHTML = '<span class="dim">Counting the entries listed for this car…</span>';
+      } else if (cc.state !== "ready") {
+        strip.innerHTML = '<span class="dim">Entry counts unavailable — a parts file did not load.</span>';
+      } else if (!cc.total) {
+        strip.innerHTML = "<b>0</b> entries listed for this car yet — a gap in the data, not a fitment claim.";
+      } else {
+        strip.innerHTML =
+          "<b>" + cc.total + "</b> " + (cc.total === 1 ? "entry" : "entries") + " listed for this car — " +
+          "<b>" + cc.boltOn + "</b> bolt-on (<span class=\"ok\"><b>" + cc.verified + "</b> verified</span> · " +
+          "<b>" + cc.checkFirst + "</b> CHECK FIRST)" +
+          (cc.swaps ? " + <b>" + cc.swaps + "</b> " + (cc.swaps === 1 ? "swap" : "swaps") + " kept separate" : "") +
+          ' <span class="dim">· bolt-on parts in <b>' + cc.systems + "</b> of " + cc.systemsTotal + " systems</span>";
+      }
+    }
+    if (box) {
+      var chips = cc.state === "ready" ? cc.cats.filter(function (c) { return c.n > 0; }) : [];
+      if (!chips.length) { box.hidden = true; box.innerHTML = ""; return; }
+      box.hidden = false;
+      box.innerHTML =
+        '<span class="cbhead">This car by system — tap to switch' +
+        (cc.swaps ? " · " + plural(cc.swaps, "swap", "swaps") + " listed separately below" : "") + "</span>" +
+        chips.map(function (c) {
+          return '<button type="button" class="catchip" data-catcount="' + esc(c.id) +
+            '" aria-pressed="' + (state.cat === c.id) + '" aria-label="' +
+            esc(c.label + ": " + plural(c.n, "entry", "entries") + ", " + c.verified + " verified") + '">' +
+            esc(c.label) + " <b>" + c.n + "</b>" +
+            (c.verified ? ' · <span class="ok">' + c.verified + " ✓</span>" : "") + "</button>";
+        }).join("");
+    }
+  }
+
   function selectedPart() {
     if (!state.cat || !state.partName) return null;
     var list = catParts(state.cat);
@@ -1543,15 +1651,31 @@
   /* ---------- rendering: step 2 ---------- */
   function renderCats() {
     var v = currentVehicle();
-    var entries = withPinned(carEntries());
+    var cc = v ? carCounts() : null;
+    var byId = {};
+    if (cc) cc.cats.forEach(function (c) { byId[c.id] = c; });
 
     $("catGrid").innerHTML = MAIN_CATS.concat(EXTRA_CATS).map(function (ct) {
-      var n = entries.filter(function (e) { return e.category === ct.id && e.boltOn !== false; }).length;
-      return '<button type="button" class="catbtn" data-cat="' + ct.id + '" aria-pressed="' + (state.cat === ct.id) + '"' + (n ? "" : " disabled") + ">" +
+      var c = byId[ct.id] || { n: 0, verified: 0, partCount: 0 };
+      var ready = !!(cc && cc.state === "ready");
+      var cn = !v ? "—"
+        : !ready ? (cc.state === "loading" ? "counting…" : cc.state === "none" ? "none yet" : "—")
+        : c.n ? plural(c.n, "entry", "entries") : "none yet";
+      var cn2 = ready && c.n
+        ? '<span class="cn2"><span class="ok">' + c.verified + " verified</span> · " +
+          plural(c.partCount, "part", "parts") + "</span>"
+        : "";
+      var label = ct.label + (ready && c.n
+        ? ": " + plural(c.n, "entry", "entries") + ", " + c.verified + " verified, " +
+          plural(c.partCount, "part", "parts")
+        : ready ? ": no entries yet" : "");
+      return '<button type="button" class="catbtn" data-cat="' + ct.id + '" aria-pressed="' + (state.cat === ct.id) +
+        '" aria-label="' + esc(label) + '"' + (c.n ? "" : " disabled") + ">" +
         '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ct.icon + "</svg>" +
         '<span class="cl">' + ct.label + "</span>" +
-        '<span class="cn">' + (v ? (n ? plural(n, "entry", "entries") : "none yet") : "—") + "</span></button>";
+        '<span class="cn">' + cn + "</span>" + cn2 + "</button>";
     }).join("");
+    renderCarCounts();
   }
 
   function renderParts() {
@@ -1576,8 +1700,16 @@
         " entries for this car yet. The full list may still have a related part.</span>";
     } else {
       row.innerHTML = list.map(function (p) {
-        return '<button type="button" class="partbtn" data-part="' + esc(p.name) + '" aria-pressed="' + (state.partName === p.name) + '">' + esc(p.name) +
-          (p.entries.length > 1 ? '<span class="n">' + p.entries.length + "</span>" : "") + "</button>";
+        /* Fit count = the donor cards step 3 will show for this part,
+           counted the same way (donorCardsFor), verified split included. */
+        var cards = donorCardsFor(p);
+        var vd = cards.filter(function (c) { return c.status === "v"; }).length;
+        var fit = plural(cards.length, "donor", "donors") +
+          (vd ? " · " + vd + " ✓" : "") +
+          (p.entries.length > 1 ? " · " + p.entries.length + " entries" : "");
+        return '<button type="button" class="partbtn" data-part="' + esc(p.name) + '" aria-pressed="' + (state.partName === p.name) +
+          '" aria-label="' + esc(p.name + " — " + fit) + '">' + esc(p.name) +
+          '<span class="n">' + esc(fit) + "</span></button>";
       }).join("");
     }
 
@@ -1797,7 +1929,11 @@
 
     var part = selectedPart();
     if (!part) {
-      count.textContent = state.cat ? "pick a part" : "";
+      var cc0 = carCounts();
+      count.textContent = cc0 && cc0.state === "ready"
+        ? plural(cc0.boltOn, "bolt-on entry", "bolt-on entries") + " for this car · " +
+          cc0.verified + " verified · " + cc0.checkFirst + " CHECK FIRST — pick a part"
+        : state.cat ? "pick a part" : "";
       list.innerHTML = '<div class="empty">Pick a part in step 2 and every car you can take it from shows up here.</div>';
       updateSticky();
       return;
@@ -1808,7 +1944,11 @@
     var cards = donorCardsFor(part);
     var shown = cards.filter(function (c) { return !state.verifiedOnly || c.status === "v"; });
 
-    count.textContent = plural(shown.length, "donor", "donors") + " for " + part.name + " — " + years(v) + " " + v.make + " " + v.model;
+    var vdCount = cards.filter(function (c) { return c.status === "v"; }).length;
+    count.textContent = plural(shown.length, "donor", "donors") + " shown for " + part.name +
+      " — " + years(v) + " " + v.make + " " + v.model +
+      " · " + vdCount + " verified · " + (cards.length - vdCount) + " CHECK FIRST" +
+      (state.verifiedOnly && cards.length > vdCount ? " (CHECK FIRST hidden)" : "");
 
     if (!shown.length) {
       list.innerHTML = state.verifiedOnly
@@ -1933,8 +2073,10 @@
   }
 
   function countLine(n) {
-    if (!n) return "No one has confirmed this fit yet.";
-    return n + (n === 1 ? " person says" : " people say") + " this fit";
+    n = Number(n) || 0;
+    if (!n) return "Fit confirmations: <b>0</b> — no one has confirmed this fit yet.";
+    return "Fit confirmations: <b>" + n + "</b> — " +
+      n + (n === 1 ? " person says" : " people say") + " this fit";
   }
 
   /* Community counts and the pull list sit beside the result. They never
@@ -1965,7 +2107,7 @@
     bar.hidden = false;
     bar.innerHTML =
       '<button type="button" class="act go" id="fitBtn">This fit my car</button>' +
-      '<span class="fitcount" id="fitCount">Checking confirmations…</span>' +
+      '<span class="fitcount" id="fitCount">Fit confirmations: checking…</span>' +
       '<button type="button" class="act' + (alreadyPulled ? " done" : "") + '" id="pullBtn">' +
         (alreadyPulled ? "On your pull list ✓" : "Add to pull list") + "</button>" +
       '<a class="act ghost" href="pull-list.html">Pull list ›</a>' +
@@ -1974,7 +2116,7 @@
 
     var fitBtn = $("fitBtn"), fitCount = $("fitCount"), pullBtn = $("pullBtn");
     if (!store) {
-      fitCount.textContent = "Confirmations need this browser's storage, which is switched off.";
+      fitCount.textContent = "Fit confirmations need this browser's storage, which is switched off.";
       fitBtn.disabled = true;
       return;
     }
@@ -1990,9 +2132,9 @@
 
     store.fitCounts([key]).then(function (counts) {
       if ($("fitCount") !== fitCount) return;
-      fitCount.textContent = countLine(counts[key] || 0);
+      fitCount.innerHTML = countLine(counts[key] || 0);
     }).catch(function () {
-      fitCount.textContent = "Confirmations are unavailable right now.";
+      fitCount.textContent = "Fit confirmations unavailable right now.";
     });
 
     fitBtn.addEventListener("click", function () {
@@ -2007,7 +2149,7 @@
             localStorage.setItem("ix.fits.v1", JSON.stringify(seen));
           } catch (e) { /* the count still went through */ }
           fitBtn.textContent = "You confirmed this fit ✓";
-          fitCount.textContent = countLine(res.count || 0);
+          fitCount.innerHTML = countLine(res.count || 0);
           return;
         }
         fitBtn.disabled = false;
@@ -2050,7 +2192,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js?v=20261223r";
+    s.src = "parts-index.js?v=20261225x";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
@@ -2824,6 +2966,7 @@
 
   function renderAll() {
     if (MODE === "reverse") {
+      renderCarCounts();
       renderRevCats();
       renderRevParts();
       renderRevResults();
@@ -3190,8 +3333,18 @@
     var v = currentVehicle();
     $("stickyCar").textContent = v ? years(v) + " " + v.make + " " + v.model : (state.make ? state.make + " — coming soon" : "Pick your car");
     var part = selectedPart();
-    var n = part ? donorCardsFor(part).filter(function (c) { return !state.verifiedOnly || c.status === "v"; }).length : 0;
-    $("stickyCount").textContent = part ? plural(n, "donor", "donors") + " found" : "";
+    if (part) {
+      var cards = donorCardsFor(part);
+      var n = cards.filter(function (c) { return !state.verifiedOnly || c.status === "v"; }).length;
+      var vd = cards.filter(function (c) { return c.status === "v"; }).length;
+      $("stickyCount").textContent = plural(n, "donor", "donors") + " found" +
+        (vd ? " · " + vd + " verified" : "");
+    } else {
+      var cc = v ? carCounts() : null;
+      $("stickyCount").textContent = cc && cc.state === "ready" && cc.total
+        ? plural(cc.total, "entry", "entries") + " · " + cc.verified + " verified"
+        : "";
+    }
 
     var step2 = $("step2");
     var past = window.scrollY > step2.offsetTop;
@@ -3335,6 +3488,18 @@
     if (!btn || btn.disabled) return;
     clearPin();
     state.cat = btn.getAttribute("data-cat");
+    state.partName = null;
+    pendingWords = null;
+    autoPickPart();
+    renderAll();
+  });
+
+  var catBreakdown = $("catBreakdown");
+  if (catBreakdown) catBreakdown.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-catcount]");
+    if (!btn) return;
+    clearPin();
+    state.cat = btn.getAttribute("data-catcount");
     state.partName = null;
     pendingWords = null;
     autoPickPart();
