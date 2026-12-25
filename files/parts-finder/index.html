@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="garage.css?v=20261223d" />
 <link rel="stylesheet" href="header-menu.css?v=20261223d" />
 <link rel="stylesheet" href="assets/concrete-bg.css?v=20261223d" />
-<link rel="stylesheet" href="home-garage.css?v=20261223n" />
+<link rel="stylesheet" href="home-garage.css?v=20261225declutter" />
 <link rel="canonical" href="https://interchangegarage.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
@@ -46,13 +46,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.7V21h3.3l5.8-5.8a4.5 4.5 0 0 0 5.6-6l-3 3-2.6-.6-.6-2.6 3-3Z"/></svg>
         FIND PARTS <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a class="hg-revbtn" href="finder.html?mode=reverse">Reverse lookup — I have the part</a>
-      <a class="hg-revbtn" href="finder.html#vinBox">Decode a VIN — not saved, not sent</a>
-      <a class="hg-revbtn" href="bulbs.html">Bulb lookup — what bulb fits?</a>
-      <a class="hg-revbtn" href="swaps.html">Engine swaps — not bolt-on</a>
-      <a class="hg-revbtn" href="junkyards.html">Junkyards near you — ZIP not saved</a>
-      <a class="hg-revbtn" href="bikes.html">Motorcycles 1970–now, bolt-on only</a> · <a href="classics.html">Classics 1955–1969 pilot</a>
-      <a class="hg-revbtn" href="cars/index.html">Browse cars A–Z</a>
     </div>
   </div>
 </header>
@@ -144,27 +137,20 @@
     </div>
   </section>
 
-  <section class="hg-sec hg-swaps-teaser" aria-labelledby="swapsH">
-    <div class="hg-teaser">
-      <span class="hg-stamp hg-stamp-red">Swap — not bolt-on</span>
-      <h2 id="swapsH">Swaps &amp; conversions</h2>
-      <p><b id="swapCount">—</b> swaps — K24 into an Accord, rear-disc conversions, turbo Fit builds and more — live in their own section of the finder, never mixed into bolt-on results. <a href="swaps.html">Open the engine swaps section →</a> Curated engine swaps (K-series, 2JZ, LS and more) live there with mounts, wiring, difficulty and cost notes — a partial list, not every swap. Hemi and VR6 guides are coming.</p>
+  <section class="hg-sec hg-more" aria-labelledby="moreH">
+    <div class="hg-sechead">
+      <h2 id="moreH">More in the garage</h2>
+      <p>Everything else, in one place.</p>
     </div>
-  </section>
-
-  <section class="hg-sec hg-junkyards-teaser" aria-labelledby="junkH">
-    <div class="hg-teaser">
-      <span class="hg-stamp hg-stamp-olive">968 yards · checked Dec 2026</span>
-      <h2 id="junkH">Junkyards near you</h2>
-      <p>Found your donor car in the finder? Now find a yard that might have it. Enter your ZIP on the junkyards page — <b>your ZIP and location are not saved and not stored</b>, same no-save deal as the VIN lookup. Closest first, straight-line distance, and call ahead: coverage is thin in the rural South and West and most of New England. <a href="junkyards.html">Find yards near you →</a></p>
-    </div>
-  </section>
-
-  <section class="hg-sec hg-bikes-teaser" aria-labelledby="bikesH">
-    <div class="hg-teaser">
-      <span class="hg-stamp hg-stamp-olive">Pilot · 28 bikes · 59 verified</span>
-      <h2 id="bikesH">Motorcycles</h2>
-      <p>Bikes get their own section, counted separately from the cars: <b>28 bikes</b> (Honda, Yamaha, Kawasaki, Suzuki), <b>136 entries</b> — <b>59 verified bolt-ons</b> and <b>77 CHECK FIRST</b> — across wheels, tires, brakes, chain &amp; sprockets, forks, shocks, bars &amp; levers, seats and exhaust. Same rules: direct bolt-on only, verified means two independent sources, traps labelled instead of hidden. <a href="bikes.html">Open the motorcycle pilot →</a></p>
+    <div class="hg-moregrid">
+      <a class="hg-tile" href="finder.html?mode=reverse"><span class="hg-tile-title">Reverse lookup</span><span class="hg-tile-sub">I have the part — what does it fit?</span></a>
+      <a class="hg-tile" href="finder.html#vinBox"><span class="hg-tile-title">Decode a VIN</span><span class="hg-tile-sub">Not saved, not sent anywhere</span></a>
+      <a class="hg-tile" href="bulbs.html"><span class="hg-tile-title">Bulb lookup</span><span class="hg-tile-sub">What bulb fits my car?</span></a>
+      <a class="hg-tile" href="junkyards.html"><span class="hg-tile-title">Junkyards near you</span><span class="hg-tile-sub">968 yards · ZIP not saved · call ahead</span></a>
+      <a class="hg-tile" href="bikes.html"><span class="hg-tile-title">Motorcycles</span><span class="hg-tile-sub">298 bikes · 790 entries · 153 verified</span></a>
+      <a class="hg-tile" href="classics.html"><span class="hg-tile-title">Classics 1955–1969</span><span class="hg-tile-sub">Tri-Five, Mustang, Camaro, Beetle &amp; more</span></a>
+      <a class="hg-tile" href="swaps.html"><span class="hg-tile-title">Engine swaps</span><span class="hg-tile-sub">Not bolt-on — mounts, wiring, fab noted</span></a>
+      <a class="hg-tile" href="cars/index.html"><span class="hg-tile-title">Browse cars A–Z</span><span class="hg-tile-sub">Every make and generation</span></a>
     </div>
   </section>
 
@@ -201,8 +187,6 @@
       <p>Pick your car, pick the part, see the donor cars — then check the pull guide, where one is recorded, before the yard trip.</p>
     </div>
     <a class="hg-bandbtn" href="finder.html">Find parts →</a>
-    <a class="hg-bandrev" href="finder.html?mode=reverse">Reverse lookup — I have the part</a>
-    <a class="hg-bandrev" href="cars/index.html">Browse car pages A–Z →</a>
     <a class="hg-bandrev" href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Saved you a yard trip? Chip in for the garage</a>
   </div>
 </section>
@@ -212,10 +196,6 @@
     <p class="hg-footbrand"><b>Interchange Garage</b> — bolt-on parts interchange, built in a home garage. Goal: 1955 to now for popular classics, 1970 to now in depth; coverage varies by make, pure EVs excluded for now. <b id="footMakes">—</b> makes in the picker.</p>
     <nav class="hg-footlinks" aria-label="Site links">
       <a href="finder.html">Parts finder</a>
-      <a href="bulbs.html">Bulb lookup</a>
-      <a href="swaps.html">Engine swaps</a>
-      <a href="junkyards.html">Junkyards near you</a>
-      <a href="bikes.html">Motorcycles</a>
       <a href="cars/index.html">Cars A–Z</a>
       <a href="site-roadmap.html">Roadmap</a>
       <a href="disclaimer.html">Disclaimer</a>

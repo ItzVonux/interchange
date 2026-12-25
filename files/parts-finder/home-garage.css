@@ -987,3 +987,12 @@ body.home-garage :focus-visible { outline-color: var(--hg-amber-ink); }
 .home-garage .vin-err { color: #8c1d1d; font-weight: 700; }
 .home-garage .vin-warn { color: #5a4a32; }
 .home-garage .vin-cands { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+
+/* ---------- More in the garage grid (2026-12-25 declutter) ---------- */
+.home-garage .hg-moregrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px; }
+.home-garage .hg-tile { display:flex; flex-direction:column; gap:6px; padding:18px; background:rgba(10,14,18,.82); border:2px solid rgba(255,255,255,.28); border-radius:12px; color:#ffffff; text-decoration:none; min-height:96px; }
+.home-garage .hg-tile:hover { border-color:#ffffff; background:rgba(16,24,32,.92); color:#ffffff; }
+.home-garage .hg-tile:focus-visible { outline:3px solid #ffffff; outline-offset:3px; }
+.home-garage .hg-tile-title { font-family:var(--cond); font-size:24px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
+.home-garage .hg-tile-sub { font-size:15px; font-weight:600; color:#ffffff; line-height:1.35; }
+@media (max-width:560px){ .home-garage .hg-moregrid{grid-template-columns:1fr 1fr; gap:10px;} .home-garage .hg-tile{padding:14px; min-height:88px;} .home-garage .hg-tile-title{font-size:19px;} .home-garage .hg-tile-sub{font-size:13px;} }
