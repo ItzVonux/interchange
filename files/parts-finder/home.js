@@ -1021,7 +1021,7 @@
     byMake[mk].order.sort(function (a, b) { return byMake[mk].models[a][0].yearStart - byMake[mk].models[b][0].yearStart || a.localeCompare(b); });
   });
 
-  var state = { make: null, model: null, genIdx: 0, cat: null, partName: null, verifiedOnly: false };
+  var state = { make: null, model: null, genIdx: 0, sub: null, trim: null, cat: null, partName: null, verifiedOnly: false };
   var makesOpen = false, roadOpen = false;
 
   /* "find" is the three-step finder; "reverse" answers "I have this part,
@@ -1261,6 +1261,39 @@
     gsel.innerHTML = gens.map(function (v, i) {
       return '<option value="' + i + '"' + (i === state.genIdx ? " selected" : "") + ">" + esc(years(v)) + " — " + esc(genLabel(v)) + "</option>";
     }).join("");
+    renderSubTrim(gens[state.genIdx]);
+  }
+
+  /* Sub-model / body + trim: exact-car picking. Parts stay generation-level
+     unless an entry states a trim limit; the note under the picker says so. */
+  function trimListFor(v) {
+    if (!v) return [];
+    if (Array.isArray(v.trims) && v.trims.length) return v.trims;
+    var sup = (typeof TRIM_SUPPLEMENT !== "undefined" && TRIM_SUPPLEMENT) || {};
+    return sup[v.make + "|" + v.model + "|" + v.generation] || [];
+  }
+  function renderSubTrim(v) {
+    var sub = $("subSel"), trim = $("trimSel");
+    if (!sub || !trim) return;
+    var bodies = (v && Array.isArray(v.bodyStyles)) ? v.bodyStyles : [];
+    if (!bodies.length || bodies.indexOf(state.sub) < 0) state.sub = bodies[0] || null;
+    sub.innerHTML = bodies.length ? bodies.map(function (b) {
+      return '<option value="' + esc(b) + '"' + (b === state.sub ? " selected" : "") + ">" + esc(b) + "</option>";
+    }).join("") : '<option value="">Not listed</option>';
+    sub.disabled = !bodies.length;
+    var trims = trimListFor(v);
+    if (!trims.length || trims.indexOf(state.trim) < 0) state.trim = trims[0] || null;
+    trim.innerHTML = trims.length ? trims.map(function (t) {
+      return '<option value="' + esc(t) + '"' + (t === state.trim ? " selected" : "") + ">" + esc(t) + "</option>";
+    }).join("") : '<option value="">Trim not listed — check by VIN</option>';
+    trim.disabled = !trims.length;
+  }
+  function exactCarLabel(v) {
+    if (!v) return "";
+    var s = years(v) + " " + v.make + " " + v.model;
+    if (state.sub) s += " " + state.sub;
+    if (state.trim) s += " " + state.trim;
+    return s;
   }
 
   /* ---------- adaptive spec plate ----------
@@ -1381,7 +1414,7 @@
     var tag = $("plateTag");
     if (tag) tag.textContent = state.cat ? (CAT_LABEL[state.cat] || state.cat) + " specs" : "Check before you buy";
 
-    $("plateCar").textContent = years(v) + " " + v.make + " " + v.model;
+    $("plateCar").textContent = exactCarLabel(v);
     $("specGrid").innerHTML = rows.map(function (r) {
       var body = r.unk
         ? '<div class="v unk">' + NOT_LISTED + "</div>"
@@ -3331,7 +3364,7 @@
     if (!bar) return;
     if (MODE === "reverse") { bar.classList.remove("show"); return; }
     var v = currentVehicle();
-    $("stickyCar").textContent = v ? years(v) + " " + v.make + " " + v.model : (state.make ? state.make + " — coming soon" : "Pick your car");
+    $("stickyCar").textContent = v ? exactCarLabel(v) : (state.make ? state.make + " — coming soon" : "Pick your car");
     var part = selectedPart();
     if (part) {
       var cards = donorCardsFor(part);
@@ -3481,6 +3514,14 @@
     clearPin();
     state.genIdx = parseInt(this.value, 10) || 0;
     chooseVehicle();
+  });
+  if ($("subSel")) $("subSel").addEventListener("change", function () {
+    state.sub = this.value || null;
+    renderPlate(); updateSticky();
+  });
+  if ($("trimSel")) $("trimSel").addEventListener("change", function () {
+    state.trim = this.value || null;
+    renderPlate(); updateSticky();
   });
 
   $("catGrid").addEventListener("click", function (e) {
