@@ -32,6 +32,10 @@
       icon: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>'
     },
     {
+      href: "bikes.html", label: "Motorcycles", sub: "Bike pilot — 28 bikes, bolt-on only",
+      icon: '<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4l2.5 4h3M9 10 7.5 6H5M13 10l-1.5-3.5H14"/>'
+    },
+    {
       href: "browse-categories.html", label: "Browse Categories", sub: "Brakes, wheels, suspension &amp; more",
       icon: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>'
     },
@@ -66,10 +70,10 @@
   /* Three groups: finding parts, exploring, and the pages that keep your own
      notes (garage, pull list) plus the one for telling me what is wrong. */
   var navHTML = '<div class="hm-nav-label">Find parts</div>' +
-      NAV.slice(0, 5).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Explore</div>' + NAV.slice(5, 8).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(8, 10).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Help</div>' + NAV.slice(10).map(itemHTML).join("");
+      NAV.slice(0, 6).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Explore</div>' + NAV.slice(6, 9).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(9, 11).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(11).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
