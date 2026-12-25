@@ -6,6 +6,7 @@
 // Coverage (array-parse vs 13,887 entries after 2026-12-22 2-pass fixes; rules unchanged): every entry resolves to a rule or its
 // category fallback — see oem-xref-while-youre-there-report-2026-12-22.md.
 // Suggestion list only, not a fitment claim: no badges, no torque/spec figures.
+// Wave7 2026-12-25: Lighting + Audio category fallbacks added (10 -> 12, all categories).
 window.WHILE_YOURE_THERE = {
  "version": "1.0.0",
  "generated": "2026-12-22",
@@ -2973,6 +2974,48 @@ window.WHILE_YOURE_THERE = {
     }
    ],
    "note": "Let it cool fully first, and check pipes for thin, flaky rust that looks solid from outside."
+  },
+  "Lighting": {
+   "grab": [
+    {
+     "part": "Bulbs / LED modules from the same lamp",
+     "why": "spares matched to the housing, and the old ones are often why the lamp was pulled"
+    },
+    {
+     "part": "Socket and wiring pigtail with connector",
+     "why": "heat-brittled sockets and corroded pins cause repeat failures"
+    },
+    {
+     "part": "Mounting clips, screws and adjusters",
+     "why": "small hardware breaks on removal and is hard to source alone"
+    },
+    {
+     "part": "Ballast/igniter or LED driver where fitted, plus rear caps and seals",
+     "why": "the electronics and seals decide whether the lamp stays dry and lit"
+    }
+   ],
+   "note": "Disconnect the battery first — HID igniters use very high voltage. Do not touch halogen/HID bulb glass with bare hands, keep rear caps and seals with the lamp, and check aim after fitting."
+  },
+  "Audio": {
+   "grab": [
+    {
+     "part": "Wiring connector pigtail",
+     "why": "lets you bench-test the unit and repair a damaged plug in your car"
+    },
+    {
+     "part": "Mounting brackets, cage and screws",
+     "why": "model-specific hardware is often missing from used units"
+    },
+    {
+     "part": "Speaker adapter rings/spacers and trim clips",
+     "why": "factory speakers rarely match aftermarket mounting holes, and clips break"
+    },
+    {
+     "part": "Antenna adapter and amplifier fuse/relay where fitted",
+     "why": "small parts that stop a finished install working"
+    }
+   ],
+   "note": "Disconnect the battery before unplugging anything. Many factory head units and amps need an anti-theft code, coding or component protection in the new car — get the code/VIN details from the donor if you can."
   }
  }
 };
