@@ -1,10 +1,10 @@
-// Interchange Garage — motorcycles expansion (supplemental, NOT pushed; bikes.html untouched)
+// Interchange Garage — motorcycles expansion (live; loaded by bikes.html as a classic script — var, not export, fixed 2026-12-26)
 // Year floor call: 1970–now, matching cars, depth weighted 1980+. Rationale: 1970 catches the Japanese superbike era that created modern interchange (CB750 Four, Z1, XS650, GS/KZ families) with real donor pools and cafe/restoration demand; pre-1970 bikes are thinner on the ground, more marque-specific (British twins, early Harleys), worse public data, and parts are scarcer/pricier — poor interchange value per hour. 1970s depth should stay icon-only (the bikes in this file) because year-to-year running changes and market variants make verification slow; 1980+ is where volume, donor availability and spec data quality justify depth. Generation-complete exception: models launched in 1969 as 1970 model years (CB750, XS650) are listed from 1970; do not split a generation at the floor if a 1969 launch bike is mechanically the listed generation — flag it in the generation field instead of silently including/excluding.
 // Waves: Wave 1 (this file): deepen Honda/Yamaha/Kawasaki/Suzuki — classics 1970s icons + modern volume (supersport, naked, ADV, dual-sport, miniMOTO, cruiser/tourer anchors). | Wave 2: Harley-Davidson (Sportster Ironhead/Evo, Softail, Dyna, Touring — huge US donor pool, but year/trim sprawl needs its own pass), Triumph modern classics + Tiger/Street Triple, BMW R-series boxers + GS, KTM Duke/Adventure/EXC, Ducati Monster/Scrambler/Multistrada. | Wave 3: Aprilia, Moto Guzzi, Royal Enfield (650 twins — high volume, simple), Indian, Victory (orphan-brand donor value), Buell, Husqvarna/GasGas dirt, Beta/Sherco trials-enduro if demand shows. | Wave 4: pre-1980 depth beyond icons only on demand signals (search/report data), scooters (PCX/ADV/Burgman/Vespa) as a separate category decision for Ray.
 // Shape matches pilot: bikes {id,make,model,years} + generation/subModels/variants/trims;
 // entries {code,fits,cat,part,spec,status,note,sources} with status 'verified'|'check'.
 // Codes continue from pilot BIKE-136. Fits may reference pilot ids (mt07, xsr700, ninja650, z650).
-export const BIKES_EXPANSION_META = {
+var BIKES_EXPANSION_META = {
  "scope": "Supplemental expansion data only \u2014 not pushed, bikes.html untouched. Merge into pilot {bikes,entries} shape at integration.",
  "yearFloorRecommendation": "1970\u2013now, matching cars, depth weighted 1980+. Rationale: 1970 catches the Japanese superbike era that created modern interchange (CB750 Four, Z1, XS650, GS/KZ families) with real donor pools and cafe/restoration demand; pre-1970 bikes are thinner on the ground, more marque-specific (British twins, early Harleys), worse public data, and parts are scarcer/pricier \u2014 poor interchange value per hour. 1970s depth should stay icon-only (the bikes in this file) because year-to-year running changes and market variants make verification slow; 1980+ is where volume, donor availability and spec data quality justify depth. Generation-complete exception: models launched in 1969 as 1970 model years (CB750, XS650) are listed from 1970; do not split a generation at the floor if a 1969 launch bike is mechanically the listed generation \u2014 flag it in the generation field instead of silently including/excluding.",
  "waves": [
@@ -22,7 +22,7 @@ export const BIKES_EXPANSION_META = {
   "Electric motorcycles excluded, matching car scope, until Ray calls it."
  ]
 };
-export const BIKES_EXPANSION_BIKES = [
+var BIKES_EXPANSION_BIKES = [
  {
   "id": "cb750sohc",
   "make": "Honda",
@@ -906,7 +906,7 @@ export const BIKES_EXPANSION_BIKES = [
   ]
  }
 ];
-export const BIKES_EXPANSION_ENTRIES = [
+var BIKES_EXPANSION_ENTRIES = [
  {
   "code": "BIKE-137",
   "fits": [
@@ -2990,4 +2990,4 @@ export const BIKES_EXPANSION_ENTRIES = [
   ]
  }
 ];
-export const BIKES_EXPANSION = { bikes: BIKES_EXPANSION_BIKES, entries: BIKES_EXPANSION_ENTRIES, meta: BIKES_EXPANSION_META };
+var BIKES_EXPANSION = { bikes: BIKES_EXPANSION_BIKES, entries: BIKES_EXPANSION_ENTRIES, meta: BIKES_EXPANSION_META };
