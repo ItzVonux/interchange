@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="dark" />
 <meta name="robots" content="noindex, follow" />
 <title>Interchange Garage — category</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23ff7a1a' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23ff7a1a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <meta name="description" content="Every part indexed in this category on Interchange Garage — the part types, how many entries each one has, and how many are verified bolt-ons." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="header-menu.css?v=20261223d" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css?v=20261227a" />
 <style>
   body { margin: 0; background: #101114; color: #f3f1ec;
          font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -20,21 +20,21 @@
              font: inherit; font-weight: 600; cursor: pointer; }
   .hm-more:hover { border-color: #ff7a1a; }
 </style>
-<link rel="canonical" href="https://interchangegarage.com/category.html" />
+<link rel="canonical" href="https://interchangegarage.com/category" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
 <meta property="og:title" content="Interchange Garage — category" />
 <meta property="og:description" content="Every part indexed in this category on Interchange Garage — the part types, how many entries each one has, and how many are verified bolt-ons." />
-<meta property="og:url" content="https://interchangegarage.com/category.html" />
+<meta property="og:url" content="https://interchangegarage.com/category" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" />
 <meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
 <meta name="twitter:title" content="Interchange Garage — category" />
 <meta name="twitter:description" content="Every part indexed in this category on Interchange Garage — the part types, how many entries each one has, and how many are verified bolt-ons." />
-</head>
+<meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body>
 
-<main class="hm-page">
+<main id="main" class="hm-page">
   <div class="hm-page-head">
     <h1 id="catTitle">Category</h1>
     <p id="catLede"></p>
@@ -46,12 +46,12 @@
   <button type="button" class="hm-more" id="moreBtn" hidden></button>
 
   <footer class="hm-page-foot">
-    <p><a href="browse-categories.html">← All categories</a> · <a href="finder.html">Open the finder</a> · <a href="disclaimer.html">Disclaimer</a></p>
+    <p><a href="browse-categories">← All categories</a> · <a href="finder">Open the finder</a> · <a href="disclaimer">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-stats.js?v=20261223d"></script>
-<script src="header-menu.js?v=20261223d"></script>
+<script src="site-stats.js?v=20261227a"></script>
+<script src="header-menu.js?v=20261227a"></script>
 <script>
 (function () {
   "use strict";
@@ -61,7 +61,7 @@
 
   var CATS = {
     Brake: { label: "Brakes", slug: "brake", desc: "Rotors, calipers, pads and hubs — check rotor size and trim before you pull." },
-    Wheels: { label: "Wheels &amp; Hubs", slug: "wheels", desc: "Bolt patterns, centre bores and thread sizes — 5×120 is not 5×114.3, and it matters." },
+    Wheels: { label: "Wheels &amp; Hubs", slug: "wheels", desc: "Bolt patterns, center bores and thread sizes — 5×120 is not 5×114.3, and it matters." },
     Suspension: { label: "Suspension &amp; Steering", slug: "suspension", desc: "Struts, shocks, control arms and racks, platform by platform." },
     Engine: { label: "Engine", slug: "engine", desc: "Bolt-on engine parts and accessories — full swaps live in their own section." },
     Transmission: { label: "Transmission &amp; Drivetrain", slug: "transmission", desc: "Gearboxes, axles and differentials listed as bolt-on fits — ratios and splines still need checking." },
@@ -91,7 +91,7 @@
     title.innerHTML = "Pick a <em>category</em>";
     lede.innerHTML = "This link doesn&rsquo;t name a category. Pick one from the list:";
     list.innerHTML = Object.keys(CATS).map(function (k) {
-      return '<div class="hm-part-row"><span class="hm-pn"><a href="category.html?cat=' + k + '" style="color:#f3f1ec;text-decoration:none">' + CATS[k].label + "</a></span>" +
+      return '<div class="hm-part-row"><span class="hm-pn"><a href="category?cat=' + k + '" style="color:#f3f1ec;text-decoration:none">' + CATS[k].label + "</a></span>" +
         '<span class="hm-pm">' + fmt((S.categories[k] || {}).entries) + " entries</span></div>";
     }).join("");
     return;
@@ -110,7 +110,7 @@
 
   /* The full list is a big file; only this page loads it, and only for its category. */
   var script = document.createElement("script");
-  script.src = "category-" + cat.slug + ".js?v=20261223d";
+  script.src = "category-" + cat.slug + ".js?v=20261227a";
   script.onload = render;
   script.onerror = function () {
     empty.hidden = false;

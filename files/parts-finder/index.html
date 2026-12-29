@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>Interchange Garage — find the part, pull it off another car</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050709'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23b3261e' stroke-width='2.6'/%3E%3Cpath d='M16 4.5v4M16 23.5v4M4.5 16h4M23.5 16h4' stroke='%23b3261e' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <meta name="description" content="Interchange Garage: pick your car and the part you need, then see which other cars carry a bolt-on fit. Verified and CHECK FIRST labels, swaps kept separate." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="garage.css?v=20261223d" />
-<link rel="stylesheet" href="header-menu.css?v=20261223d" />
-<link rel="stylesheet" href="assets/concrete-bg.css?v=20261223d" />
-<link rel="stylesheet" href="home-garage.css?v=20261225declutter" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="garage.css?v=20261227a" />
+<link rel="stylesheet" href="header-menu.css?v=20261227a" />
+<link rel="stylesheet" href="assets/concrete-bg.css?v=20261227a" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="assets/concrete-bg.css?v=20261227a" /></noscript>
+<link rel="stylesheet" href="home-garage.css?v=20261227a" />
 <link rel="canonical" href="https://interchangegarage.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
@@ -25,24 +25,26 @@
 <meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
 <meta name="twitter:title" content="Interchange Garage — find the part, pull it off another car" />
 <meta name="twitter:description" content="Interchange Garage: pick your car and the part you need, then see which other cars carry a bolt-on fit. Verified and CHECK FIRST labels, swaps kept separate." />
-</head>
+<meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Interchange Garage","url":"https://interchangegarage.com/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://interchangegarage.com/finder?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script></head>
 <body class="home-garage hg-home">
 
-<details class="hm-disc-strip"><summary>⚠️ Use at your own risk — tap to read the disclaimer</summary><p>Use at your own risk. Parts listed here bolt on based on public specs, but that does not mean they are safe on your car. Parts come from different makes, models and years, and condition, wear and trim differences vary. Always check the fit yourself — by VIN, part number and measurements — and have a qualified mechanic check it if you are not sure. We are not responsible for any damage, injury or loss from using these parts or this information. <a href="disclaimer.html">Read the full disclaimer.</a></p></details>
+<details class="hm-disc-strip"><summary>⚠️ Use at your own risk — tap to read the disclaimer</summary><p>Use at your own risk. Parts listed here bolt on based on public specs, but that does not mean they are safe on your car. Parts come from different makes, models and years, and condition, wear and trim differences vary. Always check the fit yourself — by VIN, part number and measurements — and have a qualified mechanic check it if you are not sure. We are not responsible for any damage, injury or loss from using these parts or this information. <a href="disclaimer">Read the full disclaimer.</a></p></details>
 
 <header class="hg-hero">
   <div class="wrap">
     <p class="hg-kicker">Home garage parts reference · goal: 1970 to now, coverage varies by make</p>
     <h1>Find the part.<br /><span class="o">Pull it off another car.</span></h1>
-    <p class="hg-lede">Pick your car, pick the part you need, and see which other cars carry a part that bolts on in the same place — bolt-on only, no cutting, no adapters. Verified means two sources agree; anything unproven stays CHECK FIRST.</p>
-    <ul class="hg-points">
-      <li>Bolt-on only — no cutting, no adapters.</li>
-      <li>Verified bolt-ons backed by two or more independent sources.</li>
-      <li>Everything else stays CHECK FIRST until it is confirmed.</li>
-    </ul>
-    <p class="hg-note">Coverage varies by make — classics pilot starts 1955, depth from 1970, and pure EVs are excluded for now. If it needs cutting or adapting, it doesn’t count.</p>
+    <p class="hg-lede">Pick your car, pick the part you need, and see which other cars carry a part that bolts on in the same place — bolt-on only, no cutting, no adapters. Verified means two or more independent sources agree; anything unproven stays CHECK FIRST.</p>
+    <p class="hg-note">Coverage varies by make — classics pilot starts 1955, depth from 1970, pure EVs excluded for now.</p>
+    <form class="hg-homesearch" action="finder" method="get" role="search">
+      <label for="homeQ">Search by car, part, chassis code or part number</label>
+      <div class="hg-padrow">
+        <div class="hg-padfield"><input id="homeQ" name="q" type="search" placeholder="Try &quot;1999 Civic Si brakes&quot; or a part number like &quot;33980&quot;" autocomplete="off" /></div>
+        <button type="submit">Search</button>
+      </div>
+    </form>
     <div class="hg-cta">
-      <a class="hg-findbtn" href="finder.html">
+      <a class="hg-findbtn" href="finder">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.7V21h3.3l5.8-5.8a4.5 4.5 0 0 0 5.6-6l-3 3-2.6-.6-.6-2.6 3-3Z"/></svg>
         FIND PARTS <span class="arr" aria-hidden="true">→</span>
       </a>
@@ -50,38 +52,38 @@
   </div>
 </header>
 
-<main class="wrap">
+<main id="main" class="wrap">
 
-  <section class="hg-sec hg-bins" aria-labelledby="binsH">
+  <section class="hg-sec hg-bins" aria-labeledby="binsH">
     <div class="hg-sechead">
       <h2 id="binsH">What is in the list</h2>
-      <p>Numbers load from the parts data. If they don’t load, you’ll see dashes here instead of stale counts.</p>
+      <p>Counts from the parts data, December 27, 2026.</p>
     </div>
     <div class="hg-bingrid">
       <div class="hg-bin hg-bin-red">
         <span class="hg-bin-label">Cars</span>
-        <div class="hg-bin-num" id="binCars">—</div>
-        <div class="hg-bin-note">Cars in the main list</div>
+        <div class="hg-bin-num" id="binCars">2,430</div>
+        <div class="hg-bin-note">Car generations in the main list</div>
       </div>
       <div class="hg-bin hg-bin-amber">
         <span class="hg-bin-label">Parts entries</span>
-        <div class="hg-bin-num" id="binParts">—</div>
+        <div class="hg-bin-num" id="binParts">15,182</div>
         <div class="hg-bin-note">Verified, CHECK FIRST and swaps in the data</div>
       </div>
       <div class="hg-bin hg-bin-blue">
         <span class="hg-bin-label">Verified</span>
-        <div class="hg-bin-num" id="binVerified">—</div>
-        <div class="hg-bin-note">Verified bolt-ons: two or more sources</div>
+        <div class="hg-bin-num" id="binVerified">5,848</div>
+        <div class="hg-bin-note">Verified bolt-ons: two or more independent sources</div>
       </div>
       <div class="hg-bin hg-bin-olive">
         <span class="hg-bin-label">Makes</span>
-        <div class="hg-bin-num" id="binMakes">—</div>
+        <div class="hg-bin-num" id="binMakes">55</div>
         <div class="hg-bin-note">Makes with parts lists in the picker</div>
       </div>
     </div>
   </section>
 
-  <section class="hg-sec hg-donor" aria-labelledby="boardH">
+  <section class="hg-sec hg-donor" aria-labeledby="boardH">
     <div class="hg-sechead">
       <h2 id="boardH">From the donor board</h2>
       <p>A real entry from the list: one part, and every other car in the data that carries the same part.</p>
@@ -104,31 +106,31 @@
       </div>
       <div class="hg-pegside">
         <p class="hg-boardnote">From the Civic / Integra brakes list. Drive the finder yourself and it shows the full donor set, the fit badge and a pull guide where one is recorded.</p>
-        <a class="hg-arrowlink" href="finder.html?jump=ek-brakes">See the EK Civic brakes in the finder →</a>
+        <a class="hg-arrowlink" href="finder?jump=ek-brakes">See the EK Civic brakes in the finder →</a>
       </div>
     </div>
     <h3 id="pullsH" class="hg-subhead">Popular pulls</h3>
     <p class="hg-subnote">Tap a card to open it in the finder with the car and part already picked.</p>
     <div class="hg-hooks">
-      <a class="hg-hook hg-hook-red" href="finder.html?jump=ek-brakes">
+      <a class="hg-hook hg-hook-red" href="finder?jump=ek-brakes">
         <span class="hg-hook-hole" aria-hidden="true"></span>
         <span class="hg-hook-title">Integra brakes → EK Civic</span>
         <span class="hg-hook-sub">Front rotor and caliper, 262mm system</span>
         <span class="hg-hook-go">Open in the finder →</span>
       </a>
-      <a class="hg-hook hg-hook-blue" href="finder.html?jump=fj-pads">
+      <a class="hg-hook hg-hook-blue" href="finder?jump=fj-pads">
         <span class="hg-hook-hole" aria-hidden="true"></span>
         <span class="hg-hook-title">FJ Cruiser brake pads</span>
         <span class="hg-hook-sub">2006–2022 FJ Cruiser, 1st gen</span>
         <span class="hg-hook-go">Open in the finder →</span>
       </a>
-      <a class="hg-hook hg-hook-amber" href="finder.html?jump=supra-wheels">
+      <a class="hg-hook hg-hook-amber" href="finder?jump=supra-wheels">
         <span class="hg-hook-hole" aria-hidden="true"></span>
         <span class="hg-hook-title">GR Supra wheels</span>
         <span class="hg-hook-sub">5th gen GR Supra, 2019–2026</span>
         <span class="hg-hook-go">Open in the finder →</span>
       </a>
-      <a class="hg-hook hg-hook-olive" href="finder.html?jump=golf-wheels">
+      <a class="hg-hook hg-hook-olive" href="finder?jump=golf-wheels">
         <span class="hg-hook-hole" aria-hidden="true"></span>
         <span class="hg-hook-title">Golf Mk7 alloy wheels</span>
         <span class="hg-hook-sub">7th gen Golf, 2012–2020</span>
@@ -137,24 +139,24 @@
     </div>
   </section>
 
-  <section class="hg-sec hg-more" aria-labelledby="moreH">
+  <section class="hg-sec hg-more" aria-labeledby="moreH">
     <div class="hg-sechead">
       <h2 id="moreH">More in the garage</h2>
       <p>Everything else, in one place.</p>
     </div>
     <div class="hg-moregrid">
-      <a class="hg-tile" href="finder.html?mode=reverse"><span class="hg-tile-title">Reverse lookup</span><span class="hg-tile-sub">I have the part — what does it fit?</span></a>
-      <a class="hg-tile" href="finder.html#vinBox"><span class="hg-tile-title">Decode a VIN</span><span class="hg-tile-sub">Not saved, not sent anywhere</span></a>
-      <a class="hg-tile" href="bulbs.html"><span class="hg-tile-title">Bulb lookup</span><span class="hg-tile-sub">What bulb fits my car?</span></a>
-      <a class="hg-tile" href="junkyards.html"><span class="hg-tile-title">Junkyards near you</span><span class="hg-tile-sub">968 yards · ZIP not saved · call ahead</span></a>
-      <a class="hg-tile" href="bikes.html"><span class="hg-tile-title">Motorcycles</span><span class="hg-tile-sub">298 bikes · 792 entries · 160 verified</span></a>
-      <a class="hg-tile" href="classics.html"><span class="hg-tile-title">Classics 1955–1969</span><span class="hg-tile-sub">Tri-Five, Mustang, Camaro, Beetle &amp; more</span></a>
-      <a class="hg-tile" href="swaps.html"><span class="hg-tile-title">Engine swaps</span><span class="hg-tile-sub">Not bolt-on — mounts, wiring, fab noted</span></a>
-      <a class="hg-tile" href="cars/index.html"><span class="hg-tile-title">Browse cars A–Z</span><span class="hg-tile-sub">Every make and generation</span></a>
+      <a class="hg-tile" href="finder?mode=reverse"><span class="hg-tile-title">Reverse lookup</span><span class="hg-tile-sub">I have the part — what does it fit?</span></a>
+      <a class="hg-tile" href="finder#vinBox"><span class="hg-tile-title">Decode a VIN</span><span class="hg-tile-sub">Not saved, not sent anywhere</span></a>
+      <a class="hg-tile" href="bulbs"><span class="hg-tile-title">Bulb lookup</span><span class="hg-tile-sub">What bulb fits my car?</span></a>
+      <a class="hg-tile" href="junkyards"><span class="hg-tile-title">Junkyards near you</span><span class="hg-tile-sub">968 yards · ZIP not saved · call ahead</span></a>
+      <a class="hg-tile" href="bikes"><span class="hg-tile-title">Motorcycles</span><span class="hg-tile-sub">298 bikes · 792 entries · 160 verified</span></a>
+      <a class="hg-tile" href="classics"><span class="hg-tile-title">Classics 1955–1969</span><span class="hg-tile-sub">Tri-Five, Mustang, Camaro, Beetle &amp; more</span></a>
+      <a class="hg-tile" href="swaps"><span class="hg-tile-title">Engine swaps</span><span class="hg-tile-sub">Not bolt-on — mounts, wiring, fab noted</span></a>
+      <a class="hg-tile" href="cars/"><span class="hg-tile-title">Browse cars A–Z</span><span class="hg-tile-sub">Every make and generation</span></a>
     </div>
   </section>
 
-  <section class="hg-sec hg-verdict" aria-labelledby="verdictH">
+  <section class="hg-sec hg-verdict" aria-labeledby="verdictH">
     <div class="hg-sechead">
       <h2 id="verdictH">How to read a result</h2>
       <p>Three labels. The disclaimer still applies.</p>
@@ -162,12 +164,12 @@
     <div class="hg-verdicts">
       <div class="hg-verdict">
         <span class="hg-stamp hg-stamp-olive">✓ Verified bolt-on</span>
-        <h3>Two sources agree</h3>
+        <h3>Two or more independent sources agree</h3>
         <p>Same part, same mounting. Still check your trim and VIN.</p>
       </div>
       <div class="hg-verdict">
         <span class="hg-stamp hg-stamp-amber">Check first</span>
-        <h3>Likely fit</h3>
+        <h3>Not proven yet</h3>
         <p>Not fully proven. Compare the spec on the card before you buy.</p>
       </div>
       <div class="hg-verdict">
@@ -186,26 +188,26 @@
       <h2>Got a part to pull?</h2>
       <p>Pick your car, pick the part, see the donor cars — then check the pull guide, where one is recorded, before the yard trip.</p>
     </div>
-    <a class="hg-bandbtn" href="finder.html">Find parts →</a>
+    <a class="hg-bandbtn" href="finder">Find parts →</a>
     <a class="hg-bandrev" href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Saved you a yard trip? Chip in for the garage</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p class="hg-footbrand"><b>Interchange Garage</b> — bolt-on parts interchange, built in a home garage. Goal: 1955 to now for popular classics, 1970 to now in depth; coverage varies by make, pure EVs excluded for now. <b id="footMakes">—</b> makes in the picker.</p>
+    <p class="hg-footbrand"><b>Interchange Garage</b> — bolt-on parts interchange, built in a home garage. Goal: 1955 to now for popular classics, 1970 to now in depth; coverage varies by make, pure EVs excluded for now. <b id="footMakes">55</b> makes in the picker.</p>
     <nav class="hg-footlinks" aria-label="Site links">
-      <a href="finder.html">Parts finder</a>
-      <a href="cars/index.html">Cars A–Z</a>
-      <a href="site-roadmap.html">Roadmap</a>
-      <a href="disclaimer.html">Disclaimer</a>
+      <a href="finder">Parts finder</a>
+      <a href="cars/">Cars A–Z</a>
+      <a href="site-roadmap">Roadmap</a>
+      <a href="disclaimer">Disclaimer</a>
       <a href="https://donate.stripe.com/eVq3cwezS1Aq02U9Xcb3q00" target="_blank" rel="noopener">☕ Chip in</a>
     </nav>
-    <p class="fine"><strong>Read this before you buy.</strong> Factory fitment and donor lists are a starting point, not a guarantee. Generation, market, trim and mid-year changes break “fits” claims — a US Accord is not a Euro/JDM Accord, and a 5×120 wheel never bolts onto a 5×114.3 car. Most entries are marked unverified: confirm by VIN or OEM part number. Conversions are never direct fits. <a href="disclaimer.html">Read the full disclaimer.</a></p>
+    <p class="fine"><strong>Read this before you buy.</strong> Factory fitment and donor lists are a starting point, not a guarantee. Generation, market, trim and mid-year changes break “fits” claims — a US Accord is not a Euro/JDM Accord, and a 5×120 wheel never bolts onto a 5×114.3 car. Anything not proven yet is marked CHECK FIRST: confirm by VIN or OEM part number. Conversions are never direct fits. <a href="disclaimer">Read the full disclaimer.</a></p>
   </div>
 </footer>
 
-<script src="site-stats.js?v=20261226a"></script>
+<script src="site-stats.js?v=20261227a"></script>
 <script>
   /* Keep the parts bins on the numbers generated from the data. */
   (function () {
@@ -220,7 +222,7 @@
     set("swapCount", s.swaps);
   })();
 </script>
-<script src="header-menu.js?v=20261225b"></script>
+<script src="header-menu.js?v=20261227a"></script>
 
 </body>
 </html>

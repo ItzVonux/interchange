@@ -321,6 +321,20 @@
   });
 
   /* ---------- search flow ---------- */
+  var dataState = window.JY_SEED ? "ready" : "idle", dataWaiters = [];
+  function loadData(cb){
+    if (dataState === "ready") { cb(); return; }
+    dataWaiters.push(cb);
+    if (dataState === "loading") return;
+    dataState = "loading";
+    var s = document.createElement("script");
+    s.src = "junkyards-data.js?v=20261227a";
+    s.onload = function(){ dataState = "ready"; var w = dataWaiters; dataWaiters = []; w.forEach(function(fn){ fn(); }); };
+    s.onerror = function(){ dataState = "idle"; dataWaiters = []; setStatus('<span><strong>Yard list did not load.</strong> Check your connection and try again.</span>', true); };
+    document.head.appendChild(s);
+  }
+  if ("requestIdleCallback" in window) requestIdleCallback(function(){ loadData(function(){}); }, { timeout: 3000 });
+
   function startSearch(org){
     origin = org;
     searchToken++;
@@ -341,6 +355,7 @@
       zipInput.focus();
       return;
     }
+    if (dataState !== "ready") { setStatus('<span>Loading the yard list…</span>'); loadData(function(){ form.dispatchEvent(new Event("submit", { cancelable: true })); }); return; }
     var org = lookupZip(zip);
     if (!org){
       setStatus('<span><strong>ZIP not in the built-in table.</strong> ZIP ' + esc(zip) +
@@ -358,12 +373,12 @@
     }
     setStatus('<span class="spinner" aria-hidden="true"></span><span>Getting your location… your browser will ask permission. It\'s used once for this search and never saved.</span>');
     navigator.geolocation.getCurrentPosition(function(pos){
-      startSearch({
+      loadData(function(){ startSearch({
         lat: pos.coords.latitude,
         lon: pos.coords.longitude,
         label: "your current location",
         zip: null
-      });
+      }); });
     }, function(){
       setStatus('<span><strong>No location permission.</strong> That\'s fine — type your ZIP above instead. Nothing was saved either way.</span>', true);
     }, { timeout: 15000, maximumAge: 0 });
@@ -417,7 +432,7 @@
       return '<div class="copy-line" style="margin-top:8px">' +
         '<div class="copy-text">' + esc(d) +
         (status ? ' <span style="color:var(--faint);font-weight:500">(' + status + ")</span>" : "") +
-        '</div><button class="btn-copy" type="button" data-copy="' + esc(d) + '">Copy</button></div>';
+        '</div><button class="btn-copy" type="button" data-copy="' + esc(d) + '" aria-label="Copy donor car ' + esc(d) + '">Copy</button></div>';
     }).join("");
     document.getElementById("donorFromPart").innerHTML =
       '<div class="donor-row"><div class="part">For your part' +

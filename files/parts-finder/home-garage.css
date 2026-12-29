@@ -996,3 +996,60 @@ body.home-garage :focus-visible { outline-color: var(--hg-amber-ink); }
 .home-garage .hg-tile-title { font-family:var(--cond); font-size:24px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; }
 .home-garage .hg-tile-sub { font-size:15px; font-weight:600; color:#ffffff; line-height:1.35; }
 @media (max-width:560px){ .home-garage .hg-moregrid{grid-template-columns:1fr 1fr; gap:10px;} .home-garage .hg-tile{padding:14px; min-height:88px;} .home-garage .hg-tile-title{font-size:19px;} .home-garage .hg-tile-sub{font-size:13px;} }
+
+/* ---------- polish 2026-12-27: a11y / tap targets / sticky offsets ---------- */
+html { scroll-padding-top: 84px; }
+body.home-garage :focus-visible { outline: 3px solid var(--hg-amber); outline-offset: 2px; }
+.home-garage .chipbtn { min-height: 44px; }
+.home-garage footer a, .home-garage .hg-footlinks a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px;
+}
+.home-garage .hg-tile { background: rgba(28, 22, 16, .88); }
+.home-garage .hg-tile:hover { background: rgba(40, 32, 22, .94); }
+/* Reverse tab: unselected must not look selected (was solid blue either way).
+   Selected state is the amber fill both tabs share; aria-current carries it. */
+.home-garage #tabReverse { background: rgba(22, 18, 14, .82); border-color: rgba(255, 255, 255, .45); color: #ffffff; box-shadow: none; }
+.home-garage #tabReverse:hover { background: rgba(22, 18, 14, .82); border-color: #ffffff; color: #ffffff; }
+.home-garage #tabReverse[aria-current="page"], .home-garage .modetab[aria-current="page"] {
+  background: var(--hg-amber); border-color: #a87a10; color: var(--hg-ink);
+}
+.home-garage .modetab { display: inline-flex; align-items: center; min-height: 44px; }
+/* VIN + junkyard boxes sit on the dark bay, not the notepad paper: the
+   Caveat label was dark ink on dark (1.04:1). White label, padded box. */
+.home-garage .vinbox {
+  margin: 18px; padding: 16px 18px; border: 2px solid #4c4235; border-radius: 12px;
+  background: #201a14;
+}
+.home-garage .vinbox .hg-padlabel { color: #ffffff; margin-bottom: 8px; }
+.home-garage .vinbox .hg-padfield { background: rgba(255, 255, 255, .92); }
+.home-garage .vinbox button, .home-garage .vinbox .widebtn {
+  min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--hg-red); color: #ffffff; border: 2px solid var(--hg-red-dk); border-radius: 8px;
+  font: inherit; font-family: var(--cond); font-weight: 700; font-size: 21px;
+  letter-spacing: .05em; text-transform: uppercase; cursor: pointer; text-decoration: none;
+}
+.home-garage .vinbox button:hover, .home-garage .vinbox .widebtn:hover { background: #c22b22; }
+@media (max-width: 640px) { .home-garage .vinbox { margin: 14px 12px; padding: 14px; } }
+/* donor badge in the card header, bigger */
+.home-garage .donor .badge, .home-garage .xref-card .badge { font-size: 13px; padding: 5px 10px; }
+/* breadcrumb + related links on car/bulb pages */
+.home-garage .crumbs { font-size: 14px; margin: 0 0 6px; }
+.home-garage .crumbs a { color: #ffffff; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }
+.home-garage .related { margin-top: 34px; border-top: 1.5px dashed #453b2f; padding-top: 16px; }
+.home-garage .related ul { margin: 8px 0; padding-left: 20px; line-height: 1.9; }
+.home-garage .related a { color: #ffffff; }
+
+.home-garage .hg-homesearch { margin-top: 18px; max-width: 640px; }
+.home-garage .hg-homesearch label { display: block; color: #ffffff; font-weight: 700; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.home-garage .hg-homesearch .hg-padfield { background: rgba(255,255,255,.94); }
+.home-garage .hg-homesearch button[type="submit"] {
+  min-height: 52px; padding: 0 22px; background: var(--hg-red); color: #fff;
+  border: 2px solid var(--hg-red-dk); border-radius: 8px; font: inherit;
+  font-family: var(--cond); font-weight: 700; font-size: 21px; letter-spacing: .05em;
+  text-transform: uppercase; cursor: pointer;
+}
+.home-garage .vinbox summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.home-garage .vinbox summary::marker { color: var(--hg-amber); }
+
+.home-garage .swap-toolbar { top: 76px; }
+.home-garage .jy-panel, .home-garage .search-panel { scroll-margin-top: 84px; }

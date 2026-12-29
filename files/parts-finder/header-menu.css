@@ -489,3 +489,17 @@ details.hm-disc-strip p { margin-top: 8px; }
 .foot-group ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .foot-group li { margin: 2px 0; }
 .foot-group a { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding: 3px 0; }
+
+/* polish 2026-12-27 */
+html { scroll-padding-top: 84px; }
+.hm-donate { min-height: 44px; padding: 10px 14px; }
+.hm-donate:focus-visible, .hm-nav-item:focus-visible { outline: 3px solid #ffb02e; outline-offset: 2px; }
+.hm-skip {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: #f0b429; color: #1d1a16; font-weight: 700; font-family: var(--hm-sans);
+  padding: 12px 18px; border-radius: 0 0 10px 10px; text-decoration: none; min-height: 44px;
+}
+.hm-skip:focus { top: 0; }
+.hm-drawer { visibility: hidden; }
+.hm-drawer.hm-open { visibility: visible; }
+details.hm-disc-strip summary { min-height: 44px; display: flex; align-items: center; }

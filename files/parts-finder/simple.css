@@ -422,3 +422,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .title span { color: var(--faint); font-weight: 500; }
+
+/* polish 2026-12-27 */
+html { scroll-padding-top: 84px; }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+footer a, .foot a, .foot-groups a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }

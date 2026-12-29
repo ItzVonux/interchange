@@ -184,6 +184,12 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path === "/assets/og-image.jpg") return ogImage();
+    /* Clean URLs are canonical: old .html links get a permanent 308 to the
+       clean path (query and hash preserved), not the assets 307. */
+    if (/\.html$/i.test(path)) {
+      const clean = path.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+      return Response.redirect(url.origin + (clean || "/") + url.search + url.hash, 308);
+    }
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     const ip = clientIp(request);
     try {

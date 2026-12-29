@@ -156,7 +156,7 @@ window.IXStore = (function () {
     carId: carId,
     carTitle: carTitle,
     carLink: function (car) {
-      return "finder.html?car=" + encodeURIComponent([car.make, car.model, car.genIdx || 0].join("|"));
+      return "finder?car=" + encodeURIComponent([car.make, car.model, car.genIdx || 0].join("|"));
     },
     garage: garage,
     inGarage: inGarage,

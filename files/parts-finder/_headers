@@ -1,8 +1,46 @@
+# One global asset version stamp (currently ?v=20261227a on every page).
+# Bump that stamp on every deploy that changes JS/CSS: versioned assets are
+# served immutable below. HTML stays short-cache so new stamps land fast.
 /*
-  Cache-Control: public, max-age=300, stale-if-error=3600
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+
+/*.html
+  Cache-Control: public, max-age=300, stale-if-error=3600
+
+/cars/*.html
+  Cache-Control: public, max-age=300, stale-if-error=3600
+
+/bulbs/*.html
+  Cache-Control: public, max-age=300, stale-if-error=3600
+
+/
+  Cache-Control: public, max-age=300, stale-if-error=3600
+
+/cars/
+  Cache-Control: public, max-age=300, stale-if-error=3600
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webmanifest
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600

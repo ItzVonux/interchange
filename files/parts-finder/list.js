@@ -72,7 +72,7 @@
      already filled in, so the visitor only has to say what is off. */
   function reportHref(p) {
     var car = (p.fitsVehicles || [])[0] || "";
-    return "report-problem.html?car=" + encodeURIComponent(car) +
+    return "report-problem?car=" + encodeURIComponent(car) +
       "&part=" + encodeURIComponent(p.partName || "") +
       "&cat=" + encodeURIComponent(p.category || "");
   }

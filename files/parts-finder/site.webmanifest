@@ -1,0 +1,14 @@
+{
+  "name": "Interchange Garage",
+  "short_name": "Interchange",
+  "description": "Pick your car and the part you need, then see which other cars carry a bolt-on fit.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/og-image.jpg", "sizes": "800x420", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
