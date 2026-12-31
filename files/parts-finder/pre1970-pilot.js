@@ -1,14 +1,12 @@
-/* Interchange Garage - PRE-1970 PILOT DATA (staged 2026-12-25, NOT LIVE)
-   Ray: year floor flexible for cars and bikes. This file assesses + pilots
-   1955-1969 cars and 1957-1969 bikes where public data + interchange value are real.
-   verified = 2+ independent public sources; check = CHECK FIRST. Never invent fitment.
-   Entry shape mirrors bikes.html BIKES_DATA. Do not push without Ray approval. */
+/* Interchange Garage - CLASSICS 1955-1969 DATA (live; bikes double-pass 2026-12-31)
+   verified = 2+ independent public sources; size/spec/trap counted separately; check = CHECK FIRST.
+   Entry shape mirrors bikes BIKES_DATA. */
 var PRE1970_PILOT = {
   "meta": {
     "name": "Interchange Garage pre-1970 pilot",
     "date": "2026-12-25",
-    "status": "PILOT - not live, do not push without Ray approval",
-    "rule": "verified = 2+ independent public sources agree (mirrored retailer listings of one manufacturer kit count as one); everything else = check (CHECK FIRST). Direct bolt-on only; adapters/conversions noted as traps, never as fits.",
+    "status": "LIVE classics pilot (bikes double-pass 2026-12-31)",
+    "rule": "verified = 2+ independent public sources agree (mirrored retailer listings of one manufacturer kit count as one); size = verified size match, not a swap; spec = verified single-vehicle spec, no donor yet; trap = proven difference, does NOT bolt on; check = CHECK FIRST. Direct bolt-on only.",
     "format": "Mirrors bikes.html BIKES_DATA entry shape {code,fits,cat,part,spec,status,note,sources[{label,url}]}; status verified|check. Vehicles/bikes add generation/subModels/trims/platform for the trim picker."
   },
   "assessment": {
@@ -29,7 +27,7 @@ var PRE1970_PILOT = {
       "Platform-level verified entries (A-body/B-body/A-body Mopar/F-100) verify mounting/fitment families, not every stock part - they need part-level splitting (rates, brake sizes, bolt patterns) before they read as strong as modern verified entries."
     ],
     "scopeWordingUpdate": {
-      "cars": "Home-garage parts reference \u00b7 goal: 1955 to now for popular classics, 1970 to now in depth - coverage varies by make, pure EVs excluded for now. If it needs cutting or adapting, it doesn't count.",
+      "cars": "Home-garage parts reference · goal: 1955 to now for popular classics, 1970 to now in depth - coverage varies by make, pure EVs excluded for now. If it needs cutting or adapting, it doesn't count.",
       "bikes": "Motorcycle pilot: modern bikes plus a 1960s classics pilot (Honda CB/CL, Triumph/BSA/Norton, Harley Ironhead/Panhead/Shovelhead, Kawasaki H1, Suzuki T500). Verified means two independent sources; the rest stays CHECK FIRST.",
       "roadmap": "Older cars - pre-1970 classics pilot: Tri-Five Chevy, Mustang/Cougar, Camaro/Firebird, GM A-body, Mopar A/B-body, Beetle/Ghia and classic trucks from 1955, verified platform by platform; unproven fits stay Check first."
     }
@@ -695,7 +693,7 @@ var PRE1970_PILOT = {
       "id": "honda-cb350-68-69",
       "make": "Honda",
       "model": "CB350",
-      "generation": "K0-K2 twin",
+      "generation": "K0–K2 twin (1968–69 record scope)",
       "years": "1968-1969",
       "yearStart": 1968,
       "yearEnd": 1969,
@@ -711,7 +709,7 @@ var PRE1970_PILOT = {
       "id": "honda-cl350-68-69",
       "make": "Honda",
       "model": "CL350 Scrambler",
-      "generation": "K0-K2 twin",
+      "generation": "K0–K2 twin (1968–69 record scope)",
       "years": "1968-1969",
       "yearStart": 1968,
       "yearEnd": 1969,
@@ -756,7 +754,7 @@ var PRE1970_PILOT = {
         "K2"
       ],
       "platform": "Honda 450 DOHC twin",
-      "notes": "Front drum on all CL450; CB450 went disc from K3.",
+      "notes": "Front drum on all CL450; CB450 went disc from K3. 1967 is the K0 kit-conversion year.",
       "dataQuality": "pilot"
     },
     {
@@ -902,7 +900,7 @@ var PRE1970_PILOT = {
     {
       "id": "harley-fl-panhead-58-65",
       "make": "Harley-Davidson",
-      "model": "FL / FLH Panhead Duo-Glide",
+      "model": "FL / FLH Panhead (Duo-Glide 1958–64, Electra Glide 1965)",
       "generation": "Swingarm Panhead",
       "years": "1958-1965",
       "yearStart": 1958,
@@ -971,7 +969,7 @@ var PRE1970_PILOT = {
       "id": "suzuki-t500-71-75",
       "make": "Suzuki",
       "model": "T500 Titan",
-      "generation": "Late twin (bridge)",
+      "generation": "Late twin (bridge; 1970 gap — no 1970 record listed)",
       "years": "1971-1975",
       "yearStart": 1971,
       "yearEnd": 1975,
@@ -1009,11 +1007,10 @@ var PRE1970_PILOT = {
       "yearEnd": 1966,
       "subModels": [],
       "trims": [
-        "YDS3",
-        "YM1 305 (sister)"
+        "YDS3"
       ],
       "platform": "Yamaha YDS",
-      "notes": "GAP: no interchange verified in pilot pass.",
+      "notes": "GAP: no interchange verified in pilot pass. YM1 305 is a sister model, not a trim of this record.",
       "dataQuality": "gap"
     },
     {
@@ -1368,8 +1365,8 @@ var PRE1970_PILOT = {
       "cat": "Controls",
       "part": "Clutch cable",
       "spec": "Honda OEM 22870-290-010",
-      "status": "verified",
-      "note": "Same OEM part number CB350 (1970-73 listing) and CL350 (1968-73); CB/CL350 parts collections cover 1968-73 as one platform. Exhaust routing, bars and sprocket gearing still differ CB vs CL.",
+      "status": "check",
+      "note": "Same OEM part number CB350 (1970-73 listing) and CL350 (1968-73); CB/CL350 parts collections cover 1968-73 as one platform. Exhaust routing, bars and sprocket gearing still differ CB vs CL. Demoted to CHECK FIRST 2026-12-31: listing years 1970–73 vs the 1968–69 record — fiche proof needed.",
       "sources": [
         {
           "label": "Swap Yard CB350/CL350 OEM cross-reference",
@@ -1426,8 +1423,8 @@ var PRE1970_PILOT = {
       "cat": "Chassis",
       "part": "Frame / front fork / wheels (unit-650 cycle parts)",
       "spec": "1963-70 unit 650",
-      "status": "verified",
-      "note": "Factory issued one parts catalogue covering 6T/TR6/T120 unit 650s; cycle parts are shared with model-specific exceptions (cylinder head/carbs: T120 twin-carb vs TR6/6T single-carb, exhaust, trim). Pre-unit (to 1962) and oil-in-frame (1971+) parts do not carry over.",
+      "status": "check",
+      "note": "Factory issued one parts catalogue covering 6T/TR6/T120 unit 650s; cycle parts are shared with model-specific exceptions (cylinder head/carbs: T120 twin-carb vs TR6/6T single-carb, exhaust, trim). Pre-unit (to 1962) and oil-in-frame (1971+) parts do not carry over. Demoted to CHECK FIRST 2026-12-31: unit-650 lump with no size/OEM proof.",
       "sources": [
         {
           "label": "Triumph 1963 unit-650 parts catalogue (PDF)",
@@ -1466,9 +1463,9 @@ var PRE1970_PILOT = {
         "norton-commando-750-68-69"
       ],
       "cat": "Suspension",
-      "part": "Rear Isolastic mounting kit",
+      "part": "Rear Isolastic mounting kit — single-bike spec, no donor yet",
       "spec": "1968-75 Commando application",
-      "status": "verified",
+      "status": "spec",
       "note": "Rear vernier Isolastic kit listed for all Commando 750/850 (retrofit to 1968-74, direct on 1975). TRAP: front Isolastic kits split Mk1/Mk2 (1968-74) vs Mk3 (1975) and are not interchangeable.",
       "sources": [
         {
@@ -1507,8 +1504,8 @@ var PRE1970_PILOT = {
       "cat": "Drivetrain",
       "part": "Primary chain tensioner + shared engine/frame parts",
       "spec": "XL/XLCH 1957-69 application",
-      "status": "verified",
-      "note": "XLH/XLCH share engine and frame within year ranges, differing in bars/exhaust/seat/trim; tensioner listed XL 1957-69 / XLCH 1958-69. TRAPS: generator vs 1970+ alternator primary, 883 vs 1972+ 1000cc cylinders/pistons, right-side shift to 1976.",
+      "status": "check",
+      "note": "XLH/XLCH share engine and frame within year ranges, differing in bars/exhaust/seat/trim; tensioner listed XL 1957-69 / XLCH 1958-69. TRAPS: generator vs 1970+ alternator primary, 883 vs 1972+ 1000cc cylinders/pistons, right-side shift to 1976. Demoted to CHECK FIRST 2026-12-31: Ironhead tensioner lump, no part-number proof.",
       "sources": [
         {
           "label": "Sun Coast Ironhead Sportster guide",
@@ -1527,10 +1524,10 @@ var PRE1970_PILOT = {
         "harley-flh-shovel-66-69"
       ],
       "cat": "Chassis",
-      "part": "Swingarm frame (accepts Panhead/Shovelhead + 4-speed)",
+      "part": "Trap: Swingarm frame (accepts Panhead/Shovelhead + 4-speed)",
       "spec": "1958-64 / 1965-68 frame styles",
-      "status": "verified",
-      "note": "Replica swingarm frames are catalogued by era (1958-64 6V, 1965-68 12V electric-start) to accept Panhead or Shovelhead engines and 4-speeds; 1965 left case/primary continued through 1969 Shovelhead. Frame-era electrics/battery/tank details still split - match the era, and Panhead top-end on Shovel cases needs an external oil line (not bolt-on).",
+      "status": "trap",
+      "note": "Replica swingarm frames are catalogued by era (1958-64 6V, 1965-68 12V electric-start) to accept Panhead or Shovelhead engines and 4-speeds; 1965 left case/primary continued through 1969 Shovelhead. Frame-era electrics/battery/tank details still split - match the era, and Panhead top-end on Shovel cases needs an external oil line (not bolt-on). Trap: a frame swap is not a bolt-on part.",
       "sources": [
         {
           "label": "V-Twin replica swingarm frames",
@@ -1553,7 +1550,7 @@ var PRE1970_PILOT = {
         "suzuki-t500-71-75"
       ],
       "cat": "Shocks",
-      "part": "Rear shocks",
+      "part": "Rear shocks 325mm eye-to-eye — match bushings/spring; H1 1969 / T500 1971–75 slice",
       "spec": "325mm eye/eye",
       "status": "verified",
       "note": "Two listings agree: H1 Mach III 1969-75 and T500 Titan 1971-75. NOTE: early T500 (1968-70) is NOT in the verified fitment - see PRE70-B11. Measure eye-to-eye and bushings on the bike; 50-year-old bikes are rarely stock.",
