@@ -219,7 +219,7 @@
      Shown once per browser: the full text has to be accepted before the site
      is usable. The answer is kept in localStorage, so it never asks again.
      The disclaimer page itself is exempt — the text is already on it. */
-  var DISC_KEY = "ix.disclaimer.agreed.v1";
+  var DISC_KEY = "ix.disclaimer.agreed.v2";
 
   function alreadyAgreed() {
     try { return localStorage.getItem(DISC_KEY) === "1"; } catch (e) { return false; }
@@ -243,6 +243,8 @@
         '<div class="hm-disc-text">' +
           "<p>Interchange Garage lists parts that bolt on directly based on public factory specs, parts catalogues and owner sources. A part being listed as a direct bolt-on fit does not guarantee it will fit your exact car, be in safe or usable condition, or perform safely. Donor parts come from different makes, models, years and trims, and can differ in condition, wear, recalls, options and small variations not shown in published specs.</p>" +
           "<p>Always verify fitment yourself before buying or fitting a part — check the VIN, the OEM part number and the measurements — and have the work done or checked by a qualified mechanic if you are not sure.</p>" +
+          "<p>No guarantee the information here is accurate or complete — treat every listing as a starting point and verify it yourself. Brakes, steering and suspension are safety-critical: double-check those extra carefully, and if in doubt, do not fit the part.</p>" +
+          "<p>Torque specs on this site are a guide only — confirm them against the factory service manual for your exact car. All make and model names and logos are trademarks of their owners; this site is not affiliated with or endorsed by any car maker.</p>" +
           "<p>The site and its owner provide this information as-is, with no warranty of any kind, and are not liable for any damage, injury, death or loss arising from the use of this site, its information, or any part found through it. By using this site you accept these terms.</p>" +
         "</div>" +
         '<div class="hm-disc-actions">' +
