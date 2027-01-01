@@ -168,6 +168,8 @@ const KNOWN_PATHS = new Set([
   "/api/submissions",
   "/api/moderation",
   "/api/moderate",
+  "/api/qa",
+  "/api/qa/answer",
   "/api/owner/status",
   "/api/owner/claim",
   "/api/reports",
@@ -189,6 +191,12 @@ async function ensureTables(env) {
   if (tablesReady) return;
   await env.DB.prepare(
     "CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, car TEXT, part TEXT, donor TEXT, code TEXT, details TEXT, contact TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+  ).run();
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS qa_questions (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, car TEXT, part TEXT, question TEXT, name TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+  ).run();
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS qa_answers (id INTEGER PRIMARY KEY AUTOINCREMENT, question_id INTEGER NOT NULL, answer TEXT, name TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT (datetime('now')))"
   ).run();
   tablesReady = true;
 }
@@ -308,7 +316,13 @@ export default {
         const subs = await env.DB.prepare(
           "SELECT id, car, part, donor, code, details, contact, status, created_at FROM submissions WHERE status = 'pending' ORDER BY id DESC LIMIT 200"
         ).all();
-        return json({ ok: true, submissions: subs.results });
+        const qs = await env.DB.prepare(
+          "SELECT id, code, car, part, question, name, status, created_at FROM qa_questions WHERE status = 'pending' ORDER BY id DESC LIMIT 200"
+        ).all();
+        const ans = await env.DB.prepare(
+          "SELECT a.id, a.question_id, a.answer, a.name, a.status, a.created_at, q.question AS question FROM qa_answers a LEFT JOIN qa_questions q ON q.id = a.question_id WHERE a.status = 'pending' ORDER BY a.id DESC LIMIT 200"
+        ).all();
+        return json({ ok: true, submissions: subs.results, questions: qs.results, answers: ans.results });
       }
       if (path === "/api/moderate" && request.method === "POST") {
         const auth = await checkOwner(request, env);
@@ -322,14 +336,77 @@ export default {
           return json({ ok: false, error: "Missing id or action." }, 400);
         }
         await ensureTables(env);
-        if (b.kind !== "submission") return json({ ok: false, error: "Unknown kind." }, 400);
+        const tables = { submission: "submissions", question: "qa_questions", answer: "qa_answers" };
+        const table = tables[b.kind];
+        if (!table) return json({ ok: false, error: "Unknown kind." }, 400);
         if (action === "delete") {
-          await env.DB.prepare("DELETE FROM submissions WHERE id = ?").bind(id).run();
+          await env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
+          if (b.kind === "question") {
+            await env.DB.prepare("DELETE FROM qa_answers WHERE question_id = ?").bind(id).run();
+          }
         } else {
-          await env.DB.prepare("UPDATE submissions SET status = ? WHERE id = ?")
+          await env.DB.prepare(`UPDATE ${table} SET status = ? WHERE id = ?`)
             .bind(action === "approve" ? "approved" : "rejected", id).run();
         }
         return json({ ok: true });
+      }
+
+      // --- per-part Q&A: pending until owner approves, no forum ---
+      if (path === "/api/qa" && request.method === "GET") {
+        await ensureTables(env);
+        const code = clip(url.searchParams.get("code") || "", 120);
+        if (!code) return json({ ok: true, questions: [] });
+        const qs = await env.DB.prepare(
+          "SELECT id, car, part, question, name, created_at FROM qa_questions WHERE status = 'approved' AND code = ? ORDER BY id DESC LIMIT 30"
+        ).bind(code).all();
+        const questions = [];
+        for (const q of qs.results) {
+          const ans = await env.DB.prepare(
+            "SELECT id, answer, name, created_at FROM qa_answers WHERE status = 'approved' AND question_id = ? ORDER BY id ASC LIMIT 30"
+          ).bind(q.id).all();
+          questions.push({ ...q, answers: ans.results });
+        }
+        return json({ ok: true, questions });
+      }
+      if (path === "/api/qa" && request.method === "POST") {
+        const wait = rateLimit("qa", ip, 5, HOUR);
+        if (wait) return tooMany(wait);
+        const { body: b, response } = await readJsonBody(request);
+        if (response) return response;
+        if (clip(b.website, 200)) return json({ ok: true });
+        const question = clip(b.question, 1000).trim();
+        const code = clip(b.code, 120).trim();
+        if (!code || question.length < 10) {
+          return json({ ok: false, error: "Ask a real question about this part (at least a sentence)." }, 400);
+        }
+        if (spammy(question)) return json({ ok: false, error: "That looks like spam. Keep links out and try again." }, 400);
+        await ensureTables(env);
+        await env.DB.prepare(
+          "INSERT INTO qa_questions (code, car, part, question, name, status) VALUES (?, ?, ?, ?, ?, 'pending')"
+        ).bind(code, clip(b.car, 200), clip(b.part, 200), question, clip(b.name, 80)).run();
+        return json({ ok: true, status: "pending" });
+      }
+      if (path === "/api/qa/answer" && request.method === "POST") {
+        const wait = rateLimit("qaanswer", ip, 10, HOUR);
+        if (wait) return tooMany(wait);
+        const { body: b, response } = await readJsonBody(request);
+        if (response) return response;
+        if (clip(b.website, 200)) return json({ ok: true });
+        const qid = parseInt(b.question_id, 10);
+        const answer = clip(b.answer, 1500).trim();
+        if (!Number.isFinite(qid) || qid < 1 || answer.length < 5) {
+          return json({ ok: false, error: "Write an answer first." }, 400);
+        }
+        if (spammy(answer)) return json({ ok: false, error: "That looks like spam. Keep links out and try again." }, 400);
+        await ensureTables(env);
+        const q = await env.DB.prepare(
+          "SELECT id FROM qa_questions WHERE id = ? AND status = 'approved'"
+        ).bind(qid).first();
+        if (!q) return json({ ok: false, error: "That question is not open for answers." }, 404);
+        await env.DB.prepare(
+          "INSERT INTO qa_answers (question_id, answer, name, status) VALUES (?, ?, ?, 'pending')"
+        ).bind(qid, answer, clip(b.name, 80)).run();
+        return json({ ok: true, status: "pending" });
       }
 
       // --- owner inbox ---

@@ -73,6 +73,16 @@
 .home-garage .treepart .dc{flex:0 0 auto;font-family:var(--mono,monospace);font-size:12.5px;color:#c6d0da}
 .home-garage .treenote{padding:14px;color:#c6d0da}
 @media (max-width:480px){.home-garage .treeparts{padding-left:22px}.home-garage .treecat .tc{font-size:11.5px}}
+/* Per-part Q&A (2026-12-31) */
+.home-garage .qabox{flex:1 1 100%;box-sizing:border-box;margin-top:10px;padding:14px;border:1.5px solid var(--line2,#4c4235);border-radius:12px;background:var(--card2,#26211a);color:#f2f4f6}
+.home-garage .qabox h3{margin:0 0 6px;font-size:18px}
+.home-garage .qanote{color:#c6d0da;font-size:13.5px;line-height:1.5}
+.home-garage .qaitem{border-top:1px solid var(--line2,#4c4235);padding:10px 0}
+.home-garage .qaans{margin:8px 0 8px 14px;padding:8px 12px;border-left:3px solid var(--hg-cyan,#2dd4ee);background:rgba(45,212,238,.06)}
+.home-garage .qaform{display:grid;gap:10px;margin-top:12px}
+.home-garage .qaform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.home-garage .qaform textarea,.home-garage .qaform input{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2,#4c4235);background:#14161a;color:#fff;font:inherit;font-size:16px}
+.home-garage .qaform textarea{min-height:76px}
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body class="home-garage hg-finder">
@@ -311,11 +321,11 @@
 <script defer src="mercedes-benz-vehicles-data.js?v=20261231c"></script>
 <script defer src="isuzu-vehicles-data.js?v=20261231c"></script>
 <script defer src="saab-vehicles-data.js?v=20261231c"></script>
-<script defer src="site-store.js?v=20270101b"></script>
+<script defer src="site-store.js?v=20270101c"></script>
 <script defer src="vehicle-groups.js?v=20261231x"></script>
 <script defer src="vin-data.js?v=20261231c"></script>
 <script defer src="trims-supplement.js?v=20261231c"></script>
-<script defer src="home.js?v=20270101b"></script>
+<script defer src="home.js?v=20270101c"></script>
 <script defer src="site-stats.js?v=20261231x"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */

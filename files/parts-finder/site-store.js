@@ -198,6 +198,16 @@ window.IXStore = (function () {
     return postJSON("/api/submit-fit", data);
   }
 
+  function qaList(code) {
+    if (!code) return Promise.resolve([]);
+    return fetch("/api/qa?code=" + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && j.questions) || []; })
+      .catch(function () { return []; });
+  }
+  function qaAsk(data) { return postJSON("/api/qa", data); }
+  function qaAnswer(data) { return postJSON("/api/qa/answer", data); }
+
   function approvedSubmissions(code) {
     if (!code) return Promise.resolve([]);
     return fetch("/api/submissions?code=" + encodeURIComponent(code))
@@ -230,6 +240,9 @@ window.IXStore = (function () {
     fitCounts: fitCounts,
     confirmFit: confirmFit,
     submitFit: submitFit,
-    approvedSubmissions: approvedSubmissions
+    approvedSubmissions: approvedSubmissions,
+    qaList: qaList,
+    qaAsk: qaAsk,
+    qaAnswer: qaAnswer
   };
 })();

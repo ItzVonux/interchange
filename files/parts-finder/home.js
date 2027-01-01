@@ -2328,6 +2328,7 @@
       '<a class="act ghost" href="submit-a-fit?car=' + encodeURIComponent((years(v) + " " + v.make + " " + v.model).slice(0, 200)) +
         '&part=' + encodeURIComponent(part.name.slice(0, 200)) + '&code=' + encodeURIComponent(key) + '">I bolted this on — submit a fit</a>' +
       '<span class="fitnote dim" id="communityFits"></span>' +
+      '<div class="qabox" id="qaBox"></div>' +
       '<span class="fitnote dim">Fit confirmations are owner reports \u2014 they never change a Verified / CHECK FIRST badge.</span>';
 
     var fitBtn = $("fitBtn"), fitCount = $("fitCount"), pullBtn = $("pullBtn");
@@ -2364,6 +2365,63 @@
         }).join(" · ") + " — community reports, not a Verified badge.";
       }).catch(function () {});
     }
+    (function renderQA() {
+      var box = $("qaBox");
+      if (!box || !store.qaList) return;
+      var carLabel = years(v) + " " + v.make + " " + v.model;
+      box.innerHTML = '<h3>Questions about this part</h3>' +
+        '<p class="qanote">Ask about fit, tools, or what to check at the yard. Questions and answers are checked by the owner before they show — community help, not a Verified badge. Safety-critical work: verify against the factory manual.</p>' +
+        '<div id="qaList"><p class="qanote">Loading questions…</p></div>' +
+        '<form id="qaForm" class="qaform">' +
+        '<label>Your question<textarea id="qaQ" maxlength="1000" required placeholder="e.g. Does the donor bracket work with my ABS sensor?"></textarea></label>' +
+        '<label>Name (optional)<input id="qaName" maxlength="80" autocomplete="off" /></label>' +
+        '<label style="position:absolute;left:-9999px" aria-hidden="true">Website<input id="qaWeb" tabindex="-1" autocomplete="off" /></label>' +
+        '<button type="submit" class="act go">Ask — checked before it shows</button>' +
+        '<span class="qanote" id="qaStatus" role="status"></span></form>';
+      function drawQA(qs) {
+        var list = $("qaList");
+        if (!list) return;
+        if (!qs.length) {
+          list.innerHTML = '<p class="qanote">No approved questions yet for this part. Be the first to ask.</p>';
+          return;
+        }
+        list.innerHTML = qs.map(function (q) {
+          var ans = (q.answers || []).map(function (a) {
+            return '<div class="qaans"><p>' + esc(a.answer) + '</p><p class="qanote">' + esc(a.name || "Community") + '</p></div>';
+          }).join("");
+          return '<div class="qaitem"><p><b>Q:</b> ' + esc(q.question) + '</p>' +
+            '<p class="qanote">' + esc(q.name || "Community") + (q.car ? " · " + esc(q.car) : "") + '</p>' + ans +
+            '<form class="qaform qaansform" data-qid="' + esc(q.id) + '">' +
+            '<label>Your answer<textarea maxlength="1500" required placeholder="Only answer if you have actually done it."></textarea></label>' +
+            '<label>Name (optional)<input maxlength="80" autocomplete="off" /></label>' +
+            '<label style="position:absolute;left:-9999px" aria-hidden="true">Website<input tabindex="-1" autocomplete="off" /></label>' +
+            '<button type="submit" class="act ghost">Answer — checked before it shows</button>' +
+            '<span class="qanote" role="status"></span></form></div>';
+        }).join("");
+        Array.prototype.forEach.call(list.querySelectorAll(".qaansform"), function (f) {
+          f.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var fields = f.querySelectorAll("textarea,input");
+            var status = f.querySelector("[role=status]");
+            store.qaAnswer({ question_id: Number(f.getAttribute("data-qid")), answer: fields[0].value.trim(), name: fields[1].value.trim(), website: fields[2].value })
+              .then(function (res) {
+                status.textContent = res && res.ok ? "Thanks — answer is in the checking queue." : ((res && res.error) || "That did not go through.");
+                if (res && res.ok) f.reset();
+              }).catch(function () { status.textContent = "That did not go through — check your connection."; });
+          });
+        });
+      }
+      store.qaList(key).then(drawQA).catch(function () { drawQA([]); });
+      $("qaForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var status = $("qaStatus");
+        store.qaAsk({ code: key, car: carLabel, part: part.name, question: $("qaQ").value.trim(), name: $("qaName").value.trim(), website: $("qaWeb").value })
+          .then(function (res) {
+            status.textContent = res && res.ok ? "Thanks — question is in the checking queue." : ((res && res.error) || "That did not go through.");
+            if (res && res.ok) $("qaForm").reset();
+          }).catch(function () { status.textContent = "That did not go through — check your connection."; });
+      });
+    })();
     store.fitCounts([key]).then(function (counts) {
       if ($("fitCount") !== fitCount) return;
       fitCount.innerHTML = countLine(counts[key] || 0);
