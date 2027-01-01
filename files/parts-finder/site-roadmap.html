@@ -109,15 +109,7 @@
 
   html += section("Next up", "Approved and queued after the work above.", [
     item("next", "Next", "Build-a-motor",
-      "Pick a motor, step through the build, and get a build sheet with donor cars and what to grab. This one will be a paid feature — the rest of the finder stays free."),
-    item("next", "Next", "Garage and pull list, finished properly",
-      "Save your cars on your device and build a junkyard pull list with the part, its donor cars, tools and torque — ready to take to the yard."),
-    item("next", "Next", "Submit a fit",
-      "Bolted something on that the site does not list yet? Report it. Every submission gets checked before it shows — no unverified fits get published as fact."),
-    item("next", "Next", "Questions on each part",
-      "Ask about a specific fit right on that part, and the answer stays attached to it for the next person. No separate forum to dig through."),
-    item("next", "Next", "Photo part-number search",
-      "Snap a photo of a part label and search the number off it, instead of typing it in by hand.")
+      "Pick a motor, step through the build, and get a build sheet with donor cars and what to grab. This one will be a paid feature — the rest of the finder stays free.")
   ]);
 
   html += section("Later", "Cleanup and bigger ideas, after the queue above.", [
@@ -157,7 +149,11 @@
     item("done", "Done", "Junkyards near you",
       "968 chain and independent yards by ZIP or tap-location, closest first. Your ZIP and location are not saved. Coverage is thin in the rural South and West and most of New England — call ahead."),
     item("done", "Done", "Fit confirmations, My Garage, pull list, reverse lookup",
-      "“This fit my car” owner reports (they never change a Verified / Check first badge), saved cars, pull list, part-number search and reverse lookup are all live.")
+      "“This fit my car” owner reports (they never change a Verified / Check first badge), saved cars with sub-model/trim and nicknames, pull list with donors, tools, torque and saved tick-off, part-number search and reverse lookup are all live — garage and pull list live on your device only."),
+    item("done", "Done", "Submit a fit + questions on each part",
+      "Bolted something on that the site does not list? Submit it — checked by the owner before it shows, and it never changes a badge by itself. Questions and answers attach to the part itself, also checked before they show. No separate forum."),
+    item("done", "Done", "Photo part-number search",
+      "Snap a photo of a part label in the finder and search the number off it. Read in your browser only — the photo is not uploaded or saved, and you confirm the number before searching.")
   ];
   html += '<details class="road-done"><summary><span class="road-done-check">' + ICON.done +
     '</span>Completed so far<span class="road-done-hint">Tap to open</span></summary>' +
