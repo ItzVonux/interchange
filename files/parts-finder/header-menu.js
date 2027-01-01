@@ -278,3 +278,15 @@
     });
   }
 })();
+
+/* Spanish phase 1: load the EN/ES toggle + dictionary next to this script. */
+(function () {
+  "use strict";
+  if (window.IG_I18N || document.querySelector('script[src*="i18n-es.js"]')) return;
+  var cur = document.currentScript;
+  var src = cur && cur.src ? cur.src.replace(/header-menu\.js(\?.*)?$/, "i18n-es.js?v=20270101es1") : "i18n-es.js?v=20270101es1";
+  var s = document.createElement("script");
+  s.src = src;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
