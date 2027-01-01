@@ -14,6 +14,33 @@
 <style>
   body { margin: 0; background: #101114; color: #f3f1ec;
          font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .road-sec { margin-top: 34px; }
+  .road-sec > h2 { font-family: var(--hm-cond); font-size: 27px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; margin: 0;
+    padding-bottom: 7px; border-bottom: 2px solid var(--hm-accent); }
+  .road-sec > p { color: var(--hm-muted); font-size: 15.5px; margin: 10px 0 0; max-width: 660px; }
+  .road-sec .hm-road { margin-top: 6px; }
+  .road-note { color: var(--hm-muted); font-size: 15.5px; margin: 14px 0 0; max-width: 660px; }
+  .road-note strong { color: var(--hm-ink); }
+  details.road-done { margin-top: 34px; background: var(--hm-panel);
+    border: 1px solid var(--hm-line); border-radius: 12px; }
+  details.road-done > summary { list-style: none; cursor: pointer; min-height: 56px;
+    display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+    font-family: var(--hm-cond); font-size: 25px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .03em; color: var(--hm-ink); }
+  details.road-done > summary::-webkit-details-marker { display: none; }
+  details.road-done > summary:focus-visible { outline: 3px solid var(--hm-accent); outline-offset: 2px; border-radius: 12px; }
+  .road-done-check { flex: none; width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--hm-green); color: var(--hm-green); background: var(--hm-green-bg);
+    display: inline-flex; align-items: center; justify-content: center; }
+  .road-done-check svg { width: 17px; height: 17px; }
+  .road-done-hint { margin-left: auto; font-family: var(--hm-sans); font-size: 13px;
+    font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--hm-accent);
+    white-space: nowrap; }
+  details.road-done[open ] .road-done-hint::after { content: " \25B2"; }
+  details.road-done:not([open ]) .road-done-hint::after { content: " \25BC"; }
+  .road-done-body { padding: 2px 18px 14px; }
+  .road-done-body .hm-road { margin-top: 0; }
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta name="robots" content="noindex, follow" /><link rel="canonical" href="https://interchangegarage.com/site-roadmap" /><meta property="og:type" content="website" /><meta property="og:site_name" content="Interchange Garage" /><meta property="og:title" content="Interchange — site roadmap" /><meta property="og:description" content="Where Interchange stands: what is done, what is in progress and what comes next, with counts read from the live parts data." /><meta property="og:url" content="https://interchangegarage.com/site-roadmap" /><meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" /></head>
 <body>
@@ -21,7 +48,7 @@
 <main id="main" class="hm-page">
   <div class="hm-page-head">
     <h1>Site <em>roadmap</em></h1>
-    <p>Where Interchange stands and where it&rsquo;s headed — every make, every part, direct bolt-on only.</p>
+    <p>Where Interchange stands and where it&rsquo;s headed, in order: what&rsquo;s being worked on now, what&rsquo;s next, what&rsquo;s later — and everything already done, tucked in a dropdown at the bottom. Every make, every part, direct bolt-on only.</p>
   </div>
 
   <div class="hm-stats" id="stats"></div>
@@ -41,42 +68,12 @@
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
   document.getElementById("stats").innerHTML =
-    '<div class="hm-stat"><div class="num">' + fmt(S.vehicles) + '</div><div class="lbl">Vehicles</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.vehicles) + '</div><div class="lbl">Car generations</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.makes) + '</div><div class="lbl">Car makes</div></div>' +
     '<div class="hm-stat"><div class="num">' + fmt(S.entries) + '</div><div class="lbl">Parts entries</div></div>' +
-    '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>';
-
-  var ROAD = [
-    { state: "done", label: "Completed", title: "Completed",
-      text: fmt(S.vehicles) + " car generations across all " + fmt(S.makes) + " makes in the picker, " + fmt(S.entries) + " parts entries and " + fmt(S.verified) + " verified bolt-ons — with cross-make donors, " + fmt(S.swaps) + " swaps kept in their own block, the hamburger menu, spec plates, My Garage, pull list and part-number search all live." },
-    { state: "now", label: "In progress", title: "Verifying the remaining entries",
-      text: fmt(S.uncertain) + " entries are still marked Check first. Safety-critical parts went first — brakes, wheels and hubs, suspension — and the rest are being worked through make by make." },
-    { state: "next", label: "Up next", title: "More verification, make by make",
-      text: "Every uncertain entry gets checked against OEM part numbers and a second independent source before it can turn green." },
-    { state: "done", label: "Completed", title: "Older cars — vehicles from 1970–1989",
-      text: "Done — every make in scope now runs from 1970 to 2026 in depth, plus a 1955–1969 classics pilot, with the 1970–1989 cars added make by make (BYD, SAIC and Geely start in the 1990s). Pre-90s parts are mostly marked Check first while they are verified." },
-    { state: "done", label: "Completed", title: "Engine swaps — kept apart from bolt-ons",
-      text: "Done — popular engine swaps (K-series, 2JZ, LS, SR20 and more) are listed in their own swaps section with mounts, wiring/ECU, difficulty and cost notes. A swap is never shown as a bolt-on fit: bolt-on results only ever list parts that bolt straight on, and every swap card is labeled Swap — not bolt-on with the brake, suspension, fuel and emissions checks that come with extra power. It is a partial list — Hemi and VR6 guides are coming." },
-    { state: "done", label: "Completed", title: "Bulb lookup",
-      text: "Done for 382 cars so far (not every car yet) — headlight, fog, turn, tail, reverse and plate bulb sockets, with verified and CHECK FIRST labels and sealed-LED positions called out instead of guessed." },
-    { state: "done", label: "Completed", title: "Fluids & lug torque lookup",
-      text: "First wave live for 60 popular cars so far (not every car yet) — engine oil grade and capacity, coolant type and capacity, transmission fluid and lug-nut torque, each pinned to a representative year and engine with verified and CHECK FIRST labels per field. More generations are being added; coolant and transmission figures stay CHECK FIRST where the owner manual is the only public source." },
-    { state: "next", label: "Up next", title: "Pull guides — tools, socket sizes and job time",
-      text: "Pull guides with real torque specs are live on many entries; tools, socket sizes and job time are being added part by part, so you know what to bring to the junkyard." },
-    { state: "done", label: "Completed", title: "OEM part-number cross-reference",
-      text: "Done — type a real OEM, aftermarket or pad-shape number into the search box (like 33980 or 45251-SR3-A00) and see the part entry, its badge and every car it fits. Part views list the numbers that map to them." },
-    { state: "done", label: "Completed", title: "“While you’re there” parts",
-      text: "Done — most part views show a “While you’re there” list of extra bits worth grabbing on the same yard trip, with the note from the data." },
-    { state: "done", label: "Completed", title: "VIN lookup",
-      text: "Done — decode a VIN in the finder to get make, country and model year, then pick your exact car from the matches. Decoded in your browser only: the VIN is not saved and not sent anywhere." },
-    { state: "done", label: "Completed", title: "Junkyards near you",
-      text: "Done — 968 chain and independent yards (checked December 2026) by ZIP or tap-location, closest first with straight-line distance. Your ZIP and location are not saved and not stored. Coverage is thin in the rural South and West and most of New England — call ahead." },
-    { state: "now", label: "In progress", title: "Motorcycles — all major makes",
-      text: "Live as its own section, counted separately from the cars: 403 bikes across 23 makes (Harley-Davidson, Honda, Yamaha, Kawasaki, Suzuki, Triumph, BMW Motorrad, KTM, Ducati, Aprilia, Indian, Victory, Buell, Moto Guzzi, Royal Enfield, Husqvarna, GASGAS, Beta, Sherco, BSA, MV Agusta, Benelli, CFMoto), 750 entries — 64 verified bolt-ons, 499 CHECK FIRST, plus 54 verified size matches, 50 verified specs (no donor yet) and 83 traps that do NOT bolt on, none of those counted as bolt-ons — wheels, tires, brakes, chain and sprockets, forks, shocks, bars and levers, seats and exhaust. Make, model/generation and sub-model selectable. Direct bolt-on only, verified on two independent sources. Electric bikes and scooters not included; every listed bike has at least one sourced entry. Classics counted separately too: 62 cars + 31 bikes, 51 entries — 22 verified, 18 CHECK FIRST, 6 specs, 5 traps." },
-    { state: "done", label: "Completed", title: "BMW, MINI, Land Rover, Jaguar, Mercedes-Benz, Isuzu and Saab",
-      text: "Done — seven more makes in the picker (240 generations, 645 entries, 45 verified bolt-ons so far; the rest are CHECK FIRST cluster leads being split into sized/OEM entries). Each make is filed separately and cross-referenced where platforms are shared." },
-    { state: "done", label: "Completed", title: "Known issues per part",
-      text: "Done — part views show sourced common failures for that part on your make: what fails, what to grab instead, and how to check it in the yard. Guidance only, never a fitment claim." }
-  ];
+    '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.uncertain) + '</div><div class="lbl">Check first</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.swaps) + '</div><div class="lbl">Swaps, kept separate</div></div>';
 
   var ICON = {
     done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>',
@@ -84,13 +81,89 @@
     next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="6 13 12 19 18 13"/></svg>'
   };
 
-  var ORDER={now:0,next:1,done:2}; ROAD.sort(function(a,b){return ORDER[a.state]-ORDER[b.state];});
-  document.getElementById("road").innerHTML = ROAD.map(function (item) {
-    return '<div class="hm-road-item ' + item.state + '">' +
-      '<span class="hm-road-dot">' + ICON[item.state] + "</span>" +
-      "<div><span class=\"hm-road-state\">" + item.label + "</span><h3>" + item.title + "</h3><p>" + item.text + "</p></div>" +
+  function item(state, label, title, text) {
+    return '<div class="hm-road-item ' + state + '">' +
+      '<span class="hm-road-dot">' + ICON[state] + "</span>" +
+      "<div><span class=\"hm-road-state\">" + label + "</span><h3>" + title + "</h3><p>" + text + "</p></div>" +
       "</div>";
-  }).join("");
+  }
+  function section(heading, intro, items) {
+    return '<section class="road-sec"><h2>' + heading + "</h2>" +
+      (intro ? "<p>" + intro + "</p>" : "") +
+      '<div class="hm-road">' + items.join("") + "</div></section>";
+  }
+
+  var html = "";
+  html += '<p class="road-note"><strong>Also live, counted separately:</strong> motorcycles — 403 bikes across 23 makes, 750 entries, 64 verified bolt-ons; classics — 62 cars + 31 bikes, 51 entries, 22 verified. Cars run 1970 to now in depth, popular classics from 1955. No pure electric cars for now.</p>';
+
+  html += section("In progress now", "The work happening first, in this order.", [
+    item("now", "In progress", "Verifying the Check first entries",
+      fmt(S.uncertain) + " car entries are still marked Check first. Each one gets checked against OEM part numbers and a second independent source before it can turn green — safety-critical parts (brakes, wheels and hubs, suspension) first, then make by make. Nothing gets guessed: if it is not proven, it stays flagged."),
+    item("now", "In progress", "More bulb and fluid coverage",
+      "Bulb lookup covers 382 cars so far and fluids &amp; lug torque covers 60 popular cars. Both are being expanded generation by generation, with verified and Check first labels on every figure."),
+    item("now", "In progress", "Motorcycle depth",
+      "The Bikes section is live (403 bikes, 23 makes). Most bike entries are still Check first platform leads — they get split and verified against OEM part numbers the same way the cars do. Size matches, specs and traps that do NOT bolt on stay labelled as what they are, never counted as bolt-ons."),
+    item("now", "In progress", "Spanish version",
+      "A Spanish toggle for the site — menus, picker, disclaimer and part/category names in Spanish. Part notes stay in English for now and are labelled that way.")
+  ]);
+
+  html += section("Next up", "Approved and queued after the work above.", [
+    item("next", "Next", "Build-a-motor",
+      "Pick a motor, step through the build, and get a build sheet with donor cars and what to grab. This one will be a paid feature — the rest of the finder stays free."),
+    item("next", "Next", "Garage and pull list, finished properly",
+      "Save your cars on your device and build a junkyard pull list with the part, its donor cars, tools and torque — ready to take to the yard."),
+    item("next", "Next", "Submit a fit",
+      "Bolted something on that the site does not list yet? Report it. Every submission gets checked before it shows — no unverified fits get published as fact."),
+    item("next", "Next", "Questions on each part",
+      "Ask about a specific fit right on that part, and the answer stays attached to it for the next person. No separate forum to dig through."),
+    item("next", "Next", "Photo part-number search",
+      "Snap a photo of a part label and search the number off it, instead of typing it in by hand.")
+  ]);
+
+  html += section("Later", "Cleanup and bigger ideas, after the queue above.", [
+    item("next", "Later", "Cleanup pass",
+      "Reverse lookup gets the same expandable part tree as the main finder; OEM cross-reference and “while you’re there” rows get filled in for the newest makes; browse-by-car counts get refreshed; leftover unmatched entries get sorted out."),
+    item("next", "Later", "Deeper part-by-part coverage",
+      "Popular trucks and cars first: split grouped entries into individual parts (pads, rotors, calipers, hubs, bearings and so on) so thin categories fill in with real, sourced entries — never filler."),
+    item("next", "Later", "More swap guides",
+      "The swaps section is a partial list. Hemi and VR6 guides are the known gaps, with mounts, brackets and fabrication needs spelled out on every card.")
+  ]);
+
+  var done = [
+    item("done", "Done", "The finder itself",
+      fmt(S.vehicles) + " car generations across " + fmt(S.makes) + " makes, exact make / model / generation / sub-model / trim picker, " + fmt(S.entries) + " parts entries, " + fmt(S.verified) + " verified bolt-ons, cross-make donors wired in (Vibe ↔ Matrix, Prizm ↔ Corolla, 86 ↔ BRZ, Supra ↔ Z4)."),
+    item("done", "Done", "Every make in the picker",
+      "62 car makes including BMW, Mercedes-Benz, MINI, Land Rover, Jaguar, Isuzu and Saab — each filed separately and cross-referenced where platforms are shared, never merged."),
+    item("done", "Done", "Older cars and classics",
+      "1970 to now in depth, plus popular classics from 1955 — 62 classic cars and 31 classic bikes in their own section."),
+    item("done", "Done", "Motorcycles section",
+      "403 bikes across 23 makes with make / model / sub-model picker, counted separately from the cars. Electric bikes and scooters not included."),
+    item("done", "Done", "Part selector tree",
+      "Search-first expandable systems, A–Z everywhere, only systems with actual parts shown — no empty “none yet” tiles."),
+    item("done", "Done", "Engine swaps, kept apart",
+      fmt(S.swaps) + " swaps and conversions in their own section with mounts, wiring/ECU, difficulty, cost and brackets &amp; fabrication notes. A swap is never shown as a bolt-on fit."),
+    item("done", "Done", "Pull guides",
+      "Tools, socket sizes, real torque specs and job time on many entries, so you know what to bring to the yard. Torque only where a public source states it — nothing guessed."),
+    item("done", "Done", "OEM part-number cross-reference",
+      "Type a real OEM, aftermarket or pad-shape number (like 33980) and see the part, its badge and every car it fits."),
+    item("done", "Done", "“While you’re there” parts",
+      "Most part views list the extra bits worth grabbing on the same yard trip."),
+    item("done", "Done", "Known issues per part",
+      "Sourced common failures on part views: what fails, what to grab instead, how to check it in the yard."),
+    item("done", "Done", "VIN lookup",
+      "Decode a VIN in the finder, then pick your exact car. Decoded in your browser only — the VIN is not saved and not sent anywhere."),
+    item("done", "Done", "Bulb lookup and fluids",
+      "First waves live: bulb sockets for 382 cars; oil, coolant, transmission fluid and lug torque for 60 popular cars. Expansion is in progress above."),
+    item("done", "Done", "Junkyards near you",
+      "968 chain and independent yards by ZIP or tap-location, closest first. Your ZIP and location are not saved. Coverage is thin in the rural South and West and most of New England — call ahead."),
+    item("done", "Done", "Fit confirmations, My Garage, pull list, reverse lookup",
+      "“This fit my car” owner reports (they never change a Verified / Check first badge), saved cars, pull list, part-number search and reverse lookup are all live.")
+  ];
+  html += '<details class="road-done"><summary><span class="road-done-check">' + ICON.done +
+    '</span>Completed so far<span class="road-done-hint">Tap to open</span></summary>' +
+    '<div class="road-done-body"><div class="hm-road">' + done.join("") + "</div></div></details>";
+
+  document.getElementById("road").innerHTML = html;
 })();
 </script>
 
