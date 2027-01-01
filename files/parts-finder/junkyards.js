@@ -269,7 +269,7 @@
         note.innerHTML = '<span class="big">No yards found within ' + radiusMi + ' miles</span>' +
           "<p>That doesn't mean there are none — small independent yards are spotty in free data, and chain yards cluster around bigger towns. " +
           (radiusMi < 75 ? "Try a wider radius, check " : "Check ") +
-          "the chain locators below, and see the closest chain yards under this note.</p>" +
+          "the chain locators below, and see the closest chain yards under this note. Coverage is thin in the rural South and West and most of New England, and some states have no yards in the list yet.</p>" +
           (radiusMi < 75 ? '<div class="retry-row"><button class="btn-ghost" type="button" id="widenBtn">Widen to 75 miles</button></div>' : "");
       }
       frag.appendChild(note);
@@ -328,7 +328,7 @@
     if (dataState === "loading") return;
     dataState = "loading";
     var s = document.createElement("script");
-    s.src = "junkyards-data.js?v=20261227a";
+    s.src = "junkyards-data.js?v=20270101p3";
     s.onload = function(){ dataState = "ready"; var w = dataWaiters; dataWaiters = []; w.forEach(function(fn){ fn(); }); };
     s.onerror = function(){ dataState = "idle"; dataWaiters = []; setStatus('<span><strong>Yard list did not load.</strong> Check your connection and try again.</span>', true); };
     document.head.appendChild(s);
