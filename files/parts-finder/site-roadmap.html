@@ -59,8 +59,8 @@
   </footer>
 </main>
 
-<script src="site-stats.js?v=20261231w"></script>
-<script src="header-menu.js?v=20261231d"></script>
+<script src="site-stats.js?v=20270101p3"></script>
+<script src="header-menu.js?v=20270101p3"></script>
 <script>
 (function () {
   "use strict";
@@ -72,7 +72,7 @@
     '<div class="hm-stat"><div class="num">' + fmt(S.makes) + '</div><div class="lbl">Car makes</div></div>' +
     '<div class="hm-stat"><div class="num">' + fmt(S.entries) + '</div><div class="lbl">Parts entries</div></div>' +
     '<div class="hm-stat"><div class="num">' + fmt(S.verified) + '</div><div class="lbl">Verified bolt-ons</div></div>' +
-    '<div class="hm-stat"><div class="num">' + fmt(S.uncertain) + '</div><div class="lbl">Check first</div></div>' +
+    '<div class="hm-stat"><div class="num">' + fmt(S.uncertain) + '</div><div class="lbl">CHECK FIRST</div></div>' +
     '<div class="hm-stat"><div class="num">' + fmt(S.swaps) + '</div><div class="lbl">Swaps, kept separate</div></div>';
 
   var ICON = {
@@ -94,15 +94,15 @@
   }
 
   var html = "";
-  html += '<p class="road-note"><strong>Also live, counted separately:</strong> motorcycles — 403 bikes across 23 makes, 750 entries, 64 verified bolt-ons; classics — 62 cars + 31 bikes, 51 entries, 22 verified. Cars run 1970 to now in depth, popular classics from 1955. No pure electric cars for now.</p>';
+  html += '<p class="road-note"><strong>Also live, counted separately:</strong> motorcycles — 403 bikes across 23 makes, 767 entries, 67 verified bolt-ons; classics — 62 cars + 31 bikes, 50 entries, 5 verified. Cars run 1970 to now in depth, popular classics from 1955. No pure electric cars for now.</p>';
 
   html += section("In progress now", "The work happening first, in this order.", [
-    item("now", "In progress", "Verifying the Check first entries",
-      fmt(S.uncertain) + " car entries are still marked Check first. Each one gets checked against OEM part numbers and a second independent source before it can turn green — safety-critical parts (brakes, wheels and hubs, suspension) first, then make by make. Nothing gets guessed: if it is not proven, it stays flagged."),
+    item("now", "In progress", "Verifying the CHECK FIRST entries",
+      fmt(S.uncertain) + " car entries are still marked CHECK FIRST. Each one gets checked against OEM part numbers and a second independent source before it can turn green — safety-critical parts (brakes, wheels and hubs, suspension) first, then make by make. Nothing gets guessed: if it is not proven, it stays flagged."),
     item("now", "In progress", "More bulb and fluid coverage",
-      "Bulb lookup covers 406 cars so far and fluids &amp; lug torque covers 78 popular cars. Both are being expanded generation by generation, with verified and Check first labels on every figure."),
+      "Bulb lookup covers 406 cars so far and fluids &amp; lug torque covers 78 popular cars. Both are being expanded generation by generation, with verified and CHECK FIRST labels on every figure."),
     item("now", "In progress", "Motorcycle depth",
-      "The Bikes section is live (403 bikes, 23 makes). Most bike entries are still Check first platform leads — they get split and verified against OEM part numbers the same way the cars do. Size matches, specs and traps that do NOT bolt on stay labelled as what they are, never counted as bolt-ons."),
+      "The Bikes section is live (403 bikes, 23 makes). Most bike entries are still CHECK FIRST platform leads — they get split and verified against OEM part numbers the same way the cars do. Size matches, specs and traps that do NOT bolt on stay labelled as what they are, never counted as bolt-ons."),
     item("now", "In progress", "Spanish version",
       "A Spanish toggle for the site — menus, picker, disclaimer and part/category names in Spanish. Part notes stay in English for now and are labelled that way.")
   ]);
@@ -147,9 +147,9 @@
     item("done", "Done", "Bulb lookup and fluids",
       "First waves live: bulb sockets for 406 cars; oil, coolant, transmission fluid and lug torque for 78 popular cars. Expansion is in progress above."),
     item("done", "Done", "Junkyards near you",
-      "968 chain and independent yards by ZIP or tap-location, closest first. Your ZIP and location are not saved. Coverage is thin in the rural South and West and most of New England — call ahead."),
+      "967 chain and independent yards by ZIP or tap-location, closest first. Your ZIP and location are not saved. Coverage is thin in the rural South and West and most of New England — call ahead."),
     item("done", "Done", "Fit confirmations, My Garage, pull list, reverse lookup",
-      "“This fit my car” owner reports (they never change a Verified / Check first badge), saved cars with sub-model/trim and nicknames, pull list with donors, tools, torque and saved tick-off, part-number search and reverse lookup are all live — garage and pull list live on your device only."),
+      "“This fit my car” owner reports (they never change a Verified / CHECK FIRST badge), saved cars with sub-model/trim and nicknames, pull list with donors, tools, torque and saved tick-off, part-number search and reverse lookup are all live — garage and pull list live on your device only."),
     item("done", "Done", "Submit a fit + questions on each part",
       "Bolted something on that the site does not list? Submit it — checked by the owner before it shows, and it never changes a badge by itself. Questions and answers attach to the part itself, also checked before they show. No separate forum."),
     item("done", "Done", "Photo part-number search",

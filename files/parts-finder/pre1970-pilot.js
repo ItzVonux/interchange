@@ -1891,54 +1891,8 @@ var PRE1970_PILOT = {
     }
   ],
   "entries": [
-    {
-      "code": "PRE70-C01",
-      "fits": [
-        "chevy-trifive-55-57"
-      ],
-      "cat": "Suspension",
-      "part": "Front upper/lower control arms",
-      "spec": "1955-57 passenger car",
-      "status": "verified",
-      "note": "Frame/suspension/drivetrain interchange across 1955-57; exterior sheet metal, trim and dash are mostly year-specific. Nomad wagon has many unique parts.",
-      "sources": [
-        {
-          "label": "Restoration Parts Depot Tri-Five guide",
-          "url": "https://restorationpartsdepot.com/guides/tri-five-chevy-parts"
-        },
-        {
-          "label": "Southern Car Parts Tri-Five listing",
-          "url": "https://www.southerncarparts.com/chevrolet-150-210-bel-air-tri-five-.html"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C02",
-      "fits": [
-        "chevy-camaro-67-69",
-        "pontiac-firebird-67-69",
-        "chevy-nova-68-69"
-      ],
-      "cat": "Chassis",
-      "part": "Front subframe + front suspension components",
-      "spec": "1st-gen F-body / 1968-74 X-body",
-      "status": "verified",
-      "note": "Subframe mounting bushings same 1968-74 Nova and 1967-69 Camaro/Firebird. Hemmings notes 1968-72 Nova subframe is pretty much the same piece; 1973-74 interchange but are not exactly the same - donor-year check still applies.",
-      "sources": [
-        {
-          "label": "Nova parts interchange list",
-          "url": "https://chevynova.ca/raymcavoy/nova_parts.html"
-        },
-        {
-          "label": "Hemmings subframes",
-          "url": "https://www.hemmings.com/stories/stacks-o-subframes/"
-        },
-        {
-          "label": "Hot Rod Camaro subframes",
-          "url": "https://www.hotrod.com/how-to/hrdp-0706-camaro-frames"
-        }
-      ]
-    },
+    {"code":"PRE70-C01","fits":["chevy-trifive-55-57"],"cat":"Suspension","part":"Front upper/lower control arms — single-vehicle spec, no donor yet","spec":"1955-57 passenger car","status":"spec","note":"Frame/suspension/drivetrain interchange across 1955-57; exterior sheet metal, trim and dash are mostly year-specific. Nomad wagon has many unique parts. PASS2: re-badged spec — single fit, no donor interchange proven.","sources":[{"label":"Restoration Parts Depot Tri-Five guide","url":"https://restorationpartsdepot.com/guides/tri-five-chevy-parts"},{"label":"Southern Car Parts Tri-Five listing","url":"https://www.southerncarparts.com/chevrolet-150-210-bel-air-tri-five-.html"}]},
+    {"code":"PRE70-C02","fits":["chevy-camaro-67-69","pontiac-firebird-67-69","chevy-nova-68-69"],"cat":"Chassis","part":"Front subframe + front suspension components","spec":"1st-gen F-body / 1968-74 X-body","status":"check","note":"Subframe mounting bushings same 1968-74 Nova and 1967-69 Camaro/Firebird. Hemmings notes 1968-72 Nova subframe is pretty much the same piece; 1973-74 interchange but are not exactly the same - donor-year check still applies. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"Nova parts interchange list","url":"https://chevynova.ca/raymcavoy/nova_parts.html"},{"label":"Hemmings subframes","url":"https://www.hemmings.com/stories/stacks-o-subframes/"},{"label":"Hot Rod Camaro subframes","url":"https://www.hotrod.com/how-to/hrdp-0706-camaro-frames"}]},
     {
       "code": "PRE70-C03",
       "fits": [
@@ -1957,29 +1911,7 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-C04",
-      "fits": [
-        "ford-mustang-64-66",
-        "ford-falcon-64-65",
-        "mercury-comet-64-65"
-      ],
-      "cat": "Suspension",
-      "part": "Front lower control arms + sway-bar links",
-      "spec": "Falcon-platform front end",
-      "status": "verified",
-      "note": "Kit fitment spans 1962-65 Falcon, 1965-66 Mustang, 1961-65 Ranchero, 1962-65 Comet. Steering/engine variants split tie-rod/idler parts - match manual/power and 6/V8.",
-      "sources": [
-        {
-          "label": "1A Auto TRQ suspension kit fitment",
-          "url": "https://www.1aauto.com/ford-mercury-front-4-piece-suspension-kit-trq-psa16819/i/1asfk16987?f=8650263&y=1965&fromkitrec=true"
-        },
-        {
-          "label": "Kanter front-end kit fitment",
-          "url": "https://www.kanter.com/products/polygraphite-super-front-end-kit-1964-66-ford-mercury-w-steel-sleeves-fekpgfor641ssk?variant=49441483915538"
-        }
-      ]
-    },
+    {"code":"PRE70-C04","fits":["ford-mustang-64-66","ford-falcon-64-65","mercury-comet-64-65"],"cat":"Suspension","part":"Front lower control arms + sway-bar links","spec":"Falcon-platform front end","status":"check","note":"Kit fitment spans 1962-65 Falcon, 1965-66 Mustang, 1961-65 Ranchero, 1962-65 Comet. Steering/engine variants split tie-rod/idler parts - match manual/power and 6/V8. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"1A Auto TRQ suspension kit fitment","url":"https://www.1aauto.com/ford-mercury-front-4-piece-suspension-kit-trq-psa16819/i/1asfk16987?f=8650263&y=1965&fromkitrec=true"},{"label":"Kanter front-end kit fitment","url":"https://www.kanter.com/products/polygraphite-super-front-end-kit-1964-66-ford-mercury-w-steel-sleeves-fekpgfor641ssk?variant=49441483915538"}]},
     {
       "code": "PRE70-C05",
       "fits": [
@@ -2020,146 +1952,12 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-C07",
-      "fits": [
-        "vw-beetle-55-67",
-        "vw-karmann-ghia-56-67"
-      ],
-      "cat": "Wheels",
-      "part": "Wheels (bolt pattern)",
-      "spec": "5x205 wide-five, M12x1.5 ball-seat lug bolts",
-      "status": "verified",
-      "note": "US Beetle 1954-67 and Ghia through 1967. European 1967 Beetle 1500 with front discs is already 4x130 - count lugs, do not trust title year alone; adapters/disc conversions change the pattern.",
-      "sources": [
-        {
-          "label": "Performance Plus Beetle wheel guide",
-          "url": "https://www.performanceplustire.com/Blog/classic-vw-beetle-wheels-tires"
-        },
-        {
-          "label": "JBugs VW Bug wheels",
-          "url": "https://www.jbugs.com/category/vw-bug-custom-wheels.html"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C08",
-      "fits": [
-        "vw-beetle-68-69",
-        "vw-karmann-ghia-68-69"
-      ],
-      "cat": "Wheels",
-      "part": "Wheels (bolt pattern)",
-      "spec": "4x130, M14x1.5 ball-seat lug bolts",
-      "status": "verified",
-      "note": "1968+ Beetle/Ghia pattern, continuing into 1970s cars already in scope. Early 5x205 wheels do NOT bolt on without adapters (adapters = not direct bolt-on).",
-      "sources": [
-        {
-          "label": "Performance Plus Beetle wheel guide",
-          "url": "https://www.performanceplustire.com/Blog/classic-vw-beetle-wheels-tires"
-        },
-        {
-          "label": "Raw Classics VW bolt-pattern guide",
-          "url": "https://raw-classics.com/blogs/articles/vw-porsche-wheel-bolt-pattern-guide"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C09",
-      "fits": [
-        "chevy-chevelle-64-67",
-        "pontiac-gto-64-67",
-        "oldsmobile-cutlass-64-67",
-        "buick-skylark-64-67"
-      ],
-      "cat": "Suspension",
-      "part": "Front/rear suspension components (A-body platform)",
-      "spec": "1964-67 GM A-body",
-      "status": "verified",
-      "note": "Platform-level verified: multiple manufacturers list the same 1964-67 Chevelle/El Camino, GTO/LeMans/Tempest, Cutlass/442, Skylark/Special fitment. Spring/shock rates and steering-link sizes still split by engine/trim/year - match the exact part, and 1968-72 A-body kits are a different generation.",
-      "sources": [
-        {
-          "label": "OPGI/Aldan 1964-67 A-body coilovers",
-          "url": "https://www.opgi.com/chassis-suspension/suspension-components/coil-over-set-1964-67-a-body-bolt-on-front-rear-AD90102.html"
-        },
-        {
-          "label": "UMI 1964-67 A-body front kit",
-          "url": "https://www.vividracing.com/store/suspension/1355531/umi-performance-corner-max-kit-for-1964-1967-gm-a-body-adjustable-coilover-suspension-system"
-        },
-        {
-          "label": "Hot Rod Hardware A-body guide",
-          "url": "https://hotrodhardware.com/blogs/default-blog/chevelle-gto-cutlass-mods-done-right-build-order-new-owner"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C10",
-      "fits": [
-        "dodge-charger-66-69",
-        "dodge-coronet-66-69",
-        "plymouth-satellite-66-69"
-      ],
-      "cat": "Suspension",
-      "part": "Front torsion bars / front suspension (B-body platform)",
-      "spec": "1966-69 B-body, 41in torsion bars",
-      "status": "verified",
-      "note": "Platform-level verified across Charger/Coronet/Super Bee/Satellite/GTX/Road Runner. Torsion-bar diameter/rate is engine/trim-specific - a bar that bolts in is not automatically the right rate. 1970 B-body is a bridge year, verify per part.",
-      "sources": [
-        {
-          "label": "Hotchkis B/E-body torsion bars",
-          "url": "https://frsport.com/products/hotchkis-19367-hotchkis-dodge-plymouth-b-e-body-performance-torsion-bars?variant=39900770795672"
-        },
-        {
-          "label": "QA1 B/E-body suspension fitment",
-          "url": "https://hurreysoffroad.com/products/qa1-62-72-70-74-mopar-b-e-body-suspension-system-0-2in-drop-single-adjustable-front"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C11",
-      "fits": [
-        "dodge-dart-67-69",
-        "plymouth-valiant-67-69",
-        "plymouth-barracuda-67-69"
-      ],
-      "cat": "Suspension",
-      "part": "Front suspension (A-body platform)",
-      "spec": "1967-72 Mopar A-body application",
-      "status": "verified",
-      "note": "Platform-level verified: Dart/Valiant/Barracuda (and 1970+ Duster/Demon/Scamp already in scope) share the A-body front-suspension mounting. Small-bolt-pattern (5x4in) wheels/brakes on early cars are the trap vs 1973+ big-bolt-pattern - verify brakes/wheels separately.",
-      "sources": [
-        {
-          "label": "QA1 1967-72 A-body kit fitment",
-          "url": "https://coiloverdepot.com/products/qa1-suspension-kit-1967-1972-dodge-dart-level-2-w-shocks"
-        },
-        {
-          "label": "RodderMods 1967-76 A-body suspension",
-          "url": "https://www.roddermods.com/upgrade/suspension/for/a-body-mopar-1967-76"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C12",
-      "fits": [
-        "chevy-c10-67-69",
-        "gmc-c1500-67-69"
-      ],
-      "cat": "Chassis",
-      "part": "Cab/bed/mechanical parts + suspension bushings",
-      "spec": "1967-72 GM truck, 2WD",
-      "status": "verified",
-      "note": "Same-year Chevy/GMC: most mechanical, cab and bed parts interchange; grilles/trim/badges differ. TRAP: 1971-72 front discs and 5-lug wheels vs 1967-70 6-lug drums.",
-      "sources": [
-        {
-          "label": "Restoration Parts Depot C10 guide",
-          "url": "https://restorationpartsdepot.com/guides/chevy-c10-truck-parts"
-        },
-        {
-          "label": "Prothane 1967-72 C10/GMC kit",
-          "url": "https://www.vividracing.com/store/suspension/1012205/prothane-67-72-chevy-c10-2wd-total-kit-black"
-        }
-      ]
-    },
+    {"code":"PRE70-C07","fits":["vw-beetle-55-67","vw-karmann-ghia-56-67"],"cat":"Wheels","part":"Wheels (bolt pattern) — size match only","spec":"5x205 wide-five, M12x1.5 ball-seat lug bolts","status":"size","note":"US Beetle 1954-67 and Ghia through 1967. European 1967 Beetle 1500 with front discs is already 4x130 - count lugs, do not trust title year alone; adapters/disc conversions change the pattern. PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"Performance Plus Beetle wheel guide","url":"https://www.performanceplustire.com/Blog/classic-vw-beetle-wheels-tires"},{"label":"JBugs VW Bug wheels","url":"https://www.jbugs.com/category/vw-bug-custom-wheels.html"}]},
+    {"code":"PRE70-C08","fits":["vw-beetle-68-69","vw-karmann-ghia-68-69"],"cat":"Wheels","part":"Wheels (bolt pattern) — size match only","spec":"4x130, M14x1.5 ball-seat lug bolts","status":"size","note":"1968+ Beetle/Ghia pattern, continuing into 1970s cars already in scope. Early 5x205 wheels do NOT bolt on without adapters (adapters = not direct bolt-on). PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"Performance Plus Beetle wheel guide","url":"https://www.performanceplustire.com/Blog/classic-vw-beetle-wheels-tires"},{"label":"Raw Classics VW bolt-pattern guide","url":"https://raw-classics.com/blogs/articles/vw-porsche-wheel-bolt-pattern-guide"}]},
+    {"code":"PRE70-C09","fits":["chevy-chevelle-64-67","pontiac-gto-64-67","oldsmobile-cutlass-64-67","buick-skylark-64-67"],"cat":"Suspension","part":"Front/rear suspension components (A-body platform)","spec":"1964-67 GM A-body","status":"check","note":"Platform-level verified: multiple manufacturers list the same 1964-67 Chevelle/El Camino, GTO/LeMans/Tempest, Cutlass/442, Skylark/Special fitment. Spring/shock rates and steering-link sizes still split by engine/trim/year - match the exact part, and 1968-72 A-body kits are a different generation. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"OPGI/Aldan 1964-67 A-body coilovers","url":"https://www.opgi.com/chassis-suspension/suspension-components/coil-over-set-1964-67-a-body-bolt-on-front-rear-AD90102.html"},{"label":"UMI 1964-67 A-body front kit","url":"https://www.vividracing.com/store/suspension/1355531/umi-performance-corner-max-kit-for-1964-1967-gm-a-body-adjustable-coilover-suspension-system"},{"label":"Hot Rod Hardware A-body guide","url":"https://hotrodhardware.com/blogs/default-blog/chevelle-gto-cutlass-mods-done-right-build-order-new-owner"}]},
+    {"code":"PRE70-C10","fits":["dodge-charger-66-69","dodge-coronet-66-69","plymouth-satellite-66-69"],"cat":"Suspension","part":"Front torsion bars / front suspension (B-body platform)","spec":"1966-69 B-body, 41in torsion bars","status":"check","note":"Platform-level verified across Charger/Coronet/Super Bee/Satellite/GTX/Road Runner. Torsion-bar diameter/rate is engine/trim-specific - a bar that bolts in is not automatically the right rate. 1970 B-body is a bridge year, verify per part. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"Hotchkis B/E-body torsion bars","url":"https://frsport.com/products/hotchkis-19367-hotchkis-dodge-plymouth-b-e-body-performance-torsion-bars?variant=39900770795672"},{"label":"QA1 B/E-body suspension fitment","url":"https://hurreysoffroad.com/products/qa1-62-72-70-74-mopar-b-e-body-suspension-system-0-2in-drop-single-adjustable-front"}]},
+    {"code":"PRE70-C11","fits":["dodge-dart-67-69","plymouth-valiant-67-69","plymouth-barracuda-67-69"],"cat":"Suspension","part":"Front suspension (A-body platform)","spec":"1967-72 Mopar A-body application","status":"check","note":"Platform-level verified: Dart/Valiant/Barracuda (and 1970+ Duster/Demon/Scamp already in scope) share the A-body front-suspension mounting. Small-bolt-pattern (5x4in) wheels/brakes on early cars are the trap vs 1973+ big-bolt-pattern - verify brakes/wheels separately. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"QA1 1967-72 A-body kit fitment","url":"https://coiloverdepot.com/products/qa1-suspension-kit-1967-1972-dodge-dart-level-2-w-shocks"},{"label":"RodderMods 1967-76 A-body suspension","url":"https://www.roddermods.com/upgrade/suspension/for/a-body-mopar-1967-76"}]},
+    {"code":"PRE70-C12","fits":["chevy-c10-67-69","gmc-c1500-67-69"],"cat":"Chassis","part":"Cab/bed/mechanical parts + suspension bushings","spec":"1967-72 GM truck, 2WD","status":"check","note":"Same-year Chevy/GMC: most mechanical, cab and bed parts interchange; grilles/trim/badges differ. TRAP: 1971-72 front discs and 5-lug wheels vs 1967-70 6-lug drums. PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"Restoration Parts Depot C10 guide","url":"https://restorationpartsdepot.com/guides/chevy-c10-truck-parts"},{"label":"Prothane 1967-72 C10/GMC kit","url":"https://www.vividracing.com/store/suspension/1012205/prothane-67-72-chevy-c10-2wd-total-kit-black"}]},
     {
       "code": "PRE70-C13",
       "fits": [
@@ -2178,27 +1976,7 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-C14",
-      "fits": [
-        "ford-f100-65-69"
-      ],
-      "cat": "Suspension",
-      "part": "Twin I-Beam front end / bolt-in IFS kit mounting",
-      "spec": "1965-79 F-100/F-250 application",
-      "status": "verified",
-      "note": "Twin I-Beam arrived for 1965 and carried through 1967-72 and 1973-79 generations; bolt-in IFS kits list 1965-79. Stock beams/brakes/steering still split by year - this verifies the platform/kit mounting, not that every stock beam is identical. 1961-64 straight-axle trucks do not take these parts.",
-      "sources": [
-        {
-          "label": "In The Garage Media CPP 1965-79 Ford trucks",
-          "url": "https://inthegaragemedia.com/classic-performance-products-1965-1979-f100-ifs-independent-front-suspension/"
-        },
-        {
-          "label": "Hot Rod F-100 Twin I-Beam upgrade",
-          "url": "https://www.hotrod.com/how-to/how-to-upgrade-ford-f-100-twin-i-beam-to-bolt-on-ifs"
-        }
-      ]
-    },
+    {"code":"PRE70-C14","fits":["ford-f100-65-69"],"cat":"Suspension","part":"Twin I-Beam front end / bolt-in IFS kit mounting — single-vehicle spec, no donor yet","spec":"1965-79 F-100/F-250 application","status":"spec","note":"Twin I-Beam arrived for 1965 and carried through 1967-72 and 1973-79 generations; bolt-in IFS kits list 1965-79. Stock beams/brakes/steering still split by year - this verifies the platform/kit mounting, not that every stock beam is identical. 1961-64 straight-axle trucks do not take these parts. PASS2: re-badged spec — single fit, no donor interchange proven.","sources":[{"label":"In The Garage Media CPP 1965-79 Ford trucks","url":"https://inthegaragemedia.com/classic-performance-products-1965-1979-f100-ifs-independent-front-suspension/"},{"label":"Hot Rod F-100 Twin I-Beam upgrade","url":"https://www.hotrod.com/how-to/how-to-upgrade-ford-f-100-twin-i-beam-to-bolt-on-ifs"}]},
     {
       "code": "PRE70-B01",
       "fits": [
@@ -2360,54 +2138,8 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-B09",
-      "fits": [
-        "harley-fl-panhead-58-65",
-        "harley-flh-shovel-66-69"
-      ],
-      "cat": "Chassis",
-      "part": "Trap: Swingarm frame (accepts Panhead/Shovelhead + 4-speed)",
-      "spec": "1958-64 / 1965-68 frame styles",
-      "status": "trap",
-      "note": "Replica swingarm frames are catalogued by era (1958-64 6V, 1965-68 12V electric-start) to accept Panhead or Shovelhead engines and 4-speeds; 1965 left case/primary continued through 1969 Shovelhead. Frame-era electrics/battery/tank details still split - match the era, and Panhead top-end on Shovel cases needs an external oil line (not bolt-on). Trap: a frame swap is not a bolt-on part.",
-      "sources": [
-        {
-          "label": "V-Twin replica swingarm frames",
-          "url": "http://www.vtwinmfg.com/webpics/catalogs/Classic/files/basic-html/page166.html"
-        },
-        {
-          "label": "Classic Motorcycle Build Panhead history",
-          "url": "https://www.classic-motorcycle-build.com/harley-davidson-panhead.html"
-        },
-        {
-          "label": "Harley-Davidson engine history",
-          "url": "https://www.harley-davidson.com/us/en/content/expert-advice/history-harley-davidson-engine-types.html"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-B10",
-      "fits": [
-        "kawasaki-h1-69",
-        "suzuki-t500-71-75"
-      ],
-      "cat": "Shocks",
-      "part": "Rear shocks 325mm eye-to-eye — match bushings/spring; H1 1969 / T500 1971–75 slice",
-      "spec": "325mm eye/eye",
-      "status": "verified",
-      "note": "Two listings agree: H1 Mach III 1969-75 and T500 Titan 1971-75. NOTE: early T500 (1968-70) is NOT in the verified fitment - see PRE70-B11. Measure eye-to-eye and bushings on the bike; 50-year-old bikes are rarely stock.",
-      "sources": [
-        {
-          "label": "Emgo classic shocks application list",
-          "url": "https://www.socalpowersports.com/i-31847746-emgo-classic-shocks-325mm-eye-eye-black-chrome-17-05572.html"
-        },
-        {
-          "label": "4into1 performance shocks fitment",
-          "url": "https://4into1.com/performance-shocks-black-eye-eye-325mm-12-3-4/"
-        }
-      ]
-    },
+    {"code":"PRE70-B09","fits":["harley-fl-panhead-58-65","harley-flh-shovel-66-69"],"cat":"Chassis","part":"Swingarm frame (accepts Panhead/Shovelhead + 4-speed)","spec":"1958-64 / 1965-68 frame styles","status":"check","note":"Replica swingarm frames are catalogued by era (1958-64 6V, 1965-68 12V electric-start) to accept Panhead or Shovelhead engines and 4-speeds; 1965 left case/primary continued through 1969 Shovelhead. Frame-era electrics/battery/tank details still split - match the era, and Panhead top-end on Shovel cases needs an external oil line (not bolt-on). Trap: a frame swap is not a bolt-on part. PASS2: re-badged from trap — replica frames accepting Panhead/Shovelhead is interchange info, not a proven difference.","sources":[{"label":"V-Twin replica swingarm frames","url":"http://www.vtwinmfg.com/webpics/catalogs/Classic/files/basic-html/page166.html"},{"label":"Classic Motorcycle Build Panhead history","url":"https://www.classic-motorcycle-build.com/harley-davidson-panhead.html"},{"label":"Harley-Davidson engine history","url":"https://www.harley-davidson.com/us/en/content/expert-advice/history-harley-davidson-engine-types.html"}]},
+    {"code":"PRE70-B10","fits":["kawasaki-h1-69","suzuki-t500-71-75"],"cat":"Shocks","part":"Rear shocks 325mm eye-to-eye — match bushings/spring; H1 1969 / T500 1971–75 slice — size match only","spec":"325mm eye/eye","status":"size","note":"Two listings agree: H1 Mach III 1969-75 and T500 Titan 1971-75. NOTE: early T500 (1968-70) is NOT in the verified fitment - see PRE70-B11. Measure eye-to-eye and bushings on the bike; 50-year-old bikes are rarely stock. PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"Emgo classic shocks application list","url":"https://www.socalpowersports.com/i-31847746-emgo-classic-shocks-325mm-eye-eye-black-chrome-17-05572.html"},{"label":"4into1 performance shocks fitment","url":"https://4into1.com/performance-shocks-black-eye-eye-325mm-12-3-4/"}]},
     {
       "code": "PRE70-B11",
       "fits": [
@@ -2426,49 +2158,8 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-B12",
-      "fits": [
-        "yamaha-dt1-68-69",
-        "yamaha-yds3-64-66",
-        "kawasaki-w1-66-68",
-        "suzuki-t20-66-68"
-      ],
-      "cat": "Engine",
-      "part": "(gap) No interchange verified in pilot pass",
-      "spec": "-",
-      "status": "check",
-      "note": "CHECK FIRST: vehicles recorded so the picker scope is honest, but no part-level interchange met the two-source bar in this pass. Do not publish fits for these until researched (DT/RT family, YDS/YM1, W1-W3, T20/T200).",
-      "sources": []
-    },
-    {
-      "code": "PRE70-C15",
-      "fits": [
-        "chevy-chevelle-68-69",
-        "pontiac-gto-68-69",
-        "oldsmobile-cutlass-68-69",
-        "buick-skylark-68-69"
-      ],
-      "cat": "Suspension",
-      "part": "Front upper/lower control arms + sway bar (A-body platform)",
-      "spec": "1968-72 GM A-body application",
-      "status": "verified",
-      "note": "Two manufacturers list the same 1968-72 Chevelle/El Camino, GTO/LeMans/Tempest, Cutlass/442, Skylark/GS fitment. Spring/shock rates split by engine/trim; wagon/El Camino wheelbase differs, and 1964-67 A-body kits are the earlier generation (PRE70-C09).",
-      "sources": [
-        {
-          "label": "Ridetech 1968-72 GM A-body front system",
-          "url": "https://ridetech.com/product/1968-1972-gm-a-body-front-coilover-system-with-hub-spindle/"
-        },
-        {
-          "label": "Aldan American 1968-72 Skylark A-body kit",
-          "url": "https://aldanamerican.com/buick/skylark/coilover-conversion-kit-front-aldan-american-1968-1972-buick-skylark/"
-        },
-        {
-          "label": "UMI 64-72 A-body lower arms fitment",
-          "url": "https://project-motorsports.com/umi-performance-64-72-a-body-boxed-lower-control-arms-w-dual-roto-joints-4042-r/"
-        }
-      ]
-    },
+    
+    {"code":"PRE70-C15","fits":["chevy-chevelle-68-69","pontiac-gto-68-69","oldsmobile-cutlass-68-69","buick-skylark-68-69"],"cat":"Suspension","part":"Front upper/lower control arms + sway bar (A-body platform)","spec":"1968-72 GM A-body application","status":"check","note":"Two manufacturers list the same 1968-72 Chevelle/El Camino, GTO/LeMans/Tempest, Cutlass/442, Skylark/GS fitment. Spring/shock rates split by engine/trim; wagon/El Camino wheelbase differs, and 1964-67 A-body kits are the earlier generation (PRE70-C09). PASS2: demoted to CHECK FIRST — platform/package-level claim, not a part-level bolt-on; split to individual parts with OE numbers to re-verify.","sources":[{"label":"Ridetech 1968-72 GM A-body front system","url":"https://ridetech.com/product/1968-1972-gm-a-body-front-coilover-system-with-hub-spindle/"},{"label":"Aldan American 1968-72 Skylark A-body kit","url":"https://aldanamerican.com/buick/skylark/coilover-conversion-kit-front-aldan-american-1968-1972-buick-skylark/"},{"label":"UMI 64-72 A-body lower arms fitment","url":"https://project-motorsports.com/umi-performance-64-72-a-body-boxed-lower-control-arms-w-dual-roto-joints-4042-r/"}]},
     {
       "code": "PRE70-C16",
       "fits": [
@@ -2491,73 +2182,9 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-C17",
-      "fits": [
-        "chevy-corvette-c1-55-62"
-      ],
-      "cat": "Suspension",
-      "part": "Trap/spec: Kingpin front suspension — single-vehicle spec, no donor in Classics",
-      "spec": "Kingpins, not ball joints; 1949-54 Chevy passenger-car design",
-      "status": "spec",
-      "note": "C1 kept the 1949-54 Chevy kingpin front end through 1962 while 1955+ passenger cars (incl. Tri-Five record) went ball-joint - Tri-Five front suspension parts do NOT bolt on. Donor pool is 1949-54 Chevy cars, outside the 1955+ classics scope.",
-      "sources": [
-        {
-          "label": "MotorTrend C1 front suspension rebuild",
-          "url": "https://www.motortrend.com/how-to/1811-1953-to-1962-c1-chevrolet-corvette-front-suspension-rebuild"
-        },
-        {
-          "label": "Rare Corvettes C1 front suspension",
-          "url": "https://www.rarecorvettes.com/Front_Suspension.html"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C18",
-      "fits": [
-        "chevy-impala-58-64"
-      ],
-      "cat": "Suspension",
-      "part": "Front/rear suspension package (X-frame platform)",
-      "spec": "1958-64 full-size Chevy application",
-      "status": "verified",
-      "note": "Impala/Bel Air/Biscayne share the X-frame platform and suspension layout; kits are listed across 1958-64. TRAPS: 1958 wheelbase/rear layout differ from 1959-64, wagons differ, and 1965 perimeter-frame cars need different parts.",
-      "sources": [
-        {
-          "label": "Aldan American 1958-64 Impala suspension package",
-          "url": "https://aldanamerican.com/chevrolet/impala/suspension-package-chevrolet-impala-1958-1964-front-and-rear/"
-        },
-        {
-          "label": "True Suspension 1958-64 X-frame guide",
-          "url": "https://truesuspension.com/1958-1964-chevy-impala-air-ride-guide"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C19",
-      "fits": [
-        "chevy-impala-65-69"
-      ],
-      "cat": "Suspension",
-      "part": "Front upper/lower control arms",
-      "spec": "1965-70 GM B-body (Chevy) application",
-      "status": "verified",
-      "note": "Arms listed for 1965-70 Impala/Biscayne/Bel Air/Caprice by two makers. A 1964 X-frame car uses different arms - confirm year first. Spring rates split by engine/body.",
-      "sources": [
-        {
-          "label": "Global West 1965-70 B-body lower arms",
-          "url": "https://www.globalwest.net/product/1965-1970-impala-front-lower-control-arm-coilover-cta-50h/"
-        },
-        {
-          "label": "PFYC Impala control arms 1958-64 vs 1965-70",
-          "url": "https://www.pfyc.com/1997/nissan-parts/sentra-parts/suspension-and-steering-13.html"
-        },
-        {
-          "label": "Aldan American 1965-70 Caprice lower arms",
-          "url": "https://aldanamerican.com/chevrolet/caprice/control-arms-front-black-pirate-jack-1965-1970-chevrolet-caprice/"
-        }
-      ]
-    },
+    {"code":"PRE70-C17","fits":["chevy-corvette-c1-55-62"],"cat":"Suspension","part":"Kingpin front suspension — single-vehicle spec, no donor in Classics","spec":"Kingpins, not ball joints; 1949-54 Chevy passenger-car design","status":"spec","note":"C1 kept the 1949-54 Chevy kingpin front end through 1962 while 1955+ passenger cars (incl. Tri-Five record) went ball-joint - Tri-Five front suspension parts do NOT bolt on. Donor pool is 1949-54 Chevy cars, outside the 1955+ classics scope.","sources":[{"label":"MotorTrend C1 front suspension rebuild","url":"https://www.motortrend.com/how-to/1811-1953-to-1962-c1-chevrolet-corvette-front-suspension-rebuild"},{"label":"Rare Corvettes C1 front suspension","url":"https://www.rarecorvettes.com/Front_Suspension.html"}]},
+    {"code":"PRE70-C18","fits":["chevy-impala-58-64"],"cat":"Suspension","part":"Front/rear suspension package (X-frame platform) — single-vehicle spec, no donor yet","spec":"1958-64 full-size Chevy application","status":"spec","note":"Impala/Bel Air/Biscayne share the X-frame platform and suspension layout; kits are listed across 1958-64. TRAPS: 1958 wheelbase/rear layout differ from 1959-64, wagons differ, and 1965 perimeter-frame cars need different parts. PASS2: re-badged spec — single fit, no donor interchange proven.","sources":[{"label":"Aldan American 1958-64 Impala suspension package","url":"https://aldanamerican.com/chevrolet/impala/suspension-package-chevrolet-impala-1958-1964-front-and-rear/"},{"label":"True Suspension 1958-64 X-frame guide","url":"https://truesuspension.com/1958-1964-chevy-impala-air-ride-guide"}]},
+    {"code":"PRE70-C19","fits":["chevy-impala-65-69"],"cat":"Suspension","part":"Front upper/lower control arms — single-vehicle spec, no donor yet","spec":"1965-70 GM B-body (Chevy) application","status":"spec","note":"Arms listed for 1965-70 Impala/Biscayne/Bel Air/Caprice by two makers. A 1964 X-frame car uses different arms - confirm year first. Spring rates split by engine/body. PASS2: re-badged spec — single fit, no donor interchange proven.","sources":[{"label":"Global West 1965-70 B-body lower arms","url":"https://www.globalwest.net/product/1965-1970-impala-front-lower-control-arm-coilover-cta-50h/"},{"label":"PFYC Impala control arms 1958-64 vs 1965-70","url":"https://www.pfyc.com/1997/nissan-parts/sentra-parts/suspension-and-steering-13.html"},{"label":"Aldan American 1965-70 Caprice lower arms","url":"https://aldanamerican.com/chevrolet/caprice/control-arms-front-black-pirate-jack-1965-1970-chevrolet-caprice/"}]},
     {
       "code": "PRE70-C20",
       "fits": [
@@ -2646,85 +2273,9 @@ var PRE1970_PILOT = {
         }
       ]
     },
-    {
-      "code": "PRE70-C24",
-      "fits": [
-        "jeep-cj5-55-69",
-        "jeep-cj6-55-69",
-        "jeep-cj3b-55-68",
-        "ford-f100-61-64",
-        "ford-f100-65-69"
-      ],
-      "cat": "Wheels",
-      "part": "Wheels (bolt pattern)",
-      "spec": "5x5.5in (5x139.7mm)",
-      "status": "verified",
-      "note": "CJ-3B/CJ-5/CJ-6 and F-100 half-tons share the 5-on-5.5 pattern. Pattern alone is not a fit: CJ front hubs need a large center bore for locking hubs, and offset/backspacing/brake clearance still split wheels.",
-      "sources": [
-        {
-          "label": "MotorTrend Jeep CJ bolt pattern guide",
-          "url": "https://Www.motortrend.com/how-to/jeep-wheels-rims"
-        },
-        {
-          "label": "Jeep CJ bolt patterns by model",
-          "url": "https://jeepinside.com/jeep-cj-bolt-pattern/"
-        },
-        {
-          "label": "5x5.5 pattern vehicle guide (F-100)",
-          "url": "https://engineerfix.com/what-cars-have-a-5x5-5-bolt-pattern/"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C25",
-      "fits": [
-        "porsche-356ab-55-63",
-        "vw-beetle-55-67",
-        "vw-karmann-ghia-56-67"
-      ],
-      "cat": "Wheels",
-      "part": "Wheels (bolt pattern)",
-      "spec": "5x205 wide-five",
-      "status": "verified",
-      "note": "356 A/B shares the wide-five pattern with pre-1968 Beetle/Ghia; wheel listings span Beetle/Ghia/356 (1950-63). Offsets differ (356 ET25 vs Beetle ET32.5 stock) - check clearance. 356C is 5x130, see PRE70-C26.",
-      "sources": [
-        {
-          "label": "CSP wheel bolt-pattern guide",
-          "url": "https://www.csp-shop.com/en/wheelstech.html"
-        },
-        {
-          "label": "Heritage Parts 5x205 wheel fitment incl. 356",
-          "url": "https://www.heritagepartscentre.com/eu/volkswagen/beetle/wheels/wheels/steel.html"
-        },
-        {
-          "label": "Raw Classics VW/Porsche offset guide",
-          "url": "https://raw-classics.com/blogs/articles/vw-porsche-wheel-offset-et-guide"
-        }
-      ]
-    },
-    {
-      "code": "PRE70-C26",
-      "fits": [
-        "porsche-356c-64-65",
-        "porsche-911-65-69",
-        "porsche-912-65-69"
-      ],
-      "cat": "Wheels",
-      "part": "Wheels (bolt pattern)",
-      "spec": "5x130",
-      "status": "verified",
-      "note": "356C, 911 and 912 share 5x130; listings span 911 1965-79 / 912 1965-69 / 356C. TRAP: 356 A/B and Beetle wide-five (5x205) and late Beetle 4x130 wheels do NOT bolt on. Width/offset/brake clearance still split by year.",
-      "sources": [
-        {
-          "label": "CSP wheel bolt-pattern guide",
-          "url": "https://www.csp-shop.com/en/wheelstech.html"
-        },
-        {
-          "label": "Heritage Parts 911/912 5x130 wheel fitment",
-          "url": "https://www.heritagepartscentre.com/us/porsche/911/wheels/wheels.html"
-        }
-      ]
-    },
+    {"code":"PRE70-C24","fits":["jeep-cj5-55-69","jeep-cj6-55-69","jeep-cj3b-55-68","ford-f100-61-64","ford-f100-65-69"],"cat":"Wheels","part":"Wheels (bolt pattern) — size match only","spec":"5x5.5in (5x139.7mm)","status":"size","note":"CJ-3B/CJ-5/CJ-6 and F-100 half-tons share the 5-on-5.5 pattern. Pattern alone is not a fit: CJ front hubs need a large center bore for locking hubs, and offset/backspacing/brake clearance still split wheels. PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"MotorTrend Jeep CJ bolt pattern guide","url":"https://Www.motortrend.com/how-to/jeep-wheels-rims"},{"label":"Jeep CJ bolt patterns by model","url":"https://jeepinside.com/jeep-cj-bolt-pattern/"},{"label":"5x5.5 pattern vehicle guide (F-100)","url":"https://engineerfix.com/what-cars-have-a-5x5-5-bolt-pattern/"}]},
+    {"code":"PRE70-C25","fits":["porsche-356ab-55-63","vw-beetle-55-67","vw-karmann-ghia-56-67"],"cat":"Wheels","part":"Wheels (bolt pattern) — size match only","spec":"5x205 wide-five","status":"size","note":"356 A/B shares the wide-five pattern with pre-1968 Beetle/Ghia; wheel listings span Beetle/Ghia/356 (1950-63). Offsets differ (356 ET25 vs Beetle ET32.5 stock) - check clearance. 356C is 5x130, see PRE70-C26. PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"CSP wheel bolt-pattern guide","url":"https://www.csp-shop.com/en/wheelstech.html"},{"label":"Heritage Parts 5x205 wheel fitment incl. 356","url":"https://www.heritagepartscentre.com/eu/volkswagen/beetle/wheels/wheels/steel.html"},{"label":"Raw Classics VW/Porsche offset guide","url":"https://raw-classics.com/blogs/articles/vw-porsche-wheel-offset-et-guide"}]},
+    {"code":"PRE70-C26","fits":["porsche-356c-64-65","porsche-911-65-69","porsche-912-65-69"],"cat":"Wheels","part":"Wheels (bolt pattern) — size match only","spec":"5x130","status":"size","note":"356C, 911 and 912 share 5x130; listings span 911 1965-79 / 912 1965-69 / 356C. TRAP: 356 A/B and Beetle wide-five (5x205) and late Beetle 4x130 wheels do NOT bolt on. Width/offset/brake clearance still split by year. PASS2: re-badged size — pattern/length match only; bore, offset and clearance split wheels/parts.","sources":[{"label":"CSP wheel bolt-pattern guide","url":"https://www.csp-shop.com/en/wheelstech.html"},{"label":"Heritage Parts 911/912 5x130 wheel fitment","url":"https://www.heritagepartscentre.com/us/porsche/911/wheels/wheels.html"}]},
     {
       "code": "PRE70-C27",
       "fits": [
