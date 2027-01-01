@@ -1709,16 +1709,16 @@
     return out;
   }
 
-  /* Per-car strip under the spec plate (step 1) and the per-system
-     breakdown at the top of the results (step 3). Both read carCounts(),
-     so they can never disagree with the category buttons in step 2. */
+  /* Per-car strip under the spec plate (step 1). Reads carCounts(), so it
+     can never disagree with the step 2 part tree — the one selector.
+     (Step 3 used to repeat systems as tap-to-switch pills; removed
+     2026-12-31, Ray: duplicate selector.) */
   function renderCarCounts() {
-    var strip = $("carCounts"), box = $("catBreakdown");
-    if (!strip && !box) return;
+    var strip = $("carCounts");
+    if (!strip) return;
     var v = currentVehicle();
     if (MODE === "reverse" || !v || !groupOf(v)) {
-      if (strip) { strip.hidden = true; strip.innerHTML = ""; }
-      if (box) { box.hidden = true; box.innerHTML = ""; }
+      strip.hidden = true; strip.innerHTML = "";
       return;
     }
     var cc = carCounts();
@@ -1738,21 +1738,6 @@
           (cc.swaps ? " + <b>" + cc.swaps + "</b> " + (cc.swaps === 1 ? "swap" : "swaps") + " kept separate" : "") +
           ' <span class="dim">· bolt-on parts in <b>' + cc.systems + "</b> of " + cc.systemsTotal + " systems</span>";
       }
-    }
-    if (box) {
-      var chips = cc.state === "ready" ? cc.cats.filter(function (c) { return c.n > 0; }) : [];
-      if (!chips.length) { box.hidden = true; box.innerHTML = ""; return; }
-      box.hidden = false;
-      box.innerHTML =
-        '<span class="cbhead">This car by system — tap to switch' +
-        (cc.swaps ? " · " + plural(cc.swaps, "swap", "swaps") + " listed separately below" : "") + "</span>" +
-        chips.map(function (c) {
-          return '<button type="button" class="catchip" data-catcount="' + esc(c.id) +
-            '" aria-pressed="' + (state.cat === c.id) + '" aria-label="' +
-            esc(c.label + ": " + plural(c.n, "entry", "entries") + ", " + c.verified + " verified") + '">' +
-            esc(c.label) + " <b>" + c.n + "</b>" +
-            (c.verified ? ' · <span class="ok">' + c.verified + " ✓</span>" : "") + "</button>";
-        }).join("");
     }
   }
 
@@ -3903,18 +3888,6 @@
     if (el) el.addEventListener("click", pair[1]);
   });
 
-  var catBreakdown = $("catBreakdown");
-  if (catBreakdown) catBreakdown.addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-catcount]");
-    if (!btn) return;
-    clearPin();
-    state.cat = btn.getAttribute("data-catcount");
-    state.partName = null;
-    pendingWords = null;
-    treeOpen[state.cat] = true;
-    autoPickPart();
-    renderAll();
-  });
 
   $("verifiedOnly").addEventListener("change", function () {
     state.verifiedOnly = this.checked;
