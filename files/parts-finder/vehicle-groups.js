@@ -1,5 +1,5 @@
-/* Regenerated 2026-12-31 (new makes BMW/MINI/Land Rover/Jaguar/Mercedes-Benz/Isuzu/Saab)
-   from the final parts data (15,865 entries, 2,733 generations)
+/* Regenerated 2026-12-31 (batch2 CHECK FIRST grind)
+   from the final parts data (16,493 entries, 2,733 generations)
    with the finder matcher. Do not hand-edit. Car key -> every parts group whose entries
    fit that car, listed only where a group beyond the car's own page holds entries.
    Lighting/Audio needs no group here: loadGroup appends lighting-audio-data.js to every group. */
