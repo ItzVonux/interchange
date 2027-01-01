@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <title>Fluids &amp; lug torque lookup — oil, coolant, trans fluid by car | Interchange Garage</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<meta name="description" content="Engine oil grade and capacity, coolant type and capacity, transmission fluid and lug-nut torque for 78 popular cars so far — verified and CHECK FIRST labels per field, pinned to a representative year and engine." />
+<meta name="description" content="Engine oil grade and capacity, coolant type and capacity, transmission fluid and lug-nut torque for 85 popular cars so far — verified and CHECK FIRST labels per field, pinned to a representative year and engine." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
 <meta property="og:title" content="Fluids &amp; lug torque lookup — oil, coolant, trans fluid by car | Interchange Garage" />
-<meta property="og:description" content="Engine oil grade and capacity, coolant type and capacity, transmission fluid and lug-nut torque for 78 popular cars so far — verified and CHECK FIRST labels per field, pinned to a representative year and engine." />
+<meta property="og:description" content="Engine oil grade and capacity, coolant type and capacity, transmission fluid and lug-nut torque for 85 popular cars so far — verified and CHECK FIRST labels per field, pinned to a representative year and engine." />
 <meta property="og:url" content="https://interchangegarage.com/fluids" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" />
@@ -64,11 +64,11 @@
 <p class="lede">Pick your car and get the engine oil grade and capacity, coolant type and capacity, transmission fluid, and lug-nut torque we have sourced. Every row is pinned to <b>one representative model year and engine</b> — that qualifier is printed with the numbers, because oil, coolant and torque change inside a generation. <b>Verified</b> means the owner manual plus a separate source agree. <b>CHECK FIRST</b> means manual-only, single-source, or conflicting — confirm against your manual before you pour or torque. A blank means not sourced yet, never guessed.</p>
 <div class="stats">
 <span class="stat"><b>2,733</b>cars in picker registry</span>
-<span class="stat"><b>78</b>with fluids data so far</span>
+<span class="stat"><b>85</b>with fluids data so far</span>
 <span class="stat"><b>60</b>oil specs verified</span>
 <span class="stat"><b>51</b>lug torques verified</span>
 </div>
-<p>Fluids data covers <b>78 popular cars</b> so far — the first two waves, not every car in the picker yet. If your car shows “not yet”, it has no fluids row yet; <a href="report-problem?part=Fluids%20lookup">report it</a> and it goes on the list. Coolant and transmission figures are mostly CHECK FIRST on purpose: for most cars the owner manual is the only public source that prints the number, and copies of the same manual do not count as a second source.</p>
+<p>Fluids data covers <b>85 popular cars</b> so far — popular-US core, not every car in the picker yet. If your car shows “not yet”, it has no fluids row yet; <a href="report-problem?part=Fluids%20lookup">report it</a> and it goes on the list. Coolant and transmission figures are mostly CHECK FIRST on purpose: for most cars the owner manual is the only public source that prints the number, and copies of the same manual do not count as a second source.</p>
 <section class="card" aria-labeledby="pickH">
 <h2 id="pickH">Pick your car</h2>
 <details id="fluidPicker" open>
@@ -165,7 +165,7 @@ function initFluids() {
     var v = fluidBySlug[r._slug];
     var title = "<h3>" + esc(r.make + " " + r.model + " " + r.years) + "</h3><p>" + esc(r.generation) + "</p>";
     if (!v) {
-      out.innerHTML = title + "<p><b>No fluids data for this car yet.</b> Fluids coverage is 78 popular cars so far out of " +
+      out.innerHTML = title + "<p><b>No fluids data for this car yet.</b> Fluids coverage is 85 popular cars so far out of " +
         "2,733 in the picker — this generation is not one of them yet, and we do not guess specs. " +
         '<a href="report-problem?part=Fluids%20lookup">Report it</a> and it goes on the list, or check the ' +
         '<a href="bulbs">bulb lookup</a> and <a href="finder">parts finder</a> for this car.</p>';
@@ -209,7 +209,7 @@ function initFluids() {
   var start = location.hash.replace(/^#/, "");
   if (!start || !selectSlug(start, false)) selectSlug("saturn-ion-2003-2007", false);
 }
-(function(){var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement("script");s.src="fluids-data.js?v=20270101p3";s.onload=initFluids;document.head.appendChild(s);}
+(function(){var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement("script");s.src="fluids-data.js?v=20270101g1";s.onload=initFluids;document.head.appendChild(s);}
 ["fluidMake","fluidModel","fluidGen"].forEach(function(id){var el=document.getElementById(id);if(el){el.innerHTML="<option>Loading 2,733 cars…</option>";el.addEventListener("focus",load);el.addEventListener("click",load);}});
 if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200);})();
 </script>
