@@ -83,6 +83,7 @@
 .home-garage .qaform label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .home-garage .qaform textarea,.home-garage .qaform input{box-sizing:border-box;width:100%;min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2,#4c4235);background:#14161a;color:#fff;font:inherit;font-size:16px}
 .home-garage .qaform textarea{min-height:76px}
+.home-garage .photochips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body class="home-garage hg-finder">
@@ -145,7 +146,19 @@
         <div class="vin-result" id="vinResult" hidden aria-live="polite"></div>
       </details>
 
-      <details class="vinbox" id="junkBox"><summary class="hg-padlabel">Got your donor car? Find a yard near you</summary>
+            <details class="vinbox" id="photoBox"><summary class="hg-padlabel">Got the part in your hand? Read the number off a photo</summary>
+        <p class="vin-privacy">Read in your browser only. Your photo is not uploaded, not saved, and not sent anywhere — close the page and it is gone. First use downloads the reader (about 7 MB); after that it's cached on your phone. Printed labels read best; stamped numbers can mix up 0/O and 1/I, so you confirm the number before searching.</p>
+        <div class="hg-padrow">
+          <button type="button" id="photoTakeBtn">Take a photo</button>
+          <button type="button" id="photoChooseBtn">Choose a photo</button>
+        </div>
+        <input id="photoTakeInput" type="file" accept="image/*" capture="environment" hidden />
+        <input id="photoChooseInput" type="file" accept="image/*" hidden />
+        <p class="vin-privacy" id="photoStatus" role="status" aria-live="polite"></p>
+        <div class="vin-result" id="photoResult" aria-live="polite"></div>
+      </details>
+
+<details class="vinbox" id="junkBox"><summary class="hg-padlabel">Got your donor car? Find a yard near you</summary>
         
         <p class="vin-privacy" style="margin:6px 0 10px">968 chain and independent yards, checked December 2026. Enter your ZIP on the junkyards page — your ZIP and location are not saved and not stored, same no-save deal as the VIN above.</p>
         <a class="widebtn" href="junkyards">Junkyards near you →</a>
@@ -326,6 +339,7 @@
 <script defer src="vin-data.js?v=20261231c"></script>
 <script defer src="trims-supplement.js?v=20261231c"></script>
 <script defer src="home.js?v=20270101c"></script>
+<script defer src="photo-ocr.js?v=20270101d"></script>
 <script defer src="site-stats.js?v=20261231x"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */
