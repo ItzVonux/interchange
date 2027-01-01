@@ -164,6 +164,10 @@ function csvEsc(v) {
 const KNOWN_PATHS = new Set([
   "/api/fit",
   "/api/report",
+  "/api/submit-fit",
+  "/api/submissions",
+  "/api/moderation",
+  "/api/moderate",
   "/api/owner/status",
   "/api/owner/claim",
   "/api/reports",
@@ -177,6 +181,20 @@ function ogImage() {
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return new Response(bytes, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
+}
+
+// --- community submissions (submit-a-fit): pending until owner-reviewed ---
+let tablesReady = false;
+async function ensureTables(env) {
+  if (tablesReady) return;
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, car TEXT, part TEXT, donor TEXT, code TEXT, details TEXT, contact TEXT, status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+  ).run();
+  tablesReady = true;
+}
+function spammy(text) {
+  const links = (String(text).match(/https?:\/\//gi) || []).length;
+  return links > 2 || /(.)\1{14,}/.test(String(text));
 }
 
 export default {
@@ -248,6 +266,70 @@ export default {
         const res = await env.DB.prepare("DELETE FROM reports WHERE id = ?")
           .bind(parseInt(idRaw, 10)).run();
         return json({ ok: true, deleted: !!(res && res.meta && res.meta.changes > 0) });
+      }
+
+      // --- submit-a-fit: never shown until owner approves ---
+      if (path === "/api/submit-fit" && request.method === "POST") {
+        const wait = rateLimit("submitfit", ip, 5, HOUR);
+        if (wait) return tooMany(wait);
+        const { body: b, response } = await readJsonBody(request);
+        if (response) return response;
+        if (clip(b.website, 200)) return json({ ok: true }); // honeypot: silently drop
+        const car = clip(b.car, 200).trim();
+        const part = clip(b.part, 200).trim();
+        const donor = clip(b.donor, 300).trim();
+        const details = clip(b.details, 2000).trim();
+        if (car.length < 3 || part.length < 2 || donor.length < 3 || details.length < 10) {
+          return json({ ok: false, error: "Tell us your car, the part, what it came off, and how it bolted on." }, 400);
+        }
+        if (spammy(car + part + donor + details)) {
+          return json({ ok: false, error: "That looks like spam. Keep links out and try again." }, 400);
+        }
+        await ensureTables(env);
+        await env.DB.prepare(
+          "INSERT INTO submissions (car, part, donor, code, details, contact, status) VALUES (?, ?, ?, ?, ?, ?, 'pending')"
+        ).bind(car, part, donor, clip(b.code, 120), details, clip(b.contact, 200)).run();
+        return json({ ok: true, status: "pending" });
+      }
+      if (path === "/api/submissions" && request.method === "GET") {
+        await ensureTables(env);
+        const code = clip(url.searchParams.get("code") || "", 120);
+        if (!code) return json({ ok: true, submissions: [] });
+        const { results } = await env.DB.prepare(
+          "SELECT id, car, part, donor, details, created_at FROM submissions WHERE status = 'approved' AND code = ? ORDER BY id DESC LIMIT 20"
+        ).bind(code).all();
+        return json({ ok: true, submissions: results });
+      }
+      if (path === "/api/moderation" && request.method === "GET") {
+        const auth = await checkOwner(request, env);
+        if (auth.locked) return tooMany(auth.locked);
+        if (!auth.ok) return json({ ok: false, error: "Unauthorized." }, 401);
+        await ensureTables(env);
+        const subs = await env.DB.prepare(
+          "SELECT id, car, part, donor, code, details, contact, status, created_at FROM submissions WHERE status = 'pending' ORDER BY id DESC LIMIT 200"
+        ).all();
+        return json({ ok: true, submissions: subs.results });
+      }
+      if (path === "/api/moderate" && request.method === "POST") {
+        const auth = await checkOwner(request, env);
+        if (auth.locked) return tooMany(auth.locked);
+        if (!auth.ok) return json({ ok: false, error: "Unauthorized." }, 401);
+        const { body: b, response } = await readJsonBody(request);
+        if (response) return response;
+        const id = parseInt(b.id, 10);
+        const action = clip(b.action, 20);
+        if (!Number.isFinite(id) || id < 1 || !["approve", "reject", "delete"].includes(action)) {
+          return json({ ok: false, error: "Missing id or action." }, 400);
+        }
+        await ensureTables(env);
+        if (b.kind !== "submission") return json({ ok: false, error: "Unknown kind." }, 400);
+        if (action === "delete") {
+          await env.DB.prepare("DELETE FROM submissions WHERE id = ?").bind(id).run();
+        } else {
+          await env.DB.prepare("UPDATE submissions SET status = ? WHERE id = ?")
+            .bind(action === "approve" ? "approved" : "rejected", id).run();
+        }
+        return json({ ok: true });
       }
 
       // --- owner inbox ---

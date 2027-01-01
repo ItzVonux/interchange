@@ -194,6 +194,18 @@ window.IXStore = (function () {
     return postJSON("/api/fit", { key: key });
   }
 
+  function submitFit(data) {
+    return postJSON("/api/submit-fit", data);
+  }
+
+  function approvedSubmissions(code) {
+    if (!code) return Promise.resolve([]);
+    return fetch("/api/submissions?code=" + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && j.submissions) || []; })
+      .catch(function () { return []; });
+  }
+
   return {
     available: hasStorage,
     carId: carId,
@@ -216,6 +228,8 @@ window.IXStore = (function () {
     clearPull: clearPull,
     submitReport: submitReport,
     fitCounts: fitCounts,
-    confirmFit: confirmFit
+    confirmFit: confirmFit,
+    submitFit: submitFit,
+    approvedSubmissions: approvedSubmissions
   };
 })();

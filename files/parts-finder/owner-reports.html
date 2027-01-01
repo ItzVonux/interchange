@@ -86,7 +86,7 @@
       <button type="button" id="outBtn">Lock this page</button>
       <span class="count" id="count"></span>
     </div>
-    <div class="rlist" id="rlist"></div>
+    <h2>Moderation queue</h2><p class="omsg">Submitted fits and part questions/answers wait here. Nothing shows publicly until you approve it. Approving a fit does not change its Verified / CHECK FIRST badge.</p><div class="rlist" id="mlist"></div><h2>Problem reports</h2><div class="rlist" id="rlist"></div>
   </section>
 
   <footer class="hm-page-foot">
@@ -95,7 +95,7 @@
 </main>
 
 <script src="site-stats.js?v=20261231h"></script>
-<script src="header-menu.js?v=20261231d"></script>
+<script src="header-menu.js?v=20270101b"></script>
 <script>
 (function () {
   "use strict";
@@ -152,6 +152,48 @@
     }).join("");
   }
 
+  function fetchModeration() {
+    return fetch("/api/moderation", { headers: { "x-owner-key": key() } })
+      .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); })
+      .catch(function () { return { ok: false }; });
+  }
+  function modCard(kind, id, title, lines) {
+    return '<div class="rcard"><div class="rhead"><span class="rtopic">' + esc(title) + '</span><span class="rwhen">#' + esc(id) + '</span></div>' +
+      lines.filter(Boolean).map(function (l) { return '<p class="rrow">' + l + "</p>"; }).join("") +
+      '<button class="rdel" type="button" data-mod="approve" data-kind="' + kind + '" data-id="' + esc(id) + '">Approve — show publicly</button> ' +
+      '<button class="rdel" type="button" data-mod="reject" data-kind="' + kind + '" data-id="' + esc(id) + '">Reject</button> ' +
+      '<button class="rdel" type="button" data-mod="delete" data-kind="' + kind + '" data-id="' + esc(id) + '">Delete</button></div>';
+  }
+  function drawModeration() {
+    fetchModeration().then(function (j) {
+      var box = document.getElementById("mlist");
+      if (!j.ok) { box.innerHTML = '<div class="rcard"><p class="rrow">Moderation queue unavailable.</p></div>'; return; }
+      var cards = [];
+      (j.submissions || []).forEach(function (s) {
+        cards.push(modCard("submission", s.id, "Submitted fit", [
+          "<b>Car:</b> " + esc(s.car), "<b>Part:</b> " + esc(s.part),
+          "<b>Donor:</b> " + esc(s.donor), esc(s.details),
+          s.contact ? "<b>Contact (private):</b> " + esc(s.contact) : "",
+          s.code ? "<b>Code:</b> " + esc(s.code) : ""
+        ]));
+      });
+      (j.questions || []).forEach(function (q) {
+        cards.push(modCard("question", q.id, "Part question", [
+          "<b>Car:</b> " + esc(q.car), "<b>Part:</b> " + esc(q.part), esc(q.question),
+          q.name ? "<b>Name:</b> " + esc(q.name) : ""
+        ]));
+      });
+      (j.answers || []).forEach(function (a) {
+        cards.push(modCard("answer", a.id, "Q&A answer", [
+          "<b>Question #" + esc(a.question_id) + ":</b> " + esc(a.question || ""), esc(a.answer),
+          a.name ? "<b>Name:</b> " + esc(a.name) : ""
+        ]));
+      });
+      box.innerHTML = cards.length ? cards.join("") :
+        '<div class="rcard"><p class="rrow">Queue is clear. Nothing waiting.</p></div>';
+    });
+  }
+
   function open(which) {
     show(which);
     if (which === "setup") document.getElementById("newPass").focus();
@@ -167,6 +209,7 @@
         if (!res.ok) { open("login"); msg(document.getElementById("loginMsg"), res.error || "Could not reach the database.", false); return; }
         show("inbox");
         draw(res);
+        drawModeration();
       }).catch(function () { open("login"); });
     }).catch(function () {
       document.getElementById("claims" ) && null;
@@ -203,6 +246,7 @@
       sessionStorage.setItem(KEY, pass);
       show("inbox");
       draw(res);
+      drawModeration();
     }).catch(function () { msg(out, "Could not reach the database.", false); });
   });
 
@@ -224,6 +268,17 @@
 
   document.getElementById("reloadBtn").addEventListener("click", function () {
     fetchReports(key()).then(function (res) { if (res.ok) draw(res); });
+    drawModeration();
+  });
+
+  document.getElementById("mlist").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-mod]");
+    if (!btn) return;
+    fetch("/api/moderate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-owner-key": key() },
+      body: JSON.stringify({ kind: btn.getAttribute("data-kind"), id: Number(btn.getAttribute("data-id")), action: btn.getAttribute("data-mod") })
+    }).then(function (r) { return r.json(); }).then(function () { drawModeration(); });
   });
 
   document.getElementById("outBtn").addEventListener("click", function () {

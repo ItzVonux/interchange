@@ -2325,6 +2325,9 @@
       '<a class="act go" href="' + esc(jyHref) + '">Find this part near you ›</a>' +
       '<button type="button" class="act ghost" id="copyLinkBtn" aria-label="Copy a link to this car and part">Copy link</button>' +
       '<a class="act ghost" id="wrongInfo" href="' + esc(wrongInfoHref(v, part)) + '">Wrong info?</a>' +
+      '<a class="act ghost" href="submit-a-fit?car=' + encodeURIComponent((years(v) + " " + v.make + " " + v.model).slice(0, 200)) +
+        '&part=' + encodeURIComponent(part.name.slice(0, 200)) + '&code=' + encodeURIComponent(key) + '">I bolted this on — submit a fit</a>' +
+      '<span class="fitnote dim" id="communityFits"></span>' +
       '<span class="fitnote dim">Fit confirmations are owner reports \u2014 they never change a Verified / CHECK FIRST badge.</span>';
 
     var fitBtn = $("fitBtn"), fitCount = $("fitCount"), pullBtn = $("pullBtn");
@@ -2352,6 +2355,15 @@
       fitBtn.textContent = "You confirmed this fit ✓";
     }
 
+    if (store.approvedSubmissions) {
+      store.approvedSubmissions(key).then(function (subs) {
+        var box = $("communityFits");
+        if (!box || !subs.length) return;
+        box.innerHTML = "<b>Owner-reviewed community fits:</b> " + subs.map(function (s) {
+          return esc(s.donor) + " → " + esc(s.car) + " (" + esc(s.details) + ")";
+        }).join(" · ") + " — community reports, not a Verified badge.";
+      }).catch(function () {});
+    }
     store.fitCounts([key]).then(function (counts) {
       if ($("fitCount") !== fitCount) return;
       fitCount.innerHTML = countLine(counts[key] || 0);

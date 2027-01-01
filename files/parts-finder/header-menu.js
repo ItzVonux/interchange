@@ -74,6 +74,10 @@
       icon: '<path d="M8 4h9l3 3v13H8z"/><path d="M8 4v16"/><path d="M11 10h6M11 14h6M11 18h4"/><path d="M5.5 7.5 4 9l1.5 1.5M5.5 14 4 15.5 5.5 17"/>'
     },
     {
+      href: "submit-a-fit", label: "Submit a Fit", sub: "Bolted it on? Checked before it shows",
+      icon: '<path d="M12 5v14M5 12h14"/>'
+    },
+    {
       href: "report-problem", label: "Report a problem", sub: "Wrong info or a broken page",
       icon: '<path d="M12 4.5 21 20H3z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="17.6" r=".9" fill="currentColor" stroke="none"/>'
     },
@@ -90,8 +94,8 @@
   var navHTML = '<div class="hm-nav-label">Find parts</div>' +
       NAV.slice(0, 10).map(itemHTML).join("") +
       '<div class="hm-nav-label">Explore</div>' + NAV.slice(10, 13).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(13, 15).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Help</div>' + NAV.slice(15).map(itemHTML).join("");
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(13, 16).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(16).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {

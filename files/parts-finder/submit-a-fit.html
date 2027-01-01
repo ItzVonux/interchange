@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Interchange Garage — submit a fit</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta name="description" content="Bolted a part off another car straight onto yours? Tell us — it gets checked by hand before it shows." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="header-menu.css?v=20261231h" />
+<style>
+  body { margin: 0; background: #101114; color: #f3f1ec;
+         font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .rp-form { display: grid; gap: 18px; max-width: 620px; margin: 26px 0 10px; }
+  .rp-form label { display: grid; gap: 7px; font-weight: 600; font-size: 15px; }
+  .rp-form .hint { font-weight: 400; color: #f3f1ec; font-size: 13.5px; }
+  .rp-form select, .rp-form input, .rp-form textarea {
+    width: 100%; box-sizing: border-box; padding: 12px 13px; border-radius: 10px;
+    border: 1px solid #2e323b; background: #1b1e24; color: #f3f1ec;
+    font: inherit; font-size: 16px; min-height: 48px;
+  }
+  .rp-form textarea { min-height: 130px; resize: vertical; }
+  .rp-form input::placeholder, .rp-form textarea::placeholder { color: #f3f1ec; opacity: 1; }
+  .rp-form select:focus, .rp-form input:focus, .rp-form textarea:focus {
+    outline: none; border-color: #ff7a1a;
+  }
+  .rp-form button {
+    min-height: 50px; padding: 12px 22px; border: 0; border-radius: 10px;
+    background: #ff7a1a; color: #14100a; font: inherit; font-weight: 700; font-size: 16px;
+    cursor: pointer;
+  }
+  .rp-form button:disabled { opacity: .6; cursor: default; }
+  .rp-status { margin: 0; font-size: 15px; line-height: 1.5; }
+  .rp-status.ok { color: #7ee08a; }
+  .rp-status.bad { color: #ff9b8a; }
+  .rp-note { color: #f3f1ec; font-size: 13.5px; line-height: 1.55; margin: 0; }
+</style>
+<link rel="canonical" href="https://interchangegarage.com/submit-a-fit" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Interchange Garage" />
+<meta property="og:title" content="Interchange Garage — submit a fit" />
+<meta property="og:description" content="Bolted a part off another car straight onto yours? Tell us — it gets checked by hand before it shows." />
+<meta property="og:url" content="https://interchangegarage.com/submit-a-fit" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://interchangegarage.com/assets/og-image.jpg" />
+<meta name="twitter:image" content="https://interchangegarage.com/assets/og-image.jpg" />
+<meta name="twitter:title" content="Interchange Garage — submit a fit" />
+<meta name="twitter:description" content="Bolted a part off another car straight onto yours? Tell us — it gets checked by hand before it shows." />
+<meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="robots" content="noindex, follow" /></head>
+<body>
+
+<main id="main" class="hm-page">
+  <div class="hm-page-head">
+    <h1>Submit a <em>fit</em></h1>
+    <p>You pulled it, it bolted straight on, no cutting or adapters. Send the details — nothing shows on the site until the owner checks it. Direct bolt-on only; swaps belong in the swaps section.</p>
+  </div>
+
+  <form class="rp-form" id="sfForm" novalidate>
+    <label for="car">Your car — year, make, model, trim
+      <input id="car" type="text" maxlength="200" required autocomplete="off" placeholder="e.g. 2005 Saturn Ion 2 sedan" />
+    </label>
+    <label for="part">Part you bolted on
+      <input id="part" type="text" maxlength="200" required autocomplete="off" placeholder="e.g. Rear disc brake setup" />
+    </label>
+    <label for="donor">What car did it come off?
+      <span class="hint">Year, make, model, trim — exact as you can.</span>
+      <input id="donor" type="text" maxlength="300" required autocomplete="off" placeholder="e.g. 2006 Chevrolet Cobalt SS" />
+    </label>
+    <label for="details">How did it bolt on?
+      <span class="hint">Same bolts/brackets? Anything you had to swap over (sensors, lines, connectors)? Part numbers if you have them.</span>
+      <textarea id="details" rows="5" maxlength="2000" required placeholder="Bolted straight on with the donor brackets. Kept my ABS sensors."></textarea>
+    </label>
+    <label for="contact">Your name or a way to contact you <span class="hint">Optional, never shown publicly — only if we need to ask a follow-up.</span>
+      <input id="contact" type="text" maxlength="200" autocomplete="off" placeholder="Optional" />
+    </label>
+    <label style="position:absolute;left:-9999px" aria-hidden="true">Website
+      <input id="website" type="text" tabindex="-1" autocomplete="off" />
+    </label>
+    <button type="submit" id="sfSend">Submit for checking</button>
+    <p class="rp-status" id="sfStatus" role="status" aria-live="polite"></p>
+    <p class="rp-note">Submissions are checked by hand and never change a Verified / CHECK FIRST badge by themselves. Approved fits show as owner-reviewed community reports.</p>
+  </form>
+
+  <footer class="hm-page-foot">
+    <p><a href="finder">Back to the finder</a> · <a href="site-roadmap">Site roadmap</a> · <a href="disclaimer">Disclaimer</a></p>
+  </footer>
+</main>
+
+<script src="site-store.js?v=20270101b"></script>
+<script src="site-stats.js?v=20261231h"></script>
+<script src="header-menu.js?v=20270101b"></script>
+<script>
+(function () {
+  "use strict";
+  var params = new URLSearchParams(location.search);
+  var form = document.getElementById("sfForm");
+  var status = document.getElementById("sfStatus");
+  var send = document.getElementById("sfSend");
+  ["car","part"].forEach(function (id) {
+    if (params.get(id)) document.getElementById(id).value = params.get(id).slice(0, 200);
+  });
+  function say(text, ok) {
+    status.textContent = text;
+    status.className = "rp-status " + (ok ? "ok" : "bad");
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = {
+      car: document.getElementById("car").value.trim(),
+      part: document.getElementById("part").value.trim(),
+      donor: document.getElementById("donor").value.trim(),
+      details: document.getElementById("details").value.trim(),
+      contact: document.getElementById("contact").value.trim(),
+      website: document.getElementById("website").value,
+      code: (params.get("code") || "").slice(0, 120)
+    };
+    if (data.car.length < 3 || data.part.length < 2 || data.donor.length < 3 || data.details.length < 10) {
+      say("Fill in your car, the part, the donor car, and how it bolted on.", false);
+      return;
+    }
+    send.disabled = true;
+    say("Sending…", true);
+    window.IXStore.submitFit(data).then(function (res) {
+      if (res && res.ok) {
+        form.reset();
+        say("Thank you — it's in the checking queue. It will not show on the site until the owner reviews it.", true);
+        send.textContent = "Submitted ✓";
+        setTimeout(function () { send.disabled = false; send.textContent = "Submit for checking"; }, 4000);
+        return;
+      }
+      say((res && res.error) || "That did not go through. Please try again in a moment.", false);
+      send.disabled = false;
+    }).catch(function () {
+      say("That did not go through — check your connection and try again.", false);
+      send.disabled = false;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
