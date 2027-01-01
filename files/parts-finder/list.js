@@ -15,8 +15,9 @@
   var panel = document.getElementById("panel");
   var countline = document.getElementById("countline");
 
-  var ORDER = ["Engine", "Transmission", "Brake", "Suspension", "Body", "Interior", "Electrical", "Cooling", "Exhaust", "Wheels"];
   var CONV = "Conversions";
+  var AZ = new Intl.Collator("en", { sensitivity: "base" });
+  function az(a, b) { return AZ.compare(String(a), String(b)); }
 
   var cats = {};
   var order = [];
@@ -30,13 +31,16 @@
     cats[c].push(p);
   });
 
+  /* Categories A-Z, Conversions last — swaps stay visibly separate. */
   order.sort(function (a, b) {
-    var ai = a === CONV ? 999 : ORDER.indexOf(a);
-    var bi = b === CONV ? 999 : ORDER.indexOf(b);
-    if (ai === -1) ai = 50;
-    if (bi === -1) bi = 50;
-    return ai - bi;
+    if (a === CONV) return 1;
+    if (b === CONV) return -1;
+    return az(a, b);
   });
+
+  function uniqSorted(list) {
+    return (list || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(az);
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (ch) {
@@ -54,8 +58,11 @@
   }
 
   function matched(cat, f) {
-    if (!f) return cats[cat].slice();
-    return cats[cat].filter(function (p) { return textOf(p).indexOf(f) !== -1; });
+    var list = !f ? cats[cat].slice()
+      : cats[cat].filter(function (p) { return textOf(p).indexOf(f) !== -1; });
+    return list.sort(function (a, b) {
+      return az(a.partName, b.partName) || az(a.partCode || "", b.partCode || "");
+    });
   }
 
   function legendHTML() {
@@ -182,11 +189,11 @@
 
     if ((p.fitsVehicles || []).length) {
       out += '<p class="panel-row"><b>Fits</b></p><ul class="panel-list">' +
-        p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+        uniqSorted(p.fitsVehicles).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
       out += '<p class="panel-row"><b>' + donorHeading(p) + '</b></p><ul class="panel-list">' +
-        p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+        uniqSorted(p.donorVehicles).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += '<p class="panel-row">' + esc(p.notes) + "</p>";
 
@@ -201,10 +208,10 @@
     if (p.uncertain) out += '<p><span class="tag grey">Check first</span>Check this one by VIN before buying.</p>';
     if (p.boltOn === false) out += '<p><span class="tag">conversion</span>Not a direct bolt-on.</p>';
     if ((p.fitsVehicles || []).length) {
-      out += "<p><b>Fits:</b></p><ul>" + p.fitsVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+      out += "<p><b>Fits:</b></p><ul>" + uniqSorted(p.fitsVehicles).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if ((p.donorVehicles || []).length) {
-      out += "<p><b>" + donorHeading(p) + ":</b></p><ul>" + p.donorVehicles.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
+      out += "<p><b>" + donorHeading(p) + ":</b></p><ul>" + uniqSorted(p.donorVehicles).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>";
     }
     if (p.notes) out += "<p>" + esc(p.notes) + "</p>";
     out += pullHTML(p);
@@ -288,6 +295,14 @@
           var parts = matched(cat, f);
           kids.innerHTML = partsHTML(parts);
           bindParts(kids, parts);
+        }
+        if (opening && !f) {
+          Array.prototype.forEach.call(list.querySelectorAll(".cat"), function (other) {
+            if (other === btn) return;
+            other.nextElementSibling.hidden = true;
+            other.classList.remove("open");
+            other.querySelector(".sign").textContent = "+";
+          });
         }
         kids.hidden = !opening;
         btn.classList.toggle("open", opening);
