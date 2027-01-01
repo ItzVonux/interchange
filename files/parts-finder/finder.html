@@ -194,11 +194,8 @@
         </div>
 
         <div class="revbox" id="revBox" hidden>
-          <div class="catgrid" id="revCats" role="group" aria-label="Part system"></div>
-          <button type="button" class="seemore" id="revCatMore" aria-expanded="true" aria-controls="revCats" hidden></button>
-          <input class="revfilter" id="revFilter" type="search" placeholder="Filter part names — “brake pads”, “rotor”…" autocomplete="off" aria-label="Filter part names" />
-          <div class="partrow" id="revParts" role="group" aria-label="Part"></div>
-          <button type="button" class="seemore" id="revPartMore" aria-expanded="true" aria-controls="revParts" hidden></button>
+          <input class="partsearch" id="revFilter" type="search" placeholder="Search part types — try “brake pads” or “alternator”…" autocomplete="off" aria-label="Search part types" />
+          <div class="parttree" id="revTree" role="group" aria-label="Part systems and parts"></div>
           <p class="loadnote" id="revNote" hidden></p>
         </div>
       </div>
@@ -318,7 +315,7 @@
 <script defer src="vehicle-groups.js?v=20261231x"></script>
 <script defer src="vin-data.js?v=20261231c"></script>
 <script defer src="trims-supplement.js?v=20261231c"></script>
-<script defer src="home.js?v=20261231x"></script>
+<script defer src="home.js?v=20261231y"></script>
 <script defer src="site-stats.js?v=20261231x"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */
@@ -336,7 +333,7 @@
     if (mp && s.makesWithParts) mp.textContent = f(s.makesWithParts);
   })();
 </script>
-<script defer src="header-menu.js?v=20261231d"></script>
+<script defer src="header-menu.js?v=20261231y"></script>
 
 </body>
 </html>

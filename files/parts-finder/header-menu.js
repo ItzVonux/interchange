@@ -34,6 +34,10 @@
       icon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/>'
     },
     {
+      href: "fluids", label: "Fluids &amp; Lug Torque", sub: "Oil, coolant, trans fluid — 78 cars so far",
+      icon: '<path d="M12 3s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>'
+    },
+    {
       href: "swaps", label: "Engine Swaps", sub: "Swap section — never bolt-on",
       icon: '<path d="M5 8h4l2 3h8M5 16h4l2-3M14 5l5 5-5 5"/>'
     },
@@ -84,10 +88,10 @@
   /* Three groups: finding parts, exploring, and the pages that keep your own
      notes (garage, pull list) plus the one for telling me what is wrong. */
   var navHTML = '<div class="hm-nav-label">Find parts</div>' +
-      NAV.slice(0, 9).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Explore</div>' + NAV.slice(9, 12).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(12, 14).map(itemHTML).join("") +
-      '<div class="hm-nav-label">Help</div>' + NAV.slice(14).map(itemHTML).join("");
+      NAV.slice(0, 10).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Explore</div>' + NAV.slice(10, 13).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Your yard</div>' + NAV.slice(13, 15).map(itemHTML).join("") +
+      '<div class="hm-nav-label">Help</div>' + NAV.slice(15).map(itemHTML).join("");
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {

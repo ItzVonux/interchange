@@ -454,18 +454,18 @@
   var GROUPS = {
     civic: { label: "Civic / Integra", page: "civic-integra-parts", files: [
       ["parts-data.js?v=20261231c", "HONDA_CIVIC_INTEGRA_PARTS"],
-      ["brakes-data.js?v=20261231x", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261231c", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["brakes-data.js?v=20261231y", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js?v=20261231y", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
-    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl", files: [["accord-data.js?v=20261231c", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261231c", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl", files: [["accord-data.js?v=20261231c", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261231y", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
     pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey", files: [["pilot-data.js?v=20261231c", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
     crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element", files: [["crv-data.js?v=20261231c", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
     fit: { label: "Fit / Jazz", page: "fit-jazz", files: [["fit-data.js?v=20261231c", "HONDA_FIT_JAZZ_PARTS"]] },
     s2000: { label: "S2000 / NSX", page: "s2000-nsx", files: [["s2000-data.js?v=20261231c", "HONDA_S2000_NSX_PARTS"]] },
     kei: { label: "Kei cars", page: "kei", files: [["kei-data.js?v=20261231c", "HONDA_KEI_PARTS"]] },
-    "toyota-cars": { label: "Toyota cars", page: "toyota-cars", files: [["toyota-cars-data.js?v=20261231c", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261231x", "TOYOTA_CARS_PARTS_2"]] },
-    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs", files: [["toyota-suvs-data.js?v=20261231c", "TOYOTA_SUVS_PARTS"]] },
-    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans", files: [["toyota-trucks-vans-data.js?v=20261231c", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars", files: [["toyota-cars-data.js?v=20261231y", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261231y", "TOYOTA_CARS_PARTS_2"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs", files: [["toyota-suvs-data.js?v=20261231y", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans", files: [["toyota-trucks-vans-data.js?v=20261231y", "TOYOTA_TRUCKS_VANS_PARTS"]] },
     lexus: { label: "Lexus", page: "lexus", files: [["lexus-data.js?v=20261231c", "LEXUS_PARTS"]] },
     vw: { label: "Volkswagen", page: "vw-parts", files: [["vw-parts-data.js?v=20261231x", "VW_PARTS"], ["vw-parts-data-2.js?v=20261231c", "VW_PARTS_2"]] },
     audi: { label: "Audi", page: "audi-parts", files: [["audi-parts-data.js?v=20261231x", "AUDI_PARTS"]] },
@@ -1093,7 +1093,8 @@
   var makesOpen = false, roadOpen = false;
   /* Collapse-after-select (button grids only): a system/part grid
      collapses only on an explicit user tap, never on auto-pick. */
-  var catsOpen = true, partsOpen = true, revCatsOpen = true, revPartsOpen = true;
+  var catsOpen = true, partsOpen = true;
+  var revTreeOpen = {}; /* reverse tree: expanded systems */
   var treeOpen = {}, partQuery = ""; /* part tree: expanded systems + search */
 
   /* "find" is the three-step finder; "reverse" answers "I have this part,
@@ -2415,8 +2416,8 @@
     if (cb) deferredWaiters.push(cb);
     if (DEFERRED_STATE === "loading") return;
     DEFERRED_STATE = "loading";
-    var files = ["oem-part-number-xref-1.js?v=20261231c", "oem-part-number-xref-2.js?v=20261231c",
-                 "while-youre-there.js?v=20261231c", "known-issues-data.js?v=20261231c"];
+    var files = ["oem-part-number-xref-1.js?v=20261231y", "oem-part-number-xref-2.js?v=20261231y",
+                 "while-youre-there.js?v=20261231y", "known-issues-data.js?v=20261231c"];
     var left = files.length, failed = false;
     files.forEach(function (src) {
       var s = document.createElement("script");
@@ -2444,7 +2445,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js?v=20261231x";
+    s.src = "parts-index.js?v=20261231y";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
@@ -2603,49 +2604,18 @@
   var XREF_SEQ = 0;
   var PIN = null;
 
-  /* Cross-reference `file` name -> the finder group that holds those parts. */
-  var XREF_FILE_GROUP = {
-    "honda-accord-tsx-tl-parts.js": "accord",
-    "honda-pilot-mdx-odyssey-parts.js": "pilot",
-    "honda-crv-hrv-element-parts.js": "crv",
-    "honda-fit-jazz-parts.js": "fit",
-    "honda-s2000-nsx-parts.js": "s2000",
-    "honda-kei-parts.js": "kei",
-    "honda-civic-integra-engines-transmissions.js": "civic",
-    "honda-civic-integra-remaining-parts.js": "civic",
-    "honda-civic-integra-brakes-suspension.js": "civic",
-    "toyota-cars-parts.js": "toyota-cars",
-    "toyota-suvs-parts.js": "toyota-suvs",
-    "toyota-trucks-vans-parts.js": "toyota-trucks",
-    "lexus-parts.js": "lexus",
-    "vw-parts.js": "vw",
-    "audi-parts.js": "audi",
-    "skoda-seat-cupra-parts.js": "skoda",
-    "porsche-parts.js": "porsche",
-    "hyundai-parts.js": "hyundai",
-    "genesis-parts.js": "genesis",
-    "chevrolet-parts.js": "chevrolet",
-    "buick-gmc-cadillac-parts.js": "buickgmc",
-    "pontiac-saturn-oldsmobile-parts.js": "pontiac",
-    "jeep-ram-parts.js": "jeepram",
-    "dodge-chrysler-parts.js": "dodgechrysler",
-    "peugeot-citroen-ds-lancia-parts.js": "psa",
-    "fiat-alfa-maserati-parts.js": "fiatalfa",
-    "opel-vauxhall-parts.js": "opelvauxhall",
-    "ford-parts.js": "ford",
-    "lincoln-parts.js": "lincoln",
-    "mercury-parts.js": "mercury",
-    "nissan-parts.js": "nissan",
-    "infiniti-parts.js": "infiniti",
-    "mazda-parts.js": "mazda",
-    "subaru-parts.js": "subaru",
-    "mitsubishi-parts.js": "mitsubishi",
-    "byd-saic-geely-parts.js": "bydsaic",
-    "suzuki-parts.js": "suzuki",
-    "renault-parts.js": "renault",
-    "dacia-parts.js": "dacia",
-    "volvo-parts.js": "volvo"
-  };
+  /* Cross-reference `file` name -> the finder group that holds those parts.
+     Derived from GROUPS so it can never drift from the served filenames
+     (the old hand-written map used pre-rename names and resolved nothing;
+     deriving it also covers BMW/Mercedes-Benz/MINI/Land Rover/Jaguar/
+     Isuzu/Saab with no extra list to maintain). */
+  var XREF_FILE_GROUP = {};
+  Object.keys(GROUPS).forEach(function (g) {
+    (GROUPS[g].files || []).forEach(function (pair) {
+      XREF_FILE_GROUP[String(pair[0]).split("?")[0]] = g;
+    });
+  });
+  XREF_FILE_GROUP["lighting-audio-data.js"] = "lighting";
 
   function xrefNumbers() {
     if (XREF_NUMBERS) return XREF_NUMBERS;
@@ -2972,64 +2942,80 @@
     return /^SWAP\b/i.test(String(name || "")) || /\((swap|conversion)\)$/i.test(String(name || ""));
   }
 
-  function renderRevCats() {
-    var grid = $("revCats");
+  /* Reverse selector tree (2026-12-31 debt): same garage spin as the
+     main part tree — search on top, systems A-Z expanding inline, ONLY
+     systems with part types listed, part rows A-Z with a verified /
+     CHECK FIRST badge from the parts index counts. Swap-labelled types
+     stay hidden here (never bolt-on); search filters across systems. */
+  function renderRevTree() {
+    var grid = $("revTree");
     if (!grid) return;
     var all = (PART_INDEX && PART_INDEX.parts) || {};
-    var order = ALL_CATS.map(function (c) { return c.id; }).filter(function (id) { return all[id]; });
-    var revCatMore = $("revCatMore");
-    if (revCatMore) {
-      revCatMore.hidden = revCatsOpen || !REV.cat;
-      revCatMore.setAttribute("aria-expanded", revCatsOpen ? "true" : "false");
-      revCatMore.textContent = "Change system — " + (CAT_LABEL[REV.cat] || REV.cat || "") + " ▾";
-    }
-    if (!revCatsOpen && REV.cat) order = order.filter(function (id) { return id === REV.cat; });
-
-    if (!order.length) {
-      grid.innerHTML = '<div class="nomatch">The part index has not loaded yet.</div>';
-      return;
-    }
-
-    grid.innerHTML = order.map(function (id) {
-      var n = Object.keys(all[id] || {}).filter(function (nm) { return !isSwapPartName(nm); }).length;
-      return '<button type="button" class="catbtn" data-rcat="' + esc(id) + '" aria-pressed="' + (REV.cat === id) + '">' +
-        '<span class="cl">' + esc(CAT_LABEL[id] || id) + '</span>' +
-        '<span class="cn">' + plural(n, "part type", "part types") + "</span></button>";
-    }).join("");
-  }
-
-  function renderRevParts() {
-    var row = $("revParts");
-    if (!row) return;
-    if (!REV.cat) {
-      row.innerHTML = '<span class="loadnote">Pick a system above to see the parts.</span>';
-      return;
-    }
-    var all = ((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {};
     var q = ($("revFilter") && $("revFilter").value ? $("revFilter").value : "").toLowerCase().trim();
-    var names = Object.keys(all).filter(function (n) { return !isSwapPartName(n) && (!q || n.toLowerCase().indexOf(q) >= 0); });
-    names.sort(az);
-    var revPartMore = $("revPartMore");
-    if (revPartMore) {
-      revPartMore.hidden = revPartsOpen || !REV.part;
-      revPartMore.setAttribute("aria-expanded", revPartsOpen ? "true" : "false");
-      revPartMore.textContent = "Change part ▾";
+    if (REV.cat && revTreeOpen[REV.cat] === undefined && !q) revTreeOpen[REV.cat] = true;
+    var cats = Object.keys(all).filter(function (id) {
+      return Object.keys(all[id] || {}).some(function (nm) { return !isSwapPartName(nm); });
+    }).sort(function (a, b) { return az(CAT_LABEL[a] || a, CAT_LABEL[b] || b); });
+    if (!cats.length) {
+      grid.innerHTML = '<p class="treenote">The part index has not loaded yet.</p>';
+      return;
     }
-    if (!revPartsOpen && REV.part && !q) names = names.filter(function (n) { return n === REV.part; });
-
-    row.innerHTML = (names.length
-      ? names.slice(0, REV_LIMIT).map(function (n) {
-          return '<button type="button" class="partbtn" data-rpart="' + esc(n) + '" aria-pressed="' + (REV.part === n) + '">' + esc(n) + "</button>";
-        }).join("")
-      : '<span class="loadnote">No part name matches that.</span>') +
-      (names.length > REV_LIMIT ? '<span class="loadnote">Showing ' + REV_LIMIT + " of " + names.length + " — type above to narrow it.</span>" : "");
-
+    var html = "", shown = 0;
+    cats.forEach(function (id) {
+      var names = Object.keys(all[id] || {}).filter(function (nm) {
+        return !isSwapPartName(nm) && (!q || nm.toLowerCase().indexOf(q) >= 0);
+      }).sort(az);
+      if (q && !names.length) return;
+      shown += 1;
+      var totalTypes = Object.keys(all[id] || {}).filter(function (nm) { return !isSwapPartName(nm); }).length;
+      var verTypes = Object.keys(all[id] || {}).filter(function (nm) {
+        var rec = all[id][nm]; return !isSwapPartName(nm) && rec && rec.v > 0;
+      }).length;
+      var open = q ? true : !!revTreeOpen[id];
+      html += '<div class="treecat' + (open ? " open" : "") + '">' +
+        '<button type="button" data-rcat="' + esc(id) + '" aria-expanded="' + open + '" aria-label="' +
+          esc((CAT_LABEL[id] || id) + ": " + plural(totalTypes, "part type", "part types") + ", " +
+              verTypes + " with verified entries") + '">' +
+        '<span class="chev" aria-hidden="true">›</span>' +
+        '<span class="tl">' + esc(CAT_LABEL[id] || id) + "</span>" +
+        '<span class="tc">' + plural(totalTypes, "part type", "part types") +
+          (verTypes ? ' · <span class="ok">' + verTypes + " ✓</span>" : "") + "</span></button>";
+      if (open) {
+        html += '<ul class="treeparts">' + names.slice(0, REV_LIMIT).map(function (nm) {
+          var rec = all[id][nm] || {};
+          var v = rec.v || 0, c = rec.c || 0;
+          var badge = v && !c ? '<span class="badge v">✓ Verified</span>'
+            : v ? '<span class="badge v">✓ ' + v + " verified</span>" +
+                  '<span class="badge c">' + c + " CHECK FIRST</span>"
+            : '<span class="badge c">CHECK FIRST</span>';
+          var dc = plural(v + c, "entry", "entries");
+          return '<li><button type="button" class="treepart" data-rpart="' + esc(nm) +
+            '" data-rpartcat="' + esc(id) + '" aria-pressed="' + (REV.cat === id && REV.part === nm) +
+            '" aria-label="' + esc(nm + " — " + (v ? v + " verified" : "check first") +
+              (c && v ? ", " + c + " check first" : "") + ", " + dc) + '">' +
+            '<span class="pn">' + esc(nm) + "</span>" + badge +
+            '<span class="dc">' + esc(dc) + "</span></button></li>";
+        }).join("") +
+        (names.length > REV_LIMIT
+          ? '<li><p class="treenote">Showing ' + REV_LIMIT + " of " + names.length +
+            " part types in this system — search above to narrow it.</p></li>" : "") +
+        "</ul>";
+      }
+      html += "</div>";
+    });
+    if (!shown) {
+      html = '<p class="treenote">No part type matching “' + esc(q) +
+        '” in the index yet. Clear the search to browse every system.</p>';
+    }
+    grid.innerHTML = html;
     var note = $("revNote");
     if (note) {
-      note.hidden = !names.length;
-      note.textContent = names.length + (names.length === 1 ? " part type in this system." : " part types in this system.");
+      note.hidden = !REV.part;
+      note.textContent = REV.part ? "Showing cars for “" + REV.part + "” below." : "";
     }
   }
+  function renderRevCats() { renderRevTree(); }
+  function renderRevParts() { renderRevTree(); }
 
   function renderRevResults() {
     var count = $("resCount"), list = $("donorList");
@@ -3039,7 +3025,7 @@
       return;
     }
 
-    var groups = (((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {})[REV.part] || [];
+    var groups = ((((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {})[REV.part] || {}).g || [];
     count.textContent = "checking every entry…";
     list.innerHTML = '<div class="empty">Checking every entry for “' + esc(REV.part) + "”…</div>";
 
@@ -3146,7 +3132,7 @@
     var h2 = $("step2").querySelector("h2");
     if (h2) h2.textContent = "The part you have";
     var sub2 = $("step2").querySelector(".sub");
-    if (sub2) sub2.innerHTML = "Pick the system,<br />then the exact part.";
+    if (sub2) sub2.innerHTML = "Search, or open a system<br />and tap the part you have.";
     var h3 = $("step3").querySelector("h2");
     if (h3) h3.textContent = "Cars it fits";
     var sub3 = $("step3").querySelector(".sub");
@@ -3906,12 +3892,6 @@
     partQuery = this.value || "";
     renderCats();
   });
-  [["revCatMore", function () { revCatsOpen = true; renderRevCats(); }],
-   ["revPartMore", function () { revPartsOpen = true; renderRevParts(); }]
-  ].forEach(function (pair) {
-    var el = $(pair[0]);
-    if (el) el.addEventListener("click", pair[1]);
-  });
 
 
   $("verifiedOnly").addEventListener("change", function () {
@@ -4006,38 +3986,32 @@
     }
   });
 
-  /* Reverse lookup: system, then part. */
+  /* Reverse lookup tree: open a system, tap the exact part. */
   document.addEventListener("click", function (e) {
     var catBtn = e.target.closest("button[data-rcat]");
     if (catBtn) {
-      if (catBtn.getAttribute("data-rcat") === REV.cat) {
-        revCatsOpen = !revCatsOpen;
-        renderRevCats();
+      var cat = catBtn.getAttribute("data-rcat");
+      revTreeOpen[cat] = !revTreeOpen[cat];
+      if (revTreeOpen[cat] && cat !== REV.cat) {
+        REV.cat = cat;
+        REV.part = null;
+        renderAll();
         return;
       }
-      REV.cat = catBtn.getAttribute("data-rcat");
-      REV.part = null;
-      revCatsOpen = false;
-      revPartsOpen = true;
-      if ($("revFilter")) $("revFilter").value = "";
-      renderAll();
+      renderRevTree();
       return;
     }
     var partBtn = e.target.closest("button[data-rpart]");
     if (partBtn) {
-      if (partBtn.getAttribute("data-rpart") === REV.part) {
-        revPartsOpen = !revPartsOpen;
-        renderRevParts();
-        return;
-      }
+      REV.cat = partBtn.getAttribute("data-rpartcat") || REV.cat;
       REV.part = partBtn.getAttribute("data-rpart");
-      revPartsOpen = false;
+      revTreeOpen[REV.cat] = true;
       renderAll();
     }
   });
 
   if ($("revFilter")) {
-    $("revFilter").addEventListener("input", function () { revPartsOpen = true; renderRevParts(); });
+    $("revFilter").addEventListener("input", function () { renderRevTree(); });
   }
 
   $("stickyGo").addEventListener("click", function () {

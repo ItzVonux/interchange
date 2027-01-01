@@ -7,6 +7,9 @@
 // category fallback — see oem-xref-while-youre-there-report-2026-12-22.md.
 // Suggestion list only, not a fitment claim: no badges, no torque/spec figures.
 // Wave7 2026-12-25: Lighting + Audio category fallbacks added (10 -> 12, all categories).
+// Batch3 2026-12-31: Mercedes SBC/Sensotronic keywords added to brake-abs-module;
+// new-make (BMW/Mercedes-Benz/MINI/Land Rover/Jaguar/Isuzu/Saab) entries all resolve
+// to a rule or category fallback — coverage audited, no make gating needed.
 window.WHILE_YOURE_THERE = {
  "version": "1.0.0",
  "generated": "2026-12-22",
@@ -19,7 +22,9 @@ window.WHILE_YOURE_THERE = {
     "abs pump",
     "abs modulator",
     "hydraulic control unit",
-    "abs control"
+    "abs control",
+    "sbc hydraulic",
+    "sensotronic"
    ],
    "grab": [
     {
