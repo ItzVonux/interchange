@@ -984,48 +984,8 @@ var BIKES_EXPANSION_ENTRIES = [
    }
   ]
  },
- {
-  "code": "BIKE-140",
-  "fits": [
-   "grom"
-  ],
-  "cat": "Tires",
-  "part": "Front + rear tires — single-bike spec, no donor yet",
-  "spec": "120/70-12 front, 130/70-12 rear",
-  "status": "spec",
-  "note": "Honda spec sheets (2022) and independent guide agree; Monkey sizes differ — not included. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST.",
-  "sources": [
-   {
-    "label": "Honda 2022 Grom specs",
-    "url": "https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"
-   },
-   {
-    "label": "2022 Grom guide",
-    "url": "https://ultimatemotorcycling.com/2026/12/24/2022-honda-grom-buyers-guide/"
-   }
-  ]
- },
- {
-  "code": "BIKE-141",
-  "fits": [
-   "grom"
-  ],
-  "cat": "Brakes",
-  "part": "Front + rear brake discs — single-bike spec, no donor yet",
-  "spec": "220mm front disc, 190mm rear disc (2022)",
-  "status": "spec",
-  "note": "Honda 2022 spec sheet; ABS vs non-ABS sensor/ring hardware CHECK FIRST before calling calipers interchangeable. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST.",
-  "sources": [
-   {
-    "label": "Honda 2022 Grom specs",
-    "url": "https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"
-   },
-   {
-    "label": "Grom spec plate",
-    "url": "https://tospec.bike/bikes/honda-grom/"
-   }
-  ]
- },
+ {"code":"BIKE-140","fits":["grom"],"cat":"Tires","part":"Front tires — single-bike spec, no donor yet","spec":"120/70-12 front, 130/70-12 rear","status":"spec","note":"Honda spec sheets (2022) and independent guide agree; Monkey sizes differ — not included. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST. Split front/rear in pass2.","sources":[{"label":"Honda 2022 Grom specs","url":"https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"},{"label":"2022 Grom guide","url":"https://ultimatemotorcycling.com/2026/12/24/2022-honda-grom-buyers-guide/"}]},{"code":"BIKE-140-R","fits":["grom"],"cat":"Tires","part":"Rear tires — single-bike spec, no donor yet","spec":"120/70-12 front, 130/70-12 rear","status":"spec","note":"Honda spec sheets (2022) and independent guide agree; Monkey sizes differ — not included. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST. Split front/rear in pass2.","sources":[{"label":"Honda 2022 Grom specs","url":"https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"},{"label":"2022 Grom guide","url":"https://ultimatemotorcycling.com/2026/12/24/2022-honda-grom-buyers-guide/"}]},
+ {"code":"BIKE-141","fits":["grom"],"cat":"Brakes","part":"Front brake discs — single-bike spec, no donor yet","spec":"220mm front disc, 190mm rear disc (2022)","status":"spec","note":"Honda 2022 spec sheet; ABS vs non-ABS sensor/ring hardware CHECK FIRST before calling calipers interchangeable. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST. Split front/rear in pass2.","sources":[{"label":"Honda 2022 Grom specs","url":"https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"},{"label":"Grom spec plate","url":"https://tospec.bike/bikes/honda-grom/"}]},{"code":"BIKE-141-R","fits":["grom"],"cat":"Brakes","part":"Rear brake discs — single-bike spec, no donor yet","spec":"220mm front disc, 190mm rear disc (2022)","status":"spec","note":"Honda 2022 spec sheet; ABS vs non-ABS sensor/ring hardware CHECK FIRST before calling calipers interchangeable. Verified spec for this bike only — no donor bike proven yet. ABS vs non-ABS CHECK FIRST. Split front/rear in pass2.","sources":[{"label":"Honda 2022 Grom specs","url":"https://powersports.honda.com/api/custom/downloads/specs?segment=motorcycle&category=minimoto&year=2022&trim=GROM125N"},{"label":"Grom spec plate","url":"https://tospec.bike/bikes/honda-grom/"}]},
  {
   "code": "BIKE-142",
   "fits": [
@@ -1104,31 +1064,7 @@ var BIKES_EXPANSION_ENTRIES = [
    }
   ]
  },
- {
-  "code": "BIKE-145",
-  "fits": [
-   "klr650"
-  ],
-  "cat": "Tires",
-  "part": "Front + rear tires — single-bike spec, no donor yet (2023–2024)",
-  "spec": "90/90-21 front, 130/80-17 rear",
-  "status": "spec",
-  "note": "Same sizes documented Gen 1 through Gen 3 spec sheets; tube type and load rating to match. Verified spec for this bike only — no donor bike proven yet.",
-  "sources": [
-   {
-    "label": "KLR650 generations",
-    "url": "https://en.wikipedia.org/wiki/KLR650"
-   },
-   {
-    "label": "KLR650 history",
-    "url": "https://bigmotoadv.com/history/kawasaki-klr650/"
-   },
-   {
-    "label": "KLR650 specs",
-    "url": "https://motorbikeera.com/motorcycles/kawasaki-klr650-1987"
-   }
-  ]
- },
+ {"code":"BIKE-145","fits":["klr650"],"cat":"Tires","part":"Front tires — single-bike spec, no donor yet (2023–2024)","spec":"90/90-21 front, 130/80-17 rear","status":"spec","note":"Same sizes documented Gen 1 through Gen 3 spec sheets; tube type and load rating to match. Verified spec for this bike only — no donor bike proven yet. Split front/rear in pass2.","sources":[{"label":"KLR650 generations","url":"https://en.wikipedia.org/wiki/KLR650"},{"label":"KLR650 history","url":"https://bigmotoadv.com/history/kawasaki-klr650/"},{"label":"KLR650 specs","url":"https://motorbikeera.com/motorcycles/kawasaki-klr650-1987"}]},{"code":"BIKE-145-R","fits":["klr650"],"cat":"Tires","part":"Rear tires — single-bike spec, no donor yet (2023–2024)","spec":"90/90-21 front, 130/80-17 rear","status":"spec","note":"Same sizes documented Gen 1 through Gen 3 spec sheets; tube type and load rating to match. Verified spec for this bike only — no donor bike proven yet. Split front/rear in pass2.","sources":[{"label":"KLR650 generations","url":"https://en.wikipedia.org/wiki/KLR650"},{"label":"KLR650 history","url":"https://bigmotoadv.com/history/kawasaki-klr650/"},{"label":"KLR650 specs","url":"https://motorbikeera.com/motorcycles/kawasaki-klr650-1987"}]},
  {
   "code": "BIKE-146",
   "fits": [
