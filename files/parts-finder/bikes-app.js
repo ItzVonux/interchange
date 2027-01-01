@@ -5,9 +5,12 @@ var BIKES_DATA = {"bikes":[{"id":"cbr500r","make":"Honda","model":"CBR500R","yea
 var bikes=BIKES_DATA.bikes.concat(typeof BIKES_EXPANSION_BIKES!=="undefined"?BIKES_EXPANSION_BIKES:[]).concat(typeof BIKES_ALLMAKES_BIKES!=="undefined"?BIKES_ALLMAKES_BIKES:[]), entries=BIKES_DATA.entries.concat(typeof BIKES_EXPANSION_ENTRIES!=="undefined"?BIKES_EXPANSION_ENTRIES:[]).concat(typeof BIKES_ALLMAKES_ENTRIES!=="undefined"?BIKES_ALLMAKES_ENTRIES:[]);
 var byId={}; bikes.forEach(function(b){byId[b.id]=b;});
 var makes=[]; bikes.forEach(function(b){if(makes.indexOf(b.make)<0)makes.push(b.make);});
-makes.sort();
-var CATS=["All","Wheels","Tires","Brakes","Chain & sprockets","Forks","Shocks","Bars & levers","Seats","Exhaust"];
-var curCat="All";
+var AZ=new Intl.Collator("en",{sensitivity:"base"});
+function az(a,b){return AZ.compare(String(a),String(b));}
+makes.sort(az);
+/* All stays first (it is a reset), then systems A-Z. */
+var CATS=["All"].concat(["Wheels","Tires","Brakes","Chain & sprockets","Forks","Shocks","Bars & levers","Seats","Exhaust"].sort(az));
+var curCat="All", catsOpen=true;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function cnt(s){return entries.filter(function(e){return e.status===s;}).length;}
 document.getElementById("counts").innerHTML=
@@ -21,29 +24,36 @@ var makeSel=document.getElementById("makeSel"), bikeSel=document.getElementById(
 makeSel.innerHTML=makes.map(function(m){return '<option value="'+esc(m)+'">'+esc(m)+'</option>';}).join("");
 function fillBikes(){
  var list=bikes.filter(function(b){return b.make===makeSel.value;})
-   .sort(function(a,b){return a.model.localeCompare(b.model);});
+   .sort(function(a,b){return az(a.model,b.model)||az(a.years,b.years)||az(a.generation||"",b.generation||"");});
  bikeSel.innerHTML=list.map(function(b){return '<option value="'+esc(b.id)+'">'+esc(b.model)+' · '+esc(b.years)+'</option>';}).join("");
 }
 function fillVariants(){
  var b=byId[bikeSel.value]; if(!b||!variantSel)return;
  var vs=[].concat(b.subModels||[]);
  vs=vs.filter(function(v,i){return vs.indexOf(v)===i;});
- variantSel.innerHTML=vs.length?vs.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join(""):'<option value="">Standard — no factory trim split listed</option>';
+ variantSel.innerHTML=vs.length?vs.slice().sort(az).map(function(v){return '<option value="'+esc(v)+'"'+(v===vs[0]?' selected':'')+'>'+esc(v)+'</option>';}).join(""):'<option value="">Standard — no factory trim split listed</option>';
  variantSel.disabled=!vs.length;
 }
 var catsEl=document.getElementById("cats");
 function renderCats(){
  var id=bikeSel.value;
- catsEl.innerHTML=CATS.map(function(c){
+ var shown=catsOpen?CATS:[curCat];
+ var more=document.getElementById("catsMore");
+ if(more){more.hidden=catsOpen;more.setAttribute("aria-expanded",catsOpen?"true":"false");more.textContent="Change system — "+curCat+" ▾";}
+ catsEl.innerHTML=shown.map(function(c){
   var n=entries.filter(function(e){return e.fits.indexOf(id)>=0 && (c==="All"||e.cat===c);}).length;
   return '<button type="button" class="catbtn" data-cat="'+esc(c)+'" aria-pressed="'+(c===curCat)+'" aria-label="'+esc(c)+': '+n+' entries"'+(n?'':' disabled')+'>'+esc(c)+' ('+n+')</button>';
  }).join("");
 }
 catsEl.addEventListener("click",function(ev){
- var btn=ev.target.closest(".catbtn"); if(!btn)return;
+ var btn=ev.target.closest(".catbtn"); if(!btn||btn.disabled)return;
+ if(btn.getAttribute("data-cat")===curCat){catsOpen=!catsOpen;renderCats();return;}
  curCat=btn.getAttribute("data-cat");
+ catsOpen=false;
  renderCats(); render();
 });
+var _catsMore=document.getElementById("catsMore");
+if(_catsMore)_catsMore.addEventListener("click",function(){catsOpen=true;renderCats();});
 function render(){
  renderCats();
  var id=bikeSel.value, bike=byId[id]; if(!bike)return;
@@ -56,11 +66,12 @@ function render(){
   '<p class="note">'+mine.length+' shown · '+v+' verified · '+ck+' CHECK FIRST · '+oth+' size/spec/trap</p>';
  if(!mine.length){html+='<p class="empty">'+(allMine?'No entries in this category yet for this bike.':'No sourced entries yet for this bike — listed so you can find it; fits are added only when sourced.')+'</p>';}
  var lastCat="";
- mine.slice().sort(function(a,b){return CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||a.part.localeCompare(b.part);})
+ mine.slice().sort(function(a,b){return CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||az(a.part,b.part);})
  .forEach(function(e){
   if(curCat==="All"&&e.cat!==lastCat){html+='<h3 class="cathead">'+esc(e.cat)+'</h3>';lastCat=e.cat;}
-  var donors=e.fits.filter(function(x){return x!==id;}).map(function(x){
-    var d=byId[x];return d?'<li>'+esc(d.make)+' '+esc(d.model)+' · '+esc(d.years)+'</li>':'';}).join("");
+  var donors=e.fits.filter(function(x){return x!==id;}).map(function(x){return byId[x];}).filter(Boolean)
+    .sort(function(a,b){return az(a.make,b.make)||az(a.model,b.model)||az(a.years,b.years);})
+    .map(function(d){return '<li>'+esc(d.make)+' '+esc(d.model)+' · '+esc(d.years)+'</li>';}).join("");
   var STAMPS={verified:'<span class="stamp stamp-v">✓ Verified bolt-on</span>',size:'<span class="stamp stamp-s">✓ Verified size match</span>',spec:'<span class="stamp stamp-s">✓ Verified spec — no donor yet</span>',trap:'<span class="stamp stamp-t">✕ Trap — does NOT bolt on</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
   var stamp=STAMPS[e.status]||STAMPS.check;
   var donorLabel=e.status==="trap"?'Differs from — do NOT pull this part off:':'Also fits / pull it off:';

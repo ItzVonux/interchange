@@ -35,14 +35,14 @@
     <p>Start from the part instead of the car. Every category below opens its own page with the parts indexed in it — then the finder shows who you can pull that part from.</p>
   </div>
 
-  <div class="hm-cat-grid" id="catGrid"><div><p>Twelve part systems: brakes, wheels and hubs, suspension and steering, engine, transmission and drivetrain, cooling, electrical, lighting, audio, body and panels, interior, and exhaust. Each category lists its part types with entry and verified counts; the finder then shows which donor cars carry a bolt-on fit, with CHECK FIRST on anything unproven.</p><ul><li><a href="category?cat=Brake">Brake</a></li><li><a href="category?cat=Wheels">Wheels</a></li><li><a href="category?cat=Suspension">Suspension</a></li><li><a href="category?cat=Engine">Engine</a></li><li><a href="category?cat=Transmission">Transmission</a></li><li><a href="category?cat=Cooling">Cooling</a></li><li><a href="category?cat=Electrical">Electrical</a></li><li><a href="category?cat=Body">Body</a></li><li><a href="category?cat=Interior">Interior</a></li><li><a href="category?cat=Lighting">Lighting</a></li><li><a href="category?cat=Audio">Audio</a></li><li><a href="category?cat=Exhaust">Exhaust</a></li></ul></div></div>
+  <div class="hm-cat-grid" id="catGrid"><div><p>Twelve part systems: brakes, wheels and hubs, suspension and steering, engine, transmission and drivetrain, cooling, electrical, lighting, audio, body and panels, interior, and exhaust. Each category lists its part types with entry and verified counts; the finder then shows which donor cars carry a bolt-on fit, with CHECK FIRST on anything unproven.</p><ul><li><a href="category?cat=Audio">Audio</a></li><li><a href="category?cat=Body">Body</a></li><li><a href="category?cat=Brake">Brakes</a></li><li><a href="category?cat=Cooling">Cooling</a></li><li><a href="category?cat=Electrical">Electrical</a></li><li><a href="category?cat=Engine">Engine</a></li><li><a href="category?cat=Exhaust">Exhaust</a></li><li><a href="category?cat=Interior">Interior</a></li><li><a href="category?cat=Lighting">Lighting</a></li><li><a href="category?cat=Suspension">Suspension</a></li><li><a href="category?cat=Transmission">Transmission</a></li><li><a href="category?cat=Wheels">Wheels</a></li></ul></div></div>
 
   <footer class="hm-page-foot">
     <p>Direct bolt-on interchange only — if it needs modifying, it doesn&rsquo;t count. <a href="finder">Back to the finder</a> · <a href="disclaimer">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-stats.js?v=20261227a"></script>
+<script src="site-stats.js?v=20261231c"></script>
 <script src="header-menu.js?v=20261227a"></script>
 <script>
 (function () {
@@ -90,6 +90,8 @@
 
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
 
+  var AZ = new Intl.Collator("en", { sensitivity: "base" });
+  CATS.sort(function (a, b) { return AZ.compare(a.label.replace(/&amp;/g, "&"), b.label.replace(/&amp;/g, "&")); });
   document.getElementById("catGrid").innerHTML = CATS.map(function (c) {
     var s = S.categories[c.id] || { entries: 0, verified: 0, parts: 0 };
     return '<a class="hm-cat-card" href="category?cat=' + c.id + '">' +
