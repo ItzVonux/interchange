@@ -1,11 +1,11 @@
-/* Interchange Garage - CLASSICS 1955-1969 DATA (live; bikes double-pass 2026-12-31)
+/* Interchange Garage - CLASSICS 1955-1969 DATA (Tier 1 expansion stage 2026-12-31, not pushed)
    verified = 2+ independent public sources; size/spec/trap counted separately; check = CHECK FIRST.
    Entry shape mirrors bikes BIKES_DATA. */
 var PRE1970_PILOT = {
   "meta": {
     "name": "Interchange Garage pre-1970 pilot",
-    "date": "2026-12-25",
-    "status": "LIVE classics pilot (bikes double-pass 2026-12-31)",
+    "date": "2026-12-31",
+    "status": "LIVE classics pilot + Tier 1 expansion stage 2026-12-31 (not pushed)",
     "rule": "verified = 2+ independent public sources agree (mirrored retailer listings of one manufacturer kit count as one); size = verified size match, not a swap; spec = verified single-vehicle spec, no donor yet; trap = proven difference, does NOT bolt on; check = CHECK FIRST. Direct bolt-on only.",
     "format": "Mirrors bikes.html BIKES_DATA entry shape {code,fits,cat,part,spec,status,note,sources[{label,url}]}; status verified|check. Vehicles/bikes add generation/subModels/trims/platform for the trim picker."
   },
@@ -22,9 +22,10 @@ var PRE1970_PILOT = {
     ],
     "dataAvailability": "Good: factory parts books (Triumph/BSA/Norton/Honda OEM numbers), specialist retailer fitment tables (Kanter, OPGI, V-Twin, Common Motor, Bonneville Shop), platform guides (Hemmings/Hot Rod). Weak: pre-1960 non-GM/Ford/VW makes, Yamaha/Kawasaki/Suzuki pre-1968, British singles, Italian bikes - expect CHECK FIRST walls there. Mirrored manufacturer fitment tables across retailers are the main false-independence risk; count manufacturers, not URLs.",
     "gaps": [
-      "No verified fits yet: Datsun 510, Toyota FJ40, Austin Mini (cars); Yamaha DT1/YDS3, Kawasaki W1, Suzuki T20, Norton Atlas chassis (bikes) - recorded as gap vehicles.",
-      "Not in pilot, high value next: Corvette C1/C2, Impala/Biscayne 1958-64 X-frame, Ford Galaxie/Fairlane 1962-69, Mopar C-body, Jeep CJ, Porsche 356/911, Jaguar E-Type, Honda CB72/CB77 + CL77, Triumph 500 unit twins (T100), BSA B44/B50 singles, Harley K-model.",
-      "Platform-level verified entries (A-body/B-body/A-body Mopar/F-100) verify mounting/fitment families, not every stock part - they need part-level splitting (rates, brake sizes, bolt patterns) before they read as strong as modern verified entries."
+      "Tier 1 added 2026-12-31: GM A-body 1968-69, Corvette C1/C2/C3-early, Impala 1958-64 + 1965-69, Galaxie/Fairlane/Torino/Comet, Jeep CJ-3B/5/6, Porsche 356/911/912, Chevy II, Falcon/Comet 1960-63, early Mopar A-body, Jaguar E-Type S1/S2 (NEW MAKE - flagged, no main-picker Jaguar yet), Super Cub/CB72-77/CL72-77/CA77/T100/B44/Dominator bikes. Zero-entry classics rescued with spec/verified entries (F-100 1961-64, Datsun 510, FJ40, Mini).",
+      "Pre-1970 bikes are split: CB77/CL77/T100 also exist in the Bikes section - consolidation into Classics vs split is Ray's open call. Classics gaps field no longer claims they are absent from the site.",
+      "Still no verified part-level fits: Yamaha DT1/YDS3, Kawasaki W1, Suzuki T20 (gap placeholder PRE70-B12), Norton Atlas chassis, Galaxie/Fairlane-early/Corvette-caliper/B44/CB-CL-camchain entries stay CHECK FIRST pending second sources.",
+      "Platform-level verified entries verify mounting/fitment families, not every stock part - they need part-level splitting (rates, brake sizes, bolt patterns) before they read as strong as modern verified entries."
     ],
     "scopeWordingUpdate": {
       "cars": "Home-garage parts reference · goal: 1955 to now for popular classics, 1970 to now in depth - coverage varies by make, pure EVs excluded for now. If it needs cutting or adapting, it doesn't count.",
@@ -607,7 +608,7 @@ var PRE1970_PILOT = {
         "Styleside"
       ],
       "platform": "Ford F-Series",
-      "notes": "Solid front axle - does NOT take Twin I-Beam parts.",
+      "notes": "Solid front axle - does NOT take Twin I-Beam parts. Wheel pattern shared with CJ/F-100 (PRE70-C24); front leaf spec PRE70-C31.",
       "dataQuality": "pilot"
     },
     {
@@ -644,8 +645,8 @@ var PRE1970_PILOT = {
       ],
       "trims": [],
       "platform": "Datsun 510",
-      "notes": "GAP: no interchange verified in pilot pass; high value (510/610/710, Roadster engine family) - research next.",
-      "dataQuality": "gap"
+      "notes": "Wheel-pattern spec recorded (PRE70-C32); part-level interchange (510/610/710, Roadster) still research-next.",
+      "dataQuality": "pilot"
     },
     {
       "id": "toyota-fj40-60-69",
@@ -662,8 +663,8 @@ var PRE1970_PILOT = {
       ],
       "trims": [],
       "platform": "Toyota 40 Series",
-      "notes": "GAP: no interchange verified in pilot pass; long production run makes year-splitting essential.",
-      "dataQuality": "gap"
+      "notes": "Wheel-pattern spec recorded (PRE70-C33); long production run makes year-splitting essential for other parts.",
+      "dataQuality": "pilot"
     },
     {
       "id": "austin-mini-59-69",
@@ -684,8 +685,681 @@ var PRE1970_PILOT = {
         "Cooper S"
       ],
       "platform": "BMC ADO15",
-      "notes": "GAP: no interchange verified in pilot pass; BMC A-series cross-model value is real but market/trim splits are dense.",
-      "dataQuality": "gap"
+      "notes": "Wheel-pattern spec recorded (PRE70-C34); BMC A-series cross-model value is real but market/trim splits are dense.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-chevelle-68-69",
+      "make": "Chevrolet",
+      "model": "Chevelle / El Camino",
+      "generation": "2nd gen A-body",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Sedan",
+        "Wagon",
+        "El Camino"
+      ],
+      "trims": [
+        "300",
+        "Malibu",
+        "SS 396"
+      ],
+      "platform": "GM A-body",
+      "notes": "Bridge to 1970-72 A-body in main picker; wagon/El Camino wheelbase differs from coupe/sedan.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "pontiac-gto-68-69",
+      "make": "Pontiac",
+      "model": "GTO / LeMans / Tempest",
+      "generation": "2nd gen A-body",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Hardtop",
+        "Convertible"
+      ],
+      "trims": [
+        "Tempest",
+        "LeMans",
+        "GTO"
+      ],
+      "platform": "GM A-body",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "oldsmobile-cutlass-68-69",
+      "make": "Oldsmobile",
+      "model": "Cutlass / 442",
+      "generation": "2nd gen A-body",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Cutlass",
+        "442",
+        "F-85"
+      ],
+      "platform": "GM A-body",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "buick-skylark-68-69",
+      "make": "Buick",
+      "model": "Skylark / Special / GS",
+      "generation": "2nd gen A-body",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Special",
+        "Skylark",
+        "GS 350/400"
+      ],
+      "platform": "GM A-body",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-corvette-c1-55-62",
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C1",
+      "years": "1955-1962",
+      "yearStart": 1955,
+      "yearEnd": 1962,
+      "subModels": [
+        "Roadster"
+      ],
+      "trims": [
+        "Base",
+        "Fuel Injection (1957+)"
+      ],
+      "platform": "Corvette C1",
+      "notes": "Kingpin front suspension carried from 1949-54 Chevy passenger cars; 1953-54 cars are pre-1955 scope, not listed.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-corvette-c2-63-67",
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C2 Sting Ray",
+      "years": "1963-1967",
+      "yearStart": 1963,
+      "yearEnd": 1967,
+      "subModels": [
+        "Coupe",
+        "Roadster"
+      ],
+      "trims": [
+        "Base",
+        "427 (1966-67)"
+      ],
+      "platform": "Corvette C2/C3 chassis",
+      "notes": "1963-64 drum brakes; four-wheel discs from 1965.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-corvette-c3-68-69",
+      "make": "Chevrolet",
+      "model": "Corvette",
+      "generation": "C3 early",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Roadster"
+      ],
+      "trims": [
+        "Base",
+        "427"
+      ],
+      "platform": "Corvette C2/C3 chassis",
+      "notes": "Bridge to 1970-82 C3 in main picker.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-impala-58-64",
+      "make": "Chevrolet",
+      "model": "Impala / Bel Air / Biscayne",
+      "generation": "X-frame full-size",
+      "years": "1958-1964",
+      "yearStart": 1958,
+      "yearEnd": 1964,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Biscayne",
+        "Bel Air",
+        "Impala",
+        "Impala SS"
+      ],
+      "platform": "GM B-body X-frame",
+      "notes": "1958 wheelbase/body differ from 1959-64 - year-split traps.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-impala-65-69",
+      "make": "Chevrolet",
+      "model": "Impala / Bel Air / Biscayne / Caprice",
+      "generation": "B-body perimeter frame",
+      "years": "1965-1969",
+      "yearStart": 1965,
+      "yearEnd": 1969,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Biscayne",
+        "Bel Air",
+        "Impala",
+        "Caprice"
+      ],
+      "platform": "GM B-body",
+      "notes": "Bridge to 1970 full-size Chevy in main picker.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-galaxie-60-64",
+      "make": "Ford",
+      "model": "Galaxie / Custom",
+      "generation": "Full-size",
+      "years": "1960-1964",
+      "yearStart": 1960,
+      "yearEnd": 1964,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Custom",
+        "Galaxie",
+        "Galaxie 500",
+        "500/XL"
+      ],
+      "platform": "Ford full-size",
+      "notes": "1963+ offset lower-arm shafts are a setup trap.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-galaxie-65-69",
+      "make": "Ford",
+      "model": "Galaxie / LTD",
+      "generation": "Full-size, coil rear",
+      "years": "1965-1969",
+      "yearStart": 1965,
+      "yearEnd": 1969,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Custom",
+        "Galaxie 500",
+        "LTD",
+        "XL"
+      ],
+      "platform": "Ford full-size",
+      "notes": "1965 redesign: perimeter frame, coil-spring rear; 1969 restyle on same basic chassis.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-fairlane-62-65",
+      "make": "Ford",
+      "model": "Fairlane",
+      "generation": "Mid-size early",
+      "years": "1962-1965",
+      "yearStart": 1962,
+      "yearEnd": 1965,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Wagon"
+      ],
+      "trims": [
+        "Base",
+        "500",
+        "Sports Coupe"
+      ],
+      "platform": "Ford Fairlane (Falcon-derived)",
+      "notes": "Mercury Meteor is the 1962-63 badge twin - not listed separately yet.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-fairlane-66-67",
+      "make": "Ford",
+      "model": "Fairlane",
+      "generation": "Mid-size",
+      "years": "1966-1967",
+      "yearStart": 1966,
+      "yearEnd": 1967,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Base",
+        "500",
+        "GT",
+        "GTA"
+      ],
+      "platform": "Ford Fairlane/Torino",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-torino-68-69",
+      "make": "Ford",
+      "model": "Torino / Fairlane",
+      "generation": "Mid-size",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Fastback",
+        "Convertible",
+        "Wagon",
+        "Ranchero"
+      ],
+      "trims": [
+        "Fairlane",
+        "Torino",
+        "Torino GT",
+        "Cobra (1969)"
+      ],
+      "platform": "Ford Fairlane/Torino",
+      "notes": "Bridge to 1970-71 Torino in main picker.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "mercury-comet-66-69",
+      "make": "Mercury",
+      "model": "Comet / Cyclone / Montego",
+      "generation": "Mid-size",
+      "years": "1966-1969",
+      "yearStart": 1966,
+      "yearEnd": 1969,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "Comet",
+        "Caliente",
+        "Cyclone",
+        "Montego (1968+)"
+      ],
+      "platform": "Ford Fairlane/Torino",
+      "notes": "Badge twin of Fairlane/Torino; sheet metal/trim Mercury-specific.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "jeep-cj5-55-69",
+      "make": "Jeep",
+      "model": "CJ-5",
+      "generation": "Early CJ-5",
+      "years": "1955-1969",
+      "yearStart": 1955,
+      "yearEnd": 1969,
+      "subModels": [
+        "Open body"
+      ],
+      "trims": [
+        "Base",
+        "Tuxedo Park"
+      ],
+      "platform": "Jeep CJ",
+      "notes": "Bridge to 1970-75 CJ-5 in main picker; F-head/V6 eras split engine parts.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "jeep-cj6-55-69",
+      "make": "Jeep",
+      "model": "CJ-6",
+      "generation": "Early CJ-6",
+      "years": "1955-1969",
+      "yearStart": 1955,
+      "yearEnd": 1969,
+      "subModels": [
+        "Open body"
+      ],
+      "trims": [
+        "Base",
+        "Tuxedo Park"
+      ],
+      "platform": "Jeep CJ",
+      "notes": "Long-wheelbase CJ-5 sibling; rear body/frame length differs.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "jeep-cj3b-55-68",
+      "make": "Jeep",
+      "model": "CJ-3B",
+      "generation": "High-hood flatfender",
+      "years": "1955-1968",
+      "yearStart": 1955,
+      "yearEnd": 1968,
+      "subModels": [
+        "Open body"
+      ],
+      "trims": [],
+      "platform": "Jeep CJ",
+      "notes": "In-scope slice only; CJ-3B production started 1953 (pre-1955 parked).",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "porsche-356ab-55-63",
+      "make": "Porsche",
+      "model": "356 A / B",
+      "generation": "356 A/B, drum brakes",
+      "years": "1955-1963",
+      "yearStart": 1955,
+      "yearEnd": 1963,
+      "subModels": [
+        "Coupe",
+        "Cabriolet",
+        "Roadster"
+      ],
+      "trims": [
+        "1600",
+        "Super",
+        "Carrera"
+      ],
+      "platform": "Porsche 356",
+      "notes": "5x205 wide-five wheels; disc-brake 356C changed pattern - see trap note on entry.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "porsche-356c-64-65",
+      "make": "Porsche",
+      "model": "356 C",
+      "generation": "356C, disc brakes",
+      "years": "1964-1965",
+      "yearStart": 1964,
+      "yearEnd": 1965,
+      "subModels": [
+        "Coupe",
+        "Cabriolet"
+      ],
+      "trims": [
+        "C",
+        "SC"
+      ],
+      "platform": "Porsche 356",
+      "notes": "5x130 wheels - does NOT take 356 A/B or Beetle wide-five wheels.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "porsche-911-65-69",
+      "make": "Porsche",
+      "model": "911",
+      "generation": "Early 911 (SWB/LWB)",
+      "years": "1965-1969",
+      "yearStart": 1965,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Targa (1967+)"
+      ],
+      "trims": [
+        "911",
+        "911S",
+        "911T",
+        "911E"
+      ],
+      "platform": "Porsche 911",
+      "notes": "1969 wheelbase stretch splits some chassis parts; bridge to 1970-73 in main picker.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "porsche-912-65-69",
+      "make": "Porsche",
+      "model": "912",
+      "generation": "Early 912",
+      "years": "1965-1969",
+      "yearStart": 1965,
+      "yearEnd": 1969,
+      "subModels": [
+        "Coupe",
+        "Targa"
+      ],
+      "trims": [
+        "912"
+      ],
+      "platform": "Porsche 911/912",
+      "notes": "Four-cylinder sister to 911; engine parts do not interchange with 911 six.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-chevyii-62-65",
+      "make": "Chevrolet",
+      "model": "Chevy II / Nova",
+      "generation": "1st gen",
+      "years": "1962-1965",
+      "yearStart": 1962,
+      "yearEnd": 1965,
+      "subModels": [
+        "Coupe",
+        "Sedan",
+        "Wagon",
+        "Convertible (1962-63)"
+      ],
+      "trims": [
+        "100",
+        "Nova",
+        "Nova SS"
+      ],
+      "platform": "GM X-body early",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "chevy-chevyii-66-67",
+      "make": "Chevrolet",
+      "model": "Chevy II / Nova",
+      "generation": "2nd gen",
+      "years": "1966-1967",
+      "yearStart": 1966,
+      "yearEnd": 1967,
+      "subModels": [
+        "Coupe",
+        "Sedan",
+        "Wagon"
+      ],
+      "trims": [
+        "100",
+        "Nova",
+        "Nova SS"
+      ],
+      "platform": "GM X-body early",
+      "notes": "Predecessor of 1968-69 Nova record; front clip/sheet metal differ from 1962-65.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "ford-falcon-60-63",
+      "make": "Ford",
+      "model": "Falcon / Ranchero",
+      "generation": "1st gen early",
+      "years": "1960-1963",
+      "yearStart": 1960,
+      "yearEnd": 1963,
+      "subModels": [
+        "Sedan",
+        "Wagon",
+        "Ranchero (1960-63)"
+      ],
+      "trims": [
+        "Base",
+        "Futura",
+        "Sprint (1963)"
+      ],
+      "platform": "Ford Falcon platform",
+      "notes": "Six-cylinder cars are 4-lug; V8 from 1963.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "mercury-comet-60-63",
+      "make": "Mercury",
+      "model": "Comet",
+      "generation": "1st gen early",
+      "years": "1960-1963",
+      "yearStart": 1960,
+      "yearEnd": 1963,
+      "subModels": [
+        "Sedan",
+        "Wagon"
+      ],
+      "trims": [
+        "Base",
+        "Custom",
+        "S-22"
+      ],
+      "platform": "Ford Falcon platform",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "plymouth-barracuda-64-66",
+      "make": "Plymouth",
+      "model": "Barracuda",
+      "generation": "Early A-body",
+      "years": "1964-1966",
+      "yearStart": 1964,
+      "yearEnd": 1966,
+      "subModels": [
+        "Fastback"
+      ],
+      "trims": [
+        "Base",
+        "Formula S"
+      ],
+      "platform": "Mopar A-body",
+      "notes": "Valiant-based fastback; 1967 redesign is the later record.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "dodge-dart-63-66",
+      "make": "Dodge",
+      "model": "Dart",
+      "generation": "Early A-body",
+      "years": "1963-1966",
+      "yearStart": 1963,
+      "yearEnd": 1966,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Convertible",
+        "Wagon"
+      ],
+      "trims": [
+        "170",
+        "270",
+        "GT"
+      ],
+      "platform": "Mopar A-body",
+      "notes": "1963 is a one-year-heavy car (firewall/glass) - CHECK FIRST by year.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "plymouth-valiant-63-66",
+      "make": "Plymouth",
+      "model": "Valiant",
+      "generation": "Early A-body",
+      "years": "1963-1966",
+      "yearStart": 1963,
+      "yearEnd": 1966,
+      "subModels": [
+        "Sedan",
+        "Hardtop",
+        "Wagon",
+        "Convertible"
+      ],
+      "trims": [
+        "100",
+        "200",
+        "Signet"
+      ],
+      "platform": "Mopar A-body",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "jaguar-etype-s1-61-67",
+      "make": "Jaguar",
+      "model": "E-Type (XK-E)",
+      "generation": "Series 1",
+      "years": "1961-1967",
+      "yearStart": 1961,
+      "yearEnd": 1967,
+      "subModels": [
+        "Roadster",
+        "Coupe",
+        "2+2 (1966+)"
+      ],
+      "trims": [
+        "3.8",
+        "4.2 (1964+)"
+      ],
+      "platform": "Jaguar E-Type",
+      "notes": "NEW MAKE on site (flagged): Jaguar has no main-picker presence yet.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "jaguar-etype-s2-68-69",
+      "make": "Jaguar",
+      "model": "E-Type (XK-E)",
+      "generation": "Series 2 early",
+      "years": "1968-1969",
+      "yearStart": 1968,
+      "yearEnd": 1969,
+      "subModels": [
+        "Roadster",
+        "Coupe",
+        "2+2"
+      ],
+      "trims": [
+        "4.2"
+      ],
+      "platform": "Jaguar E-Type",
+      "notes": "NEW MAKE on site (flagged). Series 2 ran to 1971; this record is the pre-1970 slice.",
+      "dataQuality": "pilot"
     }
   ],
   "bikes": [
@@ -1045,6 +1719,175 @@ var PRE1970_PILOT = {
       "platform": "Suzuki T20",
       "notes": "GAP: no interchange verified in pilot pass.",
       "dataQuality": "gap"
+    },
+    {
+      "id": "honda-supercub-ohv-58-67",
+      "make": "Honda",
+      "model": "Super Cub C100 / C102",
+      "generation": "OHV Cub",
+      "years": "1958-1967",
+      "yearStart": 1958,
+      "yearEnd": 1967,
+      "subModels": [],
+      "trims": [
+        "C100",
+        "C102 electric start",
+        "CA100 (US)"
+      ],
+      "platform": "Honda Super Cub",
+      "notes": "Pushrod OHV 49cc; OHC Cub engine internals do not interchange - see trap.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-supercub-ohc-64-69",
+      "make": "Honda",
+      "model": "Super Cub C65 / C70",
+      "generation": "OHC Cub early",
+      "years": "1964-1969",
+      "yearStart": 1964,
+      "yearEnd": 1969,
+      "subModels": [],
+      "trims": [
+        "C65 (1964+)",
+        "C70 (1969+)"
+      ],
+      "platform": "Honda Super Cub",
+      "notes": "OHC arrived on C65 in 1964, 50/90cc from 1966.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-cb72-61-68",
+      "make": "Honda",
+      "model": "CB72 Super Hawk 250",
+      "generation": "250 twin",
+      "years": "1961-1968",
+      "yearStart": 1961,
+      "yearEnd": 1968,
+      "subModels": [],
+      "trims": [
+        "CB72"
+      ],
+      "platform": "Honda 250/305 twin",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-cb77-61-68",
+      "make": "Honda",
+      "model": "CB77 Super Hawk 305",
+      "generation": "305 twin",
+      "years": "1961-1968",
+      "yearStart": 1961,
+      "yearEnd": 1968,
+      "subModels": [],
+      "trims": [
+        "CB77"
+      ],
+      "platform": "Honda 250/305 twin",
+      "notes": "Also listed in Bikes section - classics/Bikes consolidation is an open call.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-cl72-62-65",
+      "make": "Honda",
+      "model": "CL72 Scrambler 250",
+      "generation": "250 scrambler",
+      "years": "1962-1965",
+      "yearStart": 1962,
+      "yearEnd": 1965,
+      "subModels": [],
+      "trims": [
+        "CL72"
+      ],
+      "platform": "Honda 250/305 twin",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-cl77-65-68",
+      "make": "Honda",
+      "model": "CL77 Scrambler 305",
+      "generation": "305 scrambler",
+      "years": "1965-1968",
+      "yearStart": 1965,
+      "yearEnd": 1968,
+      "subModels": [],
+      "trims": [
+        "CL77"
+      ],
+      "platform": "Honda 250/305 twin",
+      "notes": "Also listed in Bikes section - consolidation open call.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "honda-ca77-60-69",
+      "make": "Honda",
+      "model": "Dream CA77 305",
+      "generation": "Dream twin",
+      "years": "1960-1969",
+      "yearStart": 1960,
+      "yearEnd": 1969,
+      "subModels": [],
+      "trims": [
+        "CA77",
+        "C77"
+      ],
+      "platform": "Honda 250/305 twin",
+      "notes": "Early/late Dream splits (battery box, covers) are traps.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "triumph-t100-63-69",
+      "make": "Triumph",
+      "model": "T100 Tiger 500",
+      "generation": "Unit 500 twin",
+      "years": "1963-1969",
+      "yearStart": 1963,
+      "yearEnd": 1969,
+      "subModels": [],
+      "trims": [
+        "T100",
+        "T100C",
+        "T100R Daytona"
+      ],
+      "platform": "Triumph unit 500 (C-range)",
+      "notes": "Also listed in Bikes section (1962-69 there) - consolidation open call. C-range 500, not the 650 B-range.",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "bsa-b44-65-69",
+      "make": "BSA",
+      "model": "B44 Victor / Shooting Star 441",
+      "generation": "Unit single",
+      "years": "1965-1969",
+      "yearStart": 1965,
+      "yearEnd": 1969,
+      "subModels": [],
+      "trims": [
+        "B44 Victor",
+        "B44 Shooting Star"
+      ],
+      "platform": "BSA B-range unit single",
+      "notes": "",
+      "dataQuality": "pilot"
+    },
+    {
+      "id": "norton-dominator-55-62",
+      "make": "Norton",
+      "model": "Dominator 88 / 99",
+      "generation": "Featherbed twin",
+      "years": "1955-1962",
+      "yearStart": 1955,
+      "yearEnd": 1962,
+      "subModels": [],
+      "trims": [
+        "88 (500)",
+        "99 (600)",
+        "88SS/99SS (1961-62)"
+      ],
+      "platform": "Norton Featherbed twin",
+      "notes": "Wideline frame to 1959, slimline from 1960 - tanks/seats split.",
+      "dataQuality": "pilot"
     }
   ],
   "entries": [
@@ -1597,6 +2440,579 @@ var PRE1970_PILOT = {
       "status": "check",
       "note": "CHECK FIRST: vehicles recorded so the picker scope is honest, but no part-level interchange met the two-source bar in this pass. Do not publish fits for these until researched (DT/RT family, YDS/YM1, W1-W3, T20/T200).",
       "sources": []
+    },
+    {
+      "code": "PRE70-C15",
+      "fits": [
+        "chevy-chevelle-68-69",
+        "pontiac-gto-68-69",
+        "oldsmobile-cutlass-68-69",
+        "buick-skylark-68-69"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper/lower control arms + sway bar (A-body platform)",
+      "spec": "1968-72 GM A-body application",
+      "status": "verified",
+      "note": "Two manufacturers list the same 1968-72 Chevelle/El Camino, GTO/LeMans/Tempest, Cutlass/442, Skylark/GS fitment. Spring/shock rates split by engine/trim; wagon/El Camino wheelbase differs, and 1964-67 A-body kits are the earlier generation (PRE70-C09).",
+      "sources": [
+        {
+          "label": "Ridetech 1968-72 GM A-body front system",
+          "url": "https://ridetech.com/product/1968-1972-gm-a-body-front-coilover-system-with-hub-spindle/"
+        },
+        {
+          "label": "Aldan American 1968-72 Skylark A-body kit",
+          "url": "https://aldanamerican.com/buick/skylark/coilover-conversion-kit-front-aldan-american-1968-1972-buick-skylark/"
+        },
+        {
+          "label": "UMI 64-72 A-body lower arms fitment",
+          "url": "https://project-motorsports.com/umi-performance-64-72-a-body-boxed-lower-control-arms-w-dual-roto-joints-4042-r/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C16",
+      "fits": [
+        "chevy-corvette-c2-63-67",
+        "chevy-corvette-c3-68-69"
+      ],
+      "cat": "Brakes",
+      "part": "Disc brake calipers (1965-69 slice)",
+      "spec": "Four-piston calipers, 1965-82 family",
+      "status": "check",
+      "note": "CHECK FIRST: discs arrived for 1965 (1963-64 C2 are drums - do not pull calipers for them), and 1965-66 first-design calipers/pistons differ from 1967+ second-design. Seal kits are listed 1965-82, but match casting/design before calling a caliper bolt-on.",
+      "sources": [
+        {
+          "label": "Corvette Magazine 1965-82 caliper rebuild",
+          "url": "https://www.corvettemagazine.com/1965-1982-brake-caliper-rebuild-and-replacement/"
+        },
+        {
+          "label": "CorvetteForum C2 caliper design split",
+          "url": "https://www.corvetteforum.com/forums/c1-and-c2-corvettes/4006085-brake-caliper-question.html?ispreloading=1"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C17",
+      "fits": [
+        "chevy-corvette-c1-55-62"
+      ],
+      "cat": "Suspension",
+      "part": "Trap/spec: Kingpin front suspension — single-vehicle spec, no donor in Classics",
+      "spec": "Kingpins, not ball joints; 1949-54 Chevy passenger-car design",
+      "status": "spec",
+      "note": "C1 kept the 1949-54 Chevy kingpin front end through 1962 while 1955+ passenger cars (incl. Tri-Five record) went ball-joint - Tri-Five front suspension parts do NOT bolt on. Donor pool is 1949-54 Chevy cars, outside the 1955+ classics scope.",
+      "sources": [
+        {
+          "label": "MotorTrend C1 front suspension rebuild",
+          "url": "https://www.motortrend.com/how-to/1811-1953-to-1962-c1-chevrolet-corvette-front-suspension-rebuild"
+        },
+        {
+          "label": "Rare Corvettes C1 front suspension",
+          "url": "https://www.rarecorvettes.com/Front_Suspension.html"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C18",
+      "fits": [
+        "chevy-impala-58-64"
+      ],
+      "cat": "Suspension",
+      "part": "Front/rear suspension package (X-frame platform)",
+      "spec": "1958-64 full-size Chevy application",
+      "status": "verified",
+      "note": "Impala/Bel Air/Biscayne share the X-frame platform and suspension layout; kits are listed across 1958-64. TRAPS: 1958 wheelbase/rear layout differ from 1959-64, wagons differ, and 1965 perimeter-frame cars need different parts.",
+      "sources": [
+        {
+          "label": "Aldan American 1958-64 Impala suspension package",
+          "url": "https://aldanamerican.com/chevrolet/impala/suspension-package-chevrolet-impala-1958-1964-front-and-rear/"
+        },
+        {
+          "label": "True Suspension 1958-64 X-frame guide",
+          "url": "https://truesuspension.com/1958-1964-chevy-impala-air-ride-guide"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C19",
+      "fits": [
+        "chevy-impala-65-69"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper/lower control arms",
+      "spec": "1965-70 GM B-body (Chevy) application",
+      "status": "verified",
+      "note": "Arms listed for 1965-70 Impala/Biscayne/Bel Air/Caprice by two makers. A 1964 X-frame car uses different arms - confirm year first. Spring rates split by engine/body.",
+      "sources": [
+        {
+          "label": "Global West 1965-70 B-body lower arms",
+          "url": "https://www.globalwest.net/product/1965-1970-impala-front-lower-control-arm-coilover-cta-50h/"
+        },
+        {
+          "label": "PFYC Impala control arms 1958-64 vs 1965-70",
+          "url": "https://www.pfyc.com/1997/nissan-parts/sentra-parts/suspension-and-steering-13.html"
+        },
+        {
+          "label": "Aldan American 1965-70 Caprice lower arms",
+          "url": "https://aldanamerican.com/chevrolet/caprice/control-arms-front-black-pirate-jack-1965-1970-chevrolet-caprice/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C20",
+      "fits": [
+        "ford-galaxie-60-64"
+      ],
+      "cat": "Suspension",
+      "part": "Front spindles / front-end parts across 1960-64",
+      "spec": "1960-64 full-size Ford",
+      "status": "check",
+      "note": "CHECK FIRST: restoration guidance says front spindles are the same 1960-64 (incl. 3-inch brake cars) and suspensions are similar with minor year changes (1960 idler-arm install differs; 1963+ offset lower-arm shafts), but no second part-level fitment source was found in this pass - verify by part number.",
+      "sources": [
+        {
+          "label": "DIY Ford 60-64 full-size suspension rebuild",
+          "url": "https://www.diyford.com/how-to-rebuild-the-suspension-on-a-60-64-full-size-ford/"
+        },
+        {
+          "label": "Hemmings 1964 Galaxie 500 platform notes",
+          "url": "https://www.hemmings.com/stories/1964-ford-galaxie-500/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C21",
+      "fits": [
+        "ford-galaxie-65-69"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper control-arm bushings / suspension system",
+      "spec": "1965-68 bushing application; 1965-66 system",
+      "status": "check",
+      "note": "CHECK FIRST: bushing fitment is listed 1965-68 Galaxie/Galaxie 500 and a full system exists for 1965-66, but 1967-69 part-level sharing was not proven with two sources in this pass. 1965 coil-rear chassis does not take 1960-64 leaf-rear parts.",
+      "sources": [
+        {
+          "label": "QuickSteer/Moog K8083 bushing fitment",
+          "url": "https://tierprice.com/quicksteer-k8083-suspension-control-arm-bushing-kit"
+        },
+        {
+          "label": "Hotchkis 1965-66 Galaxie suspension system",
+          "url": "https://www.fordmuscle.com/news/hotchkis-releases-1965-66-galaxie-total-vehicle-suspension-system/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C22",
+      "fits": [
+        "ford-fairlane-66-67",
+        "ford-torino-68-69",
+        "mercury-comet-66-69",
+        "ford-mustang-67-69",
+        "mercury-cougar-67-69"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper control arms",
+      "spec": "1966-70 Fairlane/Falcon, 1967-73 Mustang/Cougar, 1968-71 Torino/Comet application",
+      "status": "verified",
+      "note": "Same upper-arm application across Fairlane/Torino/Comet and Mustang/Cougar from two makers (Kanter D5DZ-3082C fitment; Global West application list). Lower arms/strut rods still split by year - 1967 trap at PRE70-C06.",
+      "sources": [
+        {
+          "label": "Kanter front upper control arm D5DZ-3082C",
+          "url": "https://www.kanter.com/products/suspension-control-arm-d5dz-3082c"
+        },
+        {
+          "label": "Global West Mustang/Cougar upper arms applications",
+          "url": "https://www.globalwest.net/product/1967-1968-1969-1970-mustang-a-arm-plus-3-caster-global-west/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C23",
+      "fits": [
+        "ford-fairlane-62-65"
+      ],
+      "cat": "Suspension",
+      "part": "Front ball joints / front suspension (early Fairlane)",
+      "spec": "1962-69 Fairlane ball-joint application (Dorman)",
+      "status": "check",
+      "note": "CHECK FIRST: one catalog source lists a ball joint across 1962-69 Fairlane, 1963-69 Falcon/Comet, 1965-69 Mustang and 1968-69 Torino, and coilover kits split 1962-65 vs 1966-70 Fairlane - geometry changed for 1966, so do not lump early/late arms. Needs a second part-level source.",
+      "sources": [
+        {
+          "label": "Dorman ball joint application summary",
+          "url": "https://www.dormanproducts.com/gsearch.aspx?type=keyword&origin=keyword&model=Fairlane&year=1969&start=150&num=25"
+        },
+        {
+          "label": "Aldan American Fairlane 1962-70 suspension split",
+          "url": "https://aldanamerican.com/blog/the-timeless-icon-exploring-the-legacy-of-the-1962-1970-ford-fairlane/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C24",
+      "fits": [
+        "jeep-cj5-55-69",
+        "jeep-cj6-55-69",
+        "jeep-cj3b-55-68",
+        "ford-f100-61-64",
+        "ford-f100-65-69"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern)",
+      "spec": "5x5.5in (5x139.7mm)",
+      "status": "verified",
+      "note": "CJ-3B/CJ-5/CJ-6 and F-100 half-tons share the 5-on-5.5 pattern. Pattern alone is not a fit: CJ front hubs need a large center bore for locking hubs, and offset/backspacing/brake clearance still split wheels.",
+      "sources": [
+        {
+          "label": "MotorTrend Jeep CJ bolt pattern guide",
+          "url": "https://Www.motortrend.com/how-to/jeep-wheels-rims"
+        },
+        {
+          "label": "Jeep CJ bolt patterns by model",
+          "url": "https://jeepinside.com/jeep-cj-bolt-pattern/"
+        },
+        {
+          "label": "5x5.5 pattern vehicle guide (F-100)",
+          "url": "https://engineerfix.com/what-cars-have-a-5x5-5-bolt-pattern/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C25",
+      "fits": [
+        "porsche-356ab-55-63",
+        "vw-beetle-55-67",
+        "vw-karmann-ghia-56-67"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern)",
+      "spec": "5x205 wide-five",
+      "status": "verified",
+      "note": "356 A/B shares the wide-five pattern with pre-1968 Beetle/Ghia; wheel listings span Beetle/Ghia/356 (1950-63). Offsets differ (356 ET25 vs Beetle ET32.5 stock) - check clearance. 356C is 5x130, see PRE70-C26.",
+      "sources": [
+        {
+          "label": "CSP wheel bolt-pattern guide",
+          "url": "https://www.csp-shop.com/en/wheelstech.html"
+        },
+        {
+          "label": "Heritage Parts 5x205 wheel fitment incl. 356",
+          "url": "https://www.heritagepartscentre.com/eu/volkswagen/beetle/wheels/wheels/steel.html"
+        },
+        {
+          "label": "Raw Classics VW/Porsche offset guide",
+          "url": "https://raw-classics.com/blogs/articles/vw-porsche-wheel-offset-et-guide"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C26",
+      "fits": [
+        "porsche-356c-64-65",
+        "porsche-911-65-69",
+        "porsche-912-65-69"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern)",
+      "spec": "5x130",
+      "status": "verified",
+      "note": "356C, 911 and 912 share 5x130; listings span 911 1965-79 / 912 1965-69 / 356C. TRAP: 356 A/B and Beetle wide-five (5x205) and late Beetle 4x130 wheels do NOT bolt on. Width/offset/brake clearance still split by year.",
+      "sources": [
+        {
+          "label": "CSP wheel bolt-pattern guide",
+          "url": "https://www.csp-shop.com/en/wheelstech.html"
+        },
+        {
+          "label": "Heritage Parts 911/912 5x130 wheel fitment",
+          "url": "https://www.heritagepartscentre.com/us/porsche/911/wheels/wheels.html"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C27",
+      "fits": [
+        "chevy-chevyii-62-65",
+        "chevy-chevyii-66-67"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper control arms",
+      "spec": "1962-67 Chevy II/Nova application",
+      "status": "verified",
+      "note": "Upper arms and full front systems are listed for all 1962-67 Chevy II/Nova (incl. wagons). TRAPS: lower arms are 1964-67 in restoration listings, and 1968+ Nova front suspension is the F-body-style setup (PRE70-C02), not this one.",
+      "sources": [
+        {
+          "label": "Ridetech 1962-67 Chevy II/Nova system",
+          "url": "https://ridetech.com/product/1962-1967-chevy-ii-nova-complete-coil-over-suspension-kit/"
+        },
+        {
+          "label": "PFYC Chevy II/Nova suspension fitment notes",
+          "url": "https://www.pfyc.com/1997/ford-parts/taurus-parts/chevrolet-nova.html"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C28",
+      "fits": [
+        "ford-falcon-60-63",
+        "mercury-comet-60-63",
+        "ford-falcon-64-65",
+        "mercury-comet-64-65"
+      ],
+      "cat": "Suspension",
+      "part": "Front upper control arms",
+      "spec": "1960-65 Falcon/Comet application (TCP UCA-011)",
+      "status": "verified",
+      "note": "Same upper-arm part number listed 1960-65 Falcon and Comet; Kanter arm fitment covers 1963-65 Falcon/Comet (and 1964-66 Mustang). Steering, brakes and lug count split 6-cylinder vs V8 and early vs late - match those separately.",
+      "sources": [
+        {
+          "label": "Total Control Products applications",
+          "url": "https://totalcontrolproducts.com/applications.html"
+        },
+        {
+          "label": "Kanter Falcon/Comet/Mustang upper arm",
+          "url": "https://www.kanter.com/products/suspension-control-arm-c4dz-3082b"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C29",
+      "fits": [
+        "plymouth-barracuda-64-66",
+        "dodge-dart-63-66",
+        "plymouth-valiant-63-66",
+        "dodge-dart-67-69",
+        "plymouth-valiant-67-69",
+        "plymouth-barracuda-67-69"
+      ],
+      "cat": "Suspension",
+      "part": "Front torsion bars",
+      "spec": "35.7in A-body bars, 1-1/4in hex",
+      "status": "verified",
+      "note": "A-body torsion bars are 35.7in across Valiant/Dart/Barracuda years, so a bar of the same length swaps regardless of diameter - but diameter/rate is engine/trim-specific, and B/E-body 41in bars do NOT fit. Early/late A-body K-frames and brakes still split.",
+      "sources": [
+        {
+          "label": "Muscle Car DIY Mopar torsion-bar lengths",
+          "url": "https://www.musclecardiy.com/performance/drag-racing-traction-front-suspension-torsion-bars/"
+        },
+        {
+          "label": "Kanter A-body front suspension rebuild kit fitment",
+          "url": "https://www.kanter.com/products/suspension-rebuild-kit-fekpgdod732"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C30",
+      "fits": [
+        "jaguar-etype-s1-61-67",
+        "jaguar-etype-s2-68-69"
+      ],
+      "cat": "Brakes",
+      "part": "Trap: Front brake calipers/rotors Series 1 vs Series 2",
+      "spec": "S1 Dunlop vs S2 Girling 3-piston; S2 rotors thicker",
+      "status": "trap",
+      "note": "Series 1 Dunlop calipers are not suited to thicker Series 2 rotors, and Series 2 Girling calipers are a different system - do not mix S1/S2 front brake parts as bolt-ons. Rear brakes are inboard on both.",
+      "sources": [
+        {
+          "label": "Hemmings E-Type Series 1/2 buyers guide",
+          "url": "https://www.hemmings.com/stories/buyers-guide-1961-1970-jaguar-e-type-series-1-and-2/"
+        },
+        {
+          "label": "RM Sotheby's 1969 E-Type Series 2 notes",
+          "url": "https://rmsothebys.com/auctions/az22/lots/r0029-1969-jaguar-etype-series-2-42litre-roadster/"
+        },
+        {
+          "label": "Jag-lovers S2 rotors on S1 thread",
+          "url": "https://forums.jag-lovers.com/t/s2-rotors-on-a-s1-extra-thickness/455485"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C31",
+      "fits": [
+        "ford-f100-61-64"
+      ],
+      "cat": "Suspension",
+      "part": "Front leaf springs (straight axle) — single-vehicle spec, no donor yet",
+      "spec": "1961-64 F-100 2WD beam-axle application",
+      "status": "spec",
+      "note": "Front leaf-spring application is 1961-64 only; 1965+ Twin I-Beam trucks (PRE70-C14) do not take these springs/axle parts. F-250 hardware overlaps in catalog listings - verify capacity/eye sizes.",
+      "sources": [
+        {
+          "label": "Posies 1961-64 Ford truck front leaf springs",
+          "url": "https://hotrodhardware.com/products/1961-64-ford-truck-dual-leaf-drop-front-leaf-springs-pair-posies"
+        },
+        {
+          "label": "Dorman leaf-spring bolt application F-100/F-250 1961-64",
+          "url": "https://www.dormanproducts.com/gsearch.aspx?type=keyword&origin=keyword&year=1961&brand=MAS"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C32",
+      "fits": [
+        "datsun-510-68-69"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern) — single-vehicle spec, no donor yet",
+      "spec": "4x114.3 (4x4.5in)",
+      "status": "spec",
+      "note": "510 pattern is 4x114.3. Same pattern appears on early 4-lug Mustang/Falcon, but center bore, stud thread and offset differ - pattern match alone is not a bolt-on claim here.",
+      "sources": [
+        {
+          "label": "Performance Plus 4x114.3 pattern guide",
+          "url": "https://www.performanceplustire.com/Blog/4x114-3-bolt-pattern"
+        },
+        {
+          "label": "Datsun 510 wheel fitment",
+          "url": "https://tunedrides.com/wheels/datsun-510/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C33",
+      "fits": [
+        "toyota-fj40-60-69"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern) — single-vehicle spec, no donor yet",
+      "spec": "6x139.7 (6x5.5in)",
+      "status": "spec",
+      "note": "40 Series hubs are 6x139.7, shared in pattern with later Toyota 6-lug trucks - bore/offset/backspacing still split wheels, and early drum-brake clearance applies. No donor record in Classics yet.",
+      "sources": [
+        {
+          "label": "FJ40 specs: bolt pattern 6x139.7",
+          "url": "https://boxytrucks.com/models/land-cruiser/fj40/"
+        },
+        {
+          "label": "Land Cruiser wheel fitment guide",
+          "url": "https://www.performanceplustire.com/Blog/how-to-choose-toyota-land-cruiser-aftermarket-wheels-the-ultimate-fitment-guide"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-C34",
+      "fits": [
+        "austin-mini-59-69"
+      ],
+      "cat": "Wheels",
+      "part": "Wheels (bolt pattern) — single-vehicle spec, no donor yet",
+      "spec": "4x101.6 (4x4in), 3/8in UNF studs",
+      "status": "spec",
+      "note": "Classic Mini pattern is 4x101.6 - modern MINI 4x100 wheels do NOT bolt on safely despite looking close. Stock Mk1/Mk2 wheels are 10-inch; brake size splits clearance.",
+      "sources": [
+        {
+          "label": "Classic Mini buyers checklist: 4x101.6",
+          "url": "https://cerchgarage.com/articles/classic-mini-buyers-checklist"
+        },
+        {
+          "label": "Minilite classic Mini hub/PCD guide",
+          "url": "https://minilitewheels.com/ten-inch-minilites-classic-mini-offset-arches-full-lock/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-B13",
+      "fits": [
+        "honda-supercub-ohv-58-67",
+        "honda-supercub-ohc-64-69"
+      ],
+      "cat": "Engine",
+      "part": "Trap: Engine internals OHV vs OHC Cub",
+      "spec": "OHV C100/C102 vs OHC C65/C70",
+      "status": "trap",
+      "note": "OHC Cub engines kept the OHV engine's outside dimensions but added cam chain/tensioner/oil pump - internal parts are not interchangeable between OHV and OHC Cubs even though they look alike. Confirm engine type before ordering internals.",
+      "sources": [
+        {
+          "label": "Honda small single history: OHV vs OHC Cub",
+          "url": "https://craigtouchton.com/brands/honda/engines/small-single.html"
+        },
+        {
+          "label": "Honda Super Cub C100 guide",
+          "url": "https://www.octanefiles.com/motorcycles/honda/super-cub/c100"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-B14",
+      "fits": [
+        "honda-cb72-61-68",
+        "honda-cb77-61-68",
+        "honda-cl72-62-65",
+        "honda-cl77-65-68",
+        "honda-ca77-60-69"
+      ],
+      "cat": "Engine",
+      "part": "Cam chain / tensioner / guide rollers (250/305 twin family)",
+      "spec": "CB/CL/CA 250-305 twins",
+      "status": "check",
+      "note": "CHECK FIRST: specialist guidance says camchains, guide rollers and tensioners interchange across Dream/Scrambler/Super Hawk, but tensioner bolt pattern changed in 1966 and early/late splits run through the family - match serial number. Pistons/top ends are capacity-specific.",
+      "sources": [
+        {
+          "label": "MrHonda 250-305 rules",
+          "url": "https://www.mrhonda.guru/2019/01/honda-250-305s-rules.html"
+        },
+        {
+          "label": "Honda CB77 parts list (OEM numbers)",
+          "url": "https://www.bike-parts-honda.pl/thumbs/pdf_url/img/parts_list/0305_CB77_1961/2500_2500/016.pdf"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-B15",
+      "fits": [
+        "triumph-t100-63-69"
+      ],
+      "cat": "Engine",
+      "part": "Trap: Pistons/top end year split",
+      "spec": "69mm bore; 1958-66 squish-band vs 1967-74 domed",
+      "status": "trap",
+      "note": "T100 piston sets split at 1967 (head/valve change) - early and late pistons are not a straight swap. C-range 500 parts books/manuals are separate from 650 B-range (T120/TR6) books; do not assume 650 top-end parts fit.",
+      "sources": [
+        {
+          "label": "Bonneville Shop Hepolite piston fitments",
+          "url": "https://thebonnevilleshop.com/hepolite/"
+        },
+        {
+          "label": "Classic British Spares Triumph parts-book families",
+          "url": "https://www.classicbritishspares.com/pages/free-triumph-bsa-norton-parts-books"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-B16",
+      "fits": [
+        "bsa-b44-65-69"
+      ],
+      "cat": "Transmission",
+      "part": "Gearbox high-gear bearing / seal kit (unit-single family)",
+      "spec": "Bearing 57-0665; seal kit TBS-61-355",
+      "status": "check",
+      "note": "CHECK FIRST: one specialist catalog lists the same high-gear bearing across C15/B25/B40/B44/B50 singles and a shared unit-single seal kit, but that is a single seller - needs a parts-book second source before verified. Thread forms split pre/post-1968.",
+      "sources": [
+        {
+          "label": "Bonneville Shop BSA transmission parts",
+          "url": "https://thebonnevilleshop.com/bsa-transmission/"
+        }
+      ]
+    },
+    {
+      "code": "PRE70-B17",
+      "fits": [
+        "norton-dominator-55-62",
+        "norton-atlas-62-68"
+      ],
+      "cat": "Chassis",
+      "part": "Trap: Featherbed wideline vs slimline cycle parts / Atlas engine parts",
+      "spec": "Wideline to 1959; slimline from 1960",
+      "status": "trap",
+      "note": "Tanks/seats are frame-specific across the 1960 wideline-to-slimline change, and most Atlas 750 engine parts do not interchange with smaller Dominator motors despite the shared Featherbed lineage. Capacity-specific barrels/pistons/rods stay with their motor.",
+      "sources": [
+        {
+          "label": "Access Norton Featherbed interchange thread",
+          "url": "https://www.accessnorton.com/NortonCommando/organizing-a-featherbed-project.35965/"
+        },
+        {
+          "label": "Norton Dominator featherbed history",
+          "url": "https://en.wikipedia.org/wiki/Norton_Dominator"
+        }
+      ]
     }
   ]
 };
