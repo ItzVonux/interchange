@@ -33,6 +33,10 @@
   .gempty { margin-top: 26px; padding: 20px; border: 1px dashed #2e323b; border-radius: 12px;
             color: #f3f1ec; font-size: 15.5px; line-height: 1.6; }
   .gempty a { color: #ff9a4d; }
+  .gnick { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .gnick input { flex:1 1 160px; min-height:44px; box-sizing:border-box; padding:9px 12px; border-radius:9px;
+    border:1px solid #2e323b; background:#101114; color:#fff; font:inherit; font-size:15px; }
+  .gmeta { color:#c6d0da !important; }
 </style>
 <link rel="canonical" href="https://interchangegarage.com/my-garage" />
 <meta property="og:type" content="website" />
@@ -60,11 +64,11 @@
   </div>
 
   <footer class="hm-page-foot">
-    <p>Saved on this device only. <a href="finder">Back to the finder</a> · <a href="pull-list">Pull list</a> · <a href="disclaimer">Disclaimer</a></p>
+    <p>Saved on this device only — no account, no VIN, nothing sent anywhere. <a href="finder">Back to the finder</a> · <a href="pull-list">Pull list</a> · <a href="disclaimer">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-store.js?v=20261227a"></script>
+<script src="site-store.js?v=20270101a"></script>
 <script src="site-stats.js?v=20261231h"></script>
 <script src="header-menu.js?v=20261231d"></script>
 <script>
@@ -82,18 +86,41 @@
 
   function draw() {
     var cars = window.IXStore.garage();
+    var pull = window.IXStore.pull();
     empty.hidden = cars.length > 0;
     list.innerHTML = cars.map(function (car, i) {
       var title = (car.years ? car.years + " " : "") + car.make + " " + car.model;
+      var exact = [car.generation, car.sub, car.trim].filter(Boolean).join(" · ");
+      var mine = pull.filter(function (it) {
+        return it.make === car.make && it.model === car.model && (it.genIdx || 0) === (car.genIdx || 0);
+      });
+      var open = mine.filter(function (it) { return !it.done; }).length;
       return '<div class="grow">' +
-        '<div class="gmain"><h3>' + esc(title) + "</h3><p>" + esc(car.generation || "") + "</p></div>" +
+        '<div class="gmain"><h3>' + esc(car.nickname ? car.nickname + " — " + title : title) + "</h3>" +
+        '<p class="gmeta">' + esc(exact) + "</p>" +
+        '<p class="gmeta">' + (mine.length ? open + " part" + (open === 1 ? "" : "s") + " still to pull" : "Nothing on your pull list for this car yet") + "</p>" +
+        '<div class="gnick"><input type="text" maxlength="40" placeholder="Nickname (optional)" value="' + esc(car.nickname || "") + '" data-nick="' + i + '" aria-label="Nickname for ' + esc(title) + '" />' +
+        '<button class="grm" type="button" data-save-nick="' + i + '">Save name</button></div></div>' +
         '<a class="gopen" href="' + esc(window.IXStore.carLink(car)) + '">Open in the finder</a>' +
+        '<a class="gopen" href="pull-list">Pull list</a>' +
         '<button class="grm" type="button" data-i="' + i + '">Remove</button>' +
       "</div>";
     }).join("");
   }
 
   list.addEventListener("click", function (e) {
+    var saveBtn = e.target.closest("button[data-save-nick]");
+    if (saveBtn) {
+      var idx = Number(saveBtn.getAttribute("data-save-nick"));
+      var c0 = window.IXStore.garage()[idx];
+      var input = list.querySelector('input[data-nick="' + idx + '"]');
+      if (c0 && input) {
+        var r0 = window.IXStore.updateGarage(c0, { nickname: input.value.trim().slice(0, 40) });
+        if (!r0.ok) alert("That did not save — this browser's storage is full or blocked.");
+      }
+      draw();
+      return;
+    }
     var btn = e.target.closest("button[data-i]");
     if (!btn) return;
     var car = window.IXStore.garage()[Number(btn.getAttribute("data-i"))];

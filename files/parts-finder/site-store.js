@@ -64,10 +64,26 @@ window.IXStore = (function () {
       genIdx: car.genIdx || 0,
       generation: car.generation || "",
       years: car.years || "",
+      sub: car.sub || "",
+      trim: car.trim || "",
+      nickname: car.nickname || "",
       savedAt: Date.now()
     });
     if (!write(GARAGE_KEY, list)) return { ok: false, error: "storage", list: garage() };
     return { ok: true, already: false, list: list };
+  }
+
+  function updateGarage(car, patch) {
+    var id = carId(car);
+    var list = garage().map(function (c) {
+      if (carId(c) !== id) return c;
+      var out = {};
+      for (var k in c) out[k] = c[k];
+      for (var j in patch) out[j] = patch[j];
+      return out;
+    });
+    if (!write(GARAGE_KEY, list)) return { ok: false, error: "storage", list: garage() };
+    return { ok: true, list: list };
   }
 
   function removeFromGarage(car) {
@@ -102,6 +118,13 @@ window.IXStore = (function () {
       part: item.part || "",
       code: item.code || "",
       donors: item.donors || [],
+      verifiedDonors: item.verifiedDonors || 0,
+      tools: item.tools || [],
+      sockets: item.sockets || "",
+      torque: item.torque || [],
+      time: item.time || "",
+      difficulty: item.difficulty == null ? "" : item.difficulty,
+      done: !!item.done,
       addedAt: Date.now()
     });
     if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
@@ -111,6 +134,26 @@ window.IXStore = (function () {
   function removeFromPull(item) {
     var id = pullId(item);
     var list = pull().filter(function (c) { return pullId(c) !== id; });
+    if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
+    return { ok: true, list: list };
+  }
+
+  function togglePullDone(item) {
+    var id = pullId(item);
+    var list = pull().map(function (c) {
+      if (pullId(c) !== id) return c;
+      var out = {};
+      for (var k in c) out[k] = c[k];
+      out.done = !c.done;
+      out.doneAt = out.done ? Date.now() : 0;
+      return out;
+    });
+    if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
+    return { ok: true, list: list };
+  }
+
+  function clearDonePull() {
+    var list = pull().filter(function (c) { return !c.done; });
     if (!write(PULL_KEY, list)) return { ok: false, error: "storage", list: pull() };
     return { ok: true, list: list };
   }
@@ -161,12 +204,15 @@ window.IXStore = (function () {
     garage: garage,
     inGarage: inGarage,
     addToGarage: addToGarage,
+    updateGarage: updateGarage,
     removeFromGarage: removeFromGarage,
     pull: pull,
     pullId: pullId,
     inPull: inPull,
     addToPull: addToPull,
     removeFromPull: removeFromPull,
+    togglePullDone: togglePullDone,
+    clearDonePull: clearDonePull,
     clearPull: clearPull,
     submitReport: submitReport,
     fitCounts: fitCounts,

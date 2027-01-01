@@ -2247,7 +2247,7 @@
   function currentCarRecord() {
     var v = currentVehicle();
     if (!v) return null;
-    return { make: v.make, model: v.model, genIdx: state.genIdx, generation: v.generation, years: years(v) };
+    return { make: v.make, model: v.model, genIdx: state.genIdx, generation: v.generation, years: years(v), sub: state.sub || "", trim: state.trim || "" };
   }
 
   function refreshSaveButton() {
@@ -2385,6 +2385,20 @@
     });
 
     pullBtn.addEventListener("click", function () {
+      var guideE = part.entries.filter(function (e) { return e && e.pull; })[0];
+      var g = (guideE && guideE.pull) || {};
+      var torqueRows = (g.torqueNm || []).map(function (r) {
+        if (!r) return "";
+        var bits = [r.fastener || "Fastener"];
+        if (r.nm != null && r.nm !== "") bits.push(r.nm + " Nm");
+        if (r.note) bits.push(String(r.note));
+        if (r.uncertain) bits.push("CHECK FIRST");
+        return bits.join(" — ");
+      }).filter(Boolean);
+      var socketBits = [];
+      if ((g.socketsMm || []).length) socketBits.push(g.socketsMm.join(", ") + " mm");
+      if ((g.socketsIn || []).length) socketBits.push(g.socketsIn.join(", ") + " in SAE");
+      var cards = donorCardsFor(part);
       var res = store.addToPull({
         make: v.make,
         model: v.model,
@@ -2394,7 +2408,12 @@
         cat: state.cat,
         part: part.name,
         code: key,
-        donors: donorCardsFor(part).map(function (c) { return c.name; })
+        donors: cards.map(function (c) { return c.name; }),
+        verifiedDonors: cards.filter(function (c) { return c.status === "v"; }).length,
+        tools: (g.tools || []).filter(Boolean),
+        sockets: socketBits.join(" · "),
+        torque: torqueRows,
+        difficulty: g.difficulty == null ? "" : g.difficulty
       });
       if (!res.ok) {
         fitCount.textContent = "That did not save — this browser's storage is full or blocked.";

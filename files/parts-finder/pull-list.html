@@ -43,6 +43,11 @@
   .pempty { margin-top: 26px; padding: 20px; border: 1px dashed #2e323b; border-radius: 12px;
             color: #f3f1ec; font-size: 15.5px; line-height: 1.6; }
   .pempty a { color: #ff9a4d; }
+  .pitem.done { opacity: .62; }
+  .pitem.done h3 { text-decoration: line-through; }
+  .pmeta { margin:6px 0 0; color:#c6d0da; font-size:13.5px; line-height:1.55; overflow-wrap:anywhere; }
+  .pmeta b { color:#fff; }
+  .pfind { color:#2dd4ee; font-weight:700; }
   .phint { color: #f3f1ec; font-size: 13.5px; margin: 14px 0 0; line-height: 1.55; }
   @media print {
     body { background: #fff; color: #000; }
@@ -79,6 +84,7 @@
 
   <div class="plbar">
     <button type="button" id="printBtn">Print this list</button>
+    <button type="button" id="clearDoneBtn">Clear ticked-off</button>
     <button type="button" id="clearBtn">Clear the whole list</button>
   </div>
 
@@ -86,14 +92,14 @@
   <div class="pempty" id="pempty" hidden>
     Your pull list is empty. Open the finder, pick a car and a part, then tap <strong>Add to pull list</strong> — <a href="finder">start here</a>.
   </div>
-  <p class="phint">Ticks you make here are only for this visit; the parts themselves stay on your list until you remove them or clear it.</p>
+  <p class="phint">Ticks are saved on this device, so the list is still ticked when you get to the yard. Tools and torque only show when the pull guide recorded them — nothing is guessed.</p>
 
   <footer class="hm-page-foot">
     <p>Saved on this device only. <a href="finder">Back to the finder</a> · <a href="my-garage">My Garage</a> · <a href="disclaimer">Disclaimer</a></p>
   </footer>
 </main>
 
-<script src="site-store.js?v=20261227a"></script>
+<script src="site-store.js?v=20270101a"></script>
 <script src="site-stats.js?v=20261231h"></script>
 <script src="header-menu.js?v=20261231d"></script>
 <script>
@@ -110,26 +116,51 @@
   }
 
   function draw() {
-    var items = window.IXStore.pull();
+    var items = window.IXStore.pull().slice().sort(function (a, b) {
+      return (a.done ? 1 : 0) - (b.done ? 1 : 0);
+    });
     empty.hidden = items.length > 0;
-    list.innerHTML = items.map(function (it, i) {
+    list.innerHTML = items.map(function (it) {
+      var realIdx = window.IXStore.pull().indexOf(it);
       var car = "For " + (it.years ? it.years + " " : "") + it.make + " " + it.model + (it.generation ? " · " + it.generation : "");
       var donors = (it.donors || []).slice(0, 10);
       var donorLine = donors.length
         ? "Pull from: " + donors.join(" · ") + ((it.donors || []).length > 10 ? " …" : "")
         : "No donor cars are listed for this part in the data.";
-      return '<div class="pitem">' +
-        '<label class="pcheck"><input type="checkbox" aria-label="Ticked off" /></label>' +
+      var meta = [];
+      if (it.verifiedDonors) meta.push("<b>" + it.verifiedDonors + " verified donor" + (it.verifiedDonors === 1 ? "" : "s") + "</b>");
+      if (it.sockets) meta.push("<b>Sockets:</b> " + esc(it.sockets));
+      if ((it.tools || []).length) meta.push("<b>Tools:</b> " + esc(it.tools.join(", ")));
+      if ((it.torque || []).length) meta.push("<b>Torque:</b> " + esc(it.torque.join(" · ")));
+      if (it.difficulty !== "" && it.difficulty != null) meta.push("<b>Difficulty:</b> " + esc(it.difficulty) + " / 5");
+      var jy = "junkyards?part=" + encodeURIComponent(String(it.part || "").slice(0, 120)) +
+        "&car=" + encodeURIComponent(car.replace(/^For /, "").slice(0, 120)) +
+        (donors.length ? "&donors=" + encodeURIComponent(donors.map(function (d) { return String(d).slice(0, 100) + "~c"; }).join("|")) : "");
+      return '<div class="pitem' + (it.done ? " done" : "") + '">' +
+        '<label class="pcheck"><input type="checkbox" data-done="' + realIdx + '"' + (it.done ? " checked" : "") + ' aria-label="Ticked off: ' + esc(it.part) + '" /></label>' +
         '<div class="pbody">' +
           "<h3>" + esc(it.part) + "</h3>" +
           '<p class="pcar">' + esc(car) + "</p>" +
           '<p class="pdonors">' + esc(donorLine) + "</p>" +
+          (meta.length ? '<p class="pmeta">' + meta.join(" &nbsp;·&nbsp; ") + "</p>" : "") +
           (it.code ? '<p class="pcode">' + esc(it.code) + "</p>" : "") +
+          '<p class="pmeta"><a class="pfind" href="' + esc(jy) + '">Find this part near you ›</a></p>' +
         "</div>" +
-        '<button class="prm" type="button" data-i="' + i + '">Remove</button>' +
+        '<button class="prm" type="button" data-i="' + realIdx + '">Remove</button>' +
       "</div>";
     }).join("");
   }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[data-done]");
+    if (!box) return;
+    var it0 = window.IXStore.pull()[Number(box.getAttribute("data-done"))];
+    if (it0) {
+      var r0 = window.IXStore.togglePullDone(it0);
+      if (!r0.ok) alert("That did not save — this browser's storage is full or blocked.");
+    }
+    draw();
+  });
 
   list.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-i]");
@@ -145,6 +176,12 @@
   document.getElementById("clearBtn").addEventListener("click", function () {
     var cleared = window.IXStore.clearPull();
     if (!cleared.ok) alert("That did not save — this browser's storage is full or blocked.");
+    draw();
+  });
+
+  document.getElementById("clearDoneBtn").addEventListener("click", function () {
+    var clearedDone = window.IXStore.clearDonePull();
+    if (!clearedDone.ok) alert("That did not save — this browser's storage is full or blocked.");
     draw();
   });
 
