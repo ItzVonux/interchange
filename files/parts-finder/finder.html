@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="garage.css?v=20261231a" />
-<link rel="stylesheet" href="header-menu.css?v=20261231a" />
-<link rel="stylesheet" href="assets/concrete-bg.css?v=20261231a" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="assets/concrete-bg.css?v=20261231a" /></noscript>
-<link rel="stylesheet" href="home-garage.css?v=20261231a" />
+<link rel="stylesheet" href="garage.css?v=20261231c" />
+<link rel="stylesheet" href="header-menu.css?v=20261231c" />
+<link rel="stylesheet" href="assets/concrete-bg.css?v=20261231c" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="assets/concrete-bg.css?v=20261231c" /></noscript>
+<link rel="stylesheet" href="home-garage.css?v=20261231c" />
 <link rel="canonical" href="https://interchangegarage.com/finder" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
@@ -63,9 +63,9 @@
 
 <div class="strip">
   <div class="wrap">
-    <span><b id="statCars">2,493</b> car generations in the main list</span><span class="dot">•</span>
-    <span><b id="statParts">15,220</b> parts entries</span><span class="dot">•</span>
-    <span><b id="statVerified">5,861</b> verified bolt-ons</span><span class="dot">•</span>
+    <span><b id="statCars">2,733</b> car generations in the main list</span><span class="dot">•</span>
+    <span><b id="statParts">15,865</b> parts entries</span><span class="dot">•</span>
+    <span><b id="statVerified">5,906</b> verified bolt-ons</span><span class="dot">•</span>
     <span><b id="statMakes">55</b> makes in the picker · all <b id="statMakesParts">55</b> with parts lists</span>
     <span class="tag">junkyard reference</span>
   </div>
@@ -131,7 +131,7 @@
         </div>
         <input class="makefilter" id="makeFilter" type="search" placeholder="Filter makes — try “Ford” or “Toyota”…" autocomplete="off" aria-label="Filter makes" />
         <div class="makegrid" id="makeGrid" role="group" aria-label="Make"></div>
-        <button type="button" class="seemore" id="makeMore" aria-expanded="false"></button>
+        <button type="button" class="seemore" id="makeMore" aria-expanded="false" aria-controls="makeGrid"></button>
         <div class="selrow">
           <div>
             <label for="modelSel">Model</label>
@@ -170,15 +170,19 @@
         </div>
         <div id="findBox">
           <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
+          <button type="button" class="seemore" id="catMore" aria-expanded="true" aria-controls="catGrid" hidden></button>
           <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
+          <button type="button" class="seemore" id="partMore" aria-expanded="true" aria-controls="partRow" hidden></button>
           <p class="partnote" id="partNote" hidden></p>
           <p class="loadnote" id="loadNote" hidden></p>
         </div>
 
         <div class="revbox" id="revBox" hidden>
           <div class="catgrid" id="revCats" role="group" aria-label="Part system"></div>
+          <button type="button" class="seemore" id="revCatMore" aria-expanded="true" aria-controls="revCats" hidden></button>
           <input class="revfilter" id="revFilter" type="search" placeholder="Filter part names — “brake pads”, “rotor”…" autocomplete="off" aria-label="Filter part names" />
           <div class="partrow" id="revParts" role="group" aria-label="Part"></div>
+          <button type="button" class="seemore" id="revPartMore" aria-expanded="true" aria-controls="revParts" hidden></button>
           <p class="loadnote" id="revNote" hidden></p>
         </div>
       </div>
@@ -266,34 +270,41 @@
 
 <noscript><p style="padding:20px">This finder needs JavaScript. The full parts lists are still readable: <a href="civic-integra-parts">Civic / Integra</a>, <a href="accord-tsx-tl">Accord</a>, <a href="toyota-suvs">Toyota SUVs</a>, <a href="lexus">Lexus</a>.</p></noscript>
 
-<script defer src="data.js?v=20261231a"></script>
-<script defer src="toyota-vehicles-data.js?v=20261231a"></script>
-<script defer src="vw-vehicles-data.js?v=20261231a"></script>
-<script defer src="hyundai-vehicles-data.js?v=20261231a"></script>
-<script defer src="gm-vehicles-data.js?v=20261231a"></script>
-<script defer src="stellantis-vehicles-data.js?v=20261231a"></script>
-<script defer src="ford-vehicles-data.js?v=20261231a"></script>
-<script defer src="byd-saic-geely-vehicles-data.js?v=20261231a"></script>
-<script defer src="pontiac-vehicles-data.js?v=20261231a"></script>
-<script defer src="saturn-vehicles-data.js?v=20261231a"></script>
-<script defer src="mercury-vehicles-data.js?v=20261231a"></script>
-<script defer src="oldsmobile-vehicles-data.js?v=20261231a"></script>
-<script defer src="vauxhall-vehicles-data.js?v=20261231a"></script>
-<script defer src="nissan-vehicles-data.js?v=20261231a"></script>
-<script defer src="infiniti-vehicles-data.js?v=20261231a"></script>
-<script defer src="mazda-vehicles-data.js?v=20261231a"></script>
-<script defer src="subaru-vehicles-data.js?v=20261231a"></script>
-<script defer src="mitsubishi-vehicles-data.js?v=20261231a"></script>
-<script defer src="suzuki-vehicles-data.js?v=20261231a"></script>
-<script defer src="renault-vehicles-data.js?v=20261231a"></script>
-<script defer src="dacia-vehicles-data.js?v=20261231a"></script>
-<script defer src="volvo-vehicles-data.js?v=20261231a"></script>
-<script defer src="site-store.js?v=20261231a"></script>
-<script defer src="vehicle-groups.js?v=20261231a"></script>
-<script defer src="vin-data.js?v=20261231a"></script>
-<script defer src="trims-supplement.js?v=20261231a"></script>
-<script defer src="home.js?v=20261231a"></script>
-<script defer src="site-stats.js?v=20261231a"></script>
+<script defer src="data.js?v=20261231c"></script>
+<script defer src="toyota-vehicles-data.js?v=20261231c"></script>
+<script defer src="vw-vehicles-data.js?v=20261231c"></script>
+<script defer src="hyundai-vehicles-data.js?v=20261231c"></script>
+<script defer src="gm-vehicles-data.js?v=20261231c"></script>
+<script defer src="stellantis-vehicles-data.js?v=20261231c"></script>
+<script defer src="ford-vehicles-data.js?v=20261231c"></script>
+<script defer src="byd-saic-geely-vehicles-data.js?v=20261231c"></script>
+<script defer src="pontiac-vehicles-data.js?v=20261231c"></script>
+<script defer src="saturn-vehicles-data.js?v=20261231c"></script>
+<script defer src="mercury-vehicles-data.js?v=20261231c"></script>
+<script defer src="oldsmobile-vehicles-data.js?v=20261231c"></script>
+<script defer src="vauxhall-vehicles-data.js?v=20261231c"></script>
+<script defer src="nissan-vehicles-data.js?v=20261231c"></script>
+<script defer src="infiniti-vehicles-data.js?v=20261231c"></script>
+<script defer src="mazda-vehicles-data.js?v=20261231c"></script>
+<script defer src="subaru-vehicles-data.js?v=20261231c"></script>
+<script defer src="mitsubishi-vehicles-data.js?v=20261231c"></script>
+<script defer src="suzuki-vehicles-data.js?v=20261231c"></script>
+<script defer src="renault-vehicles-data.js?v=20261231c"></script>
+<script defer src="dacia-vehicles-data.js?v=20261231c"></script>
+<script defer src="volvo-vehicles-data.js?v=20261231c"></script>
+<script defer src="bmw-vehicles-data.js?v=20261231c"></script>
+<script defer src="mini-vehicles-data.js?v=20261231c"></script>
+<script defer src="land-rover-vehicles-data.js?v=20261231c"></script>
+<script defer src="jaguar-vehicles-data.js?v=20261231c"></script>
+<script defer src="mercedes-benz-vehicles-data.js?v=20261231c"></script>
+<script defer src="isuzu-vehicles-data.js?v=20261231c"></script>
+<script defer src="saab-vehicles-data.js?v=20261231c"></script>
+<script defer src="site-store.js?v=20261231c"></script>
+<script defer src="vehicle-groups.js?v=20261231c"></script>
+<script defer src="vin-data.js?v=20261231c"></script>
+<script defer src="trims-supplement.js?v=20261231c"></script>
+<script defer src="home.js?v=20261231c"></script>
+<script defer src="site-stats.js?v=20261231c"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */
   (function () {
@@ -310,7 +321,7 @@
     if (mp && s.makesWithParts) mp.textContent = f(s.makesWithParts);
   })();
 </script>
-<script defer src="header-menu.js?v=20261231a"></script>
+<script defer src="header-menu.js?v=20261231c"></script>
 
 </body>
 </html>

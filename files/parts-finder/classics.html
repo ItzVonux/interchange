@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="garage.css?v=20261231a" />
-<link rel="stylesheet" href="header-menu.css?v=20261231a" />
-<link rel="stylesheet" href="assets/concrete-bg.css?v=20261231a" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="assets/concrete-bg.css?v=20261231a" /></noscript>
-<link rel="stylesheet" href="home-garage.css?v=20261231a" />
+<link rel="stylesheet" href="garage.css?v=20261231c" />
+<link rel="stylesheet" href="header-menu.css?v=20261231c" />
+<link rel="stylesheet" href="assets/concrete-bg.css?v=20261231c" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="assets/concrete-bg.css?v=20261231c" /></noscript>
+<link rel="stylesheet" href="home-garage.css?v=20261231c" />
 <link rel="canonical" href="https://interchangegarage.com/classics" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Interchange Garage" />
@@ -82,7 +82,7 @@
 <p id="classicStatus" role="status" aria-live="polite" class="note"></p><div id="results"></div>
 <footer><p><a href="finder">Car parts finder</a> · <a href="bikes">Motorcycles</a> · <a href="junkyards">Junkyards near you</a> · <a href="site-roadmap">Roadmap</a> · <a href="disclaimer">Disclaimer</a></p></footer>
 </div></main>
-<script src="pre1970-pilot.js?v=20261231a"></script>
+<script src="pre1970-pilot.js?v=20261231c"></script>
 <script>
 (function(){"use strict";
 var D=PRE1970_PILOT, all=D.vehicles.concat(D.bikes), byId={};
@@ -92,18 +92,19 @@ function cnt(s){return D.entries.filter(function(e){return e.status===s;}).lengt
 document.getElementById("counts").innerHTML='<div class="count"><b>'+D.vehicles.length+'</b><span>classic cars</span></div><div class="count"><b>'+D.bikes.length+'</b><span>classic bikes</span></div><div class="count"><b>'+D.entries.length+'</b><span>entries</span></div><div class="count"><b>'+cnt("verified")+'</b><span>verified bolt-ons</span></div><div class="count"><b>'+cnt("check")+'</b><span>CHECK FIRST</span></div>';
 var _cn=document.getElementById("countsNote");
 if(_cn)_cn.textContent="+"+cnt("spec")+" verified spec (no donor) · "+cnt("trap")+" trap — not counted as bolt-ons.";
+var AZ=new Intl.Collator("en",{sensitivity:"base"});function az(a,b){return AZ.compare(String(a),String(b));}
 var kindSel=document.getElementById("kindSel"),makeSel=document.getElementById("makeSel"),vehSel=document.getElementById("vehSel"),subSel=document.getElementById("subSel"),trimSel=document.getElementById("trimSel");
 function list(){return D[kindSel.value];}
-function fillMakes(){var ms=[];list().forEach(function(v){if(ms.indexOf(v.make)<0)ms.push(v.make);});ms.sort();makeSel.innerHTML=ms.map(function(m){return '<option>'+esc(m)+'</option>';}).join("");fillVeh();}
-function fillVeh(){var l=list().filter(function(v){return v.make===makeSel.value;});vehSel.innerHTML=l.map(function(v){return '<option value="'+esc(v.id)+'">'+esc(v.model)+' · '+esc(v.years)+' · '+esc(v.generation)+'</option>';}).join("");fillSubTrim();}
-function fillOpts(sel,vals,empty){sel.innerHTML=vals&&vals.length?vals.map(function(v){return '<option>'+esc(v)+'</option>';}).join(""):'<option value="">'+empty+'</option>';sel.disabled=!(vals&&vals.length);}
+function fillMakes(){var ms=[];list().forEach(function(v){if(ms.indexOf(v.make)<0)ms.push(v.make);});ms.sort(az);makeSel.innerHTML=ms.map(function(m){return '<option>'+esc(m)+'</option>';}).join("");fillVeh();}
+function fillVeh(){var l=list().filter(function(v){return v.make===makeSel.value;}).sort(function(a,b){return az(a.model,b.model)||az(a.years,b.years)||az(a.generation,b.generation);});vehSel.innerHTML=l.map(function(v){return '<option value="'+esc(v.id)+'">'+esc(v.model)+' · '+esc(v.years)+' · '+esc(v.generation)+'</option>';}).join("");fillSubTrim();}
+function fillOpts(sel,vals,empty){var vs=vals?vals.filter(function(v,i){return vals.indexOf(v)===i;}):[];sel.innerHTML=vs.length?vs.slice().sort(az).map(function(v){return '<option'+(v===vs[0]?' selected':'')+'>'+esc(v)+'</option>';}).join(""):'<option value="">'+empty+'</option>';sel.disabled=!vs.length;}
 function fillSubTrim(){var v=byId[vehSel.value];if(!v)return;fillOpts(subSel,v.subModels,"Not listed");fillOpts(trimSel,v.trims,"Trim not listed");render();}
 function render(){var v=byId[vehSel.value];if(!v)return;var mine=D.entries.filter(function(e){return e.fits.indexOf(v.id)>=0;});
  var label=v.years+" "+v.make+" "+v.model+(subSel.value?" "+subSel.value:"")+(trimSel.value?" "+trimSel.value:"");
  var html='<h2 class="cathead">'+esc(label)+'</h2><p class="note">'+esc(v.generation)+(v.platform?' · '+esc(v.platform):'')+(v.notes?' — '+esc(v.notes):'')+'</p><p class="note">'+mine.length+' entries</p>';
  if(!mine.length)html+='<p class="empty">No entries yet for this one — listed so you can find your exact vehicle; fits are added only when sourced.</p>';
  var STAMPS={verified:'<span class="stamp stamp-v">✓ Verified bolt-on</span>',size:'<span class="stamp stamp-s">✓ Verified size match</span>',spec:'<span class="stamp stamp-s">✓ Verified spec — no donor yet</span>',trap:'<span class="stamp stamp-t">✕ Trap — does NOT bolt on</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
- mine.forEach(function(e){var donors=e.fits.filter(function(x){return x!==v.id;}).map(function(x){var d=byId[x];return d?'<li>'+esc(d.make)+' '+esc(d.model)+' · '+esc(d.years)+'</li>':'';}).join("");
+ mine.slice().sort(function(a,b){return az(a.part,b.part);}).forEach(function(e){var donors=e.fits.filter(function(x){return x!==v.id;}).map(function(x){return byId[x];}).filter(Boolean).sort(function(a,b){return az(a.make,b.make)||az(a.model,b.model)||az(a.years,b.years);}).map(function(d){return '<li>'+esc(d.make)+' '+esc(d.model)+' · '+esc(d.years)+'</li>';}).join("");
   var donorLabel=e.status==="trap"?'Differs from — do NOT pull this part off:':'Also fits / pull it off:';
   html+='<article class="card"><h3>'+esc(e.part)+(STAMPS[e.status]||STAMPS.check)+'</h3>'+(e.spec?'<div class="spec">'+esc(e.spec)+'</div>':'')+(donors?'<p class="donors"><strong>'+donorLabel+'</strong></p><ul class="donors">'+donors+'</ul>':'<p class="note">No other donor listed yet.</p>')+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+((e.sources&&e.sources.length)?'<p class="src">Sources: '+e.sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+'</a>';}).join(" · ")+' · '+esc(e.code)+'</p>':'<p class="src">Sources not recorded on this entry — verify before buying. · '+esc(e.code)+'</p>')+'</article>';});
  document.getElementById("results").innerHTML=html;
@@ -118,6 +119,6 @@ var _id=_p.get("vehicle");
 if(_id&&byId[_id]){makeSel.value=byId[_id].make; fillVeh(); vehSel.value=_id; fillSubTrim();}
 })();
 </script>
-<script src="header-menu.js?v=20261231a"></script>
+<script src="header-menu.js?v=20261231c"></script>
 </body>
 </html>

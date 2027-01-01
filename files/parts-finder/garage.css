@@ -429,3 +429,7 @@ footer a, .foot a { display: inline-flex; align-items: center; min-height: 44px;
 .donor, .donor .body, .donor .note, .donor .specs span,
 .sources, .sources a { overflow-wrap: anywhere; }
 .donor .body { min-width: 0; }
+
+/* Collapse-after-select: single selected button + Change button. */
+.makegrid:has(> .makebtn:only-child), .catgrid:has(> .catbtn:only-child) { grid-template-columns: minmax(118px, 260px); }
+.seemore[hidden] { display: none; }

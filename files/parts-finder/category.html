@@ -50,7 +50,7 @@
   </footer>
 </main>
 
-<script src="site-stats.js?v=20261227a"></script>
+<script src="site-stats.js?v=20261231c"></script>
 <script src="header-menu.js?v=20261227a"></script>
 <script>
 (function () {
@@ -92,7 +92,9 @@
   if (!cat) {
     title.innerHTML = "Pick a <em>category</em>";
     lede.innerHTML = "This link doesn&rsquo;t name a category. Pick one from the list:";
-    list.innerHTML = Object.keys(CATS).map(function (k) {
+    list.innerHTML = Object.keys(CATS).sort(function (a, b) {
+      return new Intl.Collator("en", { sensitivity: "base" }).compare(CATS[a].label, CATS[b].label);
+    }).map(function (k) {
       return '<div class="hm-part-row"><span class="hm-pn"><a href="category?cat=' + k + '" style="color:#f3f1ec;text-decoration:none">' + CATS[k].label + "</a></span>" +
         '<span class="hm-pm">' + fmt((S.categories[k] || {}).entries) + " entries</span></div>";
     }).join("");
@@ -112,7 +114,7 @@
 
   /* The full list is a big file; only this page loads it, and only for its category. */
   var script = document.createElement("script");
-  script.src = "category-" + cat.slug + ".js?v=20261227a";
+  script.src = "category-" + cat.slug + ".js?v=20261231c";
   script.onload = render;
   script.onerror = function () {
     empty.hidden = false;
@@ -124,7 +126,8 @@
 
   function render() {
     var data = window.INTERCHANGE_CATEGORY || { parts: [] };
-    var parts = data.parts || [];
+    var AZ = new Intl.Collator("en", { sensitivity: "base" });
+    var parts = (data.parts || []).slice().sort(function (a, b) { return AZ.compare(a.n, b.n); });
 
     if (!parts.length) {
       empty.hidden = false;

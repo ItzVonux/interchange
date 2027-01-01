@@ -26,7 +26,14 @@
     window.SUZUKI_VEHICLES || [],
     window.RENAULT_VEHICLES || [],
     window.DACIA_VEHICLES || [],
-    window.VOLVO_VEHICLES || []
+    window.VOLVO_VEHICLES || [],
+    window.BMW_VEHICLES || [],
+    window.MINI_VEHICLES || [],
+    window.LAND_ROVER_VEHICLES || [],
+    window.JAGUAR_VEHICLES || [],
+    window.MERCEDES_BENZ_VEHICLES || [],
+    window.ISUZU_VEHICLES || [],
+    window.SAAB_VEHICLES || []
   );
   VEHICLES.forEach(function (v, i) { v._i = i; });
 
@@ -382,7 +389,14 @@
     "Renault": "renault-parts",
     "Dacia": "dacia-parts",
     "Volvo": "volvo-parts",
-    "Lexus": "lexus"
+    "Lexus": "lexus",
+    "BMW": "bmw-parts",
+    "MINI": "mini-parts",
+    "Land Rover": "land-rover-parts",
+    "Jaguar": "jaguar-parts",
+    "Mercedes-Benz": "mercedes-benz-parts",
+    "Isuzu": "isuzu-parts",
+    "Saab": "saab-parts"
   };
 
   var PAGE_GROUP = {
@@ -425,54 +439,68 @@
     "suzuki-parts": "suzuki",
     "renault-parts": "renault",
     "dacia-parts": "dacia",
-    "volvo-parts": "volvo"
+    "volvo-parts": "volvo",
+    "bmw-parts": "bmw",
+    "mini-parts": "mini",
+    "land-rover-parts": "landrover",
+    "jaguar-parts": "jaguar",
+    "mercedes-benz-parts": "mercedesbenz",
+    "isuzu-parts": "isuzu",
+    "saab-parts": "saab"
   };
 
   /* Each group lists the data files the finder needs and the array each one declares.
      A Civic-family car needs its parts, brakes and body files, so all three are listed. */
   var GROUPS = {
     civic: { label: "Civic / Integra", page: "civic-integra-parts", files: [
-      ["parts-data.js?v=20261231a", "HONDA_CIVIC_INTEGRA_PARTS"],
-      ["brakes-data.js?v=20261231a", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
-      ["remaining-data.js?v=20261231a", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
+      ["parts-data.js?v=20261231c", "HONDA_CIVIC_INTEGRA_PARTS"],
+      ["brakes-data.js?v=20261231c", "HONDA_CIVIC_INTEGRA_BRAKES_SUSPENSION"],
+      ["remaining-data.js?v=20261231c", "HONDA_CIVIC_INTEGRA_REMAINING_PARTS"]
     ] },
-    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl", files: [["accord-data.js?v=20261231a", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261231a", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
-    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey", files: [["pilot-data.js?v=20261231a", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
-    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element", files: [["crv-data.js?v=20261231a", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
-    fit: { label: "Fit / Jazz", page: "fit-jazz", files: [["fit-data.js?v=20261231a", "HONDA_FIT_JAZZ_PARTS"]] },
-    s2000: { label: "S2000 / NSX", page: "s2000-nsx", files: [["s2000-data.js?v=20261231a", "HONDA_S2000_NSX_PARTS"]] },
-    kei: { label: "Kei cars", page: "kei", files: [["kei-data.js?v=20261231a", "HONDA_KEI_PARTS"]] },
-    "toyota-cars": { label: "Toyota cars", page: "toyota-cars", files: [["toyota-cars-data.js?v=20261231a", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261231a", "TOYOTA_CARS_PARTS_2"]] },
-    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs", files: [["toyota-suvs-data.js?v=20261231a", "TOYOTA_SUVS_PARTS"]] },
-    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans", files: [["toyota-trucks-vans-data.js?v=20261231a", "TOYOTA_TRUCKS_VANS_PARTS"]] },
-    lexus: { label: "Lexus", page: "lexus", files: [["lexus-data.js?v=20261231a", "LEXUS_PARTS"]] },
-    vw: { label: "Volkswagen", page: "vw-parts", files: [["vw-parts-data.js?v=20261231a", "VW_PARTS"], ["vw-parts-data-2.js?v=20261231a", "VW_PARTS_2"]] },
-    audi: { label: "Audi", page: "audi-parts", files: [["audi-parts-data.js?v=20261231a", "AUDI_PARTS"]] },
-    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts", files: [["skoda-seat-cupra-parts-data.js?v=20261231a", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261231a", "SKODA_SEAT_CUPRA_PARTS_2"]] },
-    porsche: { label: "Porsche", page: "porsche-parts", files: [["porsche-parts-data.js?v=20261231a", "PORSCHE_PARTS"]] },
-    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts", files: [["hyundai-parts-data.js?v=20261231a", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261231a", "HYUNDAI_PARTS_2"]] },
-    genesis: { label: "Genesis", page: "genesis-parts", files: [["genesis-parts-data.js?v=20261231a", "GENESIS_PARTS"]] },
-    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts", files: [["byd-saic-geely-parts-data.js?v=20261231a", "BYD_SAIC_GEELY_PARTS"]] },
-    chevrolet: { label: "Chevrolet", page: "chevrolet-parts", files: [["chevrolet-parts-data.js?v=20261231a", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261231a", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261231a", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261231a", "CHEVROLET_PARTS_4"]] },
-    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts", files: [["buick-gmc-cadillac-parts-data.js?v=20261231a", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261231a", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261231a", "BUICK_GMC_CADILLAC_PARTS_3"]] },
-    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261231a", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261231a", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
-    nissan: { label: "Nissan", page: "nissan-parts", files: [["nissan-parts-data.js?v=20261231a", "NISSAN_PARTS"]] },
-    infiniti: { label: "Infiniti", page: "infiniti-parts", files: [["infiniti-parts-data.js?v=20261231a", "INFINITI_PARTS"]] },
-    mazda: { label: "Mazda", page: "mazda-parts", files: [["mazda-parts-data.js?v=20261231a", "MAZDA_PARTS"]] },
-    subaru: { label: "Subaru", page: "subaru-parts", files: [["subaru-parts-data.js?v=20261231a", "SUBARU_PARTS"]] },
-    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts", files: [["mitsubishi-parts-data.js?v=20261231a", "MITSUBISHI_PARTS"]] },
-    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts", files: [["jeep-ram-parts-data.js?v=20261231a", "JEEP_RAM_PARTS"]] },
-    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts", files: [["dodge-chrysler-parts-data.js?v=20261231a", "DODGE_CHRYSLER_PARTS"]] },
-    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261231a", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
-    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts", files: [["fiat-alfa-maserati-parts-data.js?v=20261231a", "FIAT_ALFA_MASERATI_PARTS"]] },
-    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts", files: [["opel-vauxhall-parts-data.js?v=20261231a", "OPEL_VAUXHALL_PARTS"]] },
-    ford: { label: "Ford", page: "ford-parts", files: [["ford-parts-data.js?v=20261231a", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261231a", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261231a", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261231a", "FORD_PARTS_4"]] },
-    lincoln: { label: "Lincoln", page: "lincoln-parts", files: [["lincoln-parts-data.js?v=20261231a", "LINCOLN_PARTS"]] },
-    mercury: { label: "Mercury", page: "mercury-parts", files: [["mercury-parts-data.js?v=20261231a", "MERCURY_PARTS"]] },
-    suzuki: { label: "Suzuki", page: "suzuki-parts", files: [["suzuki-parts-data.js?v=20261231a", "SUZUKI_PARTS"]] },
-    renault: { label: "Renault", page: "renault-parts", files: [["renault-parts-data.js?v=20261231a", "RENAULT_PARTS"]] },
-    dacia: { label: "Dacia", page: "dacia-parts", files: [["dacia-parts-data.js?v=20261231a", "DACIA_PARTS"]] },
-    volvo: { label: "Volvo", page: "volvo-parts", files: [["volvo-parts-data.js?v=20261231a", "VOLVO_PARTS"]] },
+    accord: { label: "Accord / TSX / TL", page: "accord-tsx-tl", files: [["accord-data.js?v=20261231c", "HONDA_ACCORD_TSX_TL_PARTS"], ["accord-data-2.js?v=20261231c", "HONDA_ACCORD_TSX_TL_PARTS_2"]] },
+    pilot: { label: "Pilot / MDX / Odyssey", page: "pilot-mdx-odyssey", files: [["pilot-data.js?v=20261231c", "HONDA_PILOT_MDX_ODYSSEY_PARTS"]] },
+    crv: { label: "CR-V / HR-V / Element", page: "crv-hrv-element", files: [["crv-data.js?v=20261231c", "HONDA_CRV_HRV_ELEMENT_PARTS"]] },
+    fit: { label: "Fit / Jazz", page: "fit-jazz", files: [["fit-data.js?v=20261231c", "HONDA_FIT_JAZZ_PARTS"]] },
+    s2000: { label: "S2000 / NSX", page: "s2000-nsx", files: [["s2000-data.js?v=20261231c", "HONDA_S2000_NSX_PARTS"]] },
+    kei: { label: "Kei cars", page: "kei", files: [["kei-data.js?v=20261231c", "HONDA_KEI_PARTS"]] },
+    "toyota-cars": { label: "Toyota cars", page: "toyota-cars", files: [["toyota-cars-data.js?v=20261231c", "TOYOTA_CARS_PARTS"], ["toyota-cars-data-2.js?v=20261231c", "TOYOTA_CARS_PARTS_2"]] },
+    "toyota-suvs": { label: "Toyota SUVs", page: "toyota-suvs", files: [["toyota-suvs-data.js?v=20261231c", "TOYOTA_SUVS_PARTS"]] },
+    "toyota-trucks": { label: "Toyota trucks & vans", page: "toyota-trucks-vans", files: [["toyota-trucks-vans-data.js?v=20261231c", "TOYOTA_TRUCKS_VANS_PARTS"]] },
+    lexus: { label: "Lexus", page: "lexus", files: [["lexus-data.js?v=20261231c", "LEXUS_PARTS"]] },
+    vw: { label: "Volkswagen", page: "vw-parts", files: [["vw-parts-data.js?v=20261231c", "VW_PARTS"], ["vw-parts-data-2.js?v=20261231c", "VW_PARTS_2"]] },
+    audi: { label: "Audi", page: "audi-parts", files: [["audi-parts-data.js?v=20261231c", "AUDI_PARTS"]] },
+    skoda: { label: "Škoda / SEAT / Cupra", page: "skoda-seat-cupra-parts", files: [["skoda-seat-cupra-parts-data.js?v=20261231c", "SKODA_SEAT_CUPRA_PARTS"], ["skoda-seat-cupra-parts-data-2.js?v=20261231c", "SKODA_SEAT_CUPRA_PARTS_2"]] },
+    porsche: { label: "Porsche", page: "porsche-parts", files: [["porsche-parts-data.js?v=20261231c", "PORSCHE_PARTS"]] },
+    hyundai: { label: "Hyundai / Kia", page: "hyundai-parts", files: [["hyundai-parts-data.js?v=20261231c", "HYUNDAI_PARTS"], ["hyundai-parts-data-2.js?v=20261231c", "HYUNDAI_PARTS_2"]] },
+    genesis: { label: "Genesis", page: "genesis-parts", files: [["genesis-parts-data.js?v=20261231c", "GENESIS_PARTS"]] },
+    bydsaic: { label: "BYD / MG / Roewe / Geely / Lynk & Co", page: "byd-saic-geely-parts", files: [["byd-saic-geely-parts-data.js?v=20261231c", "BYD_SAIC_GEELY_PARTS"]] },
+    chevrolet: { label: "Chevrolet", page: "chevrolet-parts", files: [["chevrolet-parts-data.js?v=20261231c", "CHEVROLET_PARTS"], ["chevrolet-parts-data-2.js?v=20261231c", "CHEVROLET_PARTS_2"], ["chevrolet-parts-data-3.js?v=20261231c", "CHEVROLET_PARTS_3"], ["chevrolet-parts-data-4.js?v=20261231c", "CHEVROLET_PARTS_4"]] },
+    buickgmc: { label: "Buick / GMC / Cadillac", page: "buick-gmc-cadillac-parts", files: [["buick-gmc-cadillac-parts-data.js?v=20261231c", "BUICK_GMC_CADILLAC_PARTS"], ["buick-gmc-cadillac-parts-data-2.js?v=20261231c", "BUICK_GMC_CADILLAC_PARTS_2"], ["buick-gmc-cadillac-parts-data-3.js?v=20261231c", "BUICK_GMC_CADILLAC_PARTS_3"]] },
+    pontiac: { label: "Pontiac / Saturn / Oldsmobile", page: "pontiac-saturn-oldsmobile-parts", files: [["pontiac-saturn-oldsmobile-parts-data.js?v=20261231c", "PONTIAC_SATURN_OLDSMOBILE_PARTS"], ["pontiac-saturn-oldsmobile-parts-data-2.js?v=20261231c", "PONTIAC_SATURN_OLDSMOBILE_PARTS_2"]] },
+    nissan: { label: "Nissan", page: "nissan-parts", files: [["nissan-parts-data.js?v=20261231c", "NISSAN_PARTS"]] },
+    infiniti: { label: "Infiniti", page: "infiniti-parts", files: [["infiniti-parts-data.js?v=20261231c", "INFINITI_PARTS"]] },
+    mazda: { label: "Mazda", page: "mazda-parts", files: [["mazda-parts-data.js?v=20261231c", "MAZDA_PARTS"]] },
+    subaru: { label: "Subaru", page: "subaru-parts", files: [["subaru-parts-data.js?v=20261231c", "SUBARU_PARTS"]] },
+    mitsubishi: { label: "Mitsubishi", page: "mitsubishi-parts", files: [["mitsubishi-parts-data.js?v=20261231c", "MITSUBISHI_PARTS"]] },
+    jeepram: { label: "Jeep / Ram", page: "jeep-ram-parts", files: [["jeep-ram-parts-data.js?v=20261231c", "JEEP_RAM_PARTS"]] },
+    dodgechrysler: { label: "Dodge / Chrysler", page: "dodge-chrysler-parts", files: [["dodge-chrysler-parts-data.js?v=20261231c", "DODGE_CHRYSLER_PARTS"]] },
+    psa: { label: "Peugeot / Citroën / DS / Lancia / Talbot / Simca", page: "peugeot-citroen-ds-lancia-parts", files: [["peugeot-citroen-ds-lancia-parts-data.js?v=20261231c", "PEUGEOT_CITROEN_DS_LANCIA_PARTS"]] },
+    fiatalfa: { label: "Fiat / Alfa Romeo / Maserati", page: "fiat-alfa-maserati-parts", files: [["fiat-alfa-maserati-parts-data.js?v=20261231c", "FIAT_ALFA_MASERATI_PARTS"]] },
+    opelvauxhall: { label: "Opel / Vauxhall", page: "opel-vauxhall-parts", files: [["opel-vauxhall-parts-data.js?v=20261231c", "OPEL_VAUXHALL_PARTS"]] },
+    ford: { label: "Ford", page: "ford-parts", files: [["ford-parts-data.js?v=20261231c", "FORD_PARTS"], ["ford-parts-data-2.js?v=20261231c", "FORD_PARTS_2"], ["ford-parts-data-3.js?v=20261231c", "FORD_PARTS_3"], ["ford-parts-data-4.js?v=20261231c", "FORD_PARTS_4"]] },
+    lincoln: { label: "Lincoln", page: "lincoln-parts", files: [["lincoln-parts-data.js?v=20261231c", "LINCOLN_PARTS"]] },
+    mercury: { label: "Mercury", page: "mercury-parts", files: [["mercury-parts-data.js?v=20261231c", "MERCURY_PARTS"]] },
+    suzuki: { label: "Suzuki", page: "suzuki-parts", files: [["suzuki-parts-data.js?v=20261231c", "SUZUKI_PARTS"]] },
+    renault: { label: "Renault", page: "renault-parts", files: [["renault-parts-data.js?v=20261231c", "RENAULT_PARTS"]] },
+    dacia: { label: "Dacia", page: "dacia-parts", files: [["dacia-parts-data.js?v=20261231c", "DACIA_PARTS"]] },
+    volvo: { label: "Volvo", page: "volvo-parts", files: [["volvo-parts-data.js?v=20261231c", "VOLVO_PARTS"]] },
+    bmw: { label: "BMW", page: "bmw-parts", files: [["bmw-parts-data.js?v=20261231c", "BMW_PARTS"]] },
+    mini: { label: "MINI", page: "mini-parts", files: [["mini-parts-data.js?v=20261231c", "MINI_PARTS"]] },
+    landrover: { label: "Land Rover", page: "land-rover-parts", files: [["land-rover-parts-data.js?v=20261231c", "LAND_ROVER_PARTS"]] },
+    jaguar: { label: "Jaguar", page: "jaguar-parts", files: [["jaguar-parts-data.js?v=20261231c", "JAGUAR_PARTS"]] },
+    mercedesbenz: { label: "Mercedes-Benz", page: "mercedes-benz-parts", files: [["mercedes-benz-parts-data.js?v=20261231c", "MERCEDES_BENZ_PARTS"]] },
+    isuzu: { label: "Isuzu", page: "isuzu-parts", files: [["isuzu-parts-data.js?v=20261231c", "ISUZU_PARTS"]] },
+    saab: { label: "Saab", page: "saab-parts", files: [["saab-parts-data.js?v=20261231c", "SAAB_PARTS"]] },
     /* Reverse lookup / part-number search only: Lighting and Audio entries
        live in lighting-audio-data.js, which loadGroup appends to every
        group, so this group loads that file alone and each entry is found
@@ -487,7 +515,7 @@
     { id: "Engine", label: "Engine", icon: '<path d="M12 12V7h6v5M7 12h20v12H7zM12 18h10M7 18H4M27 15h3"/>' }
   ];
 
-  var OTHER_CATS = { Transmission: "Transmission", Body: "body", Interior: "interior", Electrical: "electrical", Cooling: "cooling", Exhaust: "exhaust", Lighting: "lighting", Audio: "audio" };
+  var OTHER_CATS = { Transmission: "Transmission", Body: "Body", Interior: "Interior", Electrical: "Electrical", Cooling: "Cooling", Exhaust: "Exhaust", Lighting: "Lighting", Audio: "Audio" };
 
   /* Every make with cars in the data, plus the ones still to come.
      A make is live in the picker as soon as its vehicle file is loaded; the
@@ -497,6 +525,7 @@
     { name: "Alfa Romeo", group: "Stellantis" },
     { name: "AMC", group: "AMC" },
     { name: "Audi", group: "VW Group" },
+    { name: "BMW", group: "BMW Group" },
     { name: "Buick", group: "GM" },
     { name: "BYD", group: "BYD" },
     { name: "Cadillac", group: "GM" },
@@ -516,16 +545,21 @@
     { name: "Honda" },
     { name: "Hyundai", group: "Hyundai–Kia" },
     { name: "Infiniti", group: "Nissan" },
+    { name: "Isuzu", group: "Isuzu" },
+    { name: "Jaguar", group: "Jaguar Land Rover" },
     { name: "Jeep", group: "Stellantis" },
     { name: "Kia", group: "Hyundai–Kia" },
     { name: "Lancia", group: "Stellantis" },
+    { name: "Land Rover", group: "Jaguar Land Rover" },
     { name: "Lexus" },
     { name: "Lincoln", group: "Ford Motor Co." },
     { name: "Lynk & Co", group: "Geely Group" },
     { name: "Maserati", group: "Stellantis" },
     { name: "Mazda", group: "Mazda" },
+    { name: "Mercedes-Benz", group: "Mercedes-Benz Group" },
     { name: "Mercury", group: "Ford Motor Co." },
     { name: "MG", group: "SAIC" },
+    { name: "MINI", group: "BMW Group" },
     { name: "Mitsubishi", group: "Mitsubishi" },
     { name: "Nissan", group: "Nissan" },
     { name: "Oldsmobile", group: "GM" },
@@ -537,6 +571,7 @@
     { name: "Ram", group: "Stellantis" },
     { name: "Renault", group: "Renault Group" },
     { name: "Roewe", group: "SAIC" },
+    { name: "Saab", group: "Saab" },
     { name: "Saturn", group: "GM" },
     { name: "SEAT", group: "VW Group" },
     { name: "Simca", group: "Stellantis" },
@@ -549,8 +584,6 @@
     { name: "Volkswagen", group: "VW Group" },
     { name: "Volvo", group: "Volvo" }
   ];
-  var TOP_N = 8;
-  var TOP_MAKES = ["Acura", "Audi", "Ford", "Honda", "Hyundai", "Lexus", "Toyota", "Volkswagen"];
 
   var MAKE_BLURB = {
     Honda: "Civic, Accord, CR-V, Fit and the rest of the main list.",
@@ -600,11 +633,24 @@
     Infiniti: "G35 / G37, Q50, QX60 — Nissan platforms, filed separately.",
     Mazda: "MX-5, 3, 6, RX-7 / RX-8, CX-5 — Ford-era sharing is named in the notes.",
     Subaru: "Impreza, WRX, Legacy, Forester, Outback — the 86 / BRZ twin is Toyota's.",
-    Mitsubishi: "Lancer Evo, Eclipse, Outlander, Pajero — alliance hardware, own part numbers."
+    Mitsubishi: "Lancer Evo, Eclipse, Outlander, Pajero — alliance hardware, own part numbers.",
+    BMW: "3 Series, 5 Series, X3 / X5, Z4 — 5x120 for decades, 5x112 on the UKL/FAAR cars; never mix them.",
+    MINI: "Hatch, Clubman, Countryman — R cars are 4x100, F cars 5x112, R60 Countryman 5x120.",
+    "Land Rover": "Defender, Discovery, Range Rover, Freelander, Evoque — classic 5x165.1, modern 5x120, Freelander 1 5x114.3.",
+    Jaguar: "XJ, XF, XE, F-Type, E-Pace / F-Pace — modern cars 5x108, classics 5x120.65.",
+    "Mercedes-Benz": "C-Class, E-Class, S-Class, Sprinter — passenger cars 5x112, G-Class and Sprinter are the exceptions.",
+    Isuzu: "D-Max, Rodeo, Trooper, MU-X — trucks are 6x139.7; the GM twins (Ascender, Passport) are not.",
+    Saab: "900, 9000, 9-3, 9-5 — classic 4x114.3/4x108, NG cars 5x110, last cars 5x120."
   };
 
   /* ---------- helpers ---------- */
   var $ = function (id) { return document.getElementById(id); };
+
+  /* Picker A-Z: accent/case folded, no numeric collation (Peugeot 2008
+     sorts before 207, the order people scan for). Display-sort only —
+     data order and saved indices never change. */
+  var AZ = new Intl.Collator("en", { sensitivity: "base" });
+  function az(a, b) { return AZ.compare(String(a), String(b)); }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
@@ -1040,11 +1086,14 @@
   makeOrder.sort(function (a, b) { return VEHICLES.filter(function (v) { return v.make === b; }).length - VEHICLES.filter(function (v) { return v.make === a; }).length; });
 
   Object.keys(byMake).forEach(function (mk) {
-    byMake[mk].order.sort(function (a, b) { return byMake[mk].models[a][0].yearStart - byMake[mk].models[b][0].yearStart || a.localeCompare(b); });
+    byMake[mk].order.sort(az);
   });
 
   var state = { make: null, model: null, genIdx: 0, sub: null, trim: null, cat: null, partName: null, verifiedOnly: false };
   var makesOpen = false, roadOpen = false;
+  /* Collapse-after-select (button grids only): a system/part grid
+     collapses only on an explicit user tap, never on auto-pick. */
+  var catsOpen = true, partsOpen = true, revCatsOpen = true, revPartsOpen = true;
 
   /* "find" is the three-step finder; "reverse" answers "I have this part,
      what does it fit?" from the same page. */
@@ -1092,7 +1141,7 @@
     groupWaiters[group] = [cb];
 
     var files = GROUPS[group].files.slice();
-    files.push(["lighting-audio-data.js?v=20261231a", "LIGHTING_AUDIO_PARTS"]);
+    files.push(["lighting-audio-data.js?v=20261231c", "LIGHTING_AUDIO_PARTS"]);
     var entries = [];
 
     function done(err) {
@@ -1225,7 +1274,9 @@
 
   function renderMakes() {
     var q = ($("makeFilter").value || "").toLowerCase();
-    var shown = ALL_MAKES.filter(function (m) { return !q || m.name.toLowerCase().indexOf(q) >= 0; });
+    var shown = ALL_MAKES.filter(function (m) {
+      return !q || m.name.toLowerCase().indexOf(q) >= 0 || (m.label || "").toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return az(a.label || a.name, b.label || b.name); });
     var grid = $("makeGrid"), mb = $("makeMore");
 
     if (!shown.length) {
@@ -1234,21 +1285,22 @@
       return;
     }
 
+    /* Collapsed = the selected make only + Change make. Typing in the
+       filter re-opens with the filtered A-Z list. */
     var list = shown;
-    if (!q && !makesOpen && shown.length > TOP_N) {
-      list = TOP_MAKES.map(function (name) {
-        return shown.filter(function (m) { return m.name === name; })[0];
-      }).filter(Boolean);
+    if (!q && !makesOpen && state.make) {
       var sel = shown.filter(function (m) { return m.name === state.make; })[0];
-      if (sel && !list.some(function (m) { return m.name === sel.name; })) list = list.concat([sel]);
+      if (sel) list = [sel];
     }
 
-    if (q || shown.length <= TOP_N) {
+    if (q) {
       mb.style.display = "none";
     } else {
       mb.style.display = "";
       mb.setAttribute("aria-expanded", makesOpen ? "true" : "false");
-      mb.textContent = makesOpen ? "Show less ▴" : "See all " + shown.length + " makes ▾";
+      mb.setAttribute("aria-controls", "makeGrid");
+      mb.textContent = makesOpen ? "Close makes ▴"
+        : "Change make" + (state.make ? " — " + state.make : "") + " ▾";
     }
 
     grid.innerHTML = list.map(function (m) {
@@ -1280,9 +1332,17 @@
 
     var gens = mk.models[state.model] || [];
     if (state.genIdx >= gens.length) state.genIdx = 0;
-    gsel.innerHTML = gens.map(function (v, i) {
-      return '<option value="' + i + '"' + (i === state.genIdx ? " selected" : "") + ">" + esc(years(v)) + " — " + esc(genLabel(v)) + "</option>";
-    }).join("");
+    /* Generations display chronologically, but the option value stays the
+       original array index — genIdx is persisted in ?car=, My Garage and
+       the pull list, and re-indexing would point saved cars at the wrong
+       generation. */
+    gsel.innerHTML = gens.map(function (v, i) { return { v: v, i: i }; })
+      .sort(function (a, b) {
+        return a.v.yearStart - b.v.yearStart || a.v.yearEnd - b.v.yearEnd || az(genLabel(a.v), genLabel(b.v));
+      })
+      .map(function (x) {
+        return '<option value="' + x.i + '"' + (x.i === state.genIdx ? " selected" : "") + ">" + esc(years(x.v)) + " — " + esc(genLabel(x.v)) + "</option>";
+      }).join("");
     renderSubTrim(gens[state.genIdx]);
   }
 
@@ -1299,13 +1359,13 @@
     if (!sub || !trim) return;
     var bodies = (v && Array.isArray(v.bodyStyles)) ? v.bodyStyles : [];
     if (!bodies.length || bodies.indexOf(state.sub) < 0) state.sub = bodies[0] || null;
-    sub.innerHTML = bodies.length ? bodies.map(function (b) {
+    sub.innerHTML = bodies.length ? uniq(bodies).sort(az).map(function (b) {
       return '<option value="' + esc(b) + '"' + (b === state.sub ? " selected" : "") + ">" + esc(b) + "</option>";
     }).join("") : '<option value="">Not listed</option>';
     sub.disabled = !bodies.length;
     var trims = trimListFor(v);
     if (!trims.length || trims.indexOf(state.trim) < 0) state.trim = trims[0] || null;
-    trim.innerHTML = trims.length ? trims.map(function (t) {
+    trim.innerHTML = trims.length ? uniq(trims).sort(az).map(function (t) {
       return '<option value="' + esc(t) + '"' + (t === state.trim ? " selected" : "") + ">" + esc(t) + "</option>";
     }).join("") : '<option value="">Trim not listed — check by VIN</option>';
     trim.disabled = !trims.length;
@@ -1545,10 +1605,7 @@
     out.forEach(function (p) {
       p.verified = p.entries.every(function (e) { return !e.uncertain && e.boltOn; });
     });
-    out.sort(function (a, b) {
-      if (a.verified !== b.verified) return a.verified ? -1 : 1;
-      return a.name.localeCompare(b.name);
-    });
+    out.sort(function (a, b) { return az(a.name, b.name); });
     return out;
   }
 
@@ -1587,6 +1644,8 @@
   var EXTRA_CATS = Object.keys(OTHER_CATS).map(function (id) {
     return { id: id, label: CAT_LABEL[id] || id, icon: EXTRA_ICON };
   });
+  /* Systems A-Z by label everywhere (ids unchanged). */
+  var ALL_CATS = MAIN_CATS.concat(EXTRA_CATS).sort(function (a, b) { return az(a.label, b.label); });
 
   /* ---------- Wave 8 presentation counts ----------
      Depth that exists, shown honestly. Every number below is counted from
@@ -1616,7 +1675,7 @@
        usable on partial data; renderers only print the numbers when
        state is "ready", never a partial count as if it were the total. */
     var entries = entriesIn || withPinned(carEntries());
-    var cats = MAIN_CATS.concat(EXTRA_CATS).map(function (ct) {
+    var cats = ALL_CATS.map(function (ct) {
       return { id: ct.id, label: ct.label, n: 0, verified: 0, swaps: 0, parts: {} };
     });
     var byId = {};
@@ -1710,7 +1769,16 @@
     var byId = {};
     if (cc) cc.cats.forEach(function (c) { byId[c.id] = c; });
 
-    $("catGrid").innerHTML = MAIN_CATS.concat(EXTRA_CATS).map(function (ct) {
+    var catList = (!catsOpen && state.cat)
+      ? ALL_CATS.filter(function (ct) { return ct.id === state.cat; })
+      : ALL_CATS;
+    var catMore = $("catMore");
+    if (catMore) {
+      catMore.hidden = catsOpen || !state.cat;
+      catMore.setAttribute("aria-expanded", catsOpen ? "true" : "false");
+      catMore.textContent = "Change system — " + (CAT_LABEL[state.cat] || state.cat || "") + " ▾";
+    }
+    $("catGrid").innerHTML = catList.map(function (ct) {
       var c = byId[ct.id] || { n: 0, verified: 0, partCount: 0 };
       var ready = !!(cc && cc.state === "ready");
       var cn = !v ? "—"
@@ -1746,6 +1814,16 @@
     }
 
     var list = state.cat ? catParts(state.cat) : [];
+    var partMore = $("partMore");
+    if (partMore) {
+      partMore.hidden = partsOpen || !state.partName;
+      partMore.setAttribute("aria-expanded", partsOpen ? "true" : "false");
+      partMore.textContent = "Change part ▾";
+    }
+    if (!partsOpen && state.partName) {
+      var only = list.filter(function (p) { return p.name === state.partName; });
+      if (only.length) list = only;
+    }
     if (!state.cat) {
       row.innerHTML = '<span class="loadnote">Pick a system above to see the parts.</span>';
       return;
@@ -1770,10 +1848,10 @@
 
     var others = Object.keys(OTHER_CATS).filter(function (cat) {
       return carEntries().some(function (e) { return e.category === cat; });
-    });
+    }).sort(function (a, b) { return az(CAT_LABEL[a] || a, CAT_LABEL[b] || b); });
     if (group && others.length) {
       note.hidden = false;
-      note.innerHTML = "Also in this car: " + others.map(function (c) { return OTHER_CATS[c]; }).join(", ") +
+      note.innerHTML = "Also in this car: " + others.map(function (c) { return CAT_LABEL[c] || c; }).join(", ") +
         '. They live on the full list: <a href="' + GROUPS[group].page + '">' + esc(GROUPS[group].label) + " ›</a>";
     }
   }
@@ -1806,10 +1884,7 @@
       (e.donorVehicles || []).forEach(function (d) { add(d, e); });
     });
 
-    cards.sort(function (a, b) {
-      if (a.status !== b.status) return a.status === "v" ? -1 : 1;
-      return a.name.localeCompare(b.name);
-    });
+    cards.sort(function (a, b) { return az(a.name, b.name) || az(a.code || "", b.code || ""); });
     return cards;
   }
 
@@ -2348,8 +2423,8 @@
     if (cb) deferredWaiters.push(cb);
     if (DEFERRED_STATE === "loading") return;
     DEFERRED_STATE = "loading";
-    var files = ["oem-part-number-xref-1.js?v=20261231a", "oem-part-number-xref-2.js?v=20261231a",
-                 "while-youre-there.js?v=20261231a", "known-issues-data.js?v=20261231a"];
+    var files = ["oem-part-number-xref-1.js?v=20261231c", "oem-part-number-xref-2.js?v=20261231c",
+                 "while-youre-there.js?v=20261231c", "known-issues-data.js?v=20261231c"];
     var left = files.length, failed = false;
     files.forEach(function (src) {
       var s = document.createElement("script");
@@ -2377,7 +2452,7 @@
     if (indexWaiters) { indexWaiters.push(cb); return; }
     indexWaiters = [cb];
     var s = document.createElement("script");
-    s.src = "parts-index.js?v=20261231a";
+    s.src = "parts-index.js?v=20261231c";
     s.async = false;
     s.onload = function () {
       PART_INDEX = window.INTERCHANGE_INDEX || null;
@@ -2909,9 +2984,14 @@
     var grid = $("revCats");
     if (!grid) return;
     var all = (PART_INDEX && PART_INDEX.parts) || {};
-    var order = [];
-    MAIN_CATS.forEach(function (c) { if (all[c.id]) order.push(c.id); });
-    Object.keys(OTHER_CATS).forEach(function (id) { if (all[id]) order.push(id); });
+    var order = ALL_CATS.map(function (c) { return c.id; }).filter(function (id) { return all[id]; });
+    var revCatMore = $("revCatMore");
+    if (revCatMore) {
+      revCatMore.hidden = revCatsOpen || !REV.cat;
+      revCatMore.setAttribute("aria-expanded", revCatsOpen ? "true" : "false");
+      revCatMore.textContent = "Change system — " + (CAT_LABEL[REV.cat] || REV.cat || "") + " ▾";
+    }
+    if (!revCatsOpen && REV.cat) order = order.filter(function (id) { return id === REV.cat; });
 
     if (!order.length) {
       grid.innerHTML = '<div class="nomatch">The part index has not loaded yet.</div>';
@@ -2936,7 +3016,14 @@
     var all = ((PART_INDEX && PART_INDEX.parts) || {})[REV.cat] || {};
     var q = ($("revFilter") && $("revFilter").value ? $("revFilter").value : "").toLowerCase().trim();
     var names = Object.keys(all).filter(function (n) { return !isSwapPartName(n) && (!q || n.toLowerCase().indexOf(q) >= 0); });
-    names.sort();
+    names.sort(az);
+    var revPartMore = $("revPartMore");
+    if (revPartMore) {
+      revPartMore.hidden = revPartsOpen || !REV.part;
+      revPartMore.setAttribute("aria-expanded", revPartsOpen ? "true" : "false");
+      revPartMore.textContent = "Change part ▾";
+    }
+    if (!revPartsOpen && REV.part && !q) names = names.filter(function (n) { return n === REV.part; });
 
     row.innerHTML = (names.length
       ? names.slice(0, REV_LIMIT).map(function (n) {
@@ -3005,7 +3092,10 @@
           }
         });
       });
-      cars.sort(function (a, b) { return a.car.make.localeCompare(b.car.make) || a.car.model.localeCompare(b.car.model); });
+      cars.sort(function (a, b) {
+        return az(a.car.make, b.car.make) || az(a.car.model, b.car.model) ||
+          a.car.yearStart - b.car.yearStart || az(a.car.generation, b.car.generation);
+      });
       return cars;
     }
     function carCards(cars, swapSection) {
@@ -3021,7 +3111,8 @@
         return '<article class="donor' + (c.status === "v" ? " verified" : "") + '">' +
           '<div class="yr"><span class="y">' + esc(years(c.car)) + '</span><span class="g">' + (swapSection ? "swap" : "fits") + '</span></div>' +
           '<div class="body"><h3>' + esc(c.car.make + " " + c.car.model) + '</h3>' +
-            '<p class="note">' + esc(c.car.generation) + "</p>" + donorLine +
+            '<p class="note">' + esc(c.car.generation) + "</p>" +
+            (c.donors.length ? '<div class="specs"><span><b>' + (swapSection ? "Donor / source cars:" : "Donor cars:") + "</b> " + esc(c.donors.slice().sort(az).join(" · ")) + "</span></div>" : donorLine) +
           "</div>" + badge + "</article>";
       }).join("");
     }
@@ -3200,6 +3291,9 @@
     state.cat = pendingCat;
     pendingCat = null;
     state.partName = null;
+    /* Changing car re-opens the part row; a collapsed system grid stays
+       collapsed and shows the new auto-picked system. */
+    partsOpen = true;
 
     renderModels();
     renderPlate();
@@ -3294,7 +3388,10 @@
     Skoda: ["skoda", "\u0161koda"],
     Citroen: ["citroen", "citro\u00ebn"],
     "Alfa Romeo": ["alfa romeo", "alfa"],
-    "Lynk & Co": ["lynk & co", "lynk and co", "lynk"]
+    "Lynk & Co": ["lynk & co", "lynk and co", "lynk"],
+    "Mercedes-Benz": ["mercedes-benz", "mercedes"],
+    "Land Rover": ["land rover", "landrover"],
+    MINI: ["mini cooper"]
   };
 
   /* Some model names look like another make. "Ram Van" is a Dodge model name
@@ -3714,7 +3811,16 @@
   }
 
   /* ---------- events ---------- */
-  $("makeFilter").addEventListener("input", renderMakes);
+  $("makeFilter").addEventListener("input", function () {
+    if (this.value) makesOpen = true;
+    renderMakes();
+  });
+  $("makeFilter").addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    this.value = "";
+    if (state.make) makesOpen = false;
+    renderMakes();
+  });
 
   $("makeMore").addEventListener("click", function () {
     makesOpen = !makesOpen;
@@ -3724,14 +3830,29 @@
   $("makeGrid").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-make]");
     if (!btn) return;
-    clearPin();
     var mk = btn.getAttribute("data-make");
+    if (mk === state.make) {
+      /* Tapping the already-selected make only toggles the grid — it must
+         not reset model/gen/category/part. */
+      makesOpen = !makesOpen;
+      $("makeFilter").value = "";
+      renderMakes();
+      return;
+    }
+    clearPin();
     state.make = mk;
+    makesOpen = false;
+    $("makeFilter").value = "";
     var info = byMake[mk];
     if (info) {
-      state.model = info.order[0];
+      /* Most-covered model, not A-Z-first — the landing car is by design. */
+      state.model = defaultModelFor(mk) || info.order[0];
       state.genIdx = 0;
       chooseVehicle();
+      renderMakes();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var selRow = $("modelSel");
+      if (selRow) selRow.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
     } else {
       renderMakes(); renderModels(); renderPlate(); renderCats(); renderParts(); renderResults();
       $("step2").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3762,12 +3883,27 @@
   $("catGrid").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-cat]");
     if (!btn || btn.disabled) return;
+    if (btn.getAttribute("data-cat") === state.cat) {
+      catsOpen = !catsOpen;
+      renderCats();
+      return;
+    }
     clearPin();
     state.cat = btn.getAttribute("data-cat");
     state.partName = null;
     pendingWords = null;
+    catsOpen = false;
+    partsOpen = true;
     autoPickPart();
     renderAll();
+  });
+  [["catMore", function () { catsOpen = true; renderCats(); }],
+   ["partMore", function () { partsOpen = true; renderParts(); }],
+   ["revCatMore", function () { revCatsOpen = true; renderRevCats(); }],
+   ["revPartMore", function () { revPartsOpen = true; renderRevParts(); }]
+  ].forEach(function (pair) {
+    var el = $(pair[0]);
+    if (el) el.addEventListener("click", pair[1]);
   });
 
   var catBreakdown = $("catBreakdown");
@@ -3778,6 +3914,8 @@
     state.cat = btn.getAttribute("data-catcount");
     state.partName = null;
     pendingWords = null;
+    catsOpen = false;
+    partsOpen = true;
     autoPickPart();
     renderAll();
   });
@@ -3785,8 +3923,14 @@
   $("partRow").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-part]");
     if (!btn) return;
+    if (btn.getAttribute("data-part") === state.partName) {
+      partsOpen = !partsOpen;
+      renderParts();
+      return;
+    }
     clearPin();
     state.partName = btn.getAttribute("data-part");
+    partsOpen = false;
     renderParts();
     renderResults();
   });
@@ -3887,21 +4031,34 @@
   document.addEventListener("click", function (e) {
     var catBtn = e.target.closest("button[data-rcat]");
     if (catBtn) {
+      if (catBtn.getAttribute("data-rcat") === REV.cat) {
+        revCatsOpen = !revCatsOpen;
+        renderRevCats();
+        return;
+      }
       REV.cat = catBtn.getAttribute("data-rcat");
       REV.part = null;
+      revCatsOpen = false;
+      revPartsOpen = true;
       if ($("revFilter")) $("revFilter").value = "";
       renderAll();
       return;
     }
     var partBtn = e.target.closest("button[data-rpart]");
     if (partBtn) {
+      if (partBtn.getAttribute("data-rpart") === REV.part) {
+        revPartsOpen = !revPartsOpen;
+        renderRevParts();
+        return;
+      }
       REV.part = partBtn.getAttribute("data-rpart");
+      revPartsOpen = false;
       renderAll();
     }
   });
 
   if ($("revFilter")) {
-    $("revFilter").addEventListener("input", function () { renderRevParts(); });
+    $("revFilter").addEventListener("input", function () { revPartsOpen = true; renderRevParts(); });
   }
 
   $("stickyGo").addEventListener("click", function () {
