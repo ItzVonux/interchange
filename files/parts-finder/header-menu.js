@@ -42,11 +42,11 @@
       icon: '<path d="M5 8h4l2 3h8M5 16h4l2-3M14 5l5 5-5 5"/>'
     },
     {
-      href: "junkyards", label: "Junkyards Near You", sub: "968 yards — ZIP not saved, not stored",
+      href: "junkyards", label: "Junkyards Near You", sub: "967 yards — ZIP not saved, not stored",
       icon: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>'
     },
     {
-      href: "bikes", label: "Motorcycles", sub: "403 bikes · 750 entries · bolt-on only",
+      href: "bikes", label: "Motorcycles", sub: "403 bikes · 767 entries · bolt-on only",
       icon: '<circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 10h4l2.5 4h3M9 10 7.5 6H5M13 10l-1.5-3.5H14"/>'
     },
     {
