@@ -60,6 +60,28 @@
 .bk footer{color:var(--muted);margin-top:32px}
 .bk footer a{color:#fff}
 .bk :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* Part tree (2026-12-31): search first, systems expand inline, only
+   systems with parts for this vehicle are listed. */
+.bk .partsearch{width:100%;font:inherit;padding:12px 14px;min-height:48px;border-radius:10px;background:#16171a;color:#fff;border:1px solid var(--line);margin:0 0 10px}
+.bk .parttree{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#16171a}
+.bk .treecat{border-top:1px solid var(--line)}
+.bk .treecat:first-child{border-top:0}
+.bk .treecat>button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.bk .treecat>button:hover{background:rgba(45,212,238,.07)}
+.bk .treecat .chev{color:var(--cyan);font-weight:800;transition:transform .15s}
+.bk .treecat.open .chev{transform:rotate(90deg)}
+.bk .treecat .tl{flex:1;font-weight:800;overflow-wrap:anywhere}
+.bk .treecat .tc{font-size:13px;color:var(--muted);text-align:right}
+.bk .treecat .tc .ok{color:var(--green)}
+.bk .treeparts{list-style:none;margin:0;padding:0 0 8px 34px}
+.bk .treepart{width:100%;min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 8px 10px;border:0;border-left:3px solid transparent;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.bk .treepart:hover{background:rgba(45,212,238,.07)}
+.bk .treepart .pn{flex:1 1 150px;overflow-wrap:anywhere}
+.bk .treepart .dc{font-size:13px;color:var(--muted)}
+.bk .treepart .stamp{margin-left:0}
+.bk .treenote{padding:14px;color:var(--muted);margin:0}
+@media (max-width:480px){.bk .treeparts{padding-left:22px}}
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body class="home-garage">
@@ -78,9 +100,9 @@
 <select id="bikeSel"></select>
 <label for="variantSel">3 · Sub-model (does not filter parts yet)</label>
 <select id="variantSel"></select>
-<span id="catLabel">4 · Category</span>
-<div class="cats" id="cats" role="group" aria-labelledby="catLabel"></div>
-<button type="button" class="seemore" id="catsMore" aria-expanded="true" aria-controls="cats" hidden></button>
+<label for="partSearch">4 · The part you need</label>
+<input class="partsearch" id="partSearch" type="search" placeholder="Search parts for this bike — try “chain” or “front wheel”…" autocomplete="off" aria-label="Search parts for this bike" />
+<div class="parttree" id="cats" role="group" aria-label="Part systems and parts"></div>
 </section>
 <noscript><p class="note">The bike picker needs JavaScript — turn it on to pick your bike and see bolt-on donors, size matches and traps.</p></noscript>
 <p id="bikeStatus" role="status" aria-live="polite" class="note"></p><div id="results"></div>
@@ -91,7 +113,7 @@
 </div></main>
 <script defer src="bikes-expansion.js?v=20261231c"></script>
 <script defer src="bikes-all-makes.js?v=20261231c"></script>
-<script defer src="bikes-app.js?v=20261231c"></script>
+<script defer src="bikes-app.js?v=20261231f"></script>
 <script defer src="header-menu.js?v=20261231d"></script>
 </body>
 </html>

@@ -60,6 +60,28 @@
 .bk footer{color:var(--muted);margin-top:32px}
 .bk footer a{color:#fff}
 .bk :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* Part tree (2026-12-31): search first, systems expand inline, only
+   systems with parts for this vehicle are listed. */
+.bk .partsearch{width:100%;font:inherit;padding:12px 14px;min-height:48px;border-radius:10px;background:#16171a;color:#fff;border:1px solid var(--line);margin:0 0 10px}
+.bk .parttree{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#16171a}
+.bk .treecat{border-top:1px solid var(--line)}
+.bk .treecat:first-child{border-top:0}
+.bk .treecat>button{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.bk .treecat>button:hover{background:rgba(45,212,238,.07)}
+.bk .treecat .chev{color:var(--cyan);font-weight:800;transition:transform .15s}
+.bk .treecat.open .chev{transform:rotate(90deg)}
+.bk .treecat .tl{flex:1;font-weight:800;overflow-wrap:anywhere}
+.bk .treecat .tc{font-size:13px;color:var(--muted);text-align:right}
+.bk .treecat .tc .ok{color:var(--green)}
+.bk .treeparts{list-style:none;margin:0;padding:0 0 8px 34px}
+.bk .treepart{width:100%;min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 8px 10px;border:0;border-left:3px solid transparent;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.bk .treepart:hover{background:rgba(45,212,238,.07)}
+.bk .treepart .pn{flex:1 1 150px;overflow-wrap:anywhere}
+.bk .treepart .dc{font-size:13px;color:var(--muted)}
+.bk .treepart .stamp{margin-left:0}
+.bk .treenote{padding:14px;color:var(--muted);margin:0}
+@media (max-width:480px){.bk .treeparts{padding-left:22px}}
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body class="home-garage">
@@ -77,6 +99,9 @@
 <label for="subSel">4 · Sub-model</label><select id="subSel"></select>
 <label for="trimSel">5 · Trim</label><select id="trimSel"></select>
 <p class="note">Parts are generation/platform-level unless an entry says otherwise — trim-specific differences stay CHECK FIRST.</p>
+<label for="partSearch">6 · The part you need</label>
+<input class="partsearch" id="partSearch" type="search" placeholder="Search parts for this classic — try “wheel” or “spring”…" autocomplete="off" aria-label="Search parts for this classic" />
+<div class="parttree" id="partTree" role="group" aria-label="Part systems and parts"></div>
 </section>
 <noscript><p class="note">The classics picker needs JavaScript — turn it on to pick your classic and see bolt-on donors and traps.</p></noscript>
 <p id="classicStatus" role="status" aria-live="polite" class="note"></p><div id="results"></div>
@@ -99,18 +124,51 @@ function fillMakes(){var ms=[];list().forEach(function(v){if(ms.indexOf(v.make)<
 function fillVeh(){var l=list().filter(function(v){return v.make===makeSel.value;}).sort(function(a,b){return az(a.model,b.model)||az(a.years,b.years)||az(a.generation,b.generation);});vehSel.innerHTML=l.map(function(v){return '<option value="'+esc(v.id)+'">'+esc(v.model)+' · '+esc(v.years)+' · '+esc(v.generation)+'</option>';}).join("");fillSubTrim();}
 function fillOpts(sel,vals,empty){var vs=vals?vals.filter(function(v,i){return vals.indexOf(v)===i;}):[];sel.innerHTML=vs.length?vs.slice().sort(az).map(function(v){return '<option'+(v===vs[0]?' selected':'')+'>'+esc(v)+'</option>';}).join(""):'<option value="">'+empty+'</option>';sel.disabled=!vs.length;}
 function fillSubTrim(){var v=byId[vehSel.value];if(!v)return;fillOpts(subSel,v.subModels,"Not listed");fillOpts(trimSel,v.trims,"Trim not listed");render();}
-function render(){var v=byId[vehSel.value];if(!v)return;var mine=D.entries.filter(function(e){return e.fits.indexOf(v.id)>=0;});
+var treeOpen={},partQuery="";
+function renderTree(v,mine){
+ var el=document.getElementById("partTree");if(!el)return;
+ var q=partQuery.trim().toLowerCase();
+ var cats=[];mine.forEach(function(e){if(cats.indexOf(e.cat)<0)cats.push(e.cat);});cats.sort(az);
+ var STAMP_SHORT={verified:'<span class="stamp stamp-v">✓ Verified</span>',size:'<span class="stamp stamp-s">✓ Size match</span>',spec:'<span class="stamp stamp-s">✓ Spec</span>',trap:'<span class="stamp stamp-t">✕ Trap</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
+ var html="",shown=0;
+ cats.forEach(function(c){
+  var parts=mine.filter(function(e){return e.cat===c;}).sort(function(a,b){return az(a.part,b.part);});
+  if(q)parts=parts.filter(function(e){return e.part.toLowerCase().indexOf(q)>=0;});
+  if(q&&!parts.length)return;
+  shown+=1;
+  var ver=parts.filter(function(e){return e.status==="verified";}).length;
+  var open=q?true:!!treeOpen[c];
+  html+='<div class="treecat'+(open?" open":"")+'"><button type="button" data-cat="'+esc(c)+'" aria-expanded="'+open+'"><span class="chev" aria-hidden="true">›</span><span class="tl">'+esc(c)+'</span><span class="tc">'+parts.length+(parts.length===1?" part":" parts")+(ver?' · <span class="ok">'+ver+' ✓</span>':"")+'</span></button>';
+  if(open)html+='<ul class="treeparts">'+parts.map(function(e){
+   var donors=e.fits.filter(function(x){return x!==v.id;}).length;
+   return '<li><button type="button" class="treepart" data-treepart="'+esc(e.code)+'"><span class="pn">'+esc(e.part)+'</span>'+(STAMP_SHORT[e.status]||STAMP_SHORT.check)+'<span class="dc">'+donors+(donors===1?" donor":" donors")+'</span></button></li>';
+  }).join("")+'</ul>';
+  html+='</div>';
+ });
+ if(!shown)html='<p class="treenote">'+(q?"No part matching \u201c"+esc(partQuery.trim())+"\u201d listed for this classic yet. Clear the search to browse every system.":"No entries yet for this one — listed so you can find your exact vehicle; fits are added only when sourced.")+'</p>';
+ el.innerHTML=html;
+}
+function render(){var v=byId[vehSel.value];if(!v)return;var mine=D.entries.filter(function(e){return e.fits.indexOf(v.id)>=0;});renderTree(v,mine);
  var label=v.years+" "+v.make+" "+v.model+(subSel.value?" "+subSel.value:"")+(trimSel.value?" "+trimSel.value:"");
  var html='<h2 class="cathead">'+esc(label)+'</h2><p class="note">'+esc(v.generation)+(v.platform?' · '+esc(v.platform):'')+(v.notes?' — '+esc(v.notes):'')+'</p><p class="note">'+mine.length+' entries</p>';
  if(!mine.length)html+='<p class="empty">No entries yet for this one — listed so you can find your exact vehicle; fits are added only when sourced.</p>';
  var STAMPS={verified:'<span class="stamp stamp-v">✓ Verified bolt-on</span>',size:'<span class="stamp stamp-s">✓ Verified size match</span>',spec:'<span class="stamp stamp-s">✓ Verified spec — no donor yet</span>',trap:'<span class="stamp stamp-t">✕ Trap — does NOT bolt on</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
  mine.slice().sort(function(a,b){return az(a.part,b.part);}).forEach(function(e){var donors=e.fits.filter(function(x){return x!==v.id;}).map(function(x){return byId[x];}).filter(Boolean).sort(function(a,b){return az(a.make,b.make)||az(a.model,b.model)||az(a.years,b.years);}).map(function(d){return '<li>'+esc(d.make)+' '+esc(d.model)+' · '+esc(d.years)+'</li>';}).join("");
   var donorLabel=e.status==="trap"?'Differs from — do NOT pull this part off:':'Also fits / pull it off:';
-  html+='<article class="card"><h3>'+esc(e.part)+(STAMPS[e.status]||STAMPS.check)+'</h3>'+(e.spec?'<div class="spec">'+esc(e.spec)+'</div>':'')+(donors?'<p class="donors"><strong>'+donorLabel+'</strong></p><ul class="donors">'+donors+'</ul>':'<p class="note">No other donor listed yet.</p>')+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+((e.sources&&e.sources.length)?'<p class="src">Sources: '+e.sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+'</a>';}).join(" · ")+' · '+esc(e.code)+'</p>':'<p class="src">Sources not recorded on this entry — verify before buying. · '+esc(e.code)+'</p>')+'</article>';});
+  html+='<article class="card" id="entry-'+esc(e.code)+'"><h3>'+esc(e.part)+(STAMPS[e.status]||STAMPS.check)+'</h3>'+(e.spec?'<div class="spec">'+esc(e.spec)+'</div>':'')+(donors?'<p class="donors"><strong>'+donorLabel+'</strong></p><ul class="donors">'+donors+'</ul>':'<p class="note">No other donor listed yet.</p>')+(e.note?'<p class="note">'+esc(e.note)+'</p>':'')+((e.sources&&e.sources.length)?'<p class="src">Sources: '+e.sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.label)+'</a>';}).join(" · ")+' · '+esc(e.code)+'</p>':'<p class="src">Sources not recorded on this entry — verify before buying. · '+esc(e.code)+'</p>')+'</article>';});
  document.getElementById("results").innerHTML=html;
 var st=document.getElementById("classicStatus");
 if(st)st.textContent=label+": "+mine.length+" entries shown.";
 if(window.history&&history.replaceState){var qs=new URLSearchParams();qs.set("kind",kindSel.value);qs.set("vehicle",v.id);history.replaceState(null,"",location.pathname+"?"+qs.toString());}}
+var _tree=document.getElementById("partTree");
+if(_tree)_tree.addEventListener("click",function(ev){
+ var pb=ev.target.closest("[data-treepart]");
+ if(pb){var card=document.getElementById("entry-"+pb.getAttribute("data-treepart"));if(card&&card.scrollIntoView)card.scrollIntoView({behavior:"smooth",block:"start"});return;}
+ var btn=ev.target.closest("button[data-cat]");if(!btn)return;
+ var c=btn.getAttribute("data-cat");treeOpen[c]=!treeOpen[c];render();
+});
+var _ps=document.getElementById("partSearch");
+if(_ps)_ps.addEventListener("input",function(){partQuery=this.value||"";render();});
 kindSel.addEventListener("change",fillMakes);makeSel.addEventListener("change",fillVeh);vehSel.addEventListener("change",fillSubTrim);subSel.addEventListener("change",render);trimSel.addEventListener("change",render);
 var _p=new URLSearchParams(location.search);
 if(_p.get("kind")==="bikes"||_p.get("kind")==="vehicles")kindSel.value=_p.get("kind");

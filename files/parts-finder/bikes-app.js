@@ -10,7 +10,7 @@ function az(a,b){return AZ.compare(String(a),String(b));}
 makes.sort(az);
 /* All stays first (it is a reset), then systems A-Z. */
 var CATS=["All"].concat(["Wheels","Tires","Brakes","Chain & sprockets","Forks","Shocks","Bars & levers","Seats","Exhaust"].sort(az));
-var curCat="All", catsOpen=true;
+var curCat="All", catsOpen=true, treeOpen={}, partQuery="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function cnt(s){return entries.filter(function(e){return e.status===s;}).length;}
 document.getElementById("counts").innerHTML=
@@ -35,25 +35,56 @@ function fillVariants(){
  variantSel.disabled=!vs.length;
 }
 var catsEl=document.getElementById("cats");
+var STAMP_SHORT={verified:'<span class="stamp stamp-v">✓ Verified</span>',size:'<span class="stamp stamp-s">✓ Size match</span>',spec:'<span class="stamp stamp-s">✓ Spec</span>',trap:'<span class="stamp stamp-t">✕ Trap</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
 function renderCats(){
  var id=bikeSel.value;
- var shown=catsOpen?CATS:[curCat];
- var more=document.getElementById("catsMore");
- if(more){more.hidden=catsOpen;more.setAttribute("aria-expanded",catsOpen?"true":"false");more.textContent="Change system — "+curCat+" ▾";}
- catsEl.innerHTML=shown.map(function(c){
-  var n=entries.filter(function(e){return e.fits.indexOf(id)>=0 && (c==="All"||e.cat===c);}).length;
-  return '<button type="button" class="catbtn" data-cat="'+esc(c)+'" aria-pressed="'+(c===curCat)+'" aria-label="'+esc(c)+': '+n+' entries"'+(n?'':' disabled')+'>'+esc(c)+' ('+n+')</button>';
- }).join("");
+ var mine=entries.filter(function(e){return e.fits.indexOf(id)>=0;});
+ var q=partQuery.trim().toLowerCase();
+ var cats=CATS.slice(1).filter(function(c){return mine.some(function(e){return e.cat===c;});});
+ var html="",shown=0;
+ cats.forEach(function(c){
+  var parts=mine.filter(function(e){return e.cat===c;})
+    .sort(function(a,b){return az(a.part,b.part);});
+  if(q)parts=parts.filter(function(e){return e.part.toLowerCase().indexOf(q)>=0;});
+  if(q&&!parts.length)return;
+  shown+=1;
+  var ver=parts.filter(function(e){return e.status==="verified";}).length;
+  var open=q?true:!!treeOpen[c];
+  html+='<div class="treecat'+(open?" open":"")+'">'+
+   '<button type="button" data-cat="'+esc(c)+'" aria-expanded="'+open+'" aria-label="'+esc(c)+": "+parts.length+' entries">'+
+   '<span class="chev" aria-hidden="true">›</span><span class="tl">'+esc(c)+'</span>'+
+   '<span class="tc">'+parts.length+(parts.length===1?" part":" parts")+(ver?' · <span class="ok">'+ver+' ✓</span>':"")+'</span></button>';
+  if(open){
+   html+='<ul class="treeparts">'+parts.map(function(e){
+    var donors=e.fits.filter(function(x){return x!==id;}).length;
+    return '<li><button type="button" class="treepart" data-treepart="'+esc(e.code)+'" data-treecat="'+esc(c)+'">'+
+     '<span class="pn">'+esc(e.part)+'</span>'+(STAMP_SHORT[e.status]||STAMP_SHORT.check)+
+     '<span class="dc">'+donors+(donors===1?" donor":" donors")+'</span></button></li>';
+   }).join("")+'</ul>';
+  }
+  html+='</div>';
+ });
+ if(!shown)html='<p class="treenote">'+(q?"No part matching \u201c"+esc(partQuery.trim())+"\u201d listed for this bike yet. Clear the search to browse every system.":"No sourced entries yet for this bike — listed so you can find it; fits are added only when sourced.")+'</p>';
+ catsEl.innerHTML=html;
 }
 catsEl.addEventListener("click",function(ev){
- var btn=ev.target.closest(".catbtn"); if(!btn||btn.disabled)return;
- if(btn.getAttribute("data-cat")===curCat){catsOpen=!catsOpen;renderCats();return;}
- curCat=btn.getAttribute("data-cat");
- catsOpen=false;
- renderCats(); render();
+ var pb=ev.target.closest("[data-treepart]");
+ if(pb){
+  curCat=pb.getAttribute("data-treecat");
+  treeOpen[curCat]=true;
+  render();
+  var card=document.getElementById("entry-"+pb.getAttribute("data-treepart"));
+  if(card&&card.scrollIntoView)card.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
+ var btn=ev.target.closest("button[data-cat]"); if(!btn)return;
+ var c=btn.getAttribute("data-cat");
+ treeOpen[c]=!treeOpen[c];
+ curCat=treeOpen[c]?c:"All";
+ render();
 });
-var _catsMore=document.getElementById("catsMore");
-if(_catsMore)_catsMore.addEventListener("click",function(){catsOpen=true;renderCats();});
+var _partSearch=document.getElementById("partSearch");
+if(_partSearch)_partSearch.addEventListener("input",function(){partQuery=this.value||"";renderCats();});
 function render(){
  renderCats();
  var id=bikeSel.value, bike=byId[id]; if(!bike)return;
@@ -75,7 +106,7 @@ function render(){
   var STAMPS={verified:'<span class="stamp stamp-v">✓ Verified bolt-on</span>',size:'<span class="stamp stamp-s">✓ Verified size match</span>',spec:'<span class="stamp stamp-s">✓ Verified spec — no donor yet</span>',trap:'<span class="stamp stamp-t">✕ Trap — does NOT bolt on</span>',check:'<span class="stamp stamp-c">CHECK FIRST</span>'};
   var stamp=STAMPS[e.status]||STAMPS.check;
   var donorLabel=e.status==="trap"?'Differs from — do NOT pull this part off:':'Also fits / pull it off:';
-  html+='<article class="card"><h3>'+esc(e.part)+stamp+'</h3>'+
+  html+='<article class="card" id="entry-'+esc(e.code)+'"><h3>'+esc(e.part)+stamp+'</h3>'+
    (e.spec&&e.spec!=="—"?'<div class="spec">'+esc(e.spec)+'</div>':"")+
    (donors?'<p class="donors" style="margin-bottom:2px"><strong>'+donorLabel+'</strong></p><ul class="donors">'+donors+'</ul>':'<p class="note">No other donor listed yet.</p>')+
    (e.note?'<p class="note">'+esc(e.note)+'</p>':"")+

@@ -1094,6 +1094,7 @@
   /* Collapse-after-select (button grids only): a system/part grid
      collapses only on an explicit user tap, never on auto-pick. */
   var catsOpen = true, partsOpen = true, revCatsOpen = true, revPartsOpen = true;
+  var treeOpen = {}, partQuery = ""; /* part tree: expanded systems + search */
 
   /* "find" is the three-step finder; "reverse" answers "I have this part,
      what does it fit?" from the same page. */
@@ -1762,98 +1763,80 @@
     return null;
   }
 
-  /* ---------- rendering: step 2 ---------- */
+  /* ---------- rendering: step 2 (part tree) ----------
+     Our own spin on a tree selector: search box on top, systems expand
+     inline A-Z, ONLY systems with parts for this car are listed (no
+     "none yet" tiles), part rows A-Z with verified/CHECK FIRST badge
+     and donor count. Counts come from carCounts(), same as everywhere. */
   function renderCats() {
     var v = currentVehicle();
-    var cc = v ? carCounts() : null;
-    var byId = {};
-    if (cc) cc.cats.forEach(function (c) { byId[c.id] = c; });
-
-    var catList = (!catsOpen && state.cat)
-      ? ALL_CATS.filter(function (ct) { return ct.id === state.cat; })
-      : ALL_CATS;
-    var catMore = $("catMore");
-    if (catMore) {
-      catMore.hidden = catsOpen || !state.cat;
-      catMore.setAttribute("aria-expanded", catsOpen ? "true" : "false");
-      catMore.textContent = "Change system — " + (CAT_LABEL[state.cat] || state.cat || "") + " ▾";
+    var grid = $("catGrid");
+    if (!grid) return;
+    if (!v) {
+      grid.innerHTML = '<p class="treenote">Pick your car above — its parts list shows here.</p>';
+      renderCarCounts();
+      return;
     }
-    $("catGrid").innerHTML = catList.map(function (ct) {
-      var c = byId[ct.id] || { n: 0, verified: 0, partCount: 0 };
-      var ready = !!(cc && cc.state === "ready");
-      var cn = !v ? "—"
-        : !ready ? (cc.state === "loading" ? "counting…" : cc.state === "none" ? "none yet" : "—")
-        : c.n ? plural(c.n, "entry", "entries") : "none yet";
-      var cn2 = ready && c.n
-        ? '<span class="cn2"><span class="ok">' + c.verified + " verified</span> · " +
-          plural(c.partCount, "part", "parts") + "</span>"
-        : "";
-      var label = ct.label + (ready && c.n
-        ? ": " + plural(c.n, "entry", "entries") + ", " + c.verified + " verified, " +
-          plural(c.partCount, "part", "parts")
-        : ready ? ": no entries yet" : "");
-      return '<button type="button" class="catbtn" data-cat="' + ct.id + '" aria-pressed="' + (state.cat === ct.id) +
-        '" aria-label="' + esc(label) + '"' + (c.n ? "" : " disabled") + ">" +
-        '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ct.icon + "</svg>" +
-        '<span class="cl">' + ct.label + "</span>" +
-        '<span class="cn">' + cn + "</span>" + cn2 + "</button>";
-    }).join("");
+    var cc = carCounts();
+    if (cc.state === "loading") {
+      grid.innerHTML = '<p class="treenote">Counting the parts listed for this car…</p>';
+      renderCarCounts();
+      return;
+    }
+    if (cc.state !== "ready") {
+      grid.innerHTML = '<p class="treenote">Parts list unavailable — a parts file did not load.</p>';
+      renderCarCounts();
+      return;
+    }
+    if (state.cat && treeOpen[state.cat] === undefined) treeOpen[state.cat] = true;
+    var q = partQuery.trim().toLowerCase();
+    var html = "", shown = 0;
+    cc.cats.slice().sort(function (a, b) { return az(a.label, b.label); }).forEach(function (c) {
+      if (!c.n) return; /* no parts in this system for this car: not listed */
+      var parts = catParts(c.id);
+      if (q) parts = parts.filter(function (p) { return p.name.toLowerCase().indexOf(q) >= 0; });
+      if (q && !parts.length) return;
+      shown += 1;
+      var open = q ? true : !!treeOpen[c.id];
+      html += '<div class="treecat' + (open ? " open" : "") + '">' +
+        '<button type="button" data-cat="' + esc(c.id) + '" aria-expanded="' + open + '" aria-label="' +
+          esc(c.label + ": " + plural(c.n, "entry", "entries") + ", " + c.verified + " verified, " +
+              plural(c.partCount, "part", "parts")) + '">' +
+        '<span class="chev" aria-hidden="true">›</span>' +
+        '<span class="tl">' + esc(c.label) + "</span>" +
+        '<span class="tc">' + plural(c.partCount, "part", "parts") +
+          (c.verified ? ' · <span class="ok">' + c.verified + " ✓</span>" : "") + "</span></button>";
+      if (open) {
+        html += '<ul class="treeparts">' + parts.map(function (p) {
+          var cards = donorCardsFor(p);
+          var badge = p.verified
+            ? '<span class="badge v">✓ Verified</span>'
+            : '<span class="badge c">CHECK FIRST</span>';
+          var dc = plural(cards.length, "donor", "donors") +
+            (p.entries.length > 1 ? " · " + p.entries.length + " entries" : "");
+          return '<li><button type="button" class="treepart" data-part="' + esc(p.name) +
+            '" data-partcat="' + esc(c.id) + '" aria-pressed="' + (state.cat === c.id && state.partName === p.name) +
+            '" aria-label="' + esc(p.name + " — " + (p.verified ? "verified" : "check first") + ", " + dc) + '">' +
+            '<span class="pn">' + esc(p.name) + "</span>" + badge +
+            '<span class="dc">' + esc(dc) + "</span></button></li>";
+        }).join("") + "</ul>";
+      }
+      html += "</div>";
+    });
+    if (!shown) {
+      html = '<p class="treenote">' + (q
+        ? "No part matching “" + esc(partQuery.trim()) + "” listed for this car yet. Clear the search to browse every system."
+        : "No parts listed for this car yet — a gap in the data, not a fitment claim.") + "</p>";
+    }
+    grid.innerHTML = html;
     renderCarCounts();
   }
 
   function renderParts() {
-    var row = $("partRow"), note = $("partNote");
-    var v = currentVehicle();
-    var group = groupOf(v);
-
-    note.hidden = true;
-
-    if (!v) {
-      row.innerHTML = "";
-      return;
-    }
-
-    var list = state.cat ? catParts(state.cat) : [];
-    var partMore = $("partMore");
-    if (partMore) {
-      partMore.hidden = partsOpen || !state.partName;
-      partMore.setAttribute("aria-expanded", partsOpen ? "true" : "false");
-      partMore.textContent = "Change part ▾";
-    }
-    if (!partsOpen && state.partName) {
-      var only = list.filter(function (p) { return p.name === state.partName; });
-      if (only.length) list = only;
-    }
-    if (!state.cat) {
-      row.innerHTML = '<span class="loadnote">Pick a system above to see the parts.</span>';
-      return;
-    }
-    if (!list.length) {
-      row.innerHTML = '<span class="loadnote">No ' + esc((MAIN_CATS.filter(function (c) { return c.id === state.cat; })[0] || {}).label || "") +
-        " entries for this car yet. The full list may still have a related part.</span>";
-    } else {
-      row.innerHTML = list.map(function (p) {
-        /* Fit count = the donor cards step 3 will show for this part,
-           counted the same way (donorCardsFor), verified split included. */
-        var cards = donorCardsFor(p);
-        var vd = cards.filter(function (c) { return c.status === "v"; }).length;
-        var fit = plural(cards.length, "donor", "donors") +
-          (vd ? " · " + vd + " ✓" : "") +
-          (p.entries.length > 1 ? " · " + p.entries.length + " entries" : "");
-        return '<button type="button" class="partbtn" data-part="' + esc(p.name) + '" aria-pressed="' + (state.partName === p.name) +
-          '" aria-label="' + esc(p.name + " — " + fit) + '">' + esc(p.name) +
-          '<span class="n">' + esc(fit) + "</span></button>";
-      }).join("");
-    }
-
-    var others = Object.keys(OTHER_CATS).filter(function (cat) {
-      return carEntries().some(function (e) { return e.category === cat; });
-    }).sort(function (a, b) { return az(CAT_LABEL[a] || a, CAT_LABEL[b] || b); });
-    if (group && others.length) {
-      note.hidden = false;
-      note.innerHTML = "Also in this car: " + others.map(function (c) { return CAT_LABEL[c] || c; }).join(", ") +
-        '. They live on the full list: <a href="' + GROUPS[group].page + '">' + esc(GROUPS[group].label) + " ›</a>";
-    }
+    /* Parts live inside the tree now; keep the old call sites working. */
+    var note = $("partNote");
+    if (note) note.hidden = true;
+    renderCats();
   }
 
   /* ---------- rendering: step 3 ---------- */
@@ -3881,25 +3864,39 @@
   });
 
   $("catGrid").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-cat]");
-    if (!btn || btn.disabled) return;
-    if (btn.getAttribute("data-cat") === state.cat) {
-      catsOpen = !catsOpen;
+    var partBtn = e.target.closest("button[data-part]");
+    if (partBtn) {
+      clearPin();
+      state.cat = partBtn.getAttribute("data-partcat") || state.cat;
+      state.partName = partBtn.getAttribute("data-part");
+      treeOpen[state.cat] = true;
       renderCats();
+      renderResults();
       return;
     }
-    clearPin();
-    state.cat = btn.getAttribute("data-cat");
-    state.partName = null;
-    pendingWords = null;
-    catsOpen = false;
-    partsOpen = true;
-    autoPickPart();
-    renderAll();
+    var btn = e.target.closest("button[data-cat]");
+    if (!btn || btn.disabled) return;
+    var cat = btn.getAttribute("data-cat");
+    treeOpen[cat] = !treeOpen[cat];
+    if (treeOpen[cat] && cat !== state.cat) {
+      /* Opening a new system also points step 3 at its best part,
+         same as tapping the old system tile did. */
+      clearPin();
+      state.cat = cat;
+      state.partName = null;
+      pendingWords = null;
+      autoPickPart();
+      renderAll();
+      return;
+    }
+    renderCats();
   });
-  [["catMore", function () { catsOpen = true; renderCats(); }],
-   ["partMore", function () { partsOpen = true; renderParts(); }],
-   ["revCatMore", function () { revCatsOpen = true; renderRevCats(); }],
+  var partSearchEl = $("partSearch");
+  if (partSearchEl) partSearchEl.addEventListener("input", function () {
+    partQuery = this.value || "";
+    renderCats();
+  });
+  [["revCatMore", function () { revCatsOpen = true; renderRevCats(); }],
    ["revPartMore", function () { revPartsOpen = true; renderRevParts(); }]
   ].forEach(function (pair) {
     var el = $(pair[0]);
@@ -3914,25 +3911,9 @@
     state.cat = btn.getAttribute("data-catcount");
     state.partName = null;
     pendingWords = null;
-    catsOpen = false;
-    partsOpen = true;
+    treeOpen[state.cat] = true;
     autoPickPart();
     renderAll();
-  });
-
-  $("partRow").addEventListener("click", function (e) {
-    var btn = e.target.closest("button[data-part]");
-    if (!btn) return;
-    if (btn.getAttribute("data-part") === state.partName) {
-      partsOpen = !partsOpen;
-      renderParts();
-      return;
-    }
-    clearPin();
-    state.partName = btn.getAttribute("data-part");
-    partsOpen = false;
-    renderParts();
-    renderResults();
   });
 
   $("verifiedOnly").addEventListener("change", function () {

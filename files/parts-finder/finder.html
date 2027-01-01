@@ -55,6 +55,31 @@
   .home-garage .catbtn .cn{font-size:12px}
   .home-garage .carcounts{font-size:13.5px}
 }
+
+/* Part tree (2026-12-31): our own garage spin — search first, systems
+   expand inline, only systems with parts for this car are listed. */
+.home-garage .partsearch{box-sizing:border-box;width:100%;min-height:48px;margin:0 0 10px;padding:11px 14px;border:1.5px solid var(--line2,#4c4235);border-radius:10px;background:#14161a;color:#fff;font:inherit;font-size:16px}
+.home-garage .partsearch:focus{outline:2px solid var(--hg-cyan,#1fa7b8);outline-offset:1px}
+.home-garage .parttree{display:block;border:1.5px solid var(--line2,#4c4235);border-radius:12px;overflow:hidden;background:var(--card2,#26211a)}
+.home-garage .treecat{border-top:1px solid var(--line2,#4c4235)}
+.home-garage .treecat:first-child{border-top:0}
+.home-garage .treecat>button{box-sizing:border-box;width:100%;min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 14px;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.home-garage .treecat>button:hover{background:rgba(45,212,238,.07)}
+.home-garage .treecat .chev{flex:0 0 auto;color:var(--hg-cyan,#2dd4ee);font-weight:800;transition:transform .15s}
+.home-garage .treecat.open .chev{transform:rotate(90deg)}
+.home-garage .treecat .tl{flex:1 1 auto;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.home-garage .treecat .tc{flex:0 0 auto;font-family:var(--mono,monospace);font-size:12.5px;color:#c6d0da;text-align:right}
+.home-garage .treecat .tc .ok{color:#cfe39a}
+.home-garage .treeparts{list-style:none;margin:0;padding:0 0 8px 34px}
+.home-garage .treeparts li{margin:0}
+.home-garage .treepart{box-sizing:border-box;width:100%;min-height:46px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 8px 10px;border:0;border-left:3px solid transparent;background:transparent;color:#f2f4f6;font:inherit;font-size:15px;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.home-garage .treepart:hover{background:rgba(45,212,238,.07)}
+.home-garage .treepart[aria-pressed="true"]{border-left-color:var(--hg-cyan,#2dd4ee);background:rgba(45,212,238,.13);font-weight:700}
+.home-garage .treepart .pn{flex:1 1 160px;overflow-wrap:anywhere}
+.home-garage .treepart .badge{flex:0 0 auto}
+.home-garage .treepart .dc{flex:0 0 auto;font-family:var(--mono,monospace);font-size:12.5px;color:#c6d0da}
+.home-garage .treenote{padding:14px;color:#c6d0da}
+@media (max-width:480px){.home-garage .treeparts{padding-left:22px}.home-garage .treecat .tc{font-size:11.5px}}
 </style>
 <meta name="theme-color" content="#101114" /><link rel="manifest" href="site.webmanifest" /><link rel="apple-touch-icon" href="/assets/og-image.jpg" /><meta property="og:image:width" content="800" /><meta property="og:image:height" content="420" /><meta property="og:image:alt" content="Interchange Garage — bolt-on parts interchange" /><meta name="twitter:image:alt" content="Interchange Garage — bolt-on parts interchange" /></head>
 <body class="home-garage hg-finder">
@@ -166,13 +191,11 @@
         <div class="stephead">
           <div class="stepnum">2</div>
           <h2>The part you need</h2>
-          <div class="sub">Tap a system,<br />then the part.</div>
+          <div class="sub">Search, or open a system<br />and tap the part.</div>
         </div>
         <div id="findBox">
-          <div class="catgrid" id="catGrid" role="group" aria-label="Part system"></div>
-          <button type="button" class="seemore" id="catMore" aria-expanded="true" aria-controls="catGrid" hidden></button>
-          <div class="partrow" id="partRow" role="group" aria-label="Part"></div>
-          <button type="button" class="seemore" id="partMore" aria-expanded="true" aria-controls="partRow" hidden></button>
+          <input class="partsearch" id="partSearch" type="search" placeholder="Search parts for this car — try “alternator” or “brake pads”…" autocomplete="off" aria-label="Search parts for this car" />
+          <div class="parttree" id="catGrid" role="group" aria-label="Part systems and parts"></div>
           <p class="partnote" id="partNote" hidden></p>
           <p class="loadnote" id="loadNote" hidden></p>
         </div>
@@ -303,7 +326,7 @@
 <script defer src="vehicle-groups.js?v=20261231c"></script>
 <script defer src="vin-data.js?v=20261231c"></script>
 <script defer src="trims-supplement.js?v=20261231c"></script>
-<script defer src="home.js?v=20261231c"></script>
+<script defer src="home.js?v=20261231f"></script>
 <script defer src="site-stats.js?v=20261231c"></script>
 <script>
   /* Keep the stat strip on the numbers generated from the data. */
